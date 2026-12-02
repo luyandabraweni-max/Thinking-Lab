@@ -1,3 +1,4 @@
+import { DOMAIN_NAMES } from "@tl/content";
 import { canEditPlan, type Account, type Goal, type Learner, type Observation } from "@tl/data";
 import { Button, Card, Field, More } from "@tl/ui";
 import { VoiceField } from "@tl/voice/react";
@@ -10,7 +11,8 @@ import { useLoad } from "./use-load";
 const LEVEL_TEXT: Record<Observation["level"], string> = { notyet: "Not yet", support: "With support", alone: "On their own" };
 const LEVEL_MARK: Record<Observation["level"], string> = { notyet: "○", support: "◐", alone: "●" };
 const STATUS: Record<Goal["status"], string> = { todo: "Not started", doing: "Working on it", done: "Achieved" };
-const AREAS = ["Communication and Expression", "Logical and Analytical Thinking", "Inquiry and Systems Thinking", "Creativity and Metacognition", "Communication", "Personal care and daily living", "Social and emotional", "Mathematics", "Language and literacy", "Life skills", "Occupational skills"];
+// Goal areas: the four learning domains (official names, from @tl/content), then support-plan areas. Saved goals keep their text.
+const AREAS = [...DOMAIN_NAMES, "Communication", "Personal care and daily living", "Social and emotional", "Mathematics", "Language and literacy", "Life skills", "Occupational skills"];
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
 
 export function Goals({ me, learner }: { me: Account; learner: Learner }) {

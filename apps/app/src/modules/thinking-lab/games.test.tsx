@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Exercise } from "./Exercise";
-import type { GameId } from "./catalogue";
+import { GAME_LIST, type GameId } from "./catalogue";
 import type { Band, LabRun } from "./kit";
 import { LITERAL_TASKS } from "./games/literal/logic";
 import { IW_LEVELS } from "./games/invent/logic";
@@ -87,5 +87,16 @@ describe("every Thinking Lab game", () => {
   it.each([["rule", "younger"], ["rule", "older"], ["describe", "younger"], ["describe", "older"], ["light", "older"]] as [GameId, Band][])("%s (%s): moving on without an answer is always possible", async (id, band) => {
     const saved = await play(id, band, u => moveOnUntil(u, () => !!document.querySelector(".choices .choice") && !screen.queryByRole("button", { name: /Move on without/ })));
     expect(saved.every(a => a.status === "notyet")).toBe(true);
+  });
+});
+
+// Each game keeps the primary learning domain it had when the domains were introduced (2 December 2026).
+describe("game domains", () => {
+  it("keeps every game in its primary domain, with the official name read from the central list", () => {
+    expect(Object.fromEntries(GAME_LIST.map(g => [g.id, g.domainId]))).toEqual({
+      light: "logical-analytical", rule: "inquiry-systems", story: "communication-expression", invent: "creativity-metacognition",
+      literal: "logical-analytical", veld: "inquiry-systems", describe: "communication-expression", sure: "creativity-metacognition"
+    });
+    expect(GAME_LIST.find(g => g.id === "veld")!.domain).toBe("Inquiry and Systems Thinking");
   });
 });
