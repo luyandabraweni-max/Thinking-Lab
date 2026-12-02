@@ -85,7 +85,11 @@ export interface LearnerSettings {
   id: string; // the learner's id
   adaptAuto: boolean;
   adaptOff: Partial<Record<"sooner" | "shorter" | "breaks" | "fewer", boolean>>;
-  levels: Partial<Record<string, number>>; // learning level per area
+  /**
+   * Curriculum level per learning area: a level, LEVEL_UNASSIGNED (@tl/content) when an adult left the subject without
+   * one, or absent to follow the learner's main level. Changes are sent subject by subject (store.changeLevels).
+   */
+  levels: Partial<Record<string, number>>;
   decisions: Record<string, { d: "yes" | "no"; at: number }>;
   log: { date: string; text: string; by: string }[];
   /** The next session's plan, set by an adult; the learner takes it when their next session starts. */
@@ -98,9 +102,16 @@ export interface LearnerSettings {
   mathsSubject?: "maths" | "lit" | null;
   /** The curriculum the learner follows, when changed after they were added (otherwise the learner's own). */
   curriculum?: string | null;
+  /** How challenging the Thinking Lab games are. Not a curriculum level, and never set from age. */
+  gameChallenge?: GameChallengeSettings | null;
   /** The plan the learner last took, and when. */
   lastPlan?: (SessionPlan & { used: string }) | null;
 }
+/** A game's difficulty: the gentler or the more challenging version. */
+export type GameChallenge = "gentler" | "challenging";
+/** Set by the family or the learner's team. Keys: "all" for every game, or a game ID (which overrides "all"). Unset: the learner chooses. */
+export type GameChallengeSettings = Partial<Record<string, GameChallenge>>;
+export const GAME_CHALLENGE_KEYS = ["all", "light", "rule", "story", "invent", "literal", "veld", "describe", "sure"] as const;
 /** A learner's character (the 2to.iQ Avatar System): option names and colour numbers, and a made-up name. */
 export interface AvatarLook { base: string; skin: number; hair: string; hairCol: number; eyes: string; mouth: string; extra: string; cloth: string; prop: string; top: number; bg: number; name: string }
 /** One step: a kind ("lesson", "lab", "finish"), a game ("x:light") or a lesson ("u:<unit id>"), with what the learner sees. */

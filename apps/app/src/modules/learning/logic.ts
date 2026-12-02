@@ -1,4 +1,4 @@
-import { AREAS, CATALOGUE, DEFAULT_LEVEL, lessonsIn, type Area, type CatalogueEntry, type ChoiceQuestion, type Cohort, type NumberQuestion, type Question } from "@tl/content";
+import { AREAS, CATALOGUE, lessonsIn, levelFromName, subjectLevel, type Area, type CatalogueEntry, type ChoiceQuestion, type NumberQuestion, type Question } from "@tl/content";
 import type { Learner } from "@tl/data";
 
 // The lesson rules, ported from js/learn/lesson.js as pure functions.
@@ -46,29 +46,24 @@ export function passageParts(html: string): { html: string; text: string }[] {
   return box ? [...box.children].map(el => ({ html: el.outerHTML, text: (el.textContent ?? "").replace(/\s+/g, " ").trim() })).filter(p => p.text) : [];
 }
 
-/** A level name as the portal stores it ("Grade 9", "Grade R") to a level number, or null if it isn't one. */
-export function levelFromName(name: string): number | null {
-  if (/early years/i.test(name)) return -1;
-  if (/grade r\b/i.test(name)) return 0;
-  if (/adult/i.test(name)) return 13;
-  const m = name.match(/grade\s*(\d+)/i);
-  return m ? Number(m[1]) : null;
-}
+/** A level name as the portal stores it ("Grade 9", "Grade R") to a level number, or null. Lives in @tl/content. */
+export { levelFromName };
 
-const COHORT: Record<Learner["cohort"], Cohort> = { early: "3-6", child: "7-12", teen: "13-18", adult: "19-25" };
 export interface LessonChoices { levels?: Partial<Record<string, number>>; mathsSubject?: "maths" | "lit" | null; curriculum?: string | null }
 export interface AreaLessons { area: Area; level: number; units: CatalogueEntry[]; standIn: boolean }
 /**
- * The lessons a learner sees, by learning area: at their level in each area, for their curriculum. Shared by Learn and
- * by anything else that lists lessons, so every view shows the same lessons. Age only sets the starting level when no
- * level is set; the adults who know the learner set it.
+ * The lessons a learner sees, by learning area: at the level the adults chose for that area (or the main level), for
+ * their curriculum. Shared by Learn and by anything else that lists lessons, so every view shows the same lessons.
+ * Age never sets a level: a subject with no level chosen is listed in `waiting` and gets no lessons.
  */
-export function lessonsFor(learner: Learner, c: LessonChoices = {}): { level: number; curriculum: string; areas: AreaLessons[] } {
+export function lessonsFor(learner: Learner, c: LessonChoices = {}): { level: number | null; curriculum: string; areas: AreaLessons[]; waiting: Area[] } {
   const curriculum = c.curriculum ?? learner.curriculum, choice = { curriculum, maths: c.mathsSubject };
-  const level = levelFromName(learner.level) ?? DEFAULT_LEVEL[COHORT[learner.cohort]];
-  const areas = (Object.keys(AREAS) as Area[]).map(area => {
-    const at = c.levels?.[area] ?? level, found = lessonsIn(CATALOGUE, area, at, choice);
-    return { area, level: at, units: found.units, standIn: found.standIn };
-  }).filter(a => a.units.length);
-  return { level, curriculum, areas };
+  const level = levelFromName(learner.level), areas: AreaLessons[] = [], waiting: Area[] = [];
+  for (const area of Object.keys(AREAS) as Area[]) {
+    const at = subjectLevel(c.levels ?? {}, area, level);
+    if (at === null) { waiting.push(area); continue; }
+    const found = lessonsIn(CATALOGUE, area, at, choice);
+    if (found.units.length) areas.push({ area, level: at, units: found.units, standIn: found.standIn });
+  }
+  return { level, curriculum, areas, waiting };
 }

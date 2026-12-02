@@ -1,6 +1,6 @@
 import { AccessDenied, canChangeConsent, canEditHealth, canEditPlan, canKeepIntakeTeam, canKeepProfile, canSeeIntake, canSeeHealth, canSeeLearner, isTeamMember } from "./access";
 import type { Kv } from "./kv";
-import type { Account, Attempt, AvatarLook, ConcernRow, Consent, Goal, LearnerSettings, PlanStep, FamilyIntake, IntakeTeam, IntakeValue, ProfileRating, RuleReview, SchoolProfile, SessionPlan, SupportProfile, Note, Observation, Dose, HealthEntry, Learner, Medication, Message, TableName, Tables } from "./types";
+import { GAME_CHALLENGE_KEYS, type Account, type Attempt, type AvatarLook, type ConcernRow, type Consent, type GameChallenge, type Goal, type LearnerSettings, type PlanStep, type FamilyIntake, type IntakeTeam, type IntakeValue, type ProfileRating, type RuleReview, type SchoolProfile, type SessionPlan, type SupportProfile, type Note, type Observation, type Dose, type HealthEntry, type Learner, type Medication, type Message, type TableName, type Tables } from "./types";
 
 // Offline first (docs/system-design.md, section 9): every change is saved on the device and queued in the outbox
 // in one step, so the learner and the adult never wait for the network. A Transport sends the outbox later.
@@ -175,13 +175,42 @@ export class Session {
   // ---------- How the platform adapts for the learner ----------
   async settings(learnerId: string) { await this.learner(learnerId); return settingsOf(this.kv, learnerId); }
   /** The family and the team change these; every change is logged with who made it. */
-  async changeSettings(learnerId: string, patch: Partial<Omit<LearnerSettings, "id" | "log">>, logText: string) {
-    const L = await this.learner(learnerId);
-    if (!(canChangeConsent(this.me, L) || isTeamMember(this.me, L))) throw new AccessDenied("changing how the platform adapts");
-    const cur = await settingsOf(this.kv, learnerId);
-    const entry = { date: now().slice(0, 10), text: logText, by: this.me.name };
+  /** Levels and game challenge have their own methods, which send only what changed (changeLevels, changeGameChallenge). */
+  async changeSettings(learnerId: string, patch: Partial<Omit<LearnerSettings, "id" | "log" | "levels" | "gameChallenge">>, logText: string) {
+    const { cur, entry } = await this.mayChange(learnerId, logText);
     const next: LearnerSettings = { ...cur, ...patch, log: [...cur.log, entry] };
     await this.store.writeChanges("learner_settings", next, { ...patch, log: [entry] }); // the server keeps every log entry
+    return next;
+  }
+  private async mayChange(learnerId: string, logText: string) {
+    const L = await this.learner(learnerId);
+    if (!(canChangeConsent(this.me, L) || isTeamMember(this.me, L))) throw new AccessDenied("changing how the platform adapts");
+    return { cur: await settingsOf(this.kv, learnerId), entry: { date: now().slice(0, 10), text: logText, by: this.me.name } };
+  }
+  /**
+   * Change some subjects' levels: a level, LEVEL_UNASSIGNED (@tl/content), or "main" to follow the main level again.
+   * Only these subjects are sent as changes, and the server applies them subject by subject, so another adult's change
+   * to a different subject is kept. Attempts and other records are never touched.
+   */
+  async changeLevels(learnerId: string, changes: Record<string, number | "main">, logText: string, extra: Partial<Pick<LearnerSettings, "decisions">> = {}) {
+    const { cur, entry } = await this.mayChange(learnerId, logText);
+    const levels = { ...cur.levels };
+    for (const [area, v] of Object.entries(changes)) { if (v === "main") delete levels[area]; else levels[area] = v; }
+    const next: LearnerSettings = { ...cur, ...extra, levels, log: [...cur.log, entry] };
+    // levelChanges: what this change touched, merged by the server. levels: the whole map, used only by a server that
+    // cannot merge yet (before supabase/migrations/20261203090000_game_challenge.sql), as before.
+    await this.store.writeChanges("learner_settings", next, { ...extra, levels, levelChanges: changes, log: [entry] } as Partial<LearnerSettings>);
+    return next;
+  }
+  /** Change the Thinking Lab challenge: for "all" games or one game, or "unset" to remove a setting. Merged the same way. */
+  async changeGameChallenge(learnerId: string, changes: Record<string, GameChallenge | "unset">, logText: string) {
+    for (const [k, v] of Object.entries(changes))
+      if (!(GAME_CHALLENGE_KEYS as readonly string[]).includes(k) || !["gentler", "challenging", "unset"].includes(v)) throw new Error(`Not a game challenge setting: ${k} ${v}`);
+    const { cur, entry } = await this.mayChange(learnerId, logText);
+    const gameChallenge = { ...(cur.gameChallenge ?? {}) };
+    for (const [k, v] of Object.entries(changes)) { if (v === "unset") delete gameChallenge[k]; else gameChallenge[k] = v; }
+    const next: LearnerSettings = { ...cur, gameChallenge, log: [...cur.log, entry] };
+    await this.store.writeChanges("learner_settings", next, { gameChallengeChanges: changes, log: [entry] } as Partial<LearnerSettings>);
     return next;
   }
   /** Plan the learner's next session: up to 5 steps, or none to clear it. */

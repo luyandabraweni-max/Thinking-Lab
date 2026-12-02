@@ -1,3 +1,4 @@
+import { CATALOGUE, lessonsIn } from "@tl/content";
 import { DEMO, LocalStore, MemoryKv } from "@tl/data";
 import type { SpeechEngine } from "@tl/voice";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
@@ -248,6 +249,7 @@ describe("the Thinking Lab", () => {
     await user.click(screen.getByRole("button", { name: "Done" }));
     await user.click(await screen.findByRole("button", { name: "Thinking Lab" }));
     await user.click(await screen.findByRole("button", { name: /^Light the Village/ })); // the Thinking Lab loads when opened
+    await user.click(await screen.findByRole("button", { name: "Easier start" })); // no adult has set the challenge, so the learner chooses
     await user.click(await screen.findByRole("button", { name: "Begin" }));
     // Village 1: one mirror, tilted down to the right
     await user.click(screen.getByRole("button", { name: "row 1, column 3: empty" }));
@@ -331,6 +333,7 @@ describe("My way", () => {
     await user.click(screen.getByRole("button", { name: "Done" }));
     await user.click(screen.getByRole("button", { name: "Thinking Lab" }));
     await user.click(await screen.findByRole("button", { name: /^Light the Village/ }));
+    await user.click(await screen.findByRole("button", { name: "Easier start" }));
     await user.click(await screen.findByRole("button", { name: "Begin" }));
     expect(await screen.findByText("Plan a path for light using mirrors, then test and adjust.")).toHaveClass("captions");
     cleanup();
@@ -436,6 +439,11 @@ describe("adapting", () => {
     const user = start();
     await signInDemo(user, "Demo specialist");
     await user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
+    // Brave Meerkat's stored level ("Foundation level") is not one the app can read, and age never supplies one: an adult chooses.
+    await user.click(screen.getByRole("tab", { name: "Levels" }));
+    await user.selectOptions(await screen.findByLabelText("Maths"), "5");
+    await user.click(screen.getByRole("button", { name: "Save levels" }));
+    expect(await screen.findByText("Levels saved.")).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Adapting" }));
     expect(await screen.findByText("Ready for more in maths: try Grade 6")).toBeInTheDocument();
     expect(screen.getByText(/8 of the last 8 maths questions at Grade 5 were answered without support/)).toBeInTheDocument();
@@ -445,7 +453,7 @@ describe("adapting", () => {
     await user.click(screen.getByText("Switch single rules off"));
     await user.click(screen.getByRole("checkbox", { name: "Shorter lessons (3 questions)" }));
     await user.click(screen.getByText(/Changes made/));
-    expect(screen.getByText(/Maths level set to Grade 6 \(Demo Specialist\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Levels: Maths set to Grade 6 \(suggested\) \(Demo Specialist\)/)).toBeInTheDocument();
     expect((await store.kv.all("learner_settings"))[0]).toMatchObject({ levels: { maths: 6 }, adaptOff: { shorter: true } });
     // The learner's Learn menu now shows maths at Grade 6
     await user.click(screen.getByRole("tab", { name: "Team" }));
@@ -521,6 +529,7 @@ describe("next-session plan", () => {
     expect(screen.getByText(/Demo Specialist made this plan for you/)).toBeInTheDocument();
     expect((await store.kv.all("learner_settings"))[0]).toMatchObject({ plan: null, lastPlan: { by: "Demo Specialist" } }); // used once
     await user.click(screen.getByRole("button", { name: "Start: Light the Village" }));
+    await user.click(await screen.findByRole("button", { name: "Easier start" }));
     expect(await screen.findByRole("heading", { name: "Light the Village" })).toBeInTheDocument();
   });
   it("lets the learner make their own plan", async () => {
@@ -551,7 +560,13 @@ describe("adding a child", () => {
     await user.click(await screen.findByRole("button", { name: "Add a child" }));
     await user.type(await screen.findByLabelText(/^Nickname/), "Happy Hippo");
     await user.selectOptions(screen.getByLabelText("Age"), "early");
-    expect(screen.getByLabelText("Level to start at")).toHaveValue("0");
+    expect(screen.getByLabelText("Level *")).toHaveValue(""); // nothing pre-selected by age
+    expect(screen.getByLabelText("Curriculum *")).toHaveValue(""); // NCF is not chosen for the family
+    expect(screen.getByText("Many early-years settings use NCF. Choose what fits your child.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/choose a level/);
+    await user.selectOptions(screen.getByLabelText("Level *"), "0");
+    await user.selectOptions(screen.getByLabelText("Curriculum *"), "NCF");
     await user.click(screen.getByRole("button", { name: "Add child" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/tick the box/);
     await user.click(screen.getByRole("checkbox", { name: /I am this child's parent or guardian/ }));
@@ -647,7 +662,8 @@ describe("check-ins and breaks", () => {
     await user.click(screen.getByRole("button", { name: "Low" }));
     await user.click(screen.getByRole("button", { name: "Take a break first" }));
     await user.click(await screen.findByRole("button", { name: "I'm ready" }));
-    expect(await screen.findByRole("heading", { name: "Light the Village" })).toBeInTheDocument(); // the game starts after the break
+    expect(await screen.findByRole("heading", { name: "How do you want to start?" })).toBeInTheDocument(); // the game starts after the break
+    expect(screen.getByText("Light the Village")).toBeInTheDocument();
   });
 });
 
@@ -779,5 +795,66 @@ describe("adding people to a child's team", () => {
     await user.click(screen.getByRole("button", { name: "Remove from team" }));
     await user.click(screen.getByRole("button", { name: "Remove" }));
     await waitFor(() => expect(screen.queryByText("Demo Therapist")).not.toBeInTheDocument());
+  });
+});
+
+// Age guides presentation only: it never sets a learner's level or limits the levels an adult can choose.
+describe("levels chosen by adults, not by age", () => {
+  const levelOptions = () => [...(screen.getByLabelText("Level *") as HTMLSelectElement).options].map(o => o.textContent);
+  it("offers every level at every age when adding a child, and Not sure yet leaves every subject waiting", async () => {
+    const user = start();
+    await signInDemo(user, "Demo parent");
+    await user.click(await screen.findByRole("button", { name: "Add a child" }));
+    for (const age of ["early", "child", "teen", "adult"]) {
+      await user.selectOptions(screen.getByLabelText("Age"), age);
+      expect(levelOptions(), age).toEqual(["Choose…", "Not sure yet", "Early years", "Grade R", ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => `Grade ${g}`), "Adult learning"]);
+    }
+    await user.type(screen.getByLabelText(/^Nickname/), "Steady Kudu");
+    await user.selectOptions(screen.getByLabelText("Level *"), "not-sure");
+    await user.selectOptions(screen.getByLabelText("Curriculum *"), "CAPS-SID");
+    await user.click(screen.getByRole("checkbox", { name: /I am this child's parent or guardian/ }));
+    await user.click(screen.getByRole("button", { name: "Add child" }));
+    const card = (await screen.findByRole("heading", { name: "Steady Kudu" })).closest("article")!;
+    expect(await within(card as HTMLElement).findByText(/Levels to choose/)).toBeInTheDocument();
+    const kudu = (await store.kv.all("learners")).find(l => l.nickname === "Steady Kudu")!;
+    expect(kudu.level).toBe("");
+    expect(Object.values((await store.kv.all("learner_settings")).find(x => x.id === kudu.id)!.levels)).toEqual([-100, -100, -100, -100, -100, -100]);
+  });
+  it("lets an adult set subjects separately, use one level for all, leave one unassigned, and see the history", async () => {
+    const user = start();
+    await signInDemo(user, "Demo parent");
+    await user.click(await screen.findByRole("button", { name: /^Open Quiet River/ })); // 13 to 18, Grade 9
+    await user.click(screen.getByRole("tab", { name: "Levels" }));
+    await user.selectOptions(await screen.findByLabelText("Maths"), "3"); // any level, whatever the age
+    await user.selectOptions(screen.getByLabelText("Life skills"), "unassigned");
+    await user.click(screen.getByRole("button", { name: "Save levels" }));
+    expect(await screen.findByText("Levels saved.")).toBeInTheDocument();
+    const settings = async () => (await store.kv.all("learner_settings")).find(x => x.id === DEMO.teen)!;
+    expect((await settings()).levels).toEqual({ maths: 3, life: -100 }); // language and the rest follow the main level
+    await user.click(screen.getByText("Use one level for every subject"));
+    await user.selectOptions(screen.getByLabelText("Level for every subject"), "7");
+    await user.click(screen.getByRole("button", { name: "Use for every subject" }));
+    expect(await screen.findByText("Every subject: Grade 7.")).toBeInTheDocument();
+    expect(Object.values((await settings()).levels).every(v => v === 7)).toBe(true);
+    await user.click(screen.getByText(/History of changes/));
+    expect(screen.getByText(/Levels: Maths Grade 3, Life skills not chosen yet \(Demo Parent\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Levels: every subject Grade 7 \(Demo Parent\)/)).toBeInTheDocument();
+  });
+  it("keeps lessons already in a plan, and offers new lessons only for subjects with a level", async () => {
+    const parent = store.as((await store.account(DEMO.parent))!);
+    await parent.changeLevels(DEMO.teen, { maths: 9 }, "Levels: Maths Grade 9");
+    const maths = lessonsIn(CATALOGUE, "maths", 9, { curriculum: "CAPS" }).units[0]!;
+    await parent.setPlan(DEMO.teen, [{ key: `u:${maths.id}`, pic: "📚", label: maths.title }]);
+    await parent.changeLevels(DEMO.teen, { maths: -100 }, "Levels: Maths not chosen yet"); // the subject is unassigned afterwards
+    const user = start();
+    await signInDemo(user, "Demo parent");
+    await user.click(await screen.findByRole("button", { name: /^Open Quiet River/ }));
+    await user.click(screen.getByRole("tab", { name: "Next session" }));
+    const plan = await screen.findByRole("list", { name: "Quiet River's plan for next session" });
+    expect(within(plan).getByText(maths.title)).toBeInTheDocument(); // the adult's planned lesson is kept
+    const offered = [...(screen.getByLabelText("Add a step") as HTMLSelectElement).querySelectorAll("optgroup[label^='Lessons'] option")].map(o => o.textContent ?? "");
+    expect(offered.length).toBeGreaterThan(0);
+    expect(offered.some(o => o.startsWith("Mathematics:"))).toBe(false); // no new maths lessons while maths has no level
+    expect(screen.getByText(/maths not chosen yet/)).toBeInTheDocument();
   });
 });

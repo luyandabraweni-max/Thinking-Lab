@@ -424,3 +424,51 @@ describe("a family adding people to their child's team", () => {
     expect(await team()).toEqual([TEACHER]);
   });
 });
+
+// 20261203090000_game_challenge.sql: changes merge key by key, so two adults' changes to different subjects or games both
+// stay; the game challenge follows the same permissions as every setting; nothing else is touched.
+describe("levels and game challenge, changed by different adults", () => {
+  type Row = { id: string; levels: Record<string, unknown>; gameChallenge: Record<string, string>; adaptOff: unknown; avatar: unknown; plan: unknown; decisions: unknown; curriculum: unknown };
+  const mine = async (who: string) => ((await pull(who)).learner_settings as unknown as Row[]).find(r => r.id === kid)!;
+  const change = (n: number, row: object) => ({ id: uuid(900 + n), table: "learner_settings", row: { id: kid, log: [{ date: "2026-12-03", text: `change ${n}`, by: "Test" }], ...row } });
+  const attempts = () => as(db, PARENT, q => q<{ n: number }>("select count(*)::int as n from public.attempts where learner_id = $1", [kid])).then(r => r[0]!.n);
+
+  it("keeps both adults' changes to different subjects, and leaves other settings and records alone", async () => {
+    const before = await mine(PARENT), attemptsBefore = await attempts();
+    // Both devices last saw the same levels; each sends only the subject it changed.
+    expect((await push(PARENT, [change(1, { levelChanges: { science: 4 } })])).applied).toHaveLength(1);
+    expect((await push(SPECIALIST, [change(2, { levelChanges: { life: 5 } })])).applied).toHaveLength(1);
+    const after = await mine(SPECIALIST);
+    expect(after.levels).toMatchObject({ ...before.levels, science: 4, life: 5 });
+    for (const k of ["adaptOff", "avatar", "plan", "decisions", "curriculum", "gameChallenge"] as const) expect(after[k], k).toEqual(before[k]);
+    expect(await attempts()).toBe(attemptsBefore);
+  });
+  it("records a subject left unassigned, and takes a subject back to the main level", async () => {
+    expect((await push(PARENT, [change(3, { levelChanges: { science: -100, life: "main" } })])).applied).toHaveLength(1);
+    const after = await mine(PARENT);
+    expect(after.levels.science).toBe(-100);
+    expect("life" in after.levels).toBe(false);
+  });
+  it("still accepts the whole levels map from an older app, as before", async () => {
+    expect((await push(PARENT, [change(4, { levels: { maths: 6 } })])).applied).toHaveLength(1);
+    expect((await mine(PARENT)).levels).toEqual({ maths: 6 });
+  });
+  it("refuses level changes that are not levels", async () => {
+    expect((await push(PARENT, [change(5, { levelChanges: { maths: "Grade 9" } })])).rejected).toHaveLength(1);
+  });
+  it("keeps both adults' game challenge changes, removes one on request, and refuses anything else", async () => {
+    expect((await mine(PARENT)).gameChallenge).toEqual({}); // nothing set: the learner chooses
+    expect((await push(PARENT, [change(6, { gameChallengeChanges: { all: "gentler" } })])).applied).toHaveLength(1);
+    expect((await push(SPECIALIST, [change(7, { gameChallengeChanges: { light: "challenging" } })])).applied).toHaveLength(1);
+    expect((await mine(PARENT)).gameChallenge).toEqual({ all: "gentler", light: "challenging" });
+    expect((await push(PARENT, [change(8, { gameChallengeChanges: { all: "unset" } })])).applied).toHaveLength(1);
+    expect((await mine(PARENT)).gameChallenge).toEqual({ light: "challenging" });
+    expect((await push(PARENT, [change(9, { gameChallengeChanges: { all: "hard" } })])).rejected).toHaveLength(1);
+    expect((await push(PARENT, [change(10, { gameChallengeChanges: { chess: "gentler" } })])).rejected).toHaveLength(1);
+  });
+  it("lets only the family and the learner's team change the game challenge", async () => {
+    expect((await push(STRANGER, [change(11, { gameChallengeChanges: { all: "challenging" } })])).rejected).toHaveLength(1);
+    expect((await push(OTHER_PARENT, [change(12, { levelChanges: { maths: 1 } })])).rejected).toHaveLength(1);
+    expect((await mine(PARENT)).gameChallenge).toEqual({ light: "challenging" });
+  });
+});

@@ -61,11 +61,36 @@ The platform serves learners aged **3 to 25** in four provisional bands: **3–6
 - Language, presentation, complexity and ways of taking part may adapt by band. Any band-specific wording is a proposal until specialists validate it. None has been written yet.
 - A learner's band is chosen by the adults who know them. It does not decide their level, abilities or preferred ways of taking part, which are set separately.
 
-**Outstanding product decisions.** These existing behaviours were found while building the activity records. They are unchanged, and will be addressed as a separate, tested piece of work before Explore is built. The principle: *age can guide presentation and design, but it must not determine a learner's ability, curriculum level or support needs.*
+**Age, level and difficulty (resolved 3 December 2026).** The principle: *age can guide presentation and design, but it must not determine a learner's ability, curriculum level or support needs.* Three earlier behaviours broke it and have been changed:
 
-1. **Thinking Lab games set difficulty by age band.** Learners in the 13–18 and 19–25 bands get the more challenging version of every game, with older wording; learners aged 3 to 12 get the gentler version. This lets age decide complexity. Proposed: the adults who know the learner, or the learner's agreed support profile, decide the difficulty, not age alone.
-2. **When a child is added, the level list is limited to their age band** (3–6: early years and Grade R; 7–12: Grades 1 to 7; 13–18: Grades 7 to 12; 19–25: adult learning). A 15-year-old working at a Grade 3 level cannot be given Grade 3 when added. The list starts at the band's default level. Proposed: the adult chooses any curriculum level, whatever the age band.
-3. **A learner with no level set starts at their band's default level** (3–6: Grade R, 7–12: Grade 5, 13–18: Grade 9, 19–25: adult learning). Proposed: ask the adult to choose a level, or leave it unassigned until one is chosen.
+| Before | Now |
+|---|---|
+| Thinking Lab games were harder for learners aged 13 to 25 and gentler for 3 to 12 | Difficulty comes from the adults' setting for that game, else for all games; with neither, the learner chooses at the start: **Easier start**, **More of a challenge**, or **Ask my grown-up** (an adult chooses for that time only, and nothing is saved). Age only sets the wording, so a 22-year-old can play the easier version with grown-up wording, and a 6-year-old the harder one with child-friendly wording. |
+| When adding a child, the level list was limited to their age band | Every level is offered at every age, plus **Not sure yet**. Nothing is pre-selected. The curriculum is never chosen by age; for ages 3 to 6 the form only notes that many early-years settings use NCF. |
+| A learner with no level got their band's default level | No level is invented. A subject without a level shows no lessons ("waiting until a level is chosen"), gets no level suggestions, and is skipped when a new session plan is made. Adults see "Levels to choose" on the child's card. Lessons already in a plan stay. |
+
+### Levels
+
+Each subject has one of three states: **its own level**, **following the main level** (the level chosen when the child was added), or **not chosen yet**. The family and the learner's team set them in the child's **Levels** section: one subject at a time, one level for every subject, or left unassigned. Every change is logged with who made it and when, and the section shows that history. Changing a level only changes which lessons are offered next; attempts, goals and reports are never touched.
+
+"Not chosen yet" is stored as level `-100` (`LEVEL_UNASSIGNED`). No lesson has that level, so every app version, including older ones still open on a device, shows no lessons for that subject instead of falling back to another level. Choosing **Not sure yet** when adding a child records every subject this way.
+
+**Learners whose stored level the app cannot read** (for example "Foundation level") have no main level, so their subjects wait until an adult chooses. Before, they silently got their age band's default.
+
+### Changes from different adults
+
+Level and game-challenge changes are sent as only what changed, and the server applies them key by key (`supabase/migrations/20261203090000_game_challenge.sql`). If a parent sets Maths and a team member sets Language at the same time on different devices, both changes stay. Other settings are never overwritten by these changes.
+
+### Rollout
+
+1. **Apply the database migration first**: `supabase/migrations/20261203090000_game_challenge.sql`, in the Supabase SQL editor. It adds one column with an empty default and replaces the two settings sync functions. It changes no existing row and deletes nothing. Current app versions keep working after it.
+2. **Then publish the app** (push the `platform` branch).
+3. **Devices still running an older version** (a tab left open, an app not yet updated):
+   - They read "not chosen yet" as a level with no lessons, so they never show lessons for an unassigned subject.
+   - They still choose game difficulty by age band, and ignore the adults' game setting, until they reload or update. That is how they behave today.
+   - If such a device accepts a level suggestion, it sends the whole levels map, and the server applies it as before (the last save wins). New versions send only what changed.
+   - Learners in the middle of a session are not affected; a planned lesson still opens.
+4. **If the app is published before the migration**, nothing breaks: level changes are sent both ways, and the old server uses the whole map as it does today. Game-challenge settings are not kept by the old server: they stay on the device that set them until its next download, and games fall back to the learner's choice.
 
 ## Future integration: real-world skills
 

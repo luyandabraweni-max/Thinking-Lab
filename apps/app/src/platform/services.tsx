@@ -18,7 +18,8 @@ export interface Services {
   /** A family adds teachers and specialists to their child's team, and takes them off. */
   team(me: Account): TeamSharing;
   /** A parent or guardian adds their child. Needs the server (it decides the learner's id and links the guardian). */
-  registerLearner(me: Account, child: NewLearner): Promise<void>;
+  /** Adds a child and returns their learner ID. */
+  registerLearner(me: Account, child: NewLearner): Promise<string>;
   /** A parent or guardian deletes their child's profile and everything about them. Needs the server. */
   deleteLearner(me: Account, learnerId: string): Promise<void>;
 }
@@ -34,9 +35,10 @@ export async function createServices(env: ImportMetaEnv = import.meta.env, store
     const transport = new SupabaseTransport(client);
     const syncNow = async () => { const { session } = (await client.auth.getSession()).data; return session ? sync(store, transport, session.user.id) : null; };
     const registerLearner = async (_me: Account, c: NewLearner) => {
-      const { error } = await client.rpc("register_learner", { p_nickname: c.nickname, p_cohort: c.cohort, p_curriculum: c.curriculum, p_level: c.level });
+      const { data, error } = await client.rpc("register_learner", { p_nickname: c.nickname, p_cohort: c.cohort, p_curriculum: c.curriculum, p_level: c.level });
       if (error) throw new Error(navigator.onLine ? error.message : "Adding a child needs an internet connection. Please try again when you're online.");
       await syncNow();
+      return data as string;
     };
     const deleteLearner = async (_me: Account, id: string) => {
       const { error } = await client.rpc("delete_learner", { p_learner: id });
@@ -49,8 +51,10 @@ export async function createServices(env: ImportMetaEnv = import.meta.env, store
   }
   if (!(await store.accounts()).length) await seedDemo(store);
   const registerLearner = async (me: Account, c: NewLearner) => {
-    await store.receive("learners", [{ id: crypto.randomUUID(), orgId: me.orgId ?? "", ...c, guardianIds: [me.id], team: [],
+    const id = crypto.randomUUID();
+    await store.receive("learners", [{ id, orgId: me.orgId ?? "", ...c, guardianIds: [me.id], team: [],
       consent: { guardian: true, support: false, share: false, health: false, law: "POPIA", updatedAt: new Date().toISOString() } }]);
+    return id;
   };
   const deleteLearner = async (me: Account, id: string) => {
     const L = (await store.kv.all("learners")).find(x => x.id === id);

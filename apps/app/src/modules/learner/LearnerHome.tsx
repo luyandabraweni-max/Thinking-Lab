@@ -8,7 +8,7 @@ import type { Unit, WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
 import { UNSAFE, UnsafeDialog } from "../safety";
-import type { GameId, LabRun } from "../thinking-lab";
+import type { GameId, LabSetup } from "../thinking-lab";
 import { PLAN_KINDS, PLAN_MAX } from "./plan";
 import { AvatarBuilder, AvatarStage } from "../avatar";
 import { BATTERY_EVERY, BatteryCheck, BreakScreen, Feelings, HelpCard, TalkBoard } from "../wellbeing";
@@ -82,9 +82,12 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
     if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a)} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} onBack={() => { setLesson(null); setShort(false); }} /></Suspense>;
     if (space && screen === "learn") return <Suspense fallback={<Loading />}><LearnHome learner={space.learner} levels={settings.levels} mathsSubject={settings.mathsSubject} curriculum={settings.curriculum} onPick={id => begin(() => void openLesson(id))} onBack={() => setScreen("home")} /></Suspense>;
     if (space && screen !== "home") {
-      const run: LabRun = { id: screen === "lab" ? "light" : (screen as GameId), band: older ? "older" : "younger", learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
-      if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={run.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
-      return <Suspense fallback={<Loading />}><Exercise key={screen} run={run} onSave={a => space.record(a)} onBack={() => setScreen("lab")} /></Suspense>;
+      // Wording follows the age band (presentation only). Difficulty follows the adults' setting for this game, else for
+      // all games; with neither, the learner chooses at the start. Age never decides difficulty.
+      const id = screen === "lab" ? "light" : (screen as GameId), gc = settings.gameChallenge ?? {};
+      const setup: LabSetup = { id, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
+      if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={setup.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
+      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a)} onBack={() => setScreen("lab")} /></Suspense>;
     }
     const startStep = () => {
       const k = plan?.steps[plan.at]?.key;

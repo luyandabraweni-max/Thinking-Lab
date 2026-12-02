@@ -10,6 +10,7 @@ import { Goals, Notes } from "./Plan";
 const Adapting = lazy(() => import("./Adapting").then(m => ({ default: m.Adapting })));
 const Progress = lazy(() => import("./Progress").then(m => ({ default: m.Progress })));
 const NextSession = lazy(() => import("./NextSession").then(m => ({ default: m.NextSession })));
+const Levels = lazy(() => import("./Levels").then(m => ({ default: m.Levels })));
 const Report = lazy(() => import("./Report").then(m => ({ default: m.Report })));
 // The school profile brings the pack's 268 observations and strategies catalogue with it.
 const IntakeView = lazy(() => import("../intake").then(m => ({ default: m.IntakeView })));
@@ -30,7 +31,7 @@ export function LearnerPage({ me, learnerId, onBack }: { me: Account; learnerId:
   const tabs: Tab[] = [
     { id: "messages", label: "Messages", icon: "💬" }, { id: "goals", label: "Goals", icon: "🎯" },
     ...(team ? [{ id: "notes", label: "Notes", icon: "📝" }, { id: "profile", label: "School profile", icon: "🏫" }] : []),
-    { id: "intake", label: "Intake", icon: "🧩" }, { id: "progress", label: "Progress", icon: "📈" }, { id: "next", label: "Next session", icon: "📅" },
+    { id: "intake", label: "Intake", icon: "🧩" }, { id: "progress", label: "Progress", icon: "📈" }, { id: "next", label: "Next session", icon: "📅" }, { id: "levels", label: "Levels", icon: "🎚️" },
     { id: "adapting", label: "Adapting", icon: "⚙️" }, { id: "report", label: "Report", icon: "📄" }, { id: "health", label: "Health", icon: "💊" },
     { id: "sharing", label: team ? "Team" : "Sharing", icon: "👥" }];
   return (
@@ -52,7 +53,7 @@ export function LearnerPage({ me, learnerId, onBack }: { me: Account; learnerId:
       <div className="tl-layout">
       <Tabs label={`${learner.nickname}'s sections`} tabs={tabs} current={tab} onChange={setTab} variant="nav" />
       <Card><TabPanel id={tab}>
-        {tab === "messages" ? <Messages me={me} learner={learner} /> : tab === "goals" ? <Goals me={me} learner={learner} /> : tab === "notes" ? <Notes me={me} learner={learner} /> : tab === "profile" ? <Suspense fallback={<p>Loading…</p>}><SchoolProfileView me={me} learner={learner} /></Suspense> : tab === "progress" ? <Suspense fallback={<p>Loading…</p>}><Progress me={me} learner={learner} /></Suspense> : tab === "next" ? <Suspense fallback={<p>Loading…</p>}><NextSession me={me} learner={learner} /></Suspense> : tab === "adapting" ? <Suspense fallback={<p>Loading…</p>}><Adapting me={me} learner={learner} /></Suspense> : tab === "report" ? <Suspense fallback={<p>Loading…</p>}><Report me={me} learner={learner} /></Suspense> : tab === "health" ? <Health me={me} learner={learner} /> : tab === "intake" ? <Suspense fallback={<p>Loading…</p>}><IntakeView me={me} learner={learner} /></Suspense> : <Sharing me={me} learner={learner} onChanged={reload} onDeleted={onBack} />}
+        {tab === "messages" ? <Messages me={me} learner={learner} /> : tab === "goals" ? <Goals me={me} learner={learner} /> : tab === "notes" ? <Notes me={me} learner={learner} /> : tab === "profile" ? <Suspense fallback={<p>Loading…</p>}><SchoolProfileView me={me} learner={learner} /></Suspense> : tab === "progress" ? <Suspense fallback={<p>Loading…</p>}><Progress me={me} learner={learner} /></Suspense> : tab === "next" ? <Suspense fallback={<p>Loading…</p>}><NextSession me={me} learner={learner} /></Suspense> : tab === "levels" ? <Suspense fallback={<p>Loading…</p>}><Levels me={me} learner={learner} /></Suspense> : tab === "adapting" ? <Suspense fallback={<p>Loading…</p>}><Adapting me={me} learner={learner} /></Suspense> : tab === "report" ? <Suspense fallback={<p>Loading…</p>}><Report me={me} learner={learner} /></Suspense> : tab === "health" ? <Health me={me} learner={learner} /> : tab === "intake" ? <Suspense fallback={<p>Loading…</p>}><IntakeView me={me} learner={learner} /></Suspense> : <Sharing me={me} learner={learner} onChanged={reload} onDeleted={onBack} />}
       </TabPanel></Card>
       </div>
     </div>

@@ -1,4 +1,6 @@
+import type { GameChallenge } from "@tl/data";
 import { useState, type ComponentType } from "react";
+import { ChallengeChoice } from "./ChallengeChoice";
 import { GAMES, type GameId } from "./catalogue";
 import { DescribeGame } from "./games/describe/DescribeGame";
 import { InventGame } from "./games/invent/InventGame";
@@ -8,16 +10,20 @@ import { RuleGame } from "./games/rule/RuleGame";
 import { StoryGame } from "./games/story/StoryGame";
 import { SureGame } from "./games/sure/SureGame";
 import { VeldGame } from "./games/veld/VeldGame";
-import { DrawPad, matchedFeedback, toAttempts, type GameItem, type GameProps, type GameResult, type LabRun } from "./kit";
+import { BAND_OF, DrawPad, matchedFeedback, toAttempts, type GameItem, type GameProps, type GameResult, type LabRun, type LabSetup } from "./kit";
 
 // One game from start to finish: intro, play, reflect (choose or draw), then feedback that names what the learner did.
 export const PLAYABLE: Partial<Record<GameId, ComponentType<GameProps>>> = { light: LightGame, rule: RuleGame, story: StoryGame, invent: InventGame, literal: LiteralGame, describe: DescribeGame, veld: VeldGame, sure: SureGame };
 
 type Step = { at: "intro" } | { at: "play" } | { at: "reflect"; r: GameResult } | { at: "draw"; r: GameResult } | { at: "done"; items: GameItem[] };
 
-export function Exercise({ run, onSave, onBack }: { run: LabRun; onSave: (attempts: ReturnType<typeof toAttempts>) => Promise<void>; onBack: () => void }) {
-  const info = GAMES[run.id], Game = PLAYABLE[run.id], { W } = run;
+export function Exercise({ setup, onSave, onBack }: { setup: LabSetup; onSave: (attempts: ReturnType<typeof toAttempts>) => Promise<void>; onBack: () => void }) {
+  const info = GAMES[setup.id], Game = PLAYABLE[setup.id], { W } = setup;
   const [step, setStep] = useState<Step>({ at: "intro" }), [saveError, setSaveError] = useState("");
+  // The adult's setting for this game, else for all games; with none, the learner chooses (or asks a grown-up) each time.
+  const [challenge, setChallenge] = useState<GameChallenge | null>(setup.challenge);
+  if (challenge === null) return <ChallengeChoice gameName={info.name} W={W} say={setup.say} onChoose={setChallenge} onBack={onBack} />;
+  const run: LabRun = { id: setup.id, learnerName: setup.learnerName, W, reduceMotion: setup.reduceMotion, say: setup.say, band: BAND_OF[challenge] };
   const finish = (r: GameResult, reflection: string) => {
     setStep({ at: "done", items: r.items });
     onSave(toAttempts(run.id, r.items, reflection)).catch((e: Error) => setSaveError(e.message));

@@ -52,6 +52,11 @@ describe("level suggestions", () => {
     expect(levelSuggestions({ rows: ready, cohort: "7-12", level: 5, decisions: { "up:maths:5": { d: "no", at: now - 15 * 864e5 } } }, now)).toHaveLength(1);
     expect(levelSuggestions({ rows: ready, cohort: "7-12", level: 5, decisions: { "up:maths:5": { d: "yes", at: now } } }, now)).toEqual([]);
   });
+  it("never invents a level: no suggestions for a subject without one, whatever the age band", () => {
+    for (const cohort of ["3-6", "7-12", "13-18", "19-25"] as const) expect(levelSuggestions({ rows: ready, cohort })).toEqual([]);
+    expect(levelSuggestions({ rows: ready, cohort: "7-12", level: 5, levels: { maths: -100 } })).toEqual([]); // maths left unassigned
+    expect(levelSuggestions({ rows: ready, cohort: "13-18", levels: { maths: 5 } })[0]).toMatchObject({ key: "up:maths:5" }); // its own level, any age
+  });
   it("suggests the level below when work is often too hard", () => {
     const hard = ["2026-11-01", "2026-11-02"].flatMap(d => [1, 2, 3].map(() => row(d, "notyet")));
     expect(levelSuggestions({ rows: hard, cohort: "7-12", level: 5 })[0]).toMatchObject({ to: 4, text: "Maths may be too hard right now: try Grade 4" });

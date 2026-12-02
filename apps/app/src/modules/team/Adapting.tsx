@@ -1,5 +1,5 @@
 import { ADAPT_NAMES, adaptList, fromAttempt, levelSuggestions, supportText, type Rule } from "@tl/adaptation";
-import { AREAS, cohortFor, levelName, type Area } from "@tl/content";
+import { AREAS, cohortFor, levelName } from "@tl/content";
 import type { Account, Learner } from "@tl/data";
 import { Button, More } from "@tl/ui";
 import { useState } from "react";
@@ -20,7 +20,7 @@ export function Adapting({ me, learner }: { me: Account; learner: Learner }) {
   const { settings, rows } = data, level = levelFromName(learner.level) ?? undefined;
   const change = async (patch: Parameters<typeof s.changeSettings>[1], text: string, msg = text) => { await s.changeSettings(learner.id, patch, text); setSaid(msg); reload(); void syncNow().catch(() => {}); };
   const now = adaptList(rows, settings.adaptOff);
-  const suggestions = levelSuggestions({ rows, cohort: cohortFor(learner.cohort), level, levels: settings.levels as Partial<Record<Area, number>>, decisions: settings.decisions });
+  const suggestions = levelSuggestions({ rows, cohort: cohortFor(learner.cohort), level, levels: settings.levels, decisions: settings.decisions });
   return (
     <div className="adapt tl-stack">
       <p role="status" className="tl-muted">{said}</p>
@@ -40,8 +40,8 @@ export function Adapting({ me, learner }: { me: Account; learner: Learner }) {
       {suggestions.length ? suggestions.map(sg => (
         <div key={sg.key} className="obs-item"><b>{sg.text}</b><div className="note">{sg.why}</div>
           <div className="row">
-            <Button small onClick={() => void change({ levels: { ...settings.levels, [sg.area]: sg.to }, decisions: { ...settings.decisions, [sg.key]: { d: "yes", at: Date.now() } } },
-              `${AREAS[sg.area][0]} level set to ${levelName(sg.to)}`, `Done. ${name}'s ${AREAS[sg.area][0].toLowerCase()} lessons now use ${levelName(sg.to)}.`)}>Use this</Button>
+            <Button small onClick={() => void s.changeLevels(learner.id, { [sg.area]: sg.to }, `Levels: ${AREAS[sg.area][0]} set to ${levelName(sg.to)} (suggested)`, { decisions: { ...settings.decisions, [sg.key]: { d: "yes", at: Date.now() } } })
+              .then(() => { setSaid(`Done. ${name}'s ${AREAS[sg.area][0].toLowerCase()} lessons now use ${levelName(sg.to)}.`); reload(); void syncNow().catch(() => {}); })}>Use this</Button>
             <Button small variant="quiet" onClick={() => void change({ decisions: { ...settings.decisions, [sg.key]: { d: "no", at: Date.now() } } }, `Set aside: ${sg.text}`, "Set aside for 2 weeks.")}>Not now</Button>
           </div></div>))
         : <p className="tl-muted">No level changes suggested. Suggestions appear once there is enough evidence from more than one day.</p>}

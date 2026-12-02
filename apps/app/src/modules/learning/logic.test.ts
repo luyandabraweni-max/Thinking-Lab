@@ -55,7 +55,21 @@ describe("lessons for a learner", () => {
     expect(child.length).toBeGreaterThan(0);
     for (const cohort of ["early", "teen", "adult"] as const) expect(ids(learner({ cohort, level: "Grade 4" })), cohort).toEqual(child);
   });
-  it("starts from the band's default level only when no level is set", () => {
-    expect(lessonsFor(learner({ level: "" })).level).toBe(5);
+  it("never supplies a level from age: with none chosen, every subject waits and no lessons are shown", () => {
+    for (const cohort of ["early", "child", "teen", "adult"] as const) {
+      const v = lessonsFor(learner({ cohort, level: "" }));
+      expect(v.level, cohort).toBeNull();
+      expect(v.areas, cohort).toEqual([]);
+      expect(v.waiting, cohort).toEqual(Object.keys(AREAS));
+    }
+  });
+  it("keeps each subject's own level, the main level and unassigned subjects apart", () => {
+    const v = lessonsFor(learner({ level: "Grade 5" }), { levels: { maths: 3, life: -100 } });
+    expect(v.areas.find(a => a.area === "maths")?.level).toBe(3);
+    expect(v.areas.find(a => a.area === "language")?.level).toBe(5);
+    expect(v.waiting).toEqual(["life"]);
+    // Any level at any age: a 19-25 learner can work at Grade 3, and a 3-6 learner at Grade 4.
+    expect(lessonsFor(learner({ cohort: "adult", level: "Grade 3" })).areas.length).toBeGreaterThan(0);
+    expect(lessonsFor(learner({ cohort: "early", level: "Grade 4" })).areas.map(a => a.level)).toContain(4);
   });
 });

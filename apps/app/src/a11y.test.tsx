@@ -35,7 +35,7 @@ describe("accessibility", () => {
     await screen.findByRole("heading", { name: "Your children" });
     await noProblems("parent home");
     await openKid(user);
-    for (const t of ["Messages", "Goals", "Progress", "Next session", "Adapting", "Report", "Health", "Sharing"]) {
+    for (const t of ["Messages", "Goals", "Progress", "Next session", "Levels", "Adapting", "Report", "Health", "Sharing"]) {
       await tab(user, t);
       await new Promise(r => setTimeout(r, 50)); // lazy tabs
       await noProblems(`parent: ${t}`);
