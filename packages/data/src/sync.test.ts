@@ -33,3 +33,37 @@ describe("when access ends", () => {
     expect((await mine(store, "messages")).length).toBe(before);
   });
 });
+
+// A server like the real one: it sends only what changed since the cursor, and only the learners this person may see.
+function server(learners: { id: string; guardian: string; changed: number }[]) {
+  let now = 10, user = "";
+  const as = (u: string) => { user = u; };
+  const t: Transport = {
+    push: async b => ({ applied: b.map(e => e.id), rejected: [] }),
+    pull: async since => {
+      const mineNow = learners.filter(L => L.guardian === user), s = since === null ? -1 : Number(since);
+      const rows = mineNow.filter(L => L.changed > s).map(L => ({ id: L.id, orgId: "o", nickname: L.id, cohort: "child", curriculum: "CAPS", level: "Grade 4", guardianIds: [L.guardian], team: [],
+        consent: { guardian: true, support: false, share: false, health: false, law: "POPIA", updatedAt: "" } }));
+      return { changes: { learners: rows, visible: { learners: mineNow.map(L => L.id), health: [] } } as Changes, cursor: String(++now) };
+    }
+  };
+  return { as, t };
+}
+
+describe("when different people sign in on the same device", () => {
+  it("brings back a family's children after someone else used the device", async () => {
+    const store = new LocalStore(new MemoryKv()), srv = server([{ id: "thandi", guardian: "mum", changed: 1 }, { id: "sipho", guardian: "teacher", changed: 1 }]);
+    srv.as("mum"); await sync(store, srv.t, "mum");
+    expect(await mine(store, "learners")).toEqual(["thandi"]);
+    srv.as("teacher"); await sync(store, srv.t, "teacher");
+    expect(await mine(store, "learners")).toEqual(["sipho"]); // the other person sees only their own learners
+    srv.as("mum"); await sync(store, srv.t, "mum");
+    expect(await mine(store, "learners")).toEqual(["thandi"]); // nothing changed on the server, but Thandi must come back
+  });
+  it("still asks only for changes when the same person syncs again", async () => {
+    const store = new LocalStore(new MemoryKv()), srv = server([{ id: "thandi", guardian: "mum", changed: 1 }]);
+    const seen: (string | null)[] = [], t: Transport = { ...srv.t, pull: since => { seen.push(since); return srv.t.pull(since); } };
+    srv.as("mum"); await sync(store, t, "mum"); await sync(store, t, "mum");
+    expect(seen).toEqual([null, "11"]);
+  });
+});

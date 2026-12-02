@@ -40,7 +40,12 @@ export interface Transport {
 export interface SyncResult { sent: number; rejected: { id: string; reason: string }[]; received: number; pending: number }
 const BATCH = 200;
 
-export async function sync(store: LocalStore, transport: Transport): Promise<SyncResult> {
+/**
+ * userId: who is signed in. The cursor belongs to one person: when someone else signs in on the same device, their
+ * first pull starts from the beginning, because the device may hold none of their records (the last person's sync
+ * removed what that person could not see, and records unchanged since the cursor would never be sent again).
+ */
+export async function sync(store: LocalStore, transport: Transport, userId?: string): Promise<SyncResult> {
   let sent = 0;
   const rejected: SyncResult["rejected"] = [];
   for (;;) {
@@ -53,7 +58,8 @@ export async function sync(store: LocalStore, transport: Transport): Promise<Syn
     sent += res.applied.length;
     rejected.push(...res.rejected);
   }
-  const { changes, cursor } = await transport.pull(await store.kv.getMeta("cursor"));
+  const sameUser = userId === undefined || (await store.kv.getMeta("cursorUser")) === userId;
+  const { changes, cursor } = await transport.pull(sameUser ? await store.kv.getMeta("cursor") : null);
   // A row with a change still waiting to be sent keeps the local version; the server gets it on the next sync.
   const waiting = new Set((await store.kv.outbox()).map(e => `${e.table}:${e.row.id}`));
   let received = 0;
@@ -65,5 +71,6 @@ export async function sync(store: LocalStore, transport: Transport): Promise<Syn
   }
   if (visible) await prune(store, visible);
   await store.kv.setMeta("cursor", cursor);
+  if (userId !== undefined) await store.kv.setMeta("cursorUser", userId);
   return { sent, rejected, received, pending: (await store.kv.outbox()).length };
 }

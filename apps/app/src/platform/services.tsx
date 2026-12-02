@@ -32,7 +32,7 @@ export async function createServices(env: ImportMetaEnv = import.meta.env, store
     const [{ createClient }, { SupabaseTransport, SupabaseSafeguarding, SupabaseOrgAdmin, SupabaseTeamSharing }, { SupabaseAuth }] = await Promise.all([import("@supabase/supabase-js"), import("@tl/data/supabase"), import("./supabase-auth")]);
     const client = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     const transport = new SupabaseTransport(client);
-    const syncNow = async () => ((await client.auth.getSession()).data.session ? sync(store, transport) : null);
+    const syncNow = async () => { const { session } = (await client.auth.getSession()).data; return session ? sync(store, transport, session.user.id) : null; };
     const registerLearner = async (_me: Account, c: NewLearner) => {
       const { error } = await client.rpc("register_learner", { p_nickname: c.nickname, p_cohort: c.cohort, p_curriculum: c.curriculum, p_level: c.level });
       if (error) throw new Error(navigator.onLine ? error.message : "Adding a child needs an internet connection. Please try again when you're online.");
