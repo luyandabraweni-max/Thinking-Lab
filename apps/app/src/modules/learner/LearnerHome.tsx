@@ -4,7 +4,7 @@ import { VoiceField } from "@tl/voice/react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useServices, type DeviceLearner } from "../../platform";
 import type { Row } from "@tl/adaptation";
-import type { Unit, WordHelp } from "@tl/content";
+import { domainById, type DomainId, type Unit, type WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
 import { UNSAFE, UnsafeDialog } from "../safety";
@@ -18,6 +18,8 @@ const LearnHome = lazy(() => import("../learning").then(m => ({ default: m.Learn
 const Lesson = lazy(() => import("../learning").then(m => ({ default: m.Lesson })));
 const LabHome = lazy(() => import("../thinking-lab").then(m => ({ default: m.LabHome })));
 const Exercise = lazy(() => import("../thinking-lab").then(m => ({ default: m.Exercise })));
+const Explore = lazy(() => import("../explore").then(m => ({ default: m.Explore })));
+const DomainPage = lazy(() => import("../explore").then(m => ({ default: m.DomainPage })));
 const Loading = () => <section className="card"><p role="status">Getting it ready…</p></section>;
 
 const STICKERS = ["Thank you!", "That made me happy", "I'm proud", "Can you help me?"];
@@ -33,7 +35,9 @@ export function LearnerHome(props: { learner: DeviceLearner; onDone: () => void 
 function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner: DeviceLearner; onDone: () => void; prefs: Prefs; changePrefs: (p: Partial<Prefs>) => void; say: (t: string) => void }) {
   const { store } = useServices();
   const [space, setSpace] = useState<LearnerSpace>(), [inbox, setInbox] = useState<Message[]>([]), [text, setText] = useState(""), [note, setNote] = useState<ReactNode>("");
-  const [screen, setScreen] = useState<"home" | "lab" | "learn" | "myway" | "avatar" | GameId>("home");
+  const [screen, setScreen] = useState<"home" | "lab" | "learn" | "explore" | "myway" | "avatar" | GameId>("home");
+  // Explore: the open domain (none: the four domains), and whether a game was started from it, so the learner returns there.
+  const [domain, setDomain] = useState<DomainId | null>(null), [fromExplore, setFromExplore] = useState(false);
   const [settings, setSettings] = useState<LearnerSettings>(defaultSettings(learner.learnerId));
   const [lesson, setLesson] = useState<{ unit: Unit; words?: WordHelp; history: Row[] } | null>(null), [unsafe, setUnsafe] = useState(false);
   const [plan, setPlan] = useState<{ steps: PlanStep[]; by: string | null; at: number } | null>(null);
@@ -79,7 +83,15 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
     if (space && screen === "avatar") return <AvatarBuilder initial={settings.avatar} older={older} calm={prefs.calm} say={say} onBack={() => setScreen("home")}
       onSave={look => { setSettings(st => ({ ...st, avatar: look })); void space.setAvatar(look); setScreen("home"); }} />;
     if (screen === "myway") return <MyWay prefs={prefs} change={p => { changePrefs(p); void space?.setPrefs({ ...prefs, ...p }); }} onDone={() => setScreen("home")} />;
-    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a)} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} onBack={() => { setLesson(null); setShort(false); }} /></Suspense>;
+    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a)} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
+    if (space && screen === "explore") {
+      const choices = { levels: settings.levels, mathsSubject: settings.mathsSubject, curriculum: settings.curriculum };
+      return <Suspense fallback={<Loading />}>{domain
+        ? <DomainPage key={domain} learner={space.learner} choices={choices} domain={domain} chosen={prefs.look} calm={prefs.calm} say={say}
+            onGame={id => { setFromExplore(true); begin(() => setScreen(id as GameId)); }} onLesson={id => { setFromExplore(true); begin(() => void openLesson(id)); }}
+            onDomain={setDomain} onBack={() => setDomain(null)} />
+        : <Explore chosen={prefs.look} cohort={space.learner.cohort} say={say} onOpen={setDomain} onHome={() => setScreen("home")} />}</Suspense>;
+    }
     if (space && screen === "learn") return <Suspense fallback={<Loading />}><LearnHome learner={space.learner} levels={settings.levels} mathsSubject={settings.mathsSubject} curriculum={settings.curriculum} onPick={id => begin(() => void openLesson(id))} onBack={() => setScreen("home")} /></Suspense>;
     if (space && screen !== "home") {
       // Wording follows the age band (presentation only). Difficulty follows the adults' setting for this game, else for
@@ -87,7 +99,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       const id = screen === "lab" ? "light" : (screen as GameId), gc = settings.gameChallenge ?? {};
       const setup: LabSetup = { id, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
       if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={setup.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
-      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a)} onBack={() => setScreen("lab")} /></Suspense>;
+      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a)} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
     }
     const startStep = () => {
       const k = plan?.steps[plan.at]?.key;
@@ -107,7 +119,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
         {settings.avatar ? <AvatarStage look={settings.avatar} size={120} calm={prefs.calm} say={say} /> : null}
         <h1>Hello, {learner.nickname}</h1>
       </div>
-        <div className="row"><Button variant="primary" onClick={() => setScreen("learn")}>Learn</Button><Button variant="primary" onClick={() => setScreen("lab")}>Thinking Lab</Button><Button onClick={() => setScreen("myway")}><span aria-hidden="true">🎛️</span>My way</Button><Button onClick={() => setScreen("avatar")}><span aria-hidden="true">🎨</span>{settings.avatar ? "Change my character" : "Make my character"}</Button><Button onClick={() => setCheck("break")}><span aria-hidden="true">🌿</span>Take a break</Button><Button onClick={() => setCheck("help")}><span aria-hidden="true">🙋</span>I need help</Button></div>
+        <div className="row"><Button variant="primary" onClick={() => setScreen("learn")}>Learn</Button><Button variant="primary" onClick={() => setScreen("lab")}>Thinking Lab</Button><Button variant="primary" onClick={() => { setDomain(null); setScreen("explore"); }}>Explore</Button><Button onClick={() => setScreen("myway")}><span aria-hidden="true">🎛️</span>My way</Button><Button onClick={() => setScreen("avatar")}><span aria-hidden="true">🎨</span>{settings.avatar ? "Change my character" : "Make my character"}</Button><Button onClick={() => setCheck("break")}><span aria-hidden="true">🌿</span>Take a break</Button><Button onClick={() => setCheck("help")}><span aria-hidden="true">🙋</span>I need help</Button></div>
         <MyPlan plan={plan} onStart={startStep} onSave={steps => { setPlan({ steps, by: null, at: 0 }); say(`Your plan: ${steps.map(x => x.label).join(", ")}.`); }} />
         <h2>Messages for you</h2>
         {inbox.length ? <ol className="tl-stack" style={{ listStyle: "none", padding: 0, margin: 0 }}>{inbox.map(m => <li key={m.id}><Card as="article"><p className="tl-muted"><b>{m.fromRole === "learner" ? "You" : m.fromName}</b></p><p>{m.body}</p></Card></li>)}</ol>

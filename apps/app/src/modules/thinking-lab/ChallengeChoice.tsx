@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 // the adult who is there, for this time only: nothing chosen here is saved, and no setting changes.
 // Every option has a picture and words, is read aloud, and is a real button (so switch scanning, resting the pointer
 // and the keyboard all work).
-export function ChallengeChoice({ gameName, W, say, onChoose, onBack }: {
-  gameName: string; W: (kid: string, grown: string) => string; say: (text: string) => void; onChoose: (c: GameChallenge) => void; onBack: () => void;
+export function ChallengeChoice({ gameName, W, say, onChoose, onBack, backLabel }: {
+  gameName: string; W: (kid: string, grown: string) => string; say: (text: string) => void; onChoose: (c: GameChallenge) => void; onBack: () => void; backLabel?: string;
 }) {
   const [asking, setAsking] = useState(false);
   const ask = W("Ask my grown-up", "Ask someone to choose with me");
@@ -35,6 +35,6 @@ export function ChallengeChoice({ gameName, W, say, onChoose, onBack }: {
         <button className="choice" onClick={() => onChoose("challenging")}><span className="em" aria-hidden="true">🧗</span><span className="lbl">More of a challenge</span></button>
         <button className="choice" onClick={() => setAsking(true)}><span className="em" aria-hidden="true">🙋</span><span className="lbl">{ask}</span></button>
       </div>
-      <div className="row"><button className="btn quiet" onClick={onBack}>Back to {W("games", "activities")}</button></div>
+      <div className="row"><button className="btn quiet" onClick={onBack}>{backLabel ?? `Back to ${W("games", "activities")}`}</button></div>
     </section>);
 }

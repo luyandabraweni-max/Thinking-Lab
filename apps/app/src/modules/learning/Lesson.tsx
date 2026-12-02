@@ -21,6 +21,8 @@ export interface LessonProps {
   voiceAnswers?: boolean;
   /** The learner chose a short lesson (for example when their energy is low). */
   short?: boolean;
+  /** Where Back and the last button lead, in words: "Learn" unless the lesson was opened from somewhere else (Explore). */
+  from?: string;
 }
 const noSay = () => {};
 const STEPS = ["Learn", "Example", "Practice", "Reflect"];
@@ -51,7 +53,7 @@ function Passage({ html, start = 2 }: { html: string; start?: number }) {
 type Step = { at: "intro" } | { at: "learn"; i: number } | { at: "example"; shown: number } | { at: "question"; qi: number } | { at: "reflect" } | { at: "draw" } | { at: "done"; reflection: string };
 
 export function Lesson(props: LessonProps) {
-  const { unit: u, words, history, onBack } = props;
+  const { unit: u, words, history, onBack } = props, from = props.from ?? "Learn";
   const [skipShort, setSkipShort] = useState(false);
   const short = !skipShort && (!!props.short || !!adaptLive(history, props.adapt ?? { auto: true }).shorter);
   const [qs, setQs] = useState<Question[]>(() => pickQuestions(u.questions, short));
@@ -86,7 +88,7 @@ export function Lesson(props: LessonProps) {
         <p className="muted">Nothing is timed. You can take a break or stop at any time.</p></div>
       {qs.length < u.questions.length ? <p className="heads-up"><Ic e="🪶" /> This lesson is shorter today: {qs.length} questions. <button className="btn small" onClick={() => { setSkipShort(true); setQs(u.questions); }}>Do all {u.questions.length} questions</button></p> : null}
       <p className="note">Curriculum: {u.caps}</p>
-      <div className="row"><button className="btn primary" autoFocus onClick={() => setStep({ at: "learn", i: 0 })}>Begin</button><button className="btn quiet" onClick={onBack}>Back to Learn</button></div>
+      <div className="row"><button className="btn primary" autoFocus onClick={() => setStep({ at: "learn", i: 0 })}>Begin</button><button className="btn quiet" onClick={onBack}>Back to {from}</button></div>
     </section>);
 
   if (step.at === "learn") {
@@ -141,7 +143,7 @@ export function Lesson(props: LessonProps) {
       <div className="feedback" role="status">{fbText}</div>
       <p>{u.done}</p>
       <SafetyNote unitId={u.id} country={props.country} onUnsafe={() => props.onUnsafe("lesson")} />
-      <div className="row"><button className="btn primary" autoFocus onClick={onBack}>Choose another lesson</button></div>
+      <div className="row"><button className="btn primary" autoFocus onClick={onBack}>{from === "Learn" ? "Choose another lesson" : `Back to ${from}`}</button></div>
     </section>);
 }
 

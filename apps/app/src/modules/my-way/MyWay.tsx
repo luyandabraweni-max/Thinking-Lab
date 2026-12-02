@@ -1,5 +1,5 @@
 import type { Kv } from "@tl/data";
-import { applyPrefs, DEFAULT_PREFS, type Prefs } from "@tl/ui";
+import { applyPrefs, DEFAULT_PREFS, More, type Prefs } from "@tl/ui";
 import { speak, stopSpeaking } from "@tl/voice";
 import { useVoice } from "@tl/voice/react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -75,6 +75,8 @@ export function MyWay({ prefs, change, onDone }: { prefs: Prefs; change: (p: Par
       <Group label="Text size" k="size" options={[["normal", "Usual"], ["large", "Bigger"], ["larger", "Biggest"]]} {...t} />
       <Group label="Letters" k="font" options={[["atkinson", "Easy-to-read letters"], ["lexend", "Rounder letters"]]} {...t} />
       <Toggle k="spacing" label="More space between letters and lines" {...t} />
+      <Group label="Explore look" k="look" options={[["auto", "Match my age group"], ["playful", "Playful"], ["adventure", "Adventure"], ["modern", "Modern"], ["mature", "Mature"]]} {...t} />
+      <div className="note"><More label="About Explore look">How Explore looks. It doesn't change what you can do or how you take part.</More></div>
       <h2>Feeling calm</h2>
       <Toggle k="calm" label="Calm mode: fewer things on the screen" {...t} />
       <Toggle k="motion" label="No movement" {...t} />

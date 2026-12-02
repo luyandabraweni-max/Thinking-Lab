@@ -17,12 +17,14 @@ export const PLAYABLE: Partial<Record<GameId, ComponentType<GameProps>>> = { lig
 
 type Step = { at: "intro" } | { at: "play" } | { at: "reflect"; r: GameResult } | { at: "draw"; r: GameResult } | { at: "done"; items: GameItem[] };
 
-export function Exercise({ setup, onSave, onBack }: { setup: LabSetup; onSave: (attempts: ReturnType<typeof toAttempts>) => Promise<void>; onBack: () => void }) {
+/** backTo: where the return buttons lead, in words, when the game wasn't opened from Thinking Lab (an Explore domain). */
+export function Exercise({ setup, onSave, onBack, backTo }: { setup: LabSetup; onSave: (attempts: ReturnType<typeof toAttempts>) => Promise<void>; onBack: () => void; backTo?: string }) {
   const info = GAMES[setup.id], Game = PLAYABLE[setup.id], { W } = setup;
+  const back = backTo ? `Back to ${backTo}` : `Back to ${W("games", "activities")}`;
   const [step, setStep] = useState<Step>({ at: "intro" }), [saveError, setSaveError] = useState("");
   // The adult's setting for this game, else for all games; with none, the learner chooses (or asks a grown-up) each time.
   const [challenge, setChallenge] = useState<GameChallenge | null>(setup.challenge);
-  if (challenge === null) return <ChallengeChoice gameName={info.name} W={W} say={setup.say} onChoose={setChallenge} onBack={onBack} />;
+  if (challenge === null) return <ChallengeChoice gameName={info.name} W={W} say={setup.say} onChoose={setChallenge} onBack={onBack} backLabel={back} />;
   const run: LabRun = { id: setup.id, learnerName: setup.learnerName, W, reduceMotion: setup.reduceMotion, say: setup.say, band: BAND_OF[challenge] };
   const finish = (r: GameResult, reflection: string) => {
     setStep({ at: "done", items: r.items });
@@ -36,7 +38,7 @@ export function Exercise({ setup, onSave, onBack }: { setup: LabSetup; onSave: (
       <p className="muted">Nothing is timed. You can use a hint, or move on whenever you like.</p>
       <div className="row">
         <button className="btn primary" autoFocus disabled={!Game} onClick={() => { setStep({ at: "play" }); run.say(info.purpose); }}>Begin</button>
-        <button className="btn quiet" onClick={onBack}>Back to {W("games", "activities")}</button>
+        <button className="btn quiet" onClick={onBack}>{back}</button>
       </div>
       {Game ? null : <p className="muted">This {W("game", "activity")} is being moved to the new app. It's still on the current site.</p>}
     </section>);
@@ -58,7 +60,7 @@ export function Exercise({ setup, onSave, onBack }: { setup: LabSetup; onSave: (
         <div className="feedback" role="status">{text}</div>
         <p>{W("Thank you for playing.", "Thank you for taking part.")}</p>
         {saveError ? <p className="tl-error" role="alert">Your work couldn't be saved on this device: {saveError}</p> : null}
-        <div className="row"><button className="btn primary" autoFocus onClick={onBack}>Choose another {W("game", "activity")}</button></div>
+        <div className="row"><button className="btn primary" autoFocus onClick={onBack}>{backTo ? back : `Choose another ${W("game", "activity")}`}</button></div>
       </section>);
   }
   return null;

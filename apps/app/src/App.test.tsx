@@ -860,3 +860,79 @@ describe("levels chosen by adults, not by age", () => {
     expect(screen.getByText(/maths not chosen yet/)).toBeInTheDocument();
   });
 });
+
+// Explore: a third way into the same activities, by learning domain. Back always returns to the domain page.
+describe("Explore", () => {
+  it("lets a learner find a domain, open a lesson and a game from it, and come back to the same domain each time", async () => {
+    const parent = store.as((await store.account(DEMO.parent))!);
+    await parent.changeLevels(DEMO.kid, { maths: 3 }, "Levels: Maths Grade 3");
+    const user = start();
+    await signInDemo(user, "Demo parent");
+    await user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
+    await user.click(screen.getByRole("tab", { name: "Sharing" }));
+    for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
+    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
+    for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
+    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    // Learn | Thinking Lab | Explore, in that order
+    const order = screen.getAllByRole("button").map(b => b.textContent).filter(t => ["Learn", "Thinking Lab", "Explore"].includes(t ?? ""));
+    expect(order).toEqual(["Learn", "Thinking Lab", "Explore"]);
+    await user.click(screen.getByRole("button", { name: "Explore" }));
+    expect(await screen.findByRole("heading", { name: "Choose your adventure" })).toHaveFocus(); // 7 to 12: the Adventure look; each new Explore screen focuses its heading
+    await user.click(screen.getByRole("button", { name: "Logical & Analytical" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Logical & Analytical" })).toHaveFocus();
+    // A lesson from the maths group, and back
+    const maths = screen.getByRole("region", { name: "Maths" });
+    await user.click(within(maths).getAllByRole("button")[0]!);
+    await screen.findByRole("button", { name: "Begin" }); // the lesson has opened
+    await user.click(screen.getByRole("button", { name: "Back to Explore" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Logical & Analytical" })).toHaveFocus();
+    // A game, and back: its return button names the domain the learner came from
+    await user.click(screen.getByRole("button", { name: "Light the Village" }));
+    await user.click(await screen.findByRole("button", { name: "Back to Logical & Analytical" })); // from the challenge choice
+    expect(await screen.findByRole("heading", { level: 1, name: "Logical & Analytical" })).toHaveFocus();
+    // Subjects without a level wait; the learner's other subjects still have no invented level
+    expect(screen.getByRole("status")).toHaveTextContent("Some lessons are waiting until a level is chosen.");
+    // A game from another domain, through the game's first screen: back to that exact domain
+    await user.click(screen.getByRole("button", { name: "Communication & Expression" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Communication & Expression" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Story Weaver" }));
+    await user.click(await screen.findByRole("button", { name: "Good" })); // the energy check before every second activity
+    await user.click(await screen.findByRole("button", { name: "Easier start" }));
+    await screen.findByRole("button", { name: "Begin" });
+    expect(screen.queryByRole("button", { name: "Back to games" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Back to Communication & Expression" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Communication & Expression" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Back to Explore" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Choose your adventure" })).toHaveFocus();
+    await user.click(await screen.findByRole("button", { name: "Home" }));
+    expect(await screen.findByRole("heading", { name: "Hello, Brave Meerkat" })).toBeInTheDocument();
+    // The same game from Thinking Lab keeps its usual wording and returns to Thinking Lab
+    await user.click(screen.getByRole("button", { name: "Thinking Lab" }));
+    await user.click(await screen.findByRole("button", { name: /^Light the Village\./ }));
+    await user.click(await screen.findByRole("button", { name: "Easier start" }));
+    await screen.findByRole("button", { name: "Begin" });
+    expect(screen.queryByRole("button", { name: /^Back to (Logical|Communication|Explore)/ })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Back to games" }));
+    expect(await screen.findByRole("heading", { name: "Choose a game" })).toBeInTheDocument();
+  });
+  it("uses the look the learner chose in My way, whatever their age group", async () => {
+    const user = start();
+    await signInDemo(user, "Demo parent");
+    await user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
+    await user.click(screen.getByRole("tab", { name: "Sharing" }));
+    for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
+    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
+    for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
+    await user.click(screen.getByRole("button", { name: /My way/ }));
+    await user.click(screen.getByRole("button", { name: "Mature" }));
+    await user.click(screen.getByRole("button", { name: "Done" }));
+    await user.click(screen.getByRole("button", { name: "Explore" }));
+    expect(await screen.findByText("Choose an area to work in.")).toBeInTheDocument();
+  });
+});

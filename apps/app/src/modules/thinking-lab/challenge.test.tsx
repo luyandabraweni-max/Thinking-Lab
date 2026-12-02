@@ -76,3 +76,28 @@ describe("the challenge screens are accessible", () => {
     expect(await problems()).toEqual([]);
   });
 });
+
+// Opened from an Explore domain page, every return button names that domain; opened from Thinking Lab, nothing changes.
+describe("returning from a game", () => {
+  it("names the Explore domain on the challenge choice, the first screen and the last", async () => {
+    const u = userEvent.setup(), onBack = vi.fn();
+    render(<Exercise setup={setupOf("story", null, false)} onSave={vi.fn(async () => {})} onBack={onBack} backTo="Communication & Expression" />);
+    expect(btn("Back to Communication & Expression")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Back to games" })).toBeNull();
+    await u.click(btn("Easier start"));
+    await u.click(btn("Back to Communication & Expression"));
+    expect(onBack).toHaveBeenCalledOnce();
+    await u.click(btn("Begin"));
+    await u.click(btn(/Gogo/)); await u.click(btn(/By the river/)); await u.click(btn(/Something is lost/));
+    for (let p = 0; p < 3; p++) { await u.click(screen.getAllByRole("button").find(b => b.classList.contains("choice"))!); await u.click(btn("brave")); await u.click(btn(/Next page|Finish my story/)); }
+    await u.click(btn("Gogo Saves the Day")); // the title
+    for (const next of ["Next page", "Next page", "I love my story"]) await u.click(await screen.findByRole("button", { name: next })); // the storybook
+    await u.click(screen.getAllByRole("button").find(b => b.classList.contains("choice"))!); // think back
+    expect(await screen.findByRole("button", { name: "Back to Communication & Expression" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Choose another/ })).toBeNull();
+  });
+  it("keeps the usual wording when opened from Thinking Lab", () => {
+    render(<Exercise setup={setupOf("story", null, true)} onSave={vi.fn()} onBack={() => {}} />);
+    expect(btn("Back to activities")).toBeInTheDocument();
+  });
+});

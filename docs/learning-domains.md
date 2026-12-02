@@ -92,6 +92,27 @@ Level and game-challenge changes are sent as only what changed, and the server a
    - Learners in the middle of a session are not affected; a planned lesson still opens.
 4. **If the app is published before the migration**, nothing breaks: level changes are sent both ways, and the old server uses the whole map as it does today. Game-challenge settings are not kept by the old server: they stay on the device that set them until its next download, and games fall back to the learner's choice.
 
+## Explore
+
+**Explore** is the learner's third way in, after **Learn** (by school subject) and the **Thinking Lab** (by game). It shows the same activities, organised by learning domain, and adds none of its own (`apps/app/src/modules/explore/`).
+
+- **The Explore screen** shows the four domains with their short label and icon. An "i" button opens the domain's framework wording, quoted from V0.5 with its sections. No other descriptions of the domains are shown, and the pilot note stays in adult-facing places.
+- **A domain page** shows the domain's two Thinking Lab games first, then its lessons at the learner's levels, grouped by subject, using exactly the same rule as Learn (`lessonsFor`). A subject shows a few lessons (fewer in calm mode), with "Show all" when there are more; a jump list appears when three or more subjects have lessons. Activities from other domains appear under "also uses" only when a specialist has reviewed and tagged that domain as secondary. The other three domains are linked at the end.
+- **Empty states:** every domain always has its games, so no page is empty. With no lessons at the learner's levels, a welcoming line points to the games; with subjects waiting for a level, the page says "Some lessons are waiting until a level is chosen." The Explore screen shows no counts.
+- **Back** from a lesson or game opened in Explore returns to that domain's page.
+
+### Looks
+
+Explore has four looks: **Playful**, **Adventure**, **Modern** and **Mature**. "Match my age group" (the default in My way) picks one by age group (3–6, 7–12, 13–18, 19–25); a learner can choose any look instead, and a chosen look never resets when their age group or other settings change. A look changes only presentation: styles, a decorative picture (hidden from screen readers, removed in calm mode) and the screen's wording (`explore/looks.ts`). It never changes which activities appear, their order, levels, difficulty or how a learner takes part; a test checks that all four looks show the same activities in the same order. My way always comes first: calm mode, no movement, high contrast, greyscale, colour-vision palettes, text size, font, spacing, read-aloud, captions, switch scanning and resting the pointer apply in every look.
+
+### Domain colours
+
+Purple (Communication and Expression), green (Logical and Analytical Thinking), orange (Inquiry and Systems Thinking) and blue (Creativity and Metacognition), with variants for dark mode, greyscale and the red-green and blue-yellow palettes (`packages/ui/src/tokens.css`). `packages/ui/src/domain-colours.test.ts` checks, in every mode, at least 4.5:1 against the page and cards (which also covers high contrast), the icon on each colour and text on each tint, and that the four stay distinct under the matching simulated colour-vision deficiency (in greyscale, by lightness). In the usual palette, purple and blue are less distinct for people with protanopia; the red-green safe palette is for them. A colour never identifies a domain on its own: the icon and name are always shown.
+
+## Curriculum development: Creativity and Metacognition
+
+Creativity and Metacognition has far fewer lessons than the other domains: 31 of 346. At most levels a learner finds 1 to 4 lessons in it, and at **Adult learning there are none** in every curriculum except CAPS for SID. IB has none at Grades 2 and 5, and CAPS for SID has none at Early years, Grade R and Grade 1. Its two Thinking Lab games (Invention Workshop, How Sure Am I?) are always available. No lessons have been invented to fill the gap: new lessons for this domain are a curriculum development task.
+
 ## Future integration: real-world skills
 
 `packages/content/data/skills.json` holds 13 real-world skills (156 activities across the age bands), carried over from the live app. Each already names a learning domain, and a test checks that all of them map to the four domains. They are **not yet connected to the new app**. Connecting them is a planned task, not an exclusion.
