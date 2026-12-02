@@ -3,6 +3,7 @@ import type { CatalogueEntry, Pack } from "./types";
 
 // Public interface of the content module.
 export type { CatalogueEntry, ChoiceQuestion, LessonPage, NumberQuestion, OrderQuestion, Pack, Question, SortQuestion, Unit, WordHelp } from "./types";
+export * from "./activities";
 export * from "./curriculum";
 export * from "./domains";
 export * from "./lessons";

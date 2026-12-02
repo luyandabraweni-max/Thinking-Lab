@@ -1,4 +1,5 @@
-import type { ChoiceQuestion, NumberQuestion, Question } from "@tl/content";
+import { AREAS, CATALOGUE, DEFAULT_LEVEL, lessonsIn, type Area, type CatalogueEntry, type ChoiceQuestion, type Cohort, type NumberQuestion, type Question } from "@tl/content";
+import type { Learner } from "@tl/data";
 
 // The lesson rules, ported from js/learn/lesson.js as pure functions.
 
@@ -52,4 +53,22 @@ export function levelFromName(name: string): number | null {
   if (/adult/i.test(name)) return 13;
   const m = name.match(/grade\s*(\d+)/i);
   return m ? Number(m[1]) : null;
+}
+
+const COHORT: Record<Learner["cohort"], Cohort> = { early: "3-6", child: "7-12", teen: "13-18", adult: "19-25" };
+export interface LessonChoices { levels?: Partial<Record<string, number>>; mathsSubject?: "maths" | "lit" | null; curriculum?: string | null }
+export interface AreaLessons { area: Area; level: number; units: CatalogueEntry[]; standIn: boolean }
+/**
+ * The lessons a learner sees, by learning area: at their level in each area, for their curriculum. Shared by Learn and
+ * by anything else that lists lessons, so every view shows the same lessons. Age only sets the starting level when no
+ * level is set; the adults who know the learner set it.
+ */
+export function lessonsFor(learner: Learner, c: LessonChoices = {}): { level: number; curriculum: string; areas: AreaLessons[] } {
+  const curriculum = c.curriculum ?? learner.curriculum, choice = { curriculum, maths: c.mathsSubject };
+  const level = levelFromName(learner.level) ?? DEFAULT_LEVEL[COHORT[learner.cohort]];
+  const areas = (Object.keys(AREAS) as Area[]).map(area => {
+    const at = c.levels?.[area] ?? level, found = lessonsIn(CATALOGUE, area, at, choice);
+    return { area, level: at, units: found.units, standIn: found.standIn };
+  }).filter(a => a.units.length);
+  return { level, curriculum, areas };
 }

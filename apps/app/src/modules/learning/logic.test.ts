@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Question } from "@tl/content";
-import { check, levelFromName, norm, passageParts, pickQuestions, twoChoices } from "./logic";
+import { AREAS, CATALOGUE, lessonsIn, type Area, type Question } from "@tl/content";
+import type { Learner } from "@tl/data";
+import { check, lessonsFor, levelFromName, norm, passageParts, pickQuestions, twoChoices } from "./logic";
 
 const empty = { picked: null, typed: "", order: [], sortPlace: [] };
 describe("lesson rules", () => {
@@ -28,5 +29,33 @@ describe("lesson rules", () => {
   it("splits a passage into parts and reads level names", () => {
     expect(passageParts('<div class="passage-text"><p>One.</p><p>Two.</p></div>').map(p => p.text)).toEqual(["One.", "Two."]);
     expect([levelFromName("Grade 9"), levelFromName("Grade R"), levelFromName("Foundation level")]).toEqual([9, 0, null]);
+  });
+});
+
+// The lessons a learner sees: one rule, shared by Learn and any other view of lessons.
+describe("lessons for a learner", () => {
+  const learner = (o: Partial<Learner>): Learner => ({ id: "l", orgId: "o", nickname: "Thandi", cohort: "child", curriculum: "CAPS", level: "Grade 4", guardianIds: [], team: [],
+    consent: { guardian: true, support: false, share: false, health: false, law: "POPIA", updatedAt: "" }, ...o });
+  it("matches the curriculum rules area by area, at each area's own level", () => {
+    const L = learner({}), view = lessonsFor(L, { levels: { maths: 3 } });
+    expect(view.level).toBe(4);
+    for (const a of Object.keys(AREAS) as Area[]) {
+      const at = a === "maths" ? 3 : 4, want = lessonsIn(CATALOGUE, a, at, { curriculum: "CAPS", maths: undefined }).units;
+      expect(view.areas.find(x => x.area === a)?.units ?? [], a).toEqual(want);
+    }
+  });
+  it("uses the curriculum chosen later, and says when CAPS lessons stand in", () => {
+    const view = lessonsFor(learner({}), { curriculum: "Cambridge" });
+    expect(view.curriculum).toBe("Cambridge");
+    expect(view.areas.find(a => a.area === "life")?.standIn).toBe(true);
+  });
+  it("never hides lessons because of age: a learner's level and curriculum decide, whatever their age band", () => {
+    const ids = (L: Learner) => lessonsFor(L).areas.flatMap(a => a.units.map(u => u.id));
+    const child = ids(learner({ cohort: "child", level: "Grade 4" }));
+    expect(child.length).toBeGreaterThan(0);
+    for (const cohort of ["early", "teen", "adult"] as const) expect(ids(learner({ cohort, level: "Grade 4" })), cohort).toEqual(child);
+  });
+  it("starts from the band's default level only when no level is set", () => {
+    expect(lessonsFor(learner({ level: "" })).level).toBe(5);
   });
 });
