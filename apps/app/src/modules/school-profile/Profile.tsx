@@ -1,3 +1,4 @@
+import { levelWhenAdded } from "@tl/content";
 import type { Account, Learner, ProfilePart, ProfilePlanRow, ProfileRating, SchoolProfile } from "@tl/data";
 import { Button, Card, More, Notice, TabPanel, Tabs } from "@tl/ui";
 import { useEffect, useState } from "react";
@@ -193,7 +194,7 @@ function Concerns({ p, learner, phase, concerns }: { p: SchoolProfile; learner: 
       <p>This page fills in on its own. It is the page the support team reads first. <b>Every line is a prompt to check something, not a conclusion.</b></p>
       {concerns ? <div className="safety-alert" role="alert"><h2><span aria-hidden="true">🛟</span> {learner.nickname} said they feel unsafe in the app ({concerns} time{concerns > 1 ? "s" : ""})</h2><p>Follow your organisation's child protection policy and tell its designated safeguarding lead today.</p></div> : null}
       <div className="pf-scroll"><table className="pf-table"><tbody>
-        <tr><th scope="row">Learner</th><td>{learner.nickname}, {learner.level}{phase ? `, ${B.PHASE_NAME[phase]}` : ""}</td></tr>
+        <tr><th scope="row">Learner</th><td>{learner.nickname}, {levelWhenAdded(learner.level)}{phase ? `, ${B.PHASE_NAME[phase]}` : ""}</td></tr>
         <tr><th scope="row">SIAS stage</th><td>{stage || "Not entered"}</td></tr>
         <tr><th scope="row">Support level</th><td>{p.answers.supportLevel || "Not entered"}</td></tr>
         <tr><th scope="row">Individual Support Plan in place</th><td>{p.answers.isp || "Not entered"}</td></tr>
@@ -236,7 +237,7 @@ function Concerns({ p, learner, phase, concerns }: { p: SchoolProfile; learner: 
 function SupportMap({ p, learner, items, save, onPlan }: { p: SchoolProfile; learner: Learner; items: B.Item[]; save: Save; onPlan: () => void }) {
   const a = p.answers, v = p.voice, list = R.barriers(p, items);
   const summary: [string, string | undefined][] = [
-    ["Learner", `${learner.nickname}, ${learner.level}`], ["What this learner is good at", a.goodAt], ["What they enjoy", a.enjoys], ["What already works", a.works],
+    ["Learner", `${learner.nickname}, ${levelWhenAdded(learner.level)}`], ["What this learner is good at", a.goodAt], ["What they enjoy", a.enjoys], ["What already works", a.works],
     ["What does not work", a.notWork], ["How they communicate", a.commsMode], ["Adult they respond to best", a.bestAdult], ["What helps when it gets too much", v.v20],
     ["What they ask adults to stop doing", v.v23], ["The learner's own priority", v.v25], ["What they want the team to know", v.v31],
     ["Emergency plan", a.emergencyPlan ? `${a.emergencyPlan}${a.planKept ? `, kept: ${a.planKept}` : ""}` : undefined], ["Help in an evacuation", a.evacuation ? `${a.evacuation}${a.evacuationStaff ? `: ${a.evacuationStaff}` : ""}` : undefined]

@@ -1,3 +1,4 @@
+import { levelWhenAdded } from "@tl/content";
 import type { Account } from "@tl/data";
 import { Button, Card, More } from "@tl/ui";
 import { useEffect, useState } from "react";
@@ -50,7 +51,7 @@ export function SupportTracker({ me, onOpen, onBack }: { me: Account; onOpen: (l
           <thead><tr>{["Learner", "Risk band", "Phase", "SIAS stage", "Support level", "Attendance", "Safeguarding concern open?", "Critical observations", "Individual Support Plan?", "Last review", "Next review", "Who owns this learner"].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>{rows.map(r => (
             <tr key={r.id}>
-              <th scope="row"><Button small variant="quiet" onClick={() => onOpen(r.id)}>{r.name}</Button><div className="note">{r.level}</div></th>
+              <th scope="row"><Button small variant="quiet" onClick={() => onOpen(r.id)}>{r.name}</Button><div className="note">{levelWhenAdded(r.level)}</div></th>
               <td className={r.risk === "critical" ? "pf-worse" : r.risk === "high" ? "pf-row pf-watch" : ""}><b>{R.RISK_NAME[r.risk]}</b></td>
               <td>{r.phase}</td><td>{r.stage}</td><td>{r.support}</td><td>{r.rate === null ? "" : `${r.rate}%`}</td><td>{r.safeguarding ? "Yes" : "No"}</td>
               <td>{r.critical}</td><td>{r.isp}</td><td>{r.last}</td><td>{r.next}</td><td>{r.owner}</td>

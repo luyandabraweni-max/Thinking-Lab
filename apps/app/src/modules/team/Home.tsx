@@ -1,4 +1,4 @@
-import { AREAS, levelFromName, subjectLevel, type Area } from "@tl/content";
+import { AREAS, levelFromName, levelWhenAdded, subjectLevel, type Area } from "@tl/content";
 import { type Account, type AvatarLook, type Learner } from "@tl/data";
 import { Button, Card, More } from "@tl/ui";
 import { lazy, Suspense, useState } from "react";
@@ -57,7 +57,7 @@ export function TeamHome({ me, onOpen, onHandOver }: { me: Account; onOpen: (lea
               <LearnerFace name={L.nickname} look={avatar} />
               <div style={{ minWidth: 0 }}>
                 <h2>{L.nickname}</h2>
-                <p className="tl-muted">{curriculumOf(L, curriculum)}, {L.level}</p>
+                <p className="tl-muted">{curriculumOf(L, curriculum)}, {levelWhenAdded(L.level)}</p>
               </div>
             </div>
             {needsLevel ? <p><span className="tl-badge"><span aria-hidden="true">🎚️</span>Levels to choose: open, then Levels</span></p> : null}

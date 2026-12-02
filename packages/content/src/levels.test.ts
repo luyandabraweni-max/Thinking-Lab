@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as content from "./index";
-import { ALL_LEVELS, AREAS, CATALOGUE, CURRICULA, LEVEL_UNASSIGNED, lessonsIn, levelFromName, subjectLevel, subjectSetting, type Area } from "./index";
+import { ALL_LEVELS, AREAS, CATALOGUE, CURRICULA, LEVEL_UNASSIGNED, lessonsIn, levelFromName, levelWhenAdded, subjectLevel, subjectSetting, type Area } from "./index";
 
 // Age never decides a level. A subject's level is its own, follows the main level, or is deliberately unassigned.
 describe("levels", () => {
@@ -15,6 +15,10 @@ describe("levels", () => {
     expect(subjectSetting(levels, "life")).toEqual({ kind: "unassigned" });
     expect([subjectLevel(levels, "maths", 5), subjectLevel(levels, "language", 5), subjectLevel(levels, "life", 5)]).toEqual([3, 5, null]);
     expect(subjectLevel({}, "language", null)).toBeNull(); // no main level chosen: nothing is assumed
+  });
+  it("shows 'Level not chosen yet' when no level was chosen when the child was added, and the stored text otherwise", () => {
+    expect([levelWhenAdded(""), levelWhenAdded("  ")]).toEqual(["Level not chosen yet", "Level not chosen yet"]);
+    expect([levelWhenAdded("Grade 4"), levelWhenAdded("Foundation level")]).toEqual(["Grade 4", "Foundation level"]);
   });
   it("reads no level from an empty level name", () => {
     expect(levelFromName("")).toBeNull();

@@ -816,6 +816,7 @@ describe("levels chosen by adults, not by age", () => {
     await user.click(screen.getByRole("button", { name: "Add child" }));
     const card = (await screen.findByRole("heading", { name: "Steady Kudu" })).closest("article")!;
     expect(await within(card as HTMLElement).findByText(/Levels to choose/)).toBeInTheDocument();
+    expect(within(card as HTMLElement).getByText(/, Level not chosen yet$/)).toBeInTheDocument(); // never a blank after the curriculum
     const kudu = (await store.kv.all("learners")).find(l => l.nickname === "Steady Kudu")!;
     expect(kudu.level).toBe("");
     expect(Object.values((await store.kv.all("learner_settings")).find(x => x.id === kudu.id)!.levels)).toEqual([-100, -100, -100, -100, -100, -100]);
@@ -825,6 +826,7 @@ describe("levels chosen by adults, not by age", () => {
     await signInDemo(user, "Demo parent");
     await user.click(await screen.findByRole("button", { name: /^Open Quiet River/ })); // 13 to 18, Grade 9
     await user.click(screen.getByRole("tab", { name: "Levels" }));
+    expect(await screen.findByText("Level when added: Grade 9.")).toBeInTheDocument();
     await user.selectOptions(await screen.findByLabelText("Maths"), "3"); // any level, whatever the age
     await user.selectOptions(screen.getByLabelText("Life skills"), "unassigned");
     await user.click(screen.getByRole("button", { name: "Save levels" }));

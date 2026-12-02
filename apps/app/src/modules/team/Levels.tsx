@@ -27,7 +27,7 @@ export function Levels({ me, learner }: { me: Account; learner: Learner }) {
   const [said, setSaid] = useState(""), [error, setError] = useState("");
   if (!settings) return <p>Loading…</p>;
   const main = levelFromName(learner.level), mainText = main === null ? "not chosen yet" : levelName(main);
-  const describe = (c: Choice) => (c === "main" ? `follows the main level (${mainText})` : c === "unassigned" ? "not chosen yet" : levelName(Number(c)));
+  const describe = (c: Choice) => (c === "main" ? `same as the level when added (${mainText})` : c === "unassigned" ? "not chosen yet" : levelName(Number(c)));
   const done = (msg: string) => { setSaid(msg); setError(""); setDraft({}); setAll(""); reload(); void syncNow().catch(() => {}); };
   const failed = (e: Error) => setError(e.message);
   const changed = AREA_IDS.filter(a => draft[a] !== undefined && draft[a] !== choiceOf(settings.levels, a));
@@ -48,7 +48,7 @@ export function Levels({ me, learner }: { me: Account; learner: Learner }) {
   const options = (id: string, value: Choice, onChange: (c: Choice) => void, label: string) => (
     <div className="tl-field"><label htmlFor={id}>{label}</label>
       <select id={id} value={value} onChange={e => onChange(e.target.value as Choice)}>
-        <option value="main">Follow the main level ({mainText})</option>
+        <option value="main">Same as the level when added ({mainText})</option>
         <option value="unassigned">Not chosen yet</option>
         {ALL_LEVELS.map(g => <option key={g} value={`${g}`}>{levelName(g)}</option>)}
       </select></div>);
@@ -58,15 +58,15 @@ export function Levels({ me, learner }: { me: Account; learner: Learner }) {
       <p role="status" className="tl-muted">{said}</p>
       {error ? <p className="tl-error" role="alert">{error}</p> : null}
       <h2>Levels</h2>
-      <div className="note"><More label="About levels">Choose the level {name} works at in each subject, whatever their age. A subject can follow the main level, have its own, or wait until you choose. Changing a level only changes which lessons are offered next; {name}'s past work, goals and reports stay as they are.</More></div>
-      <p className="tl-muted">Main level: {mainText}.</p>
+      <div className="note"><More label="About levels">Choose the level {name} works at in each subject, whatever their age. A subject can stay the same as the level when added, have its own, or wait until you choose. Changing a level only changes which lessons are offered next; {name}'s past work, goals and reports stay as they are.</More></div>
+      <p className="tl-muted">Level when added: {mainText}.</p>
       {AREA_IDS.map(a => options(`lv-${a}`, draft[a] ?? choiceOf(settings.levels, a), c => setDraft(d => ({ ...d, [a]: c })), AREAS[a][0]))}
       <div className="tl-row"><Button variant="primary" disabled={!changed.length} onClick={saveSubjects}>Save levels</Button></div>
       <details><summary>Use one level for every subject</summary>
         <div className="tl-field"><label htmlFor="lv-all">Level for every subject</label>
           <select id="lv-all" value={all} onChange={e => setAll(e.target.value as Choice | "")}>
             <option value="">Choose…</option>
-            <option value="main">Follow the main level ({mainText})</option>
+            <option value="main">Same as the level when added ({mainText})</option>
             <option value="unassigned">Not chosen yet</option>
             {ALL_LEVELS.map(g => <option key={g} value={`${g}`}>{levelName(g)}</option>)}
           </select></div>

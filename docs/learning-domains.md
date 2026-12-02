@@ -71,11 +71,11 @@ The platform serves learners aged **3 to 25** in four provisional bands: **3–6
 
 ### Levels
 
-Each subject has one of three states: **its own level**, **following the main level** (the level chosen when the child was added), or **not chosen yet**. The family and the learner's team set them in the child's **Levels** section: one subject at a time, one level for every subject, or left unassigned. Every change is logged with who made it and when, and the section shows that history. Changing a level only changes which lessons are offered next; attempts, goals and reports are never touched.
+Each subject has one of three states: **its own level**, **following the level when added** (the level chosen when the child was added, which cannot be edited afterwards), or **not chosen yet**. The family and the learner's team set them in the child's **Levels** section: one subject at a time, one level for every subject, or left unassigned. Every change is logged with who made it and when, and the section shows that history. Changing a level only changes which lessons are offered next; attempts, goals and reports are never touched.
 
 "Not chosen yet" is stored as level `-100` (`LEVEL_UNASSIGNED`). No lesson has that level, so every app version, including older ones still open on a device, shows no lessons for that subject instead of falling back to another level. Choosing **Not sure yet** when adding a child records every subject this way.
 
-**Learners whose stored level the app cannot read** (for example "Foundation level") have no main level, so their subjects wait until an adult chooses. Before, they silently got their age band's default.
+**Learners whose stored level the app cannot read** (for example "Foundation level") have no readable level when added, so their subjects wait until an adult chooses. Before, they silently got their age band's default.
 
 ### Changes from different adults
 

@@ -31,6 +31,8 @@ export function levelFromName(name: string): number | null {
   const m = name.match(/grade\s*(\d+)/i);
   return m ? Number(m[1]) : null;
 }
+/** A learner's level when added, for display: the stored text, or "Level not chosen yet" when there is none. */
+export const levelWhenAdded = (stored: string) => stored.trim() || "Level not chosen yet";
 export const packOf = (g: number) => (g === -1 ? "early" : g === 13 ? "adult" : `grade-${g}`);
 export const curriculumName = (g: number) => (g === -1 ? "NCF aligned" : g === 13 ? "GETCA and life and work skills" : "CAPS aligned");
 

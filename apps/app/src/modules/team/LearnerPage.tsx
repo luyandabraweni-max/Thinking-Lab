@@ -1,3 +1,4 @@
+import { levelWhenAdded } from "@tl/content";
 import type { Account } from "@tl/data";
 import { Button, Card, TabPanel, Tabs, type Tab } from "@tl/ui";
 import { lazy, Suspense, useState } from "react";
@@ -41,7 +42,7 @@ export function LearnerPage({ me, learnerId, onBack }: { me: Account; learnerId:
         <LearnerFace name={learner.nickname} look={settings?.avatar} size={80} />
         <div className="tl-stack" style={{ gap: 4 }}>
           <h1>{learner.nickname}</h1>
-          <p className="tl-muted">{curriculumOf(learner, settings?.curriculum)}, {learner.level}</p>
+          <p className="tl-muted">{curriculumOf(learner, settings?.curriculum)}, {levelWhenAdded(learner.level)}</p>
           <details className="tl-inline"><summary>School and curriculum</summary><School me={me} learner={learner} onChanged={reloadSettings} /></details>
         </div>
       </section>
