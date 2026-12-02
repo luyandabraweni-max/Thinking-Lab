@@ -1,4 +1,4 @@
-import metaFile from "../data/activity-meta.json";
+import metaFile from "../review/activity-meta.json";
 import type { Cohort } from "./curriculum";
 import { domainIdOf, isDomainId, type DomainId } from "./domains";
 import type { CatalogueEntry, Question, Unit } from "./types";
@@ -8,8 +8,9 @@ import type { CatalogueEntry, Question, Unit } from "./types";
 //
 // Rules: the record is built from what each activity already holds; nothing is guessed. A field with nothing behind it
 // yet stays empty and is listed in `awaiting`. Facts added after review (secondary domains, accessibility requirements,
-// developmental considerations, learner profile contributions) live in data/activity-meta.json, keyed by activity ID,
-// so the lesson packs are never rewritten (tools/export-content.mjs does not touch that file).
+// developmental considerations, learner profile contributions) live in review/activity-meta.json, keyed by activity ID,
+// so the lesson packs are never rewritten. It is kept out of data/, which tools/export-content.mjs clears and regenerates
+// (it deletes every .json file there); src/review-file.test.ts runs the export and checks it leaves the file untouched.
 
 export type ActivityKind = "lesson" | "game";
 

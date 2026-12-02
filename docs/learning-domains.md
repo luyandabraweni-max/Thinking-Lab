@@ -50,7 +50,7 @@ Game records use the game's own ID (for example `light`), the same ID its saved 
 
 ### Adding to a record after review
 
-Reviewed additions go in `packages/content/data/activity-meta.json`, keyed by activity ID, never in the lesson packs (which the export tool rewrites). Secondary domains must name who reviewed them and when (`reviewedBy`, `reviewedOn`). A test rejects unknown activities, unknown domains, a primary domain repeated as secondary, and secondary domains without a review.
+Reviewed additions go in `packages/content/review/activity-meta.json`, keyed by activity ID, never in the lesson packs. It is deliberately kept out of `packages/content/data/`, which the lesson export tool (`tools/export-content.mjs`) clears and regenerates; a test runs the export and checks that this file is left untouched. Secondary domains must name who reviewed them and when (`reviewedBy`, `reviewedOn`). A test rejects unknown activities, unknown domains, a primary domain repeated as secondary, and secondary domains without a review.
 
 ## Ages
 
