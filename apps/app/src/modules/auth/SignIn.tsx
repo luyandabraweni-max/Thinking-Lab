@@ -3,32 +3,53 @@ import { Button, Card, Field, More, Notice, Wordmark } from "@tl/ui";
 import { useEffect, useState, type ReactNode } from "react";
 import { PrivacyNotice } from "../privacy";
 import { checkPassword, checkPictures, DEMO_CODE, deviceLearners, PASSWORD_RULE, PICTURES, useServices, type DeviceLearner } from "../../platform";
+import { Entrance, FrontDoor } from "../welcome";
 
 type Door = "guardian" | "specialist";
-type Step = { at: "doors" } | { at: "adult"; door: Door } | { at: "code"; door: Door; email: string } | { at: "register"; door: Door | null } | { at: "learners" } | { at: "pictures"; learner: DeviceLearner };
+type Step = { at: "doors" } | { at: "adults" } | { at: "privacy"; from: "doors" | "adults" } | { at: "adult"; door: Door } | { at: "code"; door: Door; email: string } | { at: "register"; door: Door | null } | { at: "learners" } | { at: "pictures"; learner: DeviceLearner };
 
 const DOOR_TEXT: Record<Door, [string, string]> = {
   guardian: ["Parents and guardians", "See how your child is doing, talk with their teachers and therapists, and keep track of medicines."],
   specialist: ["Specialists and teachers", "Follow your learners, set support goals, keep notes and talk with families."]
 };
 
-export function SignIn({ onAdult, onLearner, registering }: { onAdult: (a: Account) => void; onLearner: (l: DeviceLearner) => void; registering?: boolean }) {
+/** Signed out: the shared front door, the learner entrance (who is learning, picture password) and the adult route.
+ *  textSize: the text-size control, shown on the front door and the learner entrance. onFrame tells the shell whether
+ *  this screen is full-screen (front door, entrance), so it can step its own top bar aside. */
+export function SignIn({ onAdult, onLearner, registering, textSize, onFrame }: {
+  onAdult: (a: Account) => void; onLearner: (l: DeviceLearner) => void; registering?: boolean; textSize?: ReactNode; onFrame?: (full: boolean) => void;
+}) {
   const { mode, store } = useServices();
   const [step, setStep] = useState<Step>(registering ? { at: "register", door: null } : { at: "doors" });
   const [learners, setLearners] = useState<DeviceLearner[]>([]);
   useEffect(() => { void deviceLearners(store.kv).then(setLearners); }, [store, step]);
+  const full = step.at === "doors" || step.at === "learners" || step.at === "pictures";
+  useEffect(() => { onFrame?.(full); }, [full, onFrame]);
+  useEffect(() => { window.scrollTo?.(0, 0); }, [step.at]);
 
   if (step.at === "adult" || step.at === "code") return <AdultSignIn step={step} setStep={setStep} onAdult={onAdult} />;
-  if (step.at === "register") return <Register door={step.door} onDone={onAdult} onBack={() => setStep({ at: "doors" })} />;
-  if (step.at === "learners") return (
+  if (step.at === "register") return <Register door={step.door} onDone={onAdult} onBack={() => setStep({ at: "adults" })} />;
+  if (step.at === "privacy") return (
     <Card>
-      <h1>Who is learning?</h1>
-      {learners.length ? <div className="tl-row">{learners.map(l => <Button key={l.learnerId} onClick={() => setStep({ at: "pictures", learner: l })}>{l.nickname}</Button>)}</div>
-        : <p>No learners use this device yet. Grown-ups: sign in, then press <b>Hand over</b> next to the learner's name.</p>}
-      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
+      <h1>Privacy: how we look after your information</h1>
+      <PrivacyNotice />
+      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: step.from })}>Back</Button></div>
     </Card>);
-  if (step.at === "pictures") return <PicturePassword learner={step.learner} onOk={() => onLearner(step.learner)} onBack={() => setStep({ at: "learners" })} />;
+  if (step.at === "learners") return (
+    <Entrance textSize={textSize}>
+      <Card>
+        <h1>Who is learning?</h1>
+        {learners.length ? <div className="tl-row">{learners.map(l => <Button key={l.learnerId} onClick={() => setStep({ at: "pictures", learner: l })}>{l.nickname}</Button>)}</div>
+          : <p>No learners use this device yet. Grown-ups: sign in, then press <b>Hand over</b> next to the learner's name.</p>}
+        <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
+      </Card>
+    </Entrance>);
+  if (step.at === "pictures") return <Entrance textSize={textSize}><PicturePassword learner={step.learner} onOk={() => onLearner(step.learner)} onBack={() => setStep({ at: "learners" })} /></Entrance>;
+  if (step.at === "doors") return (
+    <FrontDoor textSize={textSize} onLearner={() => setStep({ at: "learners" })} onAdults={() => setStep({ at: "adults" })} onPrivacy={() => setStep({ at: "privacy", from: "doors" })}
+      extra={mode === "demo" ? <div className="wl-demo"><DemoAccounts onAdult={onAdult} /></div> : null} />);
 
+  // Parents & Educators: the adult doors, as before.
   const door = (icon: string, tone: string, title: string, text: string, action: ReactNode) => (
     <Card as="div">
       <span className={`tl-tile-icon ${tone}`} aria-hidden="true">{icon}</span>
@@ -40,18 +61,18 @@ export function SignIn({ onAdult, onLearner, registering }: { onAdult: (a: Accou
       <section className="tl-welcome tl-hero" style={{ alignItems: "flex-start" }}>
         <div className="tl-stack" style={{ gap: 10, flex: 1, minWidth: 240 }}>
           <Wordmark />
-          <h1>Welcome</h1>
+          <h1>Parents &amp; Educators</h1>
           <p className="tl-muted">Calm, accessible thinking activities for learners aged 3 to 25, with their families, teachers and therapists.</p>
         </div>
       </section>
       <div className="tl-cards">
         {door("👪", "tl-tile-icon--sun", DOOR_TEXT.guardian[0], DOOR_TEXT.guardian[1], <Button variant="primary" onClick={() => setStep({ at: "adult", door: "guardian" })}>Sign in or register</Button>)}
         {door("🧑‍🏫", "", DOOR_TEXT.specialist[0], DOOR_TEXT.specialist[1], <Button variant="primary" onClick={() => setStep({ at: "adult", door: "specialist" })}>Sign in or register</Button>)}
-        {door("🧒", "tl-tile-icon--coral", "Learners", "Go to your own learning space with your picture password.", <Button onClick={() => setStep({ at: "learners" })}>I'm a learner</Button>)}
       </div>
       {mode === "demo" ? <DemoAccounts onAdult={onAdult} /> : null}
       <div className="tl-muted"><More label="School and organisation admins">Your account is set up with us when your organisation joins.</More></div>
       <details className="privacy-box"><summary>Privacy: how we look after your information</summary><PrivacyNotice /></details>
+      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
     </div>
   );
 }
@@ -106,7 +127,7 @@ function AdultSignIn({ step, setStep, onAdult }: { step: Extract<Step, { at: "ad
         <div className="tl-row"><Button type="submit" variant="primary" disabled={busy || !code.trim()}>Sign in</Button></div>
       </form>}
       {error ? <p className="tl-error" role="alert">{error}</p> : null}
-      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
+      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "adults" })}>Back</Button></div>
     </Card>
   );
 }

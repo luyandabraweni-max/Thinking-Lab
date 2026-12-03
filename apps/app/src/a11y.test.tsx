@@ -24,8 +24,11 @@ const tab = async (user: User, name: string) => { await user.click(screen.getByR
 describe("accessibility", () => {
   it("the front door and sign-in", async () => {
     const user = userEvent.setup(); render(<App services={services} />);
-    await screen.findByRole("heading", { name: "Welcome" });
+    await screen.findByRole("heading", { name: /Welcome to/ });
     await noProblems("front door");
+    await user.click(screen.getAllByRole("button", { name: "Sign in or register" })[0]!);
+    await screen.findByRole("heading", { name: "Parents & Educators" });
+    await noProblems("parents and educators");
     await user.click(screen.getAllByRole("button", { name: "Sign in or register" })[0]!);
     await noProblems("sign in");
   });
@@ -105,9 +108,14 @@ describe("accessibility", () => {
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
     await user.click(screen.getByRole("button", { name: "I'm a learner" }));
+    await screen.findByRole("heading", { name: "Who is learning?" });
+    await noProblems("who is learning");
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     await noProblems("picture password");
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
+    await screen.findByRole("button", { name: "Let's explore" }); // Brave Meerkat is 7 to 12
+    await noProblems("age-specific welcome");
+    await user.click(screen.getByRole("button", { name: "Let's explore" }));
     await screen.findByRole("heading", { name: "How are you feeling?" });
     await noProblems("feelings");
     await user.click(screen.getByRole("button", { name: "Skip" }));
