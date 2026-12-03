@@ -7,7 +7,6 @@ import type { Row } from "@tl/adaptation";
 import { domainById, type DomainId, type Unit, type WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
-import { AgeWelcome } from "../welcome";
 import { UNSAFE, UnsafeDialog } from "../safety";
 import type { GameId, LabSetup } from "../thinking-lab";
 import { PLAN_KINDS, PLAN_MAX } from "./plan";
@@ -42,9 +41,8 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const [settings, setSettings] = useState<LearnerSettings>(defaultSettings(learner.learnerId));
   const [lesson, setLesson] = useState<{ unit: Unit; words?: WordHelp; history: Row[] } | null>(null), [unsafe, setUnsafe] = useState(false);
   const [plan, setPlan] = useState<{ steps: PlanStep[]; by: string | null; at: number } | null>(null);
-  // First the learner's age-specific welcome, then the check-in. How the learner feels shapes this session only, and is
-  // never stored.
-  const [check, setCheck] = useState<"welcome" | "feelings" | "battery" | "break" | "help" | null>("welcome");
+  // Check-ins and breaks: how the learner feels shapes this session only, and is never stored.
+  const [check, setCheck] = useState<"feelings" | "battery" | "break" | "help" | null>("feelings");
   const [pending, setPending] = useState<(() => void) | null>(null), [short, setShort] = useState(false);
   const [started, setStarted] = useState(0), [asked, setAsked] = useState(0);
   /** Start a lesson or game, asking about energy every couple of activities first. */
@@ -78,7 +76,6 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const closeTalk = useCallback(() => { setTalk(false); talkBtn.current?.focus(); }, []);
   const view = ((): ReactNode => {
     if (unsafe) return <UnsafeDialog older={older} country={null} onClose={() => setUnsafe(false)} />;
-    if (space && check === "welcome") return <AgeWelcome cohort={space.learner.cohort} say={say} onEnter={() => setCheck("feelings")} />;
     if (space && check === "feelings") return <Feelings older={older} say={say} onDone={n => setCheck(n === "start" ? null : n)} />;
     if (check === "battery") return <BatteryCheck say={say} onDone={c => { setAsked(started); if (c === "break") setCheck("break"); else { if (c === "short") setShort(true); resume(); } }} />;
     if (check === "break") return <BreakScreen say={say} onReady={resume} />;

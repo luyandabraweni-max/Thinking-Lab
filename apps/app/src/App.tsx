@@ -34,15 +34,13 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
   const [size, setSize] = useState<TextSize>(() => { try { return (localStorage.getItem("text-size") as TextSize | null) ?? "normal"; } catch { return "normal"; } });
   useEffect(() => { if (view.at !== "space") applyTextSize(size); }, [size, view.at]);
   const chooseSize = (s: TextSize) => { setSize(s); try { localStorage.setItem("text-size", s); } catch { /* private mode: this visit only */ } };
-  // The front door and the learner entrance are full-screen and carry their own logo and text-size control.
-  const [fullFront, setFullFront] = useState(true); // the front door is the first screen; adult screens turn the bar back on
   const signOut = async (next: View = { at: "front" }) => { await services.auth.signOut(); signedInRef.current = false; setMe(null); setRegistering(false); setPw(null); setView(next); };
   return (
     <ServicesProvider services={services}>
       <VoiceProvider {...(voice ?? {})}>
         <WhoContext.Provider value={{ me, setMe }}>
           <a className="tl-visually-hidden" href="#main">Skip to content</a>
-          {view.at !== "space" && (me || (!starting && !fullFront)) ? <header className="tl-topbar">
+          {view.at !== "space" ? <header className="tl-topbar">
             <div className="tl-topbar-inner">
               <span className="tl-brand"><Logo /><span>2to.iQ</span></span>
               <div className="tl-row" style={{ gap: 8 }}>
@@ -56,8 +54,7 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
             {me && pw && view.at !== "space" ? <SetPassword change={pw === "change"} onDone={() => setPw(null)} /> : null}
             {starting && !me ? <section className="card"><p role="status">Signing you in…</p></section>
               : view.at === "space" ? <LearnerHome learner={view.learner} onDone={() => setView({ at: "front" })} />
-              : !me ? <SignIn key={String(registering)} registering={registering} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })}
-                  textSize={<TextSizePicker size={size} onChange={chooseSize} />} onFrame={setFullFront} />
+              : !me ? <SignIn key={String(registering)} registering={registering} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })} />
               : view.at === "learner" ? <LearnerPage me={me} learnerId={view.id} onBack={() => setView({ at: "home" })} />
               : view.at === "handover" ? <HandOver me={me} learner={view.learner} onStart={l => void signOut({ at: "space", learner: l })} onBack={() => setView({ at: "home" })} />
               : <TeamHome me={me} onOpen={id => setView({ at: "learner", id })} onHandOver={learner => setView({ at: "handover", learner })} />}
