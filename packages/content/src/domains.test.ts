@@ -24,8 +24,9 @@ describe("learning domains", () => {
   it("keeps every lesson in its current primary domain", () => {
     expect(CATALOGUE.filter(u => !domainIdOf(u.domain)).map(u => u.id)).toEqual([]);
     const count = (id: string) => CATALOGUE.filter(u => domainIdOf(u.domain) === id).length;
-    // Counts when the domains were introduced (2 December 2026). A change here means lessons were re-tagged: check it was intended.
-    expect(DOMAIN_IDS.map(count)).toEqual([94, 114, 107, 31]);
+    // Counts when the domains were introduced (2 December 2026: 94, 114, 107, 31), plus the 138 lessons written to fill curriculum
+    // gaps in December 2026. A change here means lessons were added or re-tagged: check it was intended.
+    expect(DOMAIN_IDS.map(count)).toEqual([127, 156, 160, 41]);
   });
   it("can place the real-world skills too, for when they are connected (a future task)", () => {
     expect(skills.list.filter(s => !domainIdOf(s.domain)).map(s => s.id)).toEqual([]);

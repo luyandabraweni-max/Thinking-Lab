@@ -2498,6 +2498,885 @@
    "done": "Dissolved particles spread out, and the total mass stays the same."
   },
   {
+   "subject": "Creative Arts",
+   "domain": "Creativity and Metacognition",
+   "category": "Creativity",
+   "id": "ca-sp-drama",
+   "grade": 7,
+   "upTo": 9,
+   "title": "Building a character in drama",
+   "topic": "Dramatic arts: creating a character",
+   "caps": "CAPS Senior Phase Creative Arts (Dramatic arts): use voice, body and space to create and sustain a character",
+   "intention": "Today I am using voice, body and space to create a believable character.",
+   "prompt": "How can you tell someone is nervous without them saying so?",
+   "lesson": [
+    {
+     "h": "Three tools",
+     "say": "Actors use voice, body and space. Voice: pitch, pace and volume. Body: posture, gestures and facial expression. Space: where you stand and how close you are to others.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Voice</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Body</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Space</span></div>"
+    },
+    {
+     "h": "Making choices",
+     "say": "A nervous character might speak quickly and quietly, fiddle with their hands and stand at the edge of the stage.",
+     "html": "<p>Nervous: fast, quiet voice · fidgeting hands · far from others</p>"
+    },
+    {
+     "h": "Sustaining it",
+     "say": "Stay in character the whole time, even when you aren't speaking. Your character still reacts and listens.",
+     "html": "<p>Stay in role, even in silence.</p>"
+    }
+   ],
+   "example": {
+    "q": "How could you show a confident leader?",
+    "steps": [
+     "Voice: steady, clear and fairly loud.",
+     "Body: upright posture, open gestures, eye contact.",
+     "Space: centre stage, comfortable near others."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is a choice about voice?",
+     "options": [
+      "Speaking slowly and softly",
+      "Standing at the back",
+      "Crossing your arms",
+      "Wearing a hat"
+     ],
+     "answer": 0,
+     "hints": [
+      "Voice is about how you speak.",
+      "Pace and volume.",
+      "Slowly and softly."
+     ],
+     "explain": "Pace and volume are voice choices."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these choices for a frightened character.",
+     "items": [
+      "Trembling hands",
+      "A shaky, high voice",
+      "Backing away from others",
+      "Hunched shoulders"
+     ],
+     "bins": [
+      "Body",
+      "Voice",
+      "Space"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "hints": [
+      "Hands and shoulders are body.",
+      "Shaky voice is voice.",
+      "Backing away is about space."
+     ],
+     "explain": "Trembling hands and hunched shoulders are body; the shaky voice is voice; backing away uses space."
+    },
+    {
+     "type": "mcq",
+     "q": "Why should an actor stay in character when not speaking?",
+     "options": [
+      "The audience still sees and believes the character",
+      "To rest",
+      "It doesn't matter",
+      "To remember lines"
+     ],
+     "answer": 0,
+     "hints": [
+      "The audience is always watching.",
+      "Reactions show character.",
+      "Believability."
+     ],
+     "explain": "The audience still watches, so reactions keep the character believable."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Voice, body, space",
+     "The example",
+     "Staying in role",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child explored how actors use voice, body and space. Play a guessing game: act a feeling without words.",
+   "teacher": "Shows making and sustaining character choices using voice, body and space (CAPS Senior Phase Creative Arts: dramatic arts).",
+   "done": "Use voice, body and space, and stay in character."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m7-probability",
+   "grade": 7,
+   "title": "Probability",
+   "topic": "Data handling: probability",
+   "category": "Flexible Thinking",
+   "caps": "CAPS Grade 7 Mathematics: Data handling: probability: list possible outcomes and calculate probability and relative frequency",
+   "intention": "Today I am calculating probability.",
+   "prompt": "What are your chances of rolling a 6?",
+   "lesson": [
+    {
+     "h": "Outcomes",
+     "say": "An outcome is a possible result. A dice has 6 outcomes: 1, 2, 3, 4, 5, 6.",
+     "html": "<p>Dice: 1, 2, 3, 4, 5, 6</p>"
+    },
+    {
+     "h": "Probability",
+     "say": "Probability equals the number of favourable outcomes divided by the total number of outcomes.",
+     "html": "<p>P = favourable ÷ total</p>"
+    },
+    {
+     "h": "Relative frequency",
+     "say": "In an experiment, relative frequency is how often something happened divided by the number of trials. With many trials, it gets close to the probability.",
+     "html": "<p>Relative frequency = times it happened ÷ trials</p>"
+    }
+   ],
+   "example": {
+    "q": "What is the probability of rolling an even number?",
+    "steps": [
+     "Even outcomes: 2, 4, 6 → 3.",
+     "Total outcomes: 6.",
+     "3/6 = 1/2."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the probability of rolling a 6 on a dice?",
+     "options": [
+      "1/6",
+      "1/2",
+      "6",
+      "1/3"
+     ],
+     "answer": 0,
+     "hints": [
+      "One favourable outcome.",
+      "Six possible outcomes.",
+      "1/6."
+     ],
+     "explain": "1 favourable out of 6 outcomes: 1/6."
+    },
+    {
+     "type": "mcq",
+     "q": "A bag has 3 red and 7 blue beads. What is P(red)?",
+     "options": [
+      "3/10",
+      "3/7",
+      "7/10",
+      "1/3"
+     ],
+     "answer": 0,
+     "hints": [
+      "Total beads: 10.",
+      "Red: 3.",
+      "3/10."
+     ],
+     "explain": "3 red out of 10 beads: 3/10."
+    },
+    {
+     "type": "mcq",
+     "q": "A coin is flipped 20 times and lands heads 12 times. Relative frequency of heads?",
+     "options": [
+      "12/20",
+      "1/2",
+      "20/12",
+      "8/20"
+     ],
+     "answer": 0,
+     "hints": [
+      "Times it happened ÷ trials.",
+      "12 ÷ 20.",
+      "12/20."
+     ],
+     "explain": "12 heads out of 20 flips: 12/20."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Listing outcomes",
+     "The formula",
+     "Relative frequency",
+     "Not sure"
+    ]
+   },
+   "parent": "Flip a coin 20 times together and compare the result with 1/2.",
+   "teacher": "Shows listing outcomes and calculating probability and relative frequency (CAPS Grade 7 Mathematics: probability).",
+   "done": "P = favourable ÷ total."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e7-diary",
+   "grade": 7,
+   "title": "Writing a diary entry",
+   "topic": "Writing: diary entry",
+   "category": "Reflection",
+   "caps": "CAPS Grade 7 English Home Language: Writing: personal and creative texts, including a diary entry in the first person with reflection",
+   "intention": "Today I am writing a diary entry that shares feelings and reflection.",
+   "prompt": "Why do people keep diaries?",
+   "lesson": [
+    {
+     "h": "Features",
+     "say": "A diary entry has a date, is written in the first person, and uses a personal, informal tone.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Date</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">First person (I)</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Informal tone</span></div>"
+    },
+    {
+     "h": "Events and feelings",
+     "say": "Tell what happened, but also how you felt and what you think about it.",
+     "html": "<div class=\"passage-text\"><p><b>Diary extract</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Tuesday, 4 March<br>Dear Diary,<br>Today I finally spoke in front of the class. My hands were shaking, but when everyone clapped, I felt ten feet tall. Maybe I'm braver than I think.</p></div>"
+    },
+    {
+     "h": "Reflection",
+     "say": "End by reflecting: what did you learn, or what will you do next?",
+     "html": "<p>“Maybe I'm braver than I think.”</p>"
+    }
+   ],
+   "example": {
+    "q": "Which sentence shows reflection?",
+    "steps": [
+     "Look for thinking about meaning.",
+     "'Maybe I'm braver than I think.'",
+     "That's reflection."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "A diary entry is usually written in the…",
+     "options": [
+      "first person",
+      "third person",
+      "second person",
+      "passive voice"
+     ],
+     "answer": 0,
+     "hints": [
+      "You write about yourself.",
+      "I, me, my.",
+      "First person."
+     ],
+     "explain": "Diaries use the first person: I."
+    },
+    {
+     "type": "mcq",
+     "q": "In the extract, how did the writer feel when everyone clapped?",
+     "options": [
+      "Proud and confident",
+      "Bored",
+      "Angry",
+      "Sleepy"
+     ],
+     "answer": 0,
+     "hints": [
+      "'I felt ten feet tall.'",
+      "That's a big, good feeling.",
+      "Proud."
+     ],
+     "explain": "'Ten feet tall' shows pride and confidence."
+    },
+    {
+     "type": "mcq",
+     "q": "What goes at the top of a diary entry?",
+     "options": [
+      "The date",
+      "A subject line",
+      "Yours faithfully",
+      "A bibliography"
+     ],
+     "answer": 0,
+     "hints": [
+      "Diaries track days.",
+      "When did it happen?",
+      "The date."
+     ],
+     "explain": "A diary entry starts with the date."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The features",
+     "Feelings and reflection",
+     "The extract",
+     "Not sure"
+    ]
+   },
+   "parent": "Encourage your child to keep a diary for a week.",
+   "teacher": "Shows writing a first-person diary entry with events, feelings and reflection (CAPS Grade 7 English: writing).",
+   "done": "Date, first person, feelings, and a reflection at the end."
+  },
+  {
+   "subject": "Life Orientation",
+   "domain": "Creativity and Metacognition",
+   "category": "Emotional Readiness",
+   "id": "lo7-friendships",
+   "grade": 7,
+   "title": "Healthy friendships",
+   "topic": "Development of the self in society: relationships",
+   "caps": "CAPS Grade 7 Life Orientation: Development of the self in society: healthy and unhealthy friendships and peer relationships",
+   "intention": "Today I am telling healthy friendships from unhealthy ones.",
+   "prompt": "What makes someone a good friend?",
+   "lesson": [
+    {
+     "h": "Healthy friendships",
+     "say": "In a healthy friendship, people respect each other, are honest, support each other and can disagree without being cruel.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Respect</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Honesty</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Support</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Fair disagreements</span></div>"
+    },
+    {
+     "h": "Warning signs",
+     "say": "Warning signs include pressure to do things you don't want to, put-downs, jealousy and controlling who you see.",
+     "html": "<p>Pressure · put-downs · control</p>"
+    },
+    {
+     "h": "What to do",
+     "say": "Talk honestly, set boundaries, and get help from a trusted adult if a friendship makes you feel unsafe.",
+     "html": "<p>Talk · set boundaries · get help</p>"
+    }
+   ],
+   "example": {
+    "q": "A friend says you can't sit with anyone else. Healthy?",
+    "steps": [
+     "They are controlling who you see.",
+     "That's a warning sign.",
+     "It's unhealthy: talk about it, and get help if needed."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Healthy or unhealthy?",
+     "items": [
+      "Listening to each other",
+      "Mocking you in front of others",
+      "Being honest",
+      "Pressuring you to skip school"
+     ],
+     "bins": [
+      "Healthy",
+      "Unhealthy"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones show respect?",
+      "Which ones hurt or pressure?",
+      "Listening and honesty are healthy."
+     ],
+     "explain": "Listening and honesty are healthy; mocking and pressure are unhealthy."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a boundary?",
+     "options": [
+      "A limit about what you are okay with",
+      "A fence",
+      "A school rule",
+      "A kind of game"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's about what you accept.",
+      "A personal limit.",
+      "A limit."
+     ],
+     "explain": "A boundary is a limit about what you are comfortable with."
+    },
+    {
+     "type": "mcq",
+     "q": "A friendship makes you feel unsafe. What should you do?",
+     "options": [
+      "Talk to a trusted adult",
+      "Keep it secret",
+      "Do what they say",
+      "Ignore your feelings"
+     ],
+     "answer": 0,
+     "hints": [
+      "You don't have to cope alone.",
+      "Get support.",
+      "Trusted adult."
+     ],
+     "explain": "A trusted adult can help you stay safe."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Signs of a healthy friendship",
+     "Warning signs",
+     "Setting boundaries",
+     "Not sure"
+    ]
+   },
+   "parent": "Talk with your child about what makes a good friend, and who they can go to for help.",
+   "teacher": "Shows distinguishing healthy and unhealthy relationships and strategies to respond (CAPS Grade 7 LO: development of the self in society).",
+   "done": "Good friends respect you; set boundaries and get help when needed."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e7-formal-letter",
+   "grade": 7,
+   "title": "Writing a formal letter of complaint",
+   "topic": "Writing: a formal letter",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 7 English Home Language: Writing: transactional texts, including a formal letter of complaint with the correct format and register",
+   "intention": "Today I am writing a formal letter that is clear, polite and correctly set out.",
+   "prompt": "How do you complain politely but firmly?",
+   "lesson": [
+    {
+     "h": "The format",
+     "say": "A formal letter has two addresses: yours, then the recipient's. Then the date, a formal greeting, a subject line, the body and a formal ending.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Your address</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Recipient's address</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Date</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Dear Sir/Madam</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">RE: …</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Body</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Yours faithfully</span></div>"
+    },
+    {
+     "h": "Formal register",
+     "say": "Use polite, formal language. Don't use slang or contractions like can't. State the facts calmly.",
+     "html": "<p>“I am writing to complain about…” ✅ · “You guys messed up!” ❌</p>"
+    },
+    {
+     "h": "Structure the body",
+     "say": "Paragraph one: why you are writing. Paragraph two: the facts. Paragraph three: what you would like them to do.",
+     "html": "<p>Reason → facts → request</p>"
+    }
+   ],
+   "example": {
+    "q": "Write a subject line for a complaint about a broken school bag.",
+    "steps": [
+     "Keep it short and specific.",
+     "Begin with RE:",
+     "RE: Faulty school bag bought on 3 May"
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which ending suits a formal letter that begins 'Dear Sir/Madam'?",
+     "options": [
+      "Yours faithfully",
+      "Love",
+      "Cheers",
+      "See you soon"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is formal.",
+      "You don't know the person's name.",
+      "Yours faithfully."
+     ],
+     "explain": "Use 'Yours faithfully' when you begin with 'Dear Sir/Madam'."
+    },
+    {
+     "type": "mcq",
+     "q": "Which sentence uses a formal register?",
+     "options": [
+      "I would appreciate a full refund.",
+      "Give me my money back now!",
+      "This is so lame.",
+      "Can't believe you did this."
+     ],
+     "answer": 0,
+     "hints": [
+      "Polite and calm.",
+      "No slang or contractions.",
+      "I would appreciate…"
+     ],
+     "explain": "'I would appreciate a full refund' is polite and formal."
+    },
+    {
+     "type": "order",
+     "q": "Put the body paragraphs in order.",
+     "items": [
+      "Why I am writing",
+      "What happened",
+      "What I would like you to do"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Start with the reason.",
+      "Then the facts.",
+      "End with your request."
+     ],
+     "explain": "Reason, facts, request."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The format chain",
+     "Formal language",
+     "Reason, facts, request",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child wrote a formal letter of complaint. Talk about a time a polite complaint got results.",
+   "teacher": "Shows formal-letter conventions, formal register and a reason–facts–request structure (CAPS Grade 7 English Home Language: transactional writing).",
+   "done": "Two addresses, formal greeting and subject line, reason, facts, request, 'Yours faithfully'."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m7-area-triangle",
+   "grade": 7,
+   "title": "Area of triangles",
+   "topic": "Measurement: area and perimeter of 2-D shapes",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 7 Mathematics: Measurement: area and perimeter of squares, rectangles and triangles, including converting units",
+   "intention": "Today I am calculating the area of triangles.",
+   "prompt": "How is a triangle related to a rectangle?",
+   "lesson": [
+    {
+     "h": "Half a rectangle",
+     "say": "Cut a rectangle along its diagonal and you get two equal triangles. So a triangle's area is half of base times height.",
+     "html": "<p>Area of △ = ½ × base × height</p>"
+    },
+    {
+     "h": "The height",
+     "say": "The height must be perpendicular to the base: it meets the base at a right angle. It is not always a side of the triangle.",
+     "html": "<p>Height ⟂ base</p>"
+    },
+    {
+     "h": "Units",
+     "say": "Area is in square units. If the base and height are in centimetres, the area is in square centimetres.",
+     "html": "<p>cm × cm = cm²</p>"
+    }
+   ],
+   "example": {
+    "q": "A triangle has a base of 10 cm and a height of 6 cm. Find its area.",
+    "steps": [
+     "½ × base × height.",
+     "½ × 10 × 6.",
+     "30 cm²."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "A triangle has base 8 cm and height 5 cm. What is its area in cm²?",
+     "answer": "20",
+     "options": [
+      "20",
+      "40",
+      "13",
+      "26"
+     ],
+     "hints": [
+      "½ × 8 × 5.",
+      "8 × 5 = 40.",
+      "Half of 40."
+     ],
+     "explain": "½ × 8 × 5 = 20 cm²."
+    },
+    {
+     "type": "num",
+     "q": "A rectangle is 12 cm by 4 cm. What is the area of a triangle that is half of it, in cm²?",
+     "answer": "24",
+     "options": [
+      "24",
+      "48",
+      "16",
+      "32"
+     ],
+     "hints": [
+      "Rectangle area = 12 × 4.",
+      "That's 48.",
+      "Half of 48."
+     ],
+     "explain": "12 × 4 = 48; half is 24 cm²."
+    },
+    {
+     "type": "mcq",
+     "q": "The height of a triangle must be…",
+     "options": [
+      "perpendicular to the base",
+      "the longest side",
+      "parallel to the base",
+      "half the base"
+     ],
+     "answer": 0,
+     "hints": [
+      "It meets the base at a right angle.",
+      "Perpendicular means at 90°.",
+      "Perpendicular."
+     ],
+     "explain": "The height is measured perpendicular to the base."
+    },
+    {
+     "type": "num",
+     "q": "A triangle has an area of 18 cm² and a base of 6 cm. What is its height in cm?",
+     "answer": "6",
+     "options": [
+      "6",
+      "3",
+      "12",
+      "108"
+     ],
+     "hints": [
+      "18 = ½ × 6 × h.",
+      "18 = 3 × h.",
+      "h = 6."
+     ],
+     "explain": "18 = ½ × 6 × h = 3h, so h = 6 cm."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Half a rectangle",
+     "Finding the height",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child calculated the area of triangles as half of base times height.",
+   "teacher": "Shows deriving and applying A = ½bh, including identifying the perpendicular height and solving for a missing dimension (CAPS Grade 7 Mathematics).",
+   "done": "Area of a triangle = ½ × base × perpendicular height."
+  },
+  {
+   "subject": "Technology",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "tech7-structures",
+   "grade": 7,
+   "title": "Strong structures",
+   "topic": "Structures: frame and shell structures",
+   "caps": "CAPS Grade 7 Technology: Structures: frame, shell and solid structures, and strengthening with triangulation",
+   "intention": "Today I am explaining how structures are made strong and stable.",
+   "prompt": "Why do electricity pylons have so many triangles?",
+   "lesson": [
+    {
+     "h": "Three kinds of structure",
+     "say": "A frame structure has a skeleton of parts, like a pylon. A shell structure has a hard outer skin, like an egg or a cooldrink can. A solid structure is solid all through, like a brick wall.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Frame: pylon</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Shell: egg</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Solid: dam wall</span></div>"
+    },
+    {
+     "h": "Triangulation",
+     "say": "A square frame can be pushed out of shape. Adding a diagonal makes two triangles, and triangles don't change shape. This is called triangulation.",
+     "html": "<p>□ wobbles → ⊠ is rigid</p>"
+    },
+    {
+     "h": "Stability",
+     "say": "A structure is stable if it doesn't fall over. A wide base and a low centre of gravity make it more stable.",
+     "html": "<p>Wide base + low centre of gravity = stable</p>"
+    }
+   ],
+   "example": {
+    "q": "Why does a pylon use triangles?",
+    "steps": [
+     "A pylon is a frame structure.",
+     "Triangles can't be pushed out of shape.",
+     "So the pylon stays rigid in strong wind."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Sort these structures.",
+     "items": [
+      "Electricity pylon",
+      "Egg",
+      "Bicycle frame",
+      "Cooldrink can"
+     ],
+     "bins": [
+      "Frame",
+      "Shell"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Frames are skeletons of parts.",
+      "Shells have a hard outer skin.",
+      "The egg and can are shells."
+     ],
+     "explain": "Pylons and bicycle frames are frames; eggs and cans are shells."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does adding a diagonal strengthen a square frame?",
+     "options": [
+      "It makes triangles, which keep their shape",
+      "It makes the frame heavier",
+      "It makes the frame taller",
+      "It uses less material"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the shapes it makes.",
+      "Triangles are rigid.",
+      "Triangulation."
+     ],
+     "explain": "The diagonal makes two triangles, and triangles don't change shape."
+    },
+    {
+     "type": "mcq",
+     "q": "Which makes a structure more stable?",
+     "options": [
+      "A wide base",
+      "A narrow base",
+      "A high centre of gravity",
+      "Fewer supports"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of a cone standing on its base.",
+      "Wide bases resist tipping.",
+      "A wide base."
+     ],
+     "explain": "A wide base and low centre of gravity make a structure more stable."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The three kinds",
+     "Triangulation",
+     "The pylon example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how structures are made strong. Spot triangles in bridges, roofs and pylons.",
+   "teacher": "Shows classifying frame and shell structures and explaining triangulation and stability (CAPS Grade 7 Technology: structures).",
+   "done": "Triangles make frames rigid; a wide, low base makes structures stable."
+  },
+  {
+   "subject": "Economic and Management Sciences",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Planning and Organisation",
+   "id": "ems7-needs-wants",
+   "grade": 7,
+   "title": "Needs, wants and the economy",
+   "topic": "The economy: needs and wants, goods and services",
+   "caps": "CAPS Grade 7 Economic and Management Sciences: The economy: needs and wants, goods and services, and scarcity",
+   "intention": "Today I am telling needs from wants and explaining why we must choose.",
+   "prompt": "If you had R100, what would you buy first?",
+   "lesson": [
+    {
+     "h": "Needs and wants",
+     "say": "Needs are things we must have to survive, like food, water, shelter and clothing. Wants are things we would like but can live without.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Needs: food, water, shelter</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Wants: games, takeaways</span></div>"
+    },
+    {
+     "h": "Goods and services",
+     "say": "Goods are things you can touch, like bread. Services are things people do for you, like a haircut or a taxi ride.",
+     "html": "<p>Goods: bread, shoes · Services: haircut, taxi ride</p>"
+    },
+    {
+     "h": "Scarcity and choice",
+     "say": "Our money and resources are limited, but our wants are unlimited. This is scarcity, so we must choose what matters most.",
+     "html": "<p>Limited resources + unlimited wants = scarcity → choices</p>"
+    }
+   ],
+   "example": {
+    "q": "Lindiwe has R50. She needs bread and wants sweets. What should she buy first?",
+    "steps": [
+     "Bread is a need; sweets are a want.",
+     "Needs come first.",
+     "She buys bread, then sweets if money is left."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Sort these.",
+     "items": [
+      "Clean water",
+      "A new phone game",
+      "A warm jacket in winter",
+      "Concert tickets"
+     ],
+     "bins": [
+      "Need",
+      "Want"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which can you not live without?",
+      "Water and warmth are essential.",
+      "Games and concerts are wants."
+     ],
+     "explain": "Water and a warm jacket are needs; a phone game and tickets are wants."
+    },
+    {
+     "type": "sort",
+     "q": "Goods or services?",
+     "items": [
+      "A loaf of bread",
+      "A haircut",
+      "School shoes",
+      "A taxi ride"
+     ],
+     "bins": [
+      "Goods",
+      "Services"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Can you touch it?",
+      "Bread and shoes are things.",
+      "Haircuts and rides are done for you."
+     ],
+     "explain": "Bread and shoes are goods; haircuts and taxi rides are services."
+    },
+    {
+     "type": "mcq",
+     "q": "What is scarcity?",
+     "options": [
+      "Limited resources but unlimited wants",
+      "Having too much money",
+      "When shops are closed",
+      "When prices fall"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about limits.",
+      "We can't have everything.",
+      "Limited resources."
+     ],
+     "explain": "Scarcity means resources are limited while wants are unlimited."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Needs vs wants",
+     "Goods vs services",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned about needs, wants and scarcity. Plan a small shopping list together, needs first.",
+   "teacher": "Shows distinguishing needs from wants and goods from services, and explaining scarcity and choice (CAPS Grade 7 EMS: the economy).",
+   "done": "Needs before wants; scarcity means we must choose."
+  },
+  {
    "curriculum": "CAPS-SID",
    "domain": "Inquiry and Systems Thinking",
    "category": "Planning and Organisation",
@@ -3468,6 +4347,577 @@
    "parent": "Your child practised reading the time and planning to arrive at work on time.",
    "teacher": "Shows reading digital time, calculating departure times and communicating lateness (work readiness: time management).",
    "done": "Know the start time, leave early, and phone if you'll be late."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ss7-mali",
+   "grade": 7,
+   "title": "Mali and Timbuktu",
+   "topic": "History: The kingdom of Mali and the city of Timbuktu",
+   "caps": "CAPS Grade 7 Social Sciences (History): The kingdom of Mali and the city of Timbuktu: trade across the Sahara, wealth and learning",
+   "intention": "Today I am explaining why Timbuktu became a centre of trade and learning.",
+   "prompt": "What makes a city important?",
+   "lesson": [
+    {
+     "h": "Trade across the desert",
+     "say": "In the 1300s, the kingdom of Mali in West Africa grew rich from trade across the Sahara. Camel caravans carried gold south to north, and salt north to south.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Gold from Mali</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Camel caravans</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Salt from the Sahara</span></div>"
+    },
+    {
+     "h": "Mansa Musa",
+     "say": "Mansa Musa was a famous ruler of Mali. On his journey to Mecca in 1324, he carried so much gold that people across North Africa and Europe heard of Mali's wealth.",
+     "html": "<p>Mansa Musa's journey put Mali on European maps.</p>"
+    },
+    {
+     "h": "A city of learning",
+     "say": "Timbuktu had mosques and libraries, and scholars came to study there. Thousands of old handwritten manuscripts from Timbuktu still exist today.",
+     "html": "<p>Manuscripts are <b>primary sources</b>: written at the time.</p>"
+    }
+   ],
+   "example": {
+    "q": "Why was salt so valuable in West Africa?",
+    "steps": [
+     "People need salt to stay healthy and to preserve food.",
+     "There was little salt in the south.",
+     "So people traded gold for it."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What two goods were traded across the Sahara?",
+     "options": [
+      "Gold and salt",
+      "Oil and coal",
+      "Tea and coffee",
+      "Cotton and wool"
+     ],
+     "answer": 0,
+     "hints": [
+      "One came from Mali's mines.",
+      "The other came from the desert.",
+      "Gold and salt."
+     ],
+     "explain": "Gold and salt were the main goods traded across the Sahara."
+    },
+    {
+     "type": "mcq",
+     "q": "Who was Mansa Musa?",
+     "options": [
+      "A famous ruler of Mali",
+      "A European explorer",
+      "A camel trader from Egypt",
+      "A ship's captain"
+     ],
+     "answer": 0,
+     "hints": [
+      "Mansa means king.",
+      "He travelled to Mecca.",
+      "A ruler of Mali."
+     ],
+     "explain": "Mansa Musa was a ruler of Mali, famous for his wealth."
+    },
+    {
+     "type": "mcq",
+     "q": "Why are the Timbuktu manuscripts useful to historians?",
+     "options": [
+      "They were written at the time, so they are primary sources",
+      "They are modern copies",
+      "They are maps of Europe",
+      "They are fiction"
+     ],
+     "answer": 0,
+     "hints": [
+      "When were they written?",
+      "Written by people of that time.",
+      "Primary sources."
+     ],
+     "explain": "The manuscripts were written at the time, so they give first-hand evidence."
+    },
+    {
+     "type": "order",
+     "q": "Put this trade journey in order.",
+     "items": [
+      "Gold is mined in Mali",
+      "Traders load camels",
+      "Caravans cross the Sahara",
+      "Gold is swapped for salt"
+     ],
+     "orderLabel": "First to last",
+     "hints": [
+      "Start where the gold comes from.",
+      "Load before travelling.",
+      "The swap happens at the end."
+     ],
+     "explain": "Mine, load, cross the desert, then trade."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The trade chain",
+     "The primary sources idea",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how Mali and Timbuktu grew rich from trade and became a centre of learning.",
+   "teacher": "Shows explaining trans-Saharan trade, Mansa Musa's significance and the value of the Timbuktu manuscripts as primary sources (CAPS Grade 7 History).",
+   "done": "Mali grew rich from gold and salt trade; Timbuktu became a city of scholars."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ss7-earthquakes",
+   "grade": 7,
+   "title": "Earthquakes, volcanoes and floods",
+   "topic": "Geography: Earthquakes, volcanoes and floods",
+   "caps": "CAPS Grade 7 Social Sciences (Geography): Earthquakes, volcanoes and floods: causes, effects and how communities prepare",
+   "intention": "Today I am explaining what causes earthquakes and volcanoes, and how people stay safe.",
+   "prompt": "What would you do if the ground started shaking?",
+   "lesson": [
+    {
+     "h": "Plates that move",
+     "say": "The Earth's crust is broken into huge pieces called tectonic plates. They move very slowly. Where plates meet, pressure builds up.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Plates move</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Pressure builds</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Sudden release</span></div>"
+    },
+    {
+     "h": "Earthquakes and volcanoes",
+     "say": "An earthquake happens when built-up pressure is suddenly released and the ground shakes. A volcano forms where hot melted rock, called magma, rises to the surface.",
+     "html": "<p>Magma underground → <b>lava</b> when it reaches the surface.</p>"
+    },
+    {
+     "h": "Being prepared",
+     "say": "Communities prepare with strong buildings, warning systems and drills. In a flood, move to high ground and never walk or drive through moving water.",
+     "html": "<p>Prepare → warn → act safely.</p>"
+    }
+   ],
+   "example": {
+    "q": "During an earthquake indoors, what should you do?",
+    "steps": [
+     "Drop down low.",
+     "Take cover under a strong table.",
+     "Hold on until the shaking stops."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What causes most earthquakes?",
+     "options": [
+      "Tectonic plates moving and releasing pressure",
+      "Heavy rain",
+      "The Moon getting closer",
+      "Strong wind"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about the Earth's crust.",
+      "The pieces move.",
+      "Plates releasing pressure."
+     ],
+     "explain": "Most earthquakes happen when pressure between moving plates is suddenly released."
+    },
+    {
+     "type": "mcq",
+     "q": "What is magma called when it reaches the surface?",
+     "options": [
+      "Lava",
+      "Ash",
+      "Steam",
+      "Sand"
+     ],
+     "answer": 0,
+     "hints": [
+      "It flows out of a volcano.",
+      "It is very hot liquid rock.",
+      "Lava."
+     ],
+     "explain": "Magma that reaches the surface is called lava."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is the safest thing to do in a flood?",
+     "options": [
+      "Move to high ground",
+      "Walk through the water",
+      "Drive across a flooded bridge",
+      "Swim in the river"
+     ],
+     "answer": 0,
+     "hints": [
+      "Water flows downhill.",
+      "Get above the water.",
+      "High ground."
+     ],
+     "explain": "Move to high ground and stay out of moving water."
+    },
+    {
+     "type": "order",
+     "q": "Put the earthquake safety steps in order.",
+     "items": [
+      "Drop",
+      "Cover",
+      "Hold on"
+     ],
+     "orderLabel": "First to last",
+     "hints": [
+      "Get low first.",
+      "Then protect yourself.",
+      "Then hold on."
+     ],
+     "explain": "Drop, cover, hold on."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The cause chain",
+     "The safety steps",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned what causes earthquakes and volcanoes, and how to stay safe in an earthquake or flood.",
+   "teacher": "Shows explaining tectonic causes of earthquakes and volcanoes and describing preparedness and safety responses (CAPS Grade 7 Geography).",
+   "done": "Moving plates cause earthquakes and volcanoes; preparation keeps people safe."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "ib7-ratio",
+   "grade": 7,
+   "title": "Ratio and fair shares",
+   "topic": "Number: ratio and proportion",
+   "category": "Problem Solving",
+   "caps": "IB MYP year 2 Mathematics: Number: ratio and proportion (criterion D: applying mathematics in real-life contexts)",
+   "intention": "Today I am using ratios to share things fairly.",
+   "prompt": "Is 'equal' always the same as 'fair'?",
+   "lesson": [
+    {
+     "h": "Statement of inquiry",
+     "say": "Statement of inquiry: Relationships between quantities help communities share resources fairly. Key concept: Relationships. Global context: Fairness and development.",
+     "html": "<p><b>Statement of inquiry:</b> Relationships between quantities help communities share resources fairly.</p><p>Key concept: <b>Relationships</b> · Global context: <b>Fairness and development</b></p>"
+    },
+    {
+     "h": "What a ratio says",
+     "say": "A ratio compares quantities. If two families share maize in the ratio 3 to 2, for every 3 bags the first family gets, the second gets 2.",
+     "html": "<p>3 : 2 → 5 parts in total</p>"
+    },
+    {
+     "h": "Sharing in a ratio",
+     "say": "To share an amount in a ratio, add the parts, find the value of one part, then multiply.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Add the parts</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Amount ÷ parts</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Multiply</span></div>"
+    }
+   ],
+   "example": {
+    "q": "Share 40 bags of maize in the ratio 3 : 2.",
+    "steps": [
+     "3 + 2 = 5 parts.",
+     "40 ÷ 5 = 8 bags per part.",
+     "3 × 8 = 24 and 2 × 8 = 16."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "Share R60 in the ratio 1 : 2. How much is the larger share, in rand?",
+     "answer": "40",
+     "options": [
+      "40",
+      "20",
+      "30",
+      "120"
+     ],
+     "hints": [
+      "1 + 2 = 3 parts.",
+      "60 ÷ 3 = 20.",
+      "2 × 20."
+     ],
+     "explain": "One part is R20, so the larger share is R40."
+    },
+    {
+     "type": "mcq",
+     "q": "Simplify the ratio 12 : 8.",
+     "options": [
+      "3 : 2",
+      "6 : 4",
+      "12 : 8",
+      "2 : 3"
+     ],
+     "answer": 0,
+     "hints": [
+      "Divide both by the same number.",
+      "Both divide by 4.",
+      "3 : 2."
+     ],
+     "explain": "12 : 8 divided by 4 is 3 : 2."
+    },
+    {
+     "type": "num",
+     "q": "A recipe uses 2 cups of rice for 6 people. How many cups for 15 people?",
+     "answer": "5",
+     "options": [
+      "5",
+      "6",
+      "4",
+      "7.5"
+     ],
+     "hints": [
+      "Find cups per person, or scale up.",
+      "6 people → 2 cups, so 3 people → 1 cup.",
+      "15 ÷ 3."
+     ],
+     "explain": "1 cup feeds 3 people, so 15 people need 5 cups."
+    },
+    {
+     "type": "mcq",
+     "q": "Two families share land in the ratio of their family sizes, 6 : 4. Why might this be fairer than sharing equally?",
+     "options": [
+      "The larger family needs more food",
+      "Ratios are always fair",
+      "Equal shares are never allowed",
+      "Smaller families don't need land"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about needs.",
+      "More people need more.",
+      "Fairness and need."
+     ],
+     "explain": "Sharing by family size matches the land to each family's needs."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Adding the parts",
+     "The statement of inquiry",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child used ratios to share amounts fairly, and discussed when 'fair' differs from 'equal'.",
+   "teacher": "Shows simplifying ratios, sharing in a given ratio and proportional reasoning in a real-life context (MYP year 2 Mathematics, criterion D).",
+   "done": "Add the parts, find one part, then multiply."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Language and Literature",
+   "domain": "Communication and Expression",
+   "id": "ib7-ll-character",
+   "grade": 7,
+   "title": "How writers build a character",
+   "topic": "Analysing characterisation",
+   "category": "Communication",
+   "caps": "IB MYP year 2 Language and Literature: analysing how writers create character through actions, speech and description (criterion A: analysing)",
+   "intention": "Today I am explaining how a writer shows what a character is like.",
+   "prompt": "How can you tell what someone is like without being told?",
+   "lesson": [
+    {
+     "h": "Statement of inquiry",
+     "say": "Statement of inquiry: Writers make choices that shape how readers see characters and identities. Key concept: Perspective. Global context: Identities and relationships.",
+     "html": "<p><b>Statement of inquiry:</b> Writers make choices that shape how readers see characters and identities.</p><p>Key concept: <b>Perspective</b> · Global context: <b>Identities and relationships</b></p>"
+    },
+    {
+     "h": "Show, don't tell",
+     "say": "Writers often show character through what a character does, says and thinks, and how others react, instead of telling us directly.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Actions</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Speech</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Thoughts</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Others' reactions</span></div>"
+    },
+    {
+     "h": "Read closely",
+     "say": "Read this. Zola gave her last biscuit to the new girl, then said, 'I wasn't hungry anyway,' and looked away. What does this show?",
+     "html": "<div class=\"passage-text\"><p>Zola gave her last biscuit to the new girl, then said, “I wasn't hungry anyway,” and looked away. <span class=\"muted\">(a 2to.iQ text)</span></p></div>"
+    }
+   ],
+   "example": {
+    "q": "What does 'looked away' suggest about Zola?",
+    "steps": [
+     "She doesn't want attention for being kind.",
+     "She may be modest, or hiding that she was hungry.",
+     "So she is generous and modest."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Zola gives away her last biscuit. What does this action show?",
+     "options": [
+      "She is generous",
+      "She is greedy",
+      "She is angry",
+      "She is lazy"
+     ],
+     "answer": 0,
+     "hints": [
+      "It was her last one.",
+      "She gave it to someone else.",
+      "Generous."
+     ],
+     "explain": "Giving away her last biscuit shows generosity."
+    },
+    {
+     "type": "mcq",
+     "q": "She says 'I wasn't hungry anyway.' What might this suggest?",
+     "options": [
+      "She is playing down her kindness",
+      "She hates biscuits",
+      "She is lying to be mean",
+      "She is very hungry and angry"
+     ],
+     "answer": 0,
+     "hints": [
+      "Why would she say it?",
+      "She doesn't want the girl to feel bad.",
+      "Playing it down."
+     ],
+     "explain": "She plays down her kindness so the new girl doesn't feel guilty."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is an example of 'showing' rather than 'telling'?",
+     "options": [
+      "His hands shook as he opened the letter.",
+      "He was nervous.",
+      "He felt scared.",
+      "He was a nervous person."
+     ],
+     "answer": 0,
+     "hints": [
+      "Which one describes an action?",
+      "We work out the feeling ourselves.",
+      "Shaking hands."
+     ],
+     "explain": "Shaking hands show nervousness without naming it."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The four methods",
+     "Close reading",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child analysed how a writer shows character through actions and speech.",
+   "teacher": "Shows inferring character from actions, speech and reactions, and distinguishing showing from telling (MYP year 2 Language and Literature, criterion A).",
+   "done": "Look at what characters do, say and think to see what they are like."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ib7-sci-variables",
+   "grade": 7,
+   "title": "Planning an investigation",
+   "topic": "Inquiring and designing: variables",
+   "caps": "IB MYP year 2 Sciences: inquiring and designing: independent, dependent and control variables (criterion B)",
+   "intention": "Today I am identifying the variables in an investigation.",
+   "prompt": "How do you make sure a test is fair?",
+   "lesson": [
+    {
+     "h": "Statement of inquiry",
+     "say": "Statement of inquiry: Scientists control conditions to find reliable relationships in the natural world. Key concept: Relationships. Global context: Scientific and technical innovation.",
+     "html": "<p><b>Statement of inquiry:</b> Scientists control conditions to find reliable relationships in the natural world.</p><p>Key concept: <b>Relationships</b> · Global context: <b>Scientific and technical innovation</b></p>"
+    },
+    {
+     "h": "Three kinds of variable",
+     "say": "The independent variable is what you change. The dependent variable is what you measure. Control variables are kept the same, so the test is fair.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Change: independent</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Measure: dependent</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Keep the same: control</span></div>"
+    },
+    {
+     "h": "An example",
+     "say": "Does the amount of sunlight affect how tall bean plants grow? You change the sunlight, measure the height, and keep the water, soil and pot size the same.",
+     "html": "<p>Change sunlight → measure height → control water, soil, pot</p>"
+    }
+   ],
+   "example": {
+    "q": "Investigation: Does water temperature affect how fast sugar dissolves? Name the variables.",
+    "steps": [
+     "Independent: water temperature.",
+     "Dependent: time for sugar to dissolve.",
+     "Control: amount of sugar, amount of water, stirring."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "In the bean plant investigation, what is the dependent variable?",
+     "options": [
+      "Plant height",
+      "Amount of sunlight",
+      "Type of soil",
+      "Size of pot"
+     ],
+     "answer": 0,
+     "hints": [
+      "What do you measure?",
+      "You measure growth.",
+      "Height."
+     ],
+     "explain": "You measure plant height, so it is the dependent variable."
+    },
+    {
+     "type": "mcq",
+     "q": "Why do scientists keep control variables the same?",
+     "options": [
+      "So only one thing changes and the test is fair",
+      "To save money",
+      "Because they forgot to change them",
+      "To make the experiment longer"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about fairness.",
+      "If many things change, you can't tell the cause.",
+      "One change only."
+     ],
+     "explain": "Keeping other things the same makes sure only the independent variable could cause the result."
+    },
+    {
+     "type": "sort",
+     "q": "Sugar investigation: sort the variables.",
+     "items": [
+      "Water temperature",
+      "Time to dissolve",
+      "Amount of sugar"
+     ],
+     "bins": [
+      "Independent",
+      "Dependent",
+      "Control"
+     ],
+     "answer": [
+      0,
+      1,
+      2
+     ],
+     "hints": [
+      "What do you change?",
+      "What do you measure?",
+      "What do you keep the same?"
+     ],
+     "explain": "Temperature is changed, time is measured, and the amount of sugar is kept the same."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Change, measure, keep the same",
+     "The statement of inquiry",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned to plan a fair test by identifying variables.",
+   "teacher": "Shows identifying independent, dependent and control variables when designing an investigation (MYP year 2 Sciences, criterion B).",
+   "done": "Change one thing, measure one thing, keep everything else the same."
   }
  ],
  "words": {
@@ -3804,6 +5254,158 @@
     ]
    ]
   },
+  "ca-sp-drama": {
+   "words": [
+    [
+     "🎭",
+     "Character",
+     "a person an actor plays"
+    ],
+    [
+     "🙆",
+     "Posture",
+     "the way you hold your body"
+    ],
+    [
+     "🗣️",
+     "Pitch",
+     "how high or low a voice sounds"
+    ]
+   ]
+  },
+  "m7-probability": {
+   "words": [
+    [
+     "🎲",
+     "Outcome",
+     "a possible result"
+    ],
+    [
+     "📈",
+     "Probability",
+     "how likely something is, from 0 to 1"
+    ],
+    [
+     "🔁",
+     "Trial",
+     "one go of an experiment"
+    ]
+   ]
+  },
+  "e7-diary": {
+   "words": [
+    [
+     "📔",
+     "Diary",
+     "a private book where you write about your days"
+    ],
+    [
+     "🙋",
+     "First person",
+     "writing with I, me and my"
+    ],
+    [
+     "🤔",
+     "Reflect",
+     "think about what something means"
+    ]
+   ]
+  },
+  "lo7-friendships": {
+   "words": [
+    [
+     "🤝",
+     "Respect",
+     "treating others as they matter"
+    ],
+    [
+     "🚧",
+     "Boundary",
+     "a limit about what you are okay with"
+    ],
+    [
+     "⚠️",
+     "Warning sign",
+     "a clue that something is wrong"
+    ]
+   ]
+  },
+  "e7-formal-letter": {
+   "words": [
+    [
+     "👔",
+     "Formal",
+     "polite and serious, for people you don't know well"
+    ],
+    [
+     "😤",
+     "Complaint",
+     "saying something is wrong and should be fixed"
+    ],
+    [
+     "📌",
+     "Subject line",
+     "a short line saying what the letter is about"
+    ]
+   ]
+  },
+  "m7-area-triangle": {
+   "words": [
+    [
+     "⬇️",
+     "Base",
+     "the side a shape stands on"
+    ],
+    [
+     "↕️",
+     "Perpendicular height",
+     "the straight-up distance at a right angle to the base"
+    ],
+    [
+     "½",
+     "Half",
+     "one of two equal parts"
+    ]
+   ]
+  },
+  "tech7-structures": {
+   "words": [
+    [
+     "🗼",
+     "Frame structure",
+     "a structure built from a skeleton of parts"
+    ],
+    [
+     "🥚",
+     "Shell structure",
+     "a structure with a hard outer skin"
+    ],
+    [
+     "🔺",
+     "Triangulation",
+     "adding triangles to make a frame rigid"
+    ]
+   ]
+  },
+  "ems7-needs-wants": {
+   "words": [
+    [
+     "🍞",
+     "Need",
+     "something you must have to survive"
+    ],
+    [
+     "🎮",
+     "Want",
+     "something nice to have but not essential"
+    ],
+    [
+     "⚖️",
+     "Scarcity",
+     "not enough resources for everything we want"
+    ]
+   ]
+  },
   "sidw-taxi": {
    "words": [
     [
@@ -3973,6 +5575,101 @@
      "🗓️",
      "Plan",
      "decide before what you will do"
+    ]
+   ]
+  },
+  "ss7-mali": {
+   "words": [
+    [
+     "🐪",
+     "Caravan",
+     "a group of traders travelling together with camels"
+    ],
+    [
+     "📜",
+     "Manuscript",
+     "a book or paper written by hand"
+    ],
+    [
+     "🧂",
+     "Salt",
+     "a mineral people need to stay healthy and keep food fresh"
+    ]
+   ]
+  },
+  "ss7-earthquakes": {
+   "words": [
+    [
+     "🧩",
+     "Tectonic plate",
+     "a huge piece of the Earth's crust that moves slowly"
+    ],
+    [
+     "🌋",
+     "Lava",
+     "hot melted rock that comes out of a volcano"
+    ],
+    [
+     "🌊",
+     "Flood",
+     "water covering land that is usually dry"
+    ]
+   ]
+  },
+  "ib7-ratio": {
+   "words": [
+    [
+     "⚖️",
+     "Ratio",
+     "a way of comparing two amounts"
+    ],
+    [
+     "🧩",
+     "Part",
+     "one of the equal pieces in a ratio"
+    ],
+    [
+     "🤝",
+     "Fair",
+     "right for everyone's needs"
+    ]
+   ]
+  },
+  "ib7-ll-character": {
+   "words": [
+    [
+     "🎭",
+     "Character",
+     "a person in a story"
+    ],
+    [
+     "👀",
+     "Show, don't tell",
+     "let actions reveal feelings instead of naming them"
+    ],
+    [
+     "💭",
+     "Infer",
+     "work something out from clues"
+    ]
+   ]
+  },
+  "ib7-sci-variables": {
+   "words": [
+    [
+     "🔧",
+     "Independent variable",
+     "the thing you change"
+    ],
+    [
+     "📏",
+     "Dependent variable",
+     "the thing you measure"
+    ],
+    [
+     "🔒",
+     "Control variable",
+     "something you keep the same"
     ]
    ]
   }

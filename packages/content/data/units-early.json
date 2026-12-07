@@ -1822,6 +1822,647 @@
    "parent": "Your child talked about weather and what to wear. Look at the sky together each morning.",
    "teacher": "Shows weather vocabulary and the link between weather and clothing choices.",
    "done": "Look at the sky every day to see the weather."
+  },
+  {
+   "id": "ey-my-story",
+   "grade": -1,
+   "subject": "Communication",
+   "domain": "Communication and Expression",
+   "category": "Communication",
+   "title": "Telling about my day",
+   "topic": "Talking about what I did",
+   "caps": "National Curriculum Framework (birth to four): Communication: talk about experiences in simple sentences",
+   "intention": "Today I am telling someone what I did.",
+   "prompt": "What did you do today?",
+   "lesson": [
+    {
+     "h": "My day",
+     "say": "Think about your day. What did you do?",
+     "html": "<p style=\"font-size:2rem;margin:0\">🌅 🍳 🛝</p>"
+    },
+    {
+     "h": "Say it",
+     "say": "Say it in a sentence: I played on the slide.",
+     "html": "<p>I played on the slide.</p>"
+    },
+    {
+     "h": "Listen too",
+     "say": "Now listen to someone else tell about their day.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👂</p>"
+    }
+   ],
+   "example": {
+    "q": "You ate porridge. What do you say?",
+    "steps": [
+     "Think: porridge.",
+     "Say: I ate porridge.",
+     "Well done!"
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which picture shows playing?",
+     "pics": [
+      "🛝",
+      "🛏️",
+      "🛁"
+     ],
+     "options": [
+      "Slide",
+      "Bed",
+      "Bath"
+     ],
+     "answer": 0,
+     "hints": [
+      "Where do you play?",
+      "You slide down it.",
+      "Slide."
+     ],
+     "explain": "🛝 is a slide for playing."
+    },
+    {
+     "type": "mcq",
+     "q": "Which comes first in the day?",
+     "pics": [
+      "🌅",
+      "🌙"
+     ],
+     "options": [
+      "Morning",
+      "Night"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "When do you wake up?",
+      "The sun comes up.",
+      "Morning."
+     ],
+     "explain": "Morning comes before night."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Thinking about my day",
+     "Saying a sentence",
+     "Listening",
+     "Not sure"
+    ]
+   },
+   "parent": "At dinner, ask your child to tell you one thing they did today.",
+   "teacher": "Shows recalling and describing an experience in simple sentences (NCF: communication).",
+   "done": "Think, then say: I did …"
+  },
+  {
+   "id": "ey-build",
+   "grade": -1,
+   "subject": "Creativity",
+   "domain": "Creativity and Metacognition",
+   "category": "Creativity",
+   "title": "Building and making",
+   "topic": "Making with blocks and boxes",
+   "caps": "National Curriculum Framework (birth to four): Creativity: build and make with blocks and recycled materials",
+   "intention": "Today I am building something new.",
+   "prompt": "What can you build with boxes?",
+   "lesson": [
+    {
+     "h": "Blocks and boxes",
+     "say": "You can build with blocks, boxes and bottle tops.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🧱 📦</p>"
+    },
+    {
+     "h": "Make a tower",
+     "say": "Put one block on top of another. How tall can it go?",
+     "html": "<p style=\"font-size:2rem;margin:0\">🧱<br>🧱<br>🧱</p>"
+    },
+    {
+     "h": "Your idea",
+     "say": "Build anything you like: a house, a car, a bridge!",
+     "html": "<p style=\"font-size:2rem;margin:0\">🏠 🚗 🌉</p>"
+    }
+   ],
+   "example": {
+    "q": "Build a house.",
+    "steps": [
+     "Make walls.",
+     "Add a roof.",
+     "Show someone!"
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What can you build with?",
+     "pics": [
+      "🧱",
+      "🍦",
+      "🌧️"
+     ],
+     "options": [
+      "Blocks",
+      "Ice cream",
+      "Rain"
+     ],
+     "answer": 0,
+     "hints": [
+      "Something you can stack.",
+      "Hard and square.",
+      "Blocks."
+     ],
+     "explain": "You can build with blocks."
+    },
+    {
+     "type": "mcq",
+     "q": "Which tower is taller?",
+     "pics": [
+      "🧱🧱🧱",
+      "🧱"
+     ],
+     "options": [
+      "Three blocks",
+      "One block"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Count the blocks.",
+      "More blocks are taller.",
+      "Three."
+     ],
+     "explain": "Three blocks make a taller tower."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Stacking",
+     "My own idea",
+     "Showing someone",
+     "Not sure"
+    ]
+   },
+   "parent": "Keep boxes and bottle tops for building. Ask your child to tell you about what they made.",
+   "teacher": "Shows constructing with blocks and recycled materials and describing creations (NCF: creativity).",
+   "done": "Stack, make, and show what you built."
+  },
+  {
+   "id": "ey-big-small",
+   "grade": -1,
+   "subject": "Exploring Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Pattern Thinking",
+   "title": "Big and small",
+   "topic": "Comparing size",
+   "caps": "National Curriculum Framework (birth to four): Exploring mathematics: compare size (big and small, long and short)",
+   "intention": "Today I am finding big things and small things.",
+   "prompt": "Who is bigger, you or a baby?",
+   "lesson": [
+    {
+     "h": "Big",
+     "say": "An elephant is big.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🐘</p>"
+    },
+    {
+     "h": "Small",
+     "say": "A mouse is small.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🐭</p>"
+    },
+    {
+     "h": "Compare",
+     "say": "The elephant is bigger than the mouse.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🐘 &gt; 🐭</p>"
+    }
+   ],
+   "example": {
+    "q": "Which is bigger: a ball or a house?",
+    "steps": [
+     "Look at both.",
+     "The house is very big.",
+     "The house is bigger."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is big?",
+     "pics": [
+      "🐘",
+      "🐜"
+     ],
+     "options": [
+      "Elephant",
+      "Ant"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Which is huge?",
+      "It has a trunk.",
+      "Elephant."
+     ],
+     "explain": "The elephant is big."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is small?",
+     "pics": [
+      "🐭",
+      "🦒"
+     ],
+     "options": [
+      "Mouse",
+      "Giraffe"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Which is tiny?",
+      "It squeaks.",
+      "Mouse."
+     ],
+     "explain": "The mouse is small."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Looking at both",
+     "The pictures",
+     "Saying bigger",
+     "Not sure"
+    ]
+   },
+   "parent": "Compare sizes at home: a big spoon and a small spoon, a big shoe and a small shoe.",
+   "teacher": "Shows comparing objects by size using big, small, bigger (NCF: exploring mathematics).",
+   "done": "Look at both, then say which is bigger."
+  },
+  {
+   "id": "ey-patterns",
+   "grade": -1,
+   "subject": "Exploring Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Pattern Thinking",
+   "title": "What comes next?",
+   "topic": "Simple repeating patterns",
+   "caps": "National Curriculum Framework (birth to four): Exploring mathematics: copy and continue simple repeating patterns",
+   "intention": "Today I am finding what comes next in a pattern.",
+   "prompt": "Can you clap, stamp, clap, stamp?",
+   "lesson": [
+    {
+     "h": "A pattern repeats",
+     "say": "A pattern goes again and again. Red, blue, red, blue.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🔴🔵🔴🔵</p>"
+    },
+    {
+     "h": "Say it",
+     "say": "Say the pattern out loud: red, blue, red, blue.",
+     "html": "<p>red, blue, red, blue…</p>"
+    },
+    {
+     "h": "What's next?",
+     "say": "After blue comes red again.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🔴🔵🔴🔵❓</p>"
+    }
+   ],
+   "example": {
+    "q": "🍎🍌🍎🍌… what comes next?",
+    "steps": [
+     "Say it: apple, banana, apple, banana.",
+     "After banana comes apple.",
+     "🍎."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "⭐🌙⭐🌙… what comes next?",
+     "pics": [
+      "⭐",
+      "🌙",
+      "☀️"
+     ],
+     "options": [
+      "Star",
+      "Moon",
+      "Sun"
+     ],
+     "answer": 0,
+     "hints": [
+      "Say it: star, moon, star, moon.",
+      "After moon comes…",
+      "Star."
+     ],
+     "explain": "After moon comes star."
+    },
+    {
+     "type": "mcq",
+     "q": "🐶🐱🐶🐱… what comes next?",
+     "pics": [
+      "🐶",
+      "🐱",
+      "🐭"
+     ],
+     "options": [
+      "Dog",
+      "Cat",
+      "Mouse"
+     ],
+     "answer": 0,
+     "hints": [
+      "Dog, cat, dog, cat.",
+      "After cat comes…",
+      "Dog."
+     ],
+     "explain": "After cat comes dog."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Saying it out loud",
+     "The pictures",
+     "Clapping patterns",
+     "Not sure"
+    ]
+   },
+   "parent": "Make patterns with spoons and forks, or clap and stamp patterns together.",
+   "teacher": "Shows recognising and continuing an AB repeating pattern (NCF: exploring mathematics).",
+   "done": "Say the pattern, then say what comes next."
+  },
+  {
+   "id": "ey-feelings",
+   "grade": -1,
+   "subject": "Identity and Belonging",
+   "domain": "Creativity and Metacognition",
+   "category": "Emotional Readiness",
+   "title": "My feelings",
+   "topic": "Naming feelings",
+   "caps": "National Curriculum Framework (birth to four): Well-being and identity: recognise and name feelings (happy, sad, angry, scared)",
+   "intention": "Today I am naming how I feel.",
+   "prompt": "How do you feel right now?",
+   "lesson": [
+    {
+     "h": "Happy and sad",
+     "say": "Sometimes we feel happy. Sometimes we feel sad. Both are okay.",
+     "html": "<p style=\"font-size:2rem;margin:0\">😊 😢</p>"
+    },
+    {
+     "h": "Angry and scared",
+     "say": "Sometimes we feel angry or scared. We can tell a grown-up.",
+     "html": "<p style=\"font-size:2rem;margin:0\">😠 😨</p>"
+    },
+    {
+     "h": "Calm down",
+     "say": "When feelings are big, take a slow breath in, and out.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🌬️</p>"
+    }
+   ],
+   "example": {
+    "q": "Your toy broke. How might you feel?",
+    "steps": [
+     "Think about it.",
+     "You might feel sad.",
+     "You can tell a grown-up."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which face is happy?",
+     "pics": [
+      "😊",
+      "😢",
+      "😠"
+     ],
+     "options": [
+      "Happy",
+      "Sad",
+      "Angry"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look for a smile.",
+      "The mouth goes up.",
+      "Happy."
+     ],
+     "explain": "😊 is a happy face."
+    },
+    {
+     "type": "mcq",
+     "q": "You feel scared. What can you do?",
+     "pics": [
+      "🧑‍🤝‍🧑",
+      "🙈",
+      "🏃"
+     ],
+     "options": [
+      "Tell a grown-up",
+      "Hide alone",
+      "Run away"
+     ],
+     "answer": 0,
+     "hints": [
+      "Who keeps you safe?",
+      "A grown-up can help.",
+      "Tell a grown-up."
+     ],
+     "explain": "Telling a grown-up helps when you feel scared."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The faces",
+     "Breathing",
+     "Telling a grown-up",
+     "Not sure"
+    ]
+   },
+   "parent": "Name feelings together during the day: 'You look happy!' or 'Are you feeling sad?'",
+   "teacher": "Shows recognising and naming basic emotions and a calming strategy (NCF: well-being, identity and belonging).",
+   "done": "All feelings are okay. Name them, breathe, and tell a grown-up."
+  },
+  {
+   "id": "ey-plants",
+   "grade": -1,
+   "subject": "Knowledge and Understanding of the World",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "title": "How plants grow",
+   "topic": "Plants need water and sun",
+   "caps": "National Curriculum Framework (birth to four): Knowledge and understanding of the world: plants grow from seeds and need water and sunlight",
+   "intention": "Today I am finding out what a plant needs to grow.",
+   "prompt": "Have you ever planted a seed?",
+   "lesson": [
+    {
+     "h": "A seed",
+     "say": "A plant starts as a small seed in the soil.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🌰</p>"
+    },
+    {
+     "h": "Water and sun",
+     "say": "The seed needs water and sunshine to grow.",
+     "html": "<p style=\"font-size:2rem;margin:0\">💧 ☀️</p>"
+    },
+    {
+     "h": "It grows",
+     "say": "First a little shoot, then leaves, then a big plant!",
+     "html": "<p style=\"font-size:2rem;margin:0\">🌱 🌿 🌻</p>"
+    }
+   ],
+   "example": {
+    "q": "What happens if we never water a plant?",
+    "steps": [
+     "Plants need water.",
+     "Without water it gets dry.",
+     "It can't grow, and it dies."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does a plant need?",
+     "pics": [
+      "💧",
+      "🍫",
+      "📺"
+     ],
+     "options": [
+      "Water",
+      "Chocolate",
+      "TV"
+     ],
+     "answer": 0,
+     "hints": [
+      "Plants drink.",
+      "It falls as rain.",
+      "Water."
+     ],
+     "explain": "Plants need water."
+    },
+    {
+     "type": "order",
+     "q": "Put in order.",
+     "items": [
+      "Seed",
+      "Little shoot",
+      "Big plant"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "It starts small.",
+      "Then a shoot.",
+      "Then big."
+     ],
+     "explain": "Seed, shoot, big plant."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The growing pictures",
+     "Water and sun",
+     "Planting",
+     "Not sure"
+    ]
+   },
+   "parent": "Plant a bean in a cup of soil and water it together. Watch it grow each day.",
+   "teacher": "Shows describing a plant's growth from seed and its needs (NCF: knowledge and understanding of the world).",
+   "done": "Seeds need water and sun to grow."
+  },
+  {
+   "id": "ey-food",
+   "grade": -1,
+   "subject": "Well-being",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "title": "Healthy food",
+   "topic": "Foods that help me grow",
+   "caps": "National Curriculum Framework (birth to four): Well-being: healthy food choices and drinking water",
+   "intention": "Today I am choosing food that helps me grow strong.",
+   "prompt": "What is your favourite fruit?",
+   "lesson": [
+    {
+     "h": "Growing food",
+     "say": "Fruit, vegetables, eggs and porridge help you grow strong.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍎 🥕 🥚 🥣</p>"
+    },
+    {
+     "h": "Sometimes food",
+     "say": "Sweets and chips are sometimes foods. They are a treat, not every day.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍬 🍟</p>"
+    },
+    {
+     "h": "Water",
+     "say": "Water is the best drink. Drink it every day.",
+     "html": "<p style=\"font-size:2rem;margin:0\">💧</p>"
+    }
+   ],
+   "example": {
+    "q": "Apple or sweets for a snack?",
+    "steps": [
+     "The apple helps you grow.",
+     "Sweets are a treat.",
+     "Choose the apple."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which food helps you grow strong?",
+     "pics": [
+      "🥕",
+      "🍬",
+      "🍟"
+     ],
+     "options": [
+      "Carrot",
+      "Sweets",
+      "Chips"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is a vegetable.",
+      "Rabbits like it.",
+      "Carrot."
+     ],
+     "explain": "A carrot is a healthy vegetable."
+    },
+    {
+     "type": "mcq",
+     "q": "What is the best drink?",
+     "pics": [
+      "💧",
+      "🥤"
+     ],
+     "options": [
+      "Water",
+      "Fizzy drink"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "It has no sugar.",
+      "It comes from the tap.",
+      "Water."
+     ],
+     "explain": "Water is the best drink."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The food pictures",
+     "Everyday and sometimes food",
+     "Water",
+     "Not sure"
+    ]
+   },
+   "parent": "Let your child help choose a fruit or vegetable for their lunchbox.",
+   "teacher": "Shows distinguishing everyday healthy foods from occasional treats (NCF: well-being).",
+   "done": "Fruit, vegetables and water every day; sweets sometimes."
   }
  ],
  "words": {
@@ -2035,6 +2676,139 @@
      "💨",
      "Windy",
      "the air moves strongly"
+    ]
+   ]
+  },
+  "ey-my-story": {
+   "words": [
+    [
+     "🗣️",
+     "Tell",
+     "say something to someone"
+    ],
+    [
+     "🌅",
+     "Morning",
+     "the start of the day"
+    ],
+    [
+     "👂",
+     "Listen",
+     "hear what someone says"
+    ]
+   ]
+  },
+  "ey-build": {
+   "words": [
+    [
+     "🧱",
+     "Block",
+     "a shape you can stack"
+    ],
+    [
+     "🏗️",
+     "Build",
+     "put things together to make something"
+    ],
+    [
+     "⬆️",
+     "Tall",
+     "high from bottom to top"
+    ]
+   ]
+  },
+  "ey-big-small": {
+   "words": [
+    [
+     "🐘",
+     "Big",
+     "large"
+    ],
+    [
+     "🐭",
+     "Small",
+     "little"
+    ],
+    [
+     "⚖️",
+     "Bigger",
+     "more big than the other one"
+    ]
+   ]
+  },
+  "ey-patterns": {
+   "words": [
+    [
+     "🔁",
+     "Pattern",
+     "something that repeats"
+    ],
+    [
+     "➡️",
+     "Next",
+     "what comes after"
+    ],
+    [
+     "🔴",
+     "Again",
+     "one more time"
+    ]
+   ]
+  },
+  "ey-feelings": {
+   "words": [
+    [
+     "😊",
+     "Happy",
+     "feeling good"
+    ],
+    [
+     "😢",
+     "Sad",
+     "feeling unhappy"
+    ],
+    [
+     "🌬️",
+     "Breathe",
+     "take air in and let it out slowly"
+    ]
+   ]
+  },
+  "ey-plants": {
+   "words": [
+    [
+     "🌰",
+     "Seed",
+     "a tiny thing a plant grows from"
+    ],
+    [
+     "🌱",
+     "Grow",
+     "get bigger"
+    ],
+    [
+     "☀️",
+     "Sunlight",
+     "light from the sun"
+    ]
+   ]
+  },
+  "ey-food": {
+   "words": [
+    [
+     "🥕",
+     "Healthy",
+     "good for your body"
+    ],
+    [
+     "🍬",
+     "Treat",
+     "something special, not every day"
+    ],
+    [
+     "💧",
+     "Water",
+     "the best drink"
     ]
    ]
   }

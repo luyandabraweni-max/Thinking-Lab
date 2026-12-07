@@ -1708,6 +1708,427 @@
    "done": "Stop, look and listen before you cross the road."
   },
   {
+   "curriculum": "Cambridge",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "camp2-block-graph",
+   "grade": 2,
+   "title": "Block graphs",
+   "topic": "Statistics: tally charts and block graphs",
+   "category": "Pattern Thinking",
+   "caps": "Cambridge Primary Mathematics (0096), Stage 2: Statistics and probability: collect data in a tally chart and show it in a block graph",
+   "intention": "Today I am reading and making a block graph.",
+   "prompt": "How could you show which pet your class likes best?",
+   "lesson": [
+    {
+     "h": "Collect",
+     "say": "Ask a question and record answers with tally marks.",
+     "html": "<p>Dog |||| · Cat ||| · Fish ||</p>"
+    },
+    {
+     "h": "Block graph",
+     "say": "In a block graph, each block stands for one answer. Stack the blocks for each choice.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🟦🟦🟦🟦<br>🟧🟧🟧<br>🟩🟩</p>"
+    },
+    {
+     "h": "Read it",
+     "say": "The tallest column is the most popular. Compare columns to see the difference.",
+     "html": "<p>Dog 4 · Cat 3 · Fish 2</p>"
+    }
+   ],
+   "example": {
+    "q": "Dog 4, fish 2. How many more chose dog?",
+    "steps": [
+     "Dog has 4 blocks.",
+     "Fish has 2 blocks.",
+     "4 − 2 = 2 more."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "In the graph, which pet is most popular?",
+     "options": [
+      "Dog",
+      "Cat",
+      "Fish"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Find the tallest column.",
+      "Dog has 4.",
+      "Dog."
+     ],
+     "explain": "Dog has the most blocks (4)."
+    },
+    {
+     "type": "num",
+     "q": "How many children chose cat?",
+     "answer": "3",
+     "options": [
+      "3",
+      "4",
+      "2",
+      "9"
+     ],
+     "hints": [
+      "Count the cat blocks.",
+      "|||.",
+      "3."
+     ],
+     "explain": "3 children chose cat."
+    },
+    {
+     "type": "num",
+     "q": "How many children were asked altogether?",
+     "answer": "9",
+     "options": [
+      "9",
+      "4",
+      "8",
+      "10"
+     ],
+     "hints": [
+      "Add all the columns.",
+      "4 + 3 + 2.",
+      "9."
+     ],
+     "explain": "4 + 3 + 2 = 9 children."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Tally first",
+     "Stacking blocks",
+     "Comparing columns",
+     "Not sure"
+    ]
+   },
+   "parent": "Make a block graph of family members' favourite fruits with blocks or paper squares.",
+   "teacher": "Shows recording data with tallies and interpreting block graphs (Cambridge Primary Mathematics Stage 2: statistics).",
+   "done": "One block for each answer; the tallest column is the most popular."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "English",
+   "domain": "Communication and Expression",
+   "id": "camp2-characters",
+   "grade": 2,
+   "title": "Characters in stories",
+   "topic": "Reading: characters",
+   "category": "Communication",
+   "caps": "Cambridge Primary English (0058), Stage 2: Reading: identify characters and describe them using evidence from the text",
+   "intention": "Today I am describing a character using clues from the story.",
+   "prompt": "Who is your favourite character in a story?",
+   "lesson": [
+    {
+     "h": "Characters",
+     "say": "Characters are the people or animals in a story.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🐢 🐇</p>"
+    },
+    {
+     "h": "Clues",
+     "say": "The story gives clues about what a character is like, from what they say and do.",
+     "html": "<div class=\"passage-text\"><p><b>Tortoise and Hare</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Hare laughed at Tortoise. “You're so slow!” he said. Tortoise said nothing. He just kept walking, step by step, all day long.</p></div>"
+    },
+    {
+     "h": "Describe",
+     "say": "Hare is rude and boastful. Tortoise is patient and determined.",
+     "html": "<p>Hare: rude · Tortoise: patient</p>"
+    }
+   ],
+   "example": {
+    "q": "What clue shows Tortoise is patient?",
+    "steps": [
+     "Find what Tortoise does.",
+     "He kept walking, step by step, all day.",
+     "He doesn't give up: he is patient."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Who are the characters?",
+     "options": [
+      "Tortoise and Hare",
+      "A boy and a dog",
+      "A teacher",
+      "The Sun"
+     ],
+     "answer": 0,
+     "hints": [
+      "Who is in the story?",
+      "Two animals.",
+      "Tortoise and Hare."
+     ],
+     "explain": "Tortoise and Hare are the characters."
+    },
+    {
+     "type": "mcq",
+     "q": "Which word describes Hare?",
+     "options": [
+      "Rude",
+      "Kind",
+      "Shy",
+      "Patient"
+     ],
+     "answer": 0,
+     "hints": [
+      "He laughed at Tortoise.",
+      "That isn't nice.",
+      "Rude."
+     ],
+     "explain": "Laughing at Tortoise is rude."
+    },
+    {
+     "type": "mcq",
+     "q": "Which clue shows Tortoise doesn't give up?",
+     "options": [
+      "He kept walking all day",
+      "He laughed",
+      "He ran fast",
+      "He went to sleep"
+     ],
+     "answer": 0,
+     "hints": [
+      "What did Tortoise do?",
+      "He kept going.",
+      "Walking all day."
+     ],
+     "explain": "He kept walking all day, so he doesn't give up."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Finding clues",
+     "Describing words",
+     "The story",
+     "Not sure"
+    ]
+   },
+   "parent": "When you read together, ask: what is this character like, and how do you know?",
+   "teacher": "Shows describing characters using evidence from actions and speech (Cambridge Primary English Stage 2: reading).",
+   "done": "Use what characters say and do as clues."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "camp2-habitats",
+   "grade": 2,
+   "title": "Habitats",
+   "topic": "Biology: habitats",
+   "caps": "Cambridge Primary Science (0097), Stage 2: Biology: identify habitats and explain how they meet the needs of the plants and animals living there",
+   "intention": "Today I am matching animals to their habitats.",
+   "prompt": "Where would a fish live?",
+   "lesson": [
+    {
+     "h": "A habitat",
+     "say": "A habitat is the place where a plant or animal lives. It gives them food, water and shelter.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Food</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Water</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Shelter</span></div>"
+    },
+    {
+     "h": "Different habitats",
+     "say": "Fish live in water. Camels live in deserts. Monkeys live in forests.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🐟🌊 · 🐪🏜️ · 🐒🌳</p>"
+    },
+    {
+     "h": "Suited to it",
+     "say": "Animals have features that suit their habitat. A fish has gills to breathe in water.",
+     "html": "<p>Fish: gills and fins for water.</p>"
+    }
+   ],
+   "example": {
+    "q": "Why does a camel suit the desert?",
+    "steps": [
+     "The desert is hot and dry.",
+     "A camel can go a long time without water.",
+     "So it is suited to the desert."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is a habitat?",
+     "options": [
+      "The place where an animal or plant lives",
+      "A kind of food",
+      "A baby animal",
+      "A type of weather"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's a home.",
+      "It gives food and shelter.",
+      "Where it lives."
+     ],
+     "explain": "A habitat is where a plant or animal lives."
+    },
+    {
+     "type": "sort",
+     "q": "Match each animal to its habitat.",
+     "items": [
+      "Fish",
+      "Camel",
+      "Whale",
+      "Scorpion"
+     ],
+     "bins": [
+      "Water",
+      "Desert"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones swim?",
+      "Which ones live where it's dry?",
+      "Fish and whales swim."
+     ],
+     "explain": "Fish and whales live in water; camels and scorpions live in deserts."
+    },
+    {
+     "type": "mcq",
+     "q": "What three things does a habitat give an animal?",
+     "options": [
+      "Food, water and shelter",
+      "Toys, games and books",
+      "Money, cars and phones",
+      "Only sunshine"
+     ],
+     "answer": 0,
+     "hints": [
+      "What does an animal need to live?",
+      "Eat, drink and hide.",
+      "Food, water, shelter."
+     ],
+     "explain": "A habitat provides food, water and shelter."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Food, water, shelter",
+     "Matching animals",
+     "Special features",
+     "Not sure"
+    ]
+   },
+   "parent": "Look for habitats in your garden or park: under stones, in trees, near water.",
+   "teacher": "Shows identifying habitats and explaining how they meet living things' needs (Cambridge Primary Science Stage 2: biology).",
+   "done": "A habitat gives food, water and shelter, and animals suit their habitats."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "pyp2-sci-life-cycles",
+   "grade": 2,
+   "title": "Life cycles",
+   "topic": "Sharing the planet: life cycles",
+   "caps": "IB PYP Science, transdisciplinary theme 'Sharing the planet': living things grow and change through life cycles",
+   "intention": "Today I am putting a life cycle in order.",
+   "prompt": "Were you always as big as you are now?",
+   "lesson": [
+    {
+     "h": "Central idea",
+     "say": "Central idea: Living things grow and change in a cycle. Key concept: Change. Today we are thinkers.",
+     "html": "<p><b>Central idea:</b> Living things grow and change in a cycle.</p><p>Key concept: <b>Change</b> · Learner profile: <b>Thinkers</b></p>"
+    },
+    {
+     "h": "A butterfly",
+     "say": "A butterfly starts as an egg, hatches into a caterpillar, becomes a pupa, then an adult butterfly that lays eggs.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🥚 → 🐛 → 🫘 → 🦋</p>"
+    },
+    {
+     "h": "A cycle",
+     "say": "It's called a cycle because it goes round and round: the adult lays eggs and it starts again.",
+     "html": "<p>egg → caterpillar → pupa → butterfly → egg…</p>"
+    }
+   ],
+   "example": {
+    "q": "What comes after the caterpillar?",
+    "steps": [
+     "The caterpillar eats and grows.",
+     "Then it makes a hard case.",
+     "It becomes a pupa."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put the butterfly's life cycle in order.",
+     "items": [
+      "Egg",
+      "Caterpillar",
+      "Pupa",
+      "Butterfly"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "It starts tiny.",
+      "Then it eats and grows.",
+      "It ends with wings."
+     ],
+     "explain": "Egg, caterpillar, pupa, butterfly."
+    },
+    {
+     "type": "mcq",
+     "q": "Why is it called a cycle?",
+     "options": [
+      "It starts again when the adult lays eggs",
+      "It has wheels",
+      "It's very fast",
+      "It only happens once"
+     ],
+     "answer": 0,
+     "hints": [
+      "Round and round.",
+      "The butterfly lays eggs.",
+      "It repeats."
+     ],
+     "explain": "It repeats: adults lay eggs and the cycle starts again."
+    },
+    {
+     "type": "mcq",
+     "q": "A frog's life cycle starts with…",
+     "options": [
+      "eggs (frogspawn)",
+      "a tadpole with legs",
+      "an adult frog",
+      "a pupa"
+     ],
+     "answer": 0,
+     "hints": [
+      "Most animals start as eggs.",
+      "Frogs lay frogspawn.",
+      "Eggs."
+     ],
+     "explain": "Frogs start as eggs, called frogspawn."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The order",
+     "Why it's a cycle",
+     "Thinking like a thinker",
+     "Not sure"
+    ]
+   },
+   "parent": "Look at photos of your child as a baby and talk about how people grow and change.",
+   "teacher": "Shows sequencing life cycles and explaining their cyclical nature (IB PYP Science, Sharing the planet).",
+   "done": "Living things grow and change in a cycle."
+  },
+  {
    "subject": "Mathematics",
    "curriculum": "Cambridge",
    "domain": "Logical and Analytical Thinking",
@@ -2076,6 +2497,541 @@
    "parent": "Your child described materials and chose the right one for a job.",
    "teacher": "Shows naming everyday materials, describing properties and relating properties to uses.",
    "done": "Choose a material whose properties suit the job."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m2-money",
+   "grade": 2,
+   "title": "Rands and change",
+   "topic": "Measurement: money",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 2 Mathematics: Measurement: money: recognise South African coins and notes, add amounts and work out change",
+   "intention": "Today I am adding money and working out change.",
+   "prompt": "How much is a loaf of bread?",
+   "lesson": [
+    {
+     "h": "Our money",
+     "say": "South African coins include 50 cents, R1, R2 and R5. Notes include R10, R20 and R50.",
+     "html": "<p>50c · R1 · R2 · R5 · R10 · R20 · R50</p>"
+    },
+    {
+     "h": "Adding",
+     "say": "A juice costs R6 and a bun costs R5. Together they cost R11.",
+     "html": "<p>R6 + R5 = R11</p>"
+    },
+    {
+     "h": "Change",
+     "say": "If you pay R20 for something that costs R15, you get R5 change. Count on from 15 to 20.",
+     "html": "<p>R20 − R15 = R5 change</p>"
+    }
+   ],
+   "example": {
+    "q": "You buy a pen for R8 with a R10 coin and note. What change?",
+    "steps": [
+     "Count on from 8 to 10.",
+     "That's 2.",
+     "R2 change."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "R5 + R5 + R2 = R?",
+     "answer": "12",
+     "options": [
+      "12",
+      "10",
+      "7",
+      "15"
+     ],
+     "hints": [
+      "5 + 5 = 10.",
+      "10 + 2.",
+      "12."
+     ],
+     "explain": "R5 + R5 + R2 = R12."
+    },
+    {
+     "type": "num",
+     "q": "You pay R10 for sweets that cost R7. How much change, in rand?",
+     "answer": "3",
+     "options": [
+      "3",
+      "7",
+      "17",
+      "2"
+     ],
+     "hints": [
+      "Count on from 7 to 10.",
+      "8, 9, 10.",
+      "3."
+     ],
+     "explain": "R10 − R7 = R3 change."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is worth the most?",
+     "options": [
+      "R20 note",
+      "R5 coin",
+      "R2 coin",
+      "50c coin"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the number.",
+      "20 is biggest.",
+      "R20."
+     ],
+     "explain": "R20 is worth the most."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Knowing our coins",
+     "Counting on for change",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Let your child pay for something small and check the change.",
+   "teacher": "Shows identifying South African currency, adding amounts and calculating change (CAPS Grade 2 Mathematics: money).",
+   "done": "Add the prices, and count on to find the change."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e2-comprehension",
+   "grade": 2,
+   "title": "Answering questions about a story",
+   "topic": "Reading: comprehension",
+   "category": "Communication",
+   "caps": "CAPS Grade 2 English Home Language: Reading: answer literal questions (who, what, where, when) about a short text",
+   "intention": "Today I am answering who, what and where questions about a story.",
+   "prompt": "What do you remember from your last story?",
+   "lesson": [
+    {
+     "h": "Read",
+     "say": "Read the story.",
+     "html": "<div class=\"passage-text\"><p><b>At the beach</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>On Saturday, Zinhle went to the beach with her granny. They built a big sandcastle. Then a wave washed it away! Zinhle laughed and built another one.</p></div>"
+    },
+    {
+     "h": "Question words",
+     "say": "Who asks about a person. What asks about a thing or action. Where asks about a place. When asks about time.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Who? person</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">What? thing</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Where? place</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">When? time</span></div>"
+    },
+    {
+     "h": "Look back",
+     "say": "Find the answer in the story. You can look back at the words.",
+     "html": "<p>Look back and find it.</p>"
+    }
+   ],
+   "example": {
+    "q": "Where did Zinhle go?",
+    "steps": [
+     "'Where' asks about a place.",
+     "Find the place in the story.",
+     "The beach."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Who went with Zinhle?",
+     "options": [
+      "Her granny",
+      "Her teacher",
+      "Her dog",
+      "Her friend"
+     ],
+     "answer": 0,
+     "hints": [
+      "Who asks about a person.",
+      "Look at the first sentence.",
+      "Her granny."
+     ],
+     "explain": "She went with her granny."
+    },
+    {
+     "type": "mcq",
+     "q": "When did they go?",
+     "options": [
+      "On Saturday",
+      "On Monday",
+      "At night",
+      "In winter"
+     ],
+     "answer": 0,
+     "hints": [
+      "When asks about time.",
+      "Look at the first words.",
+      "Saturday."
+     ],
+     "explain": "They went on Saturday."
+    },
+    {
+     "type": "mcq",
+     "q": "What washed the sandcastle away?",
+     "options": [
+      "A wave",
+      "The wind",
+      "A dog",
+      "Granny"
+     ],
+     "answer": 0,
+     "hints": [
+      "What happened to the castle?",
+      "Something from the sea.",
+      "A wave."
+     ],
+     "explain": "A wave washed it away."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Question words",
+     "Looking back",
+     "The story",
+     "Not sure"
+    ]
+   },
+   "parent": "After reading, ask who, what, where and when questions.",
+   "teacher": "Shows answering literal comprehension questions by locating information (CAPS Grade 2 English: reading).",
+   "done": "Who, what, where, when: look back to find it."
+  },
+  {
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "l2-healthy-eating",
+   "grade": 2,
+   "title": "Healthy eating",
+   "topic": "Personal and social well-being: healthy eating",
+   "caps": "CAPS Grade 2 Life Skills: Personal and social well-being: healthy eating and the food groups",
+   "intention": "Today I am choosing a healthy plate.",
+   "prompt": "What did you eat for breakfast?",
+   "lesson": [
+    {
+     "h": "Food groups",
+     "say": "Healthy meals include starch for energy, like pap or bread; fruit and vegetables for vitamins; and protein like beans, eggs or meat for growing.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Starch: energy</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Fruit and veg: vitamins</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Protein: growth</span></div>"
+    },
+    {
+     "h": "A healthy plate",
+     "say": "Fill half your plate with vegetables, a quarter with starch and a quarter with protein.",
+     "html": "<p>½ veg · ¼ starch · ¼ protein</p>"
+    },
+    {
+     "h": "Drink water",
+     "say": "Choose water instead of fizzy drinks.",
+     "html": "<p style=\"font-size:2rem;margin:0\">💧</p>"
+    }
+   ],
+   "example": {
+    "q": "Pap, chicken and spinach: is it a balanced plate?",
+    "steps": [
+     "Pap: starch.",
+     "Chicken: protein. Spinach: vegetable.",
+     "Yes, it's balanced."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which food gives protein for growing?",
+     "options": [
+      "Beans",
+      "Sweets",
+      "Chips",
+      "Cooldrink"
+     ],
+     "answer": 0,
+     "hints": [
+      "It helps you grow.",
+      "Eggs, meat and…",
+      "Beans."
+     ],
+     "explain": "Beans are a good source of protein."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these foods.",
+     "items": [
+      "Bread",
+      "Carrot",
+      "Pap",
+      "Apple"
+     ],
+     "bins": [
+      "Starch",
+      "Fruit and vegetables"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Starch gives energy.",
+      "Fruit and veg give vitamins.",
+      "Bread and pap are starch."
+     ],
+     "explain": "Bread and pap are starch; carrots and apples are fruit and vegetables."
+    },
+    {
+     "type": "mcq",
+     "q": "How much of your plate should be vegetables?",
+     "options": [
+      "Half",
+      "None",
+      "A tiny bit",
+      "All of it"
+     ],
+     "answer": 0,
+     "hints": [
+      "The biggest part.",
+      "Lots of veg.",
+      "Half."
+     ],
+     "explain": "Half your plate should be vegetables."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The food groups",
+     "The healthy plate",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Plan a balanced supper together using the healthy plate.",
+   "teacher": "Shows classifying foods into groups and planning a balanced meal (CAPS Grade 2 Life Skills: health).",
+   "done": "Half veg, a quarter starch, a quarter protein, and water to drink."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e2-recount",
+   "grade": 2,
+   "title": "Writing a recount",
+   "topic": "Writing: a recount",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 2 English Home Language: Writing: write a recount of a personal experience using time words in the past tense",
+   "intention": "Today I am writing about something that happened, in order.",
+   "prompt": "What did you do last weekend?",
+   "lesson": [
+    {
+     "h": "What is a recount?",
+     "say": "A recount tells about something that already happened, in the order it happened.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">First</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Next</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Then</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Finally</span></div>"
+    },
+    {
+     "h": "Time words",
+     "say": "Time words like first, next, then and finally help the reader follow the order.",
+     "html": "<p><b>First</b> we packed lunch. <b>Then</b> we walked to the park.</p>"
+    },
+    {
+     "h": "Past tense",
+     "say": "A recount is written in the past tense, because it already happened: went, saw, played.",
+     "html": "<p>go → went · see → saw · play → played</p>"
+    }
+   ],
+   "example": {
+    "q": "Start a recount about a trip to the zoo.",
+    "steps": [
+     "Say when and where: On Saturday we went to the zoo.",
+     "Use a time word: First we saw the lions.",
+     "Use the past tense: saw, went."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put this recount in order.",
+     "items": [
+      "First we woke up early.",
+      "Next we ate breakfast.",
+      "Then we caught the bus.",
+      "Finally we arrived at Gran's house."
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Look at the time words.",
+      "First comes first.",
+      "Finally comes last."
+     ],
+     "explain": "First, next, then, finally."
+    },
+    {
+     "type": "mcq",
+     "q": "Which sentence is in the past tense?",
+     "options": [
+      "We played soccer.",
+      "We play soccer.",
+      "We will play soccer.",
+      "Let's play soccer."
+     ],
+     "answer": 0,
+     "hints": [
+      "It already happened.",
+      "Look for -ed.",
+      "Played."
+     ],
+     "explain": "'We played soccer' happened already, so it is past tense."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a time word?",
+     "options": [
+      "Then",
+      "Happy",
+      "Ball",
+      "Blue"
+     ],
+     "answer": 0,
+     "hints": [
+      "It tells you when.",
+      "It helps with order.",
+      "Then."
+     ],
+     "explain": "'Then' is a time word that shows order."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Time words",
+     "Past tense",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child wrote a recount in order using time words. Ask them to tell you about their day using first, next, then and finally.",
+   "teacher": "Shows sequencing a personal recount with time connectives in the past tense (CAPS Grade 2 English Home Language: writing).",
+   "done": "A recount uses time words and the past tense."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m2-tally",
+   "grade": 2,
+   "title": "Tallies and pictographs",
+   "topic": "Data handling: tallies and pictographs",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 2 Mathematics: Data handling: collect and organise data with tally marks, and read pictographs",
+   "intention": "Today I am counting with tally marks and reading a pictograph.",
+   "prompt": "How could you find out the class's favourite fruit?",
+   "lesson": [
+    {
+     "h": "Tally marks",
+     "say": "A tally mark is a short line for each thing you count. The fifth line crosses the first four, so you can count in fives.",
+     "html": "<p style=\"font-size:2rem;margin:0\">|||| ||</p><p>That is 5 + 2 = 7.</p>"
+    },
+    {
+     "h": "A pictograph",
+     "say": "A pictograph uses small pictures to show data. Each picture stands for one, or sometimes for more than one.",
+     "html": "<p>🍎🍎🍎 apple · 🍌🍌 banana</p>"
+    },
+    {
+     "h": "Reading it",
+     "say": "To read a pictograph, count the pictures in each row. The longest row is the most popular.",
+     "html": "<p>Most popular: apple (3).</p>"
+    }
+   ],
+   "example": {
+    "q": "How many is |||| |||?",
+    "steps": [
+     "The crossed group is 5.",
+     "Then 3 more.",
+     "5 + 3 = 8."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "How many is |||| ||||?",
+     "answer": "10",
+     "options": [
+      "10",
+      "8",
+      "9",
+      "5"
+     ],
+     "hints": [
+      "Each crossed group is 5.",
+      "There are two groups.",
+      "5 + 5."
+     ],
+     "explain": "Two groups of five make 10."
+    },
+    {
+     "type": "num",
+     "q": "How many is |||| |?",
+     "answer": "6",
+     "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+     ],
+     "hints": [
+      "One group of 5.",
+      "Then one more.",
+      "5 + 1."
+     ],
+     "explain": "5 + 1 = 6."
+    },
+    {
+     "type": "mcq",
+     "q": "Pictograph: 🍊🍊🍊🍊 oranges, 🍇🍇 grapes. Which fruit is more popular?",
+     "options": [
+      "Oranges",
+      "Grapes"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Count each row.",
+      "4 and 2.",
+      "4 is more."
+     ],
+     "explain": "4 oranges is more than 2 grapes."
+    },
+    {
+     "type": "num",
+     "q": "In a pictograph, each ⭐ means 2 children. A row has ⭐⭐⭐. How many children?",
+     "answer": "6",
+     "options": [
+      "6",
+      "3",
+      "5",
+      "2"
+     ],
+     "hints": [
+      "Each star is 2.",
+      "Count in twos: 2, 4, 6.",
+      "6."
+     ],
+     "explain": "3 stars × 2 = 6 children."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Counting in fives",
+     "The pictograph",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child counted with tally marks and read a pictograph. Make a tally of cars of different colours passing your home.",
+   "teacher": "Shows recording with tally marks in groups of five and interpreting pictographs, including a 1:2 key (CAPS Grade 2 Mathematics: data handling).",
+   "done": "Cross every fifth tally, and count the pictures in each row."
   },
   {
    "curriculum": "CAPS-SID",
@@ -2658,6 +3614,100 @@
    "parent": "Your child explored how life has changed since their grandparents were young.",
    "teacher": "Where we are in place and time: shows comparing past and present and formulating questions about the past (inquirer).",
    "done": "Life changes over time. Ask questions to learn about the past."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "category": "Communication",
+   "id": "sid2-my-name",
+   "grade": 2,
+   "title": "My name",
+   "topic": "Reading and writing: my name",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Language (reading and writing: recognise and copy own name)",
+   "intention": "Today I am finding my name and the first letter of my name.",
+   "prompt": "What is your name?",
+   "lesson": [
+    {
+     "h": "My name",
+     "say": "Your name is special. It is the word for you.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🙂 = my name</p>"
+    },
+    {
+     "h": "First letter",
+     "say": "Every name starts with a letter. Thabo starts with T.",
+     "html": "<p style=\"font-size:2rem;margin:0\"><b>T</b>habo</p>"
+    },
+    {
+     "h": "Find it",
+     "say": "Look for your name on your bag, your cup and your books.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🎒 ☕ 📘</p>"
+    }
+   ],
+   "example": {
+    "q": "Lerato starts with which letter?",
+    "steps": [
+     "Say Lerato.",
+     "Listen to the start: L.",
+     "L."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Sipho starts with…",
+     "pics": [
+      "S",
+      "M",
+      "T"
+     ],
+     "options": [
+      "S",
+      "M",
+      "T"
+     ],
+     "answer": 0,
+     "hints": [
+      "Say Sipho.",
+      "Sss.",
+      "S."
+     ],
+     "explain": "Sipho starts with S."
+    },
+    {
+     "type": "mcq",
+     "q": "Which one is a name?",
+     "pics": [
+      "👧 Ayanda",
+      "🐶 dog",
+      "🍎 apple"
+     ],
+     "options": [
+      "Ayanda",
+      "dog",
+      "apple"
+     ],
+     "answer": 0,
+     "hints": [
+      "A name is for a person.",
+      "Which one is a person?",
+      "Ayanda."
+     ],
+     "explain": "Ayanda is a person's name."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Saying the name",
+     "The first letter",
+     "The pictures",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised recognising names and first letters. Label your child's things with their name.",
+   "teacher": "Shows recognising own name and initial letter (CAPS for SID: reading and writing).",
+   "done": "My name starts with my letter."
   }
  ],
  "words": {
@@ -2834,6 +3884,82 @@
     ]
    ]
   },
+  "camp2-block-graph": {
+   "words": [
+    [
+     "📊",
+     "Block graph",
+     "a graph where each block stands for one"
+    ],
+    [
+     "✏️",
+     "Tally",
+     "a mark for each thing counted"
+    ],
+    [
+     "🏆",
+     "Most popular",
+     "chosen by the most people"
+    ]
+   ]
+  },
+  "camp2-characters": {
+   "words": [
+    [
+     "🐢",
+     "Character",
+     "a person or animal in a story"
+    ],
+    [
+     "🔍",
+     "Clue",
+     "a hint that helps you work something out"
+    ],
+    [
+     "🗣️",
+     "Describe",
+     "say what something is like"
+    ]
+   ]
+  },
+  "camp2-habitats": {
+   "words": [
+    [
+     "🏡",
+     "Habitat",
+     "the place where an animal or plant lives"
+    ],
+    [
+     "⛺",
+     "Shelter",
+     "a safe place to stay"
+    ],
+    [
+     "🏜️",
+     "Desert",
+     "a very dry place"
+    ]
+   ]
+  },
+  "pyp2-sci-life-cycles": {
+   "words": [
+    [
+     "🔄",
+     "Life cycle",
+     "the stages a living thing goes through, again and again"
+    ],
+    [
+     "🐛",
+     "Caterpillar",
+     "the young stage of a butterfly"
+    ],
+    [
+     "🫘",
+     "Pupa",
+     "the resting stage before a butterfly"
+    ]
+   ]
+  },
   "camp2-odd-even": {
    "words": [
     [
@@ -2888,6 +4014,101 @@
      "💧",
      "Waterproof",
      "does not let water through"
+    ]
+   ]
+  },
+  "m2-money": {
+   "words": [
+    [
+     "🪙",
+     "Coin",
+     "a small round piece of money"
+    ],
+    [
+     "💵",
+     "Note",
+     "paper money"
+    ],
+    [
+     "🔁",
+     "Change",
+     "money you get back when you pay too much"
+    ]
+   ]
+  },
+  "e2-comprehension": {
+   "words": [
+    [
+     "❓",
+     "Question",
+     "something you ask to find out"
+    ],
+    [
+     "🧑",
+     "Who",
+     "asks about a person"
+    ],
+    [
+     "📍",
+     "Where",
+     "asks about a place"
+    ]
+   ]
+  },
+  "l2-healthy-eating": {
+   "words": [
+    [
+     "🍞",
+     "Starch",
+     "food that gives energy, like bread and pap"
+    ],
+    [
+     "🥚",
+     "Protein",
+     "food that helps you grow, like beans and eggs"
+    ],
+    [
+     "🥗",
+     "Balanced",
+     "having the right mix"
+    ]
+   ]
+  },
+  "e2-recount": {
+   "words": [
+    [
+     "📖",
+     "Recount",
+     "telling what happened, in order"
+    ],
+    [
+     "⏰",
+     "Time word",
+     "a word like first, next or then"
+    ],
+    [
+     "⏪",
+     "Past tense",
+     "words that show it already happened"
+    ]
+   ]
+  },
+  "m2-tally": {
+   "words": [
+    [
+     "✏️",
+     "Tally mark",
+     "a short line drawn for each thing you count"
+    ],
+    [
+     "🖼️",
+     "Pictograph",
+     "a chart that uses pictures to show how many"
+    ],
+    [
+     "🗝️",
+     "Key",
+     "tells you what each picture stands for"
     ]
    ]
   },
@@ -2993,6 +4214,25 @@
      "📱",
      "Now",
      "today"
+    ]
+   ]
+  },
+  "sid2-my-name": {
+   "words": [
+    [
+     "🙂",
+     "Name",
+     "the word for a person"
+    ],
+    [
+     "🔤",
+     "Letter",
+     "a sign we use to write words"
+    ],
+    [
+     "🥇",
+     "First",
+     "at the start"
     ]
    ]
   }
