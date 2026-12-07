@@ -84,14 +84,33 @@ export function Buddies({ place, cohort, calm, say, onHelp, onBreak, event }: {
     }, still() ? 0 : 350);
   };
 
-  // A new page closes any open chat and puts the light out. The first time on a page, Pholo walks in, waves and says hi.
+  // A new page closes any open chat. The first time on a page, Pholo walks in, waves and says hi. (Worked out while
+  // rendering, as React recommends for state that follows a prop, rather than in an effect.)
+  const [at, setAt] = useState<Place | null>(null);
+  if (at !== place) {
+    const hello = !calm && !peeked.has(place);
+    setAt(place); setOpen(null);
+    setBubble(hello ? { who: "pholo", text: "Hi! Tap me if you'd like to know what to do here.", hello: true } : null);
+    setMove(m => ({ pholo: hello ? "arrive" : "", hlompho: "pop", n: m.n + 1 }));
+  }
+  useEffect(() => { unspot(); if (!calm) peeked.add(place); }, [place, calm]);
+  // Something happened: the one it suits reacts, unless a chat is open or the learner wants things calm. Only what
+  // happens while they're on screen counts, not something from before they appeared.
+  const [seen, setSeen] = useState(event?.n);
+  if (event && event.n !== seen) {
+    setSeen(event.n);
+    if (!calm && !open) {
+      const r = REACT[event.kind], who = r.who === "hlompho" && !cohort ? "pholo" : r.who;
+      setBubble({ who, text: r.say[cohort ?? "adult"] });
+      setMove(m => event.kind === "done" ? { pholo: "cheer", hlompho: "cheer", n: m.n + 1 } : who === "pholo" ? { pholo: r.move, hlompho: "", n: m.n + 1 } : { pholo: "", hlompho: r.move, n: m.n + 1 });
+    }
+  }
+  // A message bubble goes away by itself after a few seconds.
   useEffect(() => {
-    setOpen(null); unspot();
-    if (calm || peeked.has(place)) { setBubble(null); act("", "pop"); return; }
-    peeked.add(place); setBubble({ who: "pholo", text: "Hi! Tap me if you'd like to know what to do here.", hello: true }); act("arrive", "pop");
-    const t = setTimeout(() => setBubble(b => (b?.hello ? null : b)), 7000);
+    if (!bubble) return;
+    const t = setTimeout(() => setBubble(null), bubble.hello ? 7000 : 6000);
     return () => clearTimeout(t);
-  }, [place, calm]);
+  }, [bubble]);
   // While nothing is happening, a small gesture now and then: three on each page, then they rest.
   useEffect(() => {
     if (calm) return;
@@ -100,15 +119,6 @@ export function Buddies({ place, cohort, calm, say, onHelp, onBreak, event }: {
     }, ms));
     return () => ts.forEach(clearTimeout);
   }, [place, calm, cohort]);
-  // Something happened: the one it suits reacts, unless a chat is open or the learner wants things calm.
-  useEffect(() => {
-    if (!event || calm || open) return;
-    const r = REACT[event.kind], who = r.who === "hlompho" && !cohort ? "pholo" : r.who;
-    setBubble({ who, text: r.say[cohort ?? "adult"] });
-    if (event.kind === "done") act("cheer", "cheer"); else if (who === "pholo") act(r.move); else act("", r.move);
-    const t = setTimeout(() => setBubble(null), 6000);
-    return () => clearTimeout(t);
-  }, [event?.n]);
   useEffect(() => { if (open) panel.current?.querySelector<HTMLElement>("h2")?.focus(); }, [open]);
   useEffect(() => () => unspot(), []);
 
@@ -121,15 +131,13 @@ export function Buddies({ place, cohort, calm, say, onHelp, onBreak, event }: {
   };
   const text = open?.who === "pholo" ? (open.more ? `${guide.say} ${guide.more}` : guide.say) : open?.who === "hlompho" ? open.said : "";
 
-  const figure = (who: Who, kind: "pholo" | "hlompho", ref: typeof pholoBtn, label: string, onClick: () => void) => (
-    <button ref={ref} className={`buddy-fig ${kind}`} aria-expanded={open?.who === kind} onClick={onClick}>
-      <span key={`${kind}${move.n}`} className="buddy-body" data-move={move[kind] || undefined} style={{ ["--aim" as string]: `${aim}deg` }}>
-        <img src={part(who, "body")} alt="" />
-        {RIG[who].hands.map(h => <img key={h.id} className={`buddy-hand hand-${h.id}`} src={part(who, `hand-${h.id}`)} alt="" style={{ transformOrigin: `${h.x}% ${h.y}%` }} />)}
-      </span>
-      <span className="buddy-label">{label}</span>
-    </button>
-  );
+  const inside = (who: Who, kind: "pholo" | "hlompho", label: string) => <>
+    <span key={`${kind}${move.n}`} className="buddy-body" data-move={move[kind] || undefined} style={{ ["--aim" as string]: `${aim}deg` }}>
+      <img src={part(who, "body")} alt="" />
+      {RIG[who].hands.map(h => <img key={h.id} className={`buddy-hand hand-${h.id}`} src={part(who, `hand-${h.id}`)} alt="" style={{ transformOrigin: `${h.x}% ${h.y}%` }} />)}
+    </span>
+    <span className="buddy-label">{label}</span>
+  </>;
 
   const panelFor = (who: "pholo" | "hlompho") => open?.who !== who ? null : (
     <div ref={panel} className={`buddy-panel ${who}`} role="group" aria-labelledby="buddyName">
@@ -165,11 +173,13 @@ export function Buddies({ place, cohort, calm, say, onHelp, onBreak, event }: {
       onKeyDown={e => { if (e.key === "Escape" && open) close(); }}>
       <div className="buddy-corner left">
         {panelFor("pholo")}{bubbleFor("pholo")}
-        {figure("pholo", "pholo", pholoBtn, "Pholo: what's this page?", () => (open?.who === "pholo" ? close() : show({ who: "pholo", more: false })))}
+        <button ref={pholoBtn} className="buddy-fig pholo" aria-expanded={open?.who === "pholo"} onClick={() => (open?.who === "pholo" ? close() : show({ who: "pholo", more: false }))}>
+          {inside("pholo", "pholo", "Pholo: what's this page?")}</button>
       </div>
       {buddy ? <div className="buddy-corner right">
         {panelFor("hlompho")}{bubbleFor("hlompho")}
-        {figure(cohort!, "hlompho", hlomphoBtn, "Talk to Hlompho", () => (open?.who === "hlompho" ? close() : show({ who: "hlompho", said: buddy.hi[cohort!] }, "wave")))}
+        <button ref={hlomphoBtn} className="buddy-fig hlompho" aria-expanded={open?.who === "hlompho"} onClick={() => (open?.who === "hlompho" ? close() : show({ who: "hlompho", said: buddy.hi[cohort!] }, "wave"))}>
+          {inside(cohort!, "hlompho", "Talk to Hlompho")}</button>
       </div> : null}
     </aside>
   );
