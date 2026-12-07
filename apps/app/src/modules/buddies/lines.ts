@@ -17,7 +17,7 @@ export interface Buddy { hi: Record<Cohort, string>; tip: Record<Cohort, string>
 const same = (s: string): Record<Cohort, string> => ({ early: s, child: s, teen: s, adult: s });
 
 export const GUIDE: Record<Place, Guide> = {
-  "front": { say: "Hi, I'm Pholo! Choose who you are to get started.", more: "Parents, guardians, teachers and therapists sign in with their email. Learners tap “I'm a learner” and use their picture password." },
+  "front": { say: "Choose the sign-in that fits you.", more: "Parents and guardians, and specialists and teachers, each have their own sign-in. Use your email address. If you're new, you can register here." },
   "adult-sign-in": { say: "Sign in with your email address.", more: "Use your password, or ask for a sign-in link by email. If you're new, the app helps you register." },
   "register": { say: "Tell us a little about you to set up your account.", more: "Your details stay private. You choose later what to share, and with whom." },
   "who": { say: "Find your name and tap it.", more: "Next you'll tap your three secret pictures. If your name isn't here, ask your grown-up to set you up." },
@@ -78,7 +78,7 @@ export const CHAT = {
  *  match, Pholo points at the page heading. */
 export interface Target { sel: string; text?: RegExp; group?: boolean }
 export const POINT: Partial<Record<Place, { say?: Target; more?: Target }>> = {
-  "front": { say: { sel: "main h2", group: true }, more: { sel: "main button", text: /^I'm a learner$/ } },
+  "front": { say: { sel: "main h2", group: true }, more: { sel: "main button", text: /^Sign in or register$/ } },
   "adult-sign-in": { say: { sel: "main input[type=email]" }, more: { sel: "main button", text: /link/i } },
   "register": { say: { sel: "main input" } },
   "who": { say: { sel: "main .tl-row button:not(.tl-btn--quiet)", group: true } },

@@ -9,8 +9,9 @@ import { LearnerHome } from "./modules/learner";
 import { HandOver, LearnerPage, TeamHome } from "./modules/team";
 import { ServicesProvider, WhoContext, type DeviceLearner, type Services } from "./platform";
 
-// Where Pholo is on the sign-in pages, from the sign-in step on screen.
-const SIGN_IN_PLACE: Record<string, Place> = { doors: "front", adult: "adult-sign-in", code: "adult-sign-in", register: "register", learners: "who", pictures: "password" };
+// Where Pholo is on the sign-in pages, from the sign-in step on screen. The front door ("doors") shows Pholo and Hlompho
+// in its own artwork, so the companions wait until the next screen.
+const SIGN_IN_PLACE: Record<string, Place> = { adults: "front", privacy: "front", adult: "adult-sign-in", code: "adult-sign-in", register: "register", learners: "who", pictures: "password" };
 
 // The shell: which module is on screen. Modules talk to each other only through the props passed here.
 type View = { at: "front" } | { at: "home" } | { at: "learner"; id: string } | { at: "handover"; learner: Learner } | { at: "space"; learner: DeviceLearner };
@@ -25,6 +26,7 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
   // says so, rather than showing the sign-in form. A link opened in another tab signs this tab in too.
   const [starting, setStarting] = useState(true);
   const [signInStep, setSignInStep] = useState("doors");
+  const frontDoor = !me && signInStep === "doors"; // full screen, with its own logo and text-size control
   useEffect(() => {
     let live = true;
     const check = () => services.auth.session()
@@ -45,7 +47,7 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
       <VoiceProvider {...(voice ?? {})}>
         <WhoContext.Provider value={{ me, setMe }}>
           <a className="tl-visually-hidden" href="#main">Skip to content</a>
-          {view.at !== "space" ? <header className="tl-topbar">
+          {view.at !== "space" && (me || (!starting && !frontDoor)) ? <header className="tl-topbar">
             <div className="tl-topbar-inner">
               <span className="tl-brand"><Logo /><span>2to.iQ</span></span>
               <div className="tl-row" style={{ gap: 8 }}>
@@ -59,12 +61,12 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
             {me && pw && view.at !== "space" ? <SetPassword change={pw === "change"} onDone={() => setPw(null)} /> : null}
             {starting && !me ? <section className="card"><p role="status">Signing you in…</p></section>
               : view.at === "space" ? <LearnerHome learner={view.learner} onDone={() => setView({ at: "front" })} />
-              : !me ? <SignIn key={String(registering)} registering={registering} onStep={setSignInStep} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })} />
+              : !me ? <SignIn key={String(registering)} registering={registering} onStep={setSignInStep} textSize={<TextSizePicker size={size} onChange={chooseSize} />} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })} />
               : view.at === "learner" ? <LearnerPage me={me} learnerId={view.id} onBack={() => setView({ at: "home" })} />
               : view.at === "handover" ? <HandOver me={me} learner={view.learner} onStart={l => void signOut({ at: "space", learner: l })} onBack={() => setView({ at: "home" })} />
               : <TeamHome me={me} onOpen={id => setView({ at: "learner", id })} onHandOver={learner => setView({ at: "handover", learner })} />}
           </main>
-          {view.at !== "space" && !starting ? <Buddies place={!me ? SIGN_IN_PLACE[signInStep] ?? "front" : view.at === "learner" ? "learner-page" : view.at === "handover" ? "handover" : "parent-home"} /> : null}
+          {view.at !== "space" && !starting && !frontDoor ? <Buddies place={!me ? SIGN_IN_PLACE[signInStep] ?? "front" : view.at === "learner" ? "learner-page" : view.at === "handover" ? "handover" : "parent-home"} /> : null}
         </WhoContext.Provider>
       </VoiceProvider>
     </ServicesProvider>

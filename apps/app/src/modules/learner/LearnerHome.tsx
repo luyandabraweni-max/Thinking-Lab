@@ -7,6 +7,7 @@ import type { Row } from "@tl/adaptation";
 import { domainById, type DomainId, type Unit, type WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
 import { Buddies, type BuddyEvent, type Place } from "../buddies";
+import { AgeWelcome } from "../welcome";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
 import { UNSAFE, UnsafeDialog } from "../safety";
 import type { GameId, LabSetup } from "../thinking-lab";
@@ -42,8 +43,9 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const [settings, setSettings] = useState<LearnerSettings>(defaultSettings(learner.learnerId));
   const [lesson, setLesson] = useState<{ unit: Unit; words?: WordHelp; history: Row[] } | null>(null), [unsafe, setUnsafe] = useState(false);
   const [plan, setPlan] = useState<{ steps: PlanStep[]; by: string | null; at: number } | null>(null);
-  // Check-ins and breaks: how the learner feels shapes this session only, and is never stored.
-  const [check, setCheck] = useState<"feelings" | "battery" | "break" | "help" | null>("feelings");
+  // First the learner's age-specific welcome, then the check-in. How the learner feels shapes this session only, and is
+  // never stored.
+  const [check, setCheck] = useState<"welcome" | "feelings" | "battery" | "break" | "help" | null>("welcome");
   const [pending, setPending] = useState<(() => void) | null>(null), [short, setShort] = useState(false);
   // Something Pholo and Hlompho react to (finishing, starting, coming back from a break).
   const [happened, setHappened] = useState<{ kind: BuddyEvent; n: number }>();
@@ -80,6 +82,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const closeTalk = useCallback(() => { setTalk(false); talkBtn.current?.focus(); }, []);
   const view = ((): ReactNode => {
     if (unsafe) return <UnsafeDialog older={older} country={null} onClose={() => setUnsafe(false)} />;
+    if (space && check === "welcome") return <AgeWelcome cohort={space.learner.cohort} say={say} onEnter={() => setCheck("feelings")} />;
     if (space && check === "feelings") return <Feelings older={older} say={say} onDone={n => { setCheck(n === "start" ? null : n); if (n === "start") react("ready"); }} />;
     if (check === "battery") return <BatteryCheck say={say} onDone={c => { setAsked(started); if (c === "break") setCheck("break"); else { if (c === "short") setShort(true); resume(); } }} />;
     if (check === "break") return <BreakScreen say={say} onReady={() => { resume(); react("back"); }} />;
@@ -144,7 +147,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   return <>
     {unsafe ? null : <div className="talk-fab"><button ref={talkBtn} className="btn" onClick={() => setTalk(true)}><span className="em" aria-hidden="true">💬</span><span>Talk board</span></button></div>}
     {view}
-    {space && !unsafe && !talk && prefs.buddies !== false ? <Buddies place={place} cohort={space.learner.cohort} calm={prefs.calm} say={say} onHelp={() => setCheck("help")} onBreak={() => setCheck("break")} event={happened} /> : null}
+    {space && !unsafe && !talk && check !== "welcome" && prefs.buddies !== false ? <Buddies place={place} cohort={space.learner.cohort} calm={prefs.calm} say={say} onHelp={() => setCheck("help")} onBreak={() => setCheck("break")} event={happened} /> : null}
     {talk ? <TalkBoard say={say} onClose={closeTalk} onUnsafe={() => { setTalk(false); raiseConcern("talk board"); }} /> : null}
   </>;
 }

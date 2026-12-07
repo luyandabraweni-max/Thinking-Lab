@@ -20,11 +20,19 @@ function scriptedVoice(lines: string[]) {
 }
 const start = (voice?: ReturnType<typeof scriptedVoice>) => { const user = userEvent.setup(); render(<App services={services} voice={voice} />); return user; };
 const signInDemo = async (user: ReturnType<typeof userEvent.setup>, who: string) => user.click(await screen.findByRole("button", { name: who }));
+// The learner's age-specific welcome comes first after the picture password (and after a hand-over); its button leads to
+// "How are you feeling?".
+const pastWelcome = async (user: ReturnType<typeof userEvent.setup>) => user.click(await screen.findByRole("button", { name: /^(Let.s go!|Let.s explore|Start your journey)$/ }));
+// Adults: the front door's "Grown-ups: sign in", then the first door (parents and guardians).
+const toAdultSignIn = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.click(await screen.findByRole("button", { name: "Grown-ups: sign in" }));
+  await user.click((await screen.findAllByRole("button", { name: "Sign in or register" }))[0]!);
+};
 
 describe("signing in", () => {
   it("lets an adult sign in with an email code, and asks a new adult who they are", async () => {
     const user = start();
-    await user.click((await screen.findAllByRole("button", { name: "Sign in or register" }))[0]!);
+    await toAdultSignIn(user);
     await user.type(screen.getByLabelText(/Email address/), "someone.new@example.org");
     await user.click(screen.getByRole("button", { name: "Email me a sign-in link" }));
     await user.type(screen.getByLabelText(/Code from the email/), "000000");
@@ -44,7 +52,7 @@ describe("signing in", () => {
     expect(screen.queryByRole("heading", { name: "Set a password" })).toBeNull(); // made one already
     // Next time: email and password, no email needed
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click((await screen.findAllByRole("button", { name: "Sign in or register" }))[0]!);
+    await toAdultSignIn(user);
     await user.type(screen.getByLabelText(/Email address/), "someone.new@example.org");
     await user.type(screen.getByLabelText(/^Password/), "wrong password");
     await user.click(screen.getByRole("button", { name: "Sign in" }));
@@ -154,12 +162,12 @@ describe("learners on a shared device", () => {
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     expect(await screen.findByText(/pictures are lion, then star, then moon/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "moon", "star"]) await user.click(screen.getByRole("button", { name: p }));
     expect(await screen.findByText(/Not quite/)).toBeInTheDocument();
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     expect(await screen.findByText("Well done for fixing Bolt's instructions all by yourself!")).toBeInTheDocument();
     expect(screen.queryByText(/Lots of laughing/)).toBeNull(); // team-only messages stay with the team
     await user.click(screen.getByRole("button", { name: "Thank you!" }));
@@ -176,13 +184,14 @@ describe("handing the device to a learner", () => {
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     expect(await screen.findByText(/pictures are lion, then star, then moon/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Start Brave Meerkat's time" }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?": no picture password needed
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?": no picture password needed
     expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull(); // the adult is signed out
     await user.click(screen.getByRole("button", { name: "I'm done" }));
     await signInDemo(user, "Demo parent");
     await user.click(await screen.findByRole("button", { name: "Hand over to Brave Meerkat" }));
     expect(await screen.findByText(/already has a picture password/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Start Brave Meerkat's time" }));
+    await pastWelcome(user);
     expect(await screen.findByRole("button", { name: "Skip" })).toBeInTheDocument();
   });
 });
@@ -240,10 +249,10 @@ describe("the Thinking Lab", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     await user.click(await screen.findByRole("button", { name: /My way/ })); // no waiting for the beam animation
     await user.click(screen.getByRole("checkbox", { name: "No movement" }));
     await user.click(screen.getByRole("button", { name: "Done" }));
@@ -280,10 +289,10 @@ describe("safeguarding", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     await user.click(await screen.findByRole("button", { name: /I feel unsafe/ }));
     expect(await screen.findByRole("alertdialog", { name: "Thank you for telling us" })).toHaveTextContent("you are not in trouble");
     expect(screen.getByText("116")).toBeInTheDocument();
@@ -318,10 +327,10 @@ describe("My way", () => {
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
     const enter = async () => {
-      await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+      await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
       await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
       for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-      await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+      await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     };
     await enter();
     await user.click(await screen.findByRole("button", { name: /My way/ }));
@@ -459,10 +468,10 @@ describe("adapting", () => {
     await user.click(screen.getByRole("tab", { name: "Team" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     await user.click(await screen.findByRole("button", { name: "Learn" }));
     expect(await screen.findByRole("heading", { name: /^Maths\s*· Grade 6$/ })).toBeInTheDocument();
   });
@@ -521,10 +530,10 @@ describe("next-session plan", () => {
     await user.click(screen.getByRole("tab", { name: "Team" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     expect(await screen.findByRole("heading", { name: "My plan today" })).toBeInTheDocument();
     expect(screen.getByText(/Demo Specialist made this plan for you/)).toBeInTheDocument();
     expect((await store.kv.all("learner_settings"))[0]).toMatchObject({ plan: null, lastPlan: { by: "Demo Specialist" } }); // used once
@@ -539,10 +548,10 @@ describe("next-session plan", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     await user.click(await screen.findByRole("button", { name: "Make my plan" }));
     const maker = within(screen.getByRole("region", { name: "Make my plan" }));
     await user.click(maker.getByRole("button", { name: "Thinking Lab" }));
@@ -635,9 +644,10 @@ describe("check-ins and breaks", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
+    await pastWelcome(user);
     expect(await screen.findByRole("heading", { name: "How are you feeling?" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Worried" }));
     await user.click(await screen.findByRole("button", { name: "A quiet break first" }));
@@ -675,10 +685,12 @@ describe("talk board", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    expect(await screen.findByRole("button", { name: "Talk board" })).toBeInTheDocument(); // even on "How are you feeling?"
+    expect(await screen.findByRole("button", { name: "Talk board" })).toBeInTheDocument(); // on the age-specific welcome
+    await pastWelcome(user);
+    expect(await screen.findByRole("button", { name: "Talk board" })).toBeInTheDocument(); // and on "How are you feeling?"
     await user.click(screen.getByRole("button", { name: "Skip" }));
     await user.click(screen.getByRole("button", { name: "Thinking Lab" }));
     await user.click(await screen.findByRole("button", { name: /^Light the Village\./ }));
@@ -704,10 +716,10 @@ describe("my character", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" }));
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" }));
     await user.click(screen.getByRole("button", { name: "Make my character" }));
     expect(await screen.findByRole("heading", { name: "Make your character" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /^Sky watcher/ }));
@@ -733,10 +745,10 @@ describe("My way on every device", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" }));
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" }));
     await waitFor(() => expect(document.documentElement.hasAttribute("data-grey")).toBe(true)); // chosen on another device
     await user.click(screen.getByRole("button", { name: /My way/ }));
     await user.click(screen.getByRole("checkbox", { name: "Calm mode: fewer things on the screen" }));
@@ -872,10 +884,10 @@ describe("Explore", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     // Learn | Thinking Lab | Explore, in that order
     const order = screen.getAllByRole("button").map(b => b.textContent).filter(t => ["Learn", "Thinking Lab", "Explore"].includes(t ?? ""));
     expect(order).toEqual(["Learn", "Thinking Lab", "Explore"]);
@@ -925,10 +937,10 @@ describe("Explore", () => {
     await user.click(screen.getByRole("tab", { name: "Sharing" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(screen.getByRole("button", { name: "Sign out" }));
-    await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
+    await user.click(await screen.findByRole("button", { name: /^Let.s go!/ }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
-    await user.click(await screen.findByRole("button", { name: "Skip" }));
+    await pastWelcome(user); await user.click(await screen.findByRole("button", { name: "Skip" }));
     await user.click(screen.getByRole("button", { name: /My way/ }));
     await user.click(screen.getByRole("button", { name: "Mature" }));
     await user.click(screen.getByRole("button", { name: "Done" }));
