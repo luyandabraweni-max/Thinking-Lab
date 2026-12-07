@@ -80,6 +80,7 @@ export function MyWay({ prefs, change, onDone }: { prefs: Prefs; change: (p: Par
       <h2>Feeling calm</h2>
       <Toggle k="calm" label="Calm mode: fewer things on the screen" {...t} />
       <Toggle k="motion" label="No movement" {...t} />
+      <Toggle k="buddies" label="Show Pholo and Hlompho" {...t} />
       <h2>Understanding</h2>
       <Toggle k="plain" label="Plain words for tricky phrases" {...t} />
       <Toggle k="pictures" label="Pictures with key words" {...t} />

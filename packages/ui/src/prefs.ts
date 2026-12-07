@@ -20,11 +20,12 @@ export interface Prefs {
   dwell: boolean;         // choose by resting the pointer (eye-gaze and head pointers)
   dwellSpeed: "slow" | "medium" | "fast";
   voiceIn: boolean;       // answer lesson questions by speaking (a grown-up turns it on)
+  buddies: boolean;       // show Pholo and Hlompho in the corner of each page
   /** How Explore looks: "auto" matches the learner's age group. Presentation only: it changes nothing else. */
   look: ExploreLook;
 }
 export type ExploreLook = "auto" | "playful" | "adventure" | "modern" | "mature";
-export const DEFAULT_PREFS: Prefs = { theme: "system", contrast: false, grey: false, palette: "standard", font: "atkinson", size: "normal", spacing: false, calm: false, motion: false, plain: false, pictures: false, speak: false, captions: false, rate: "normal", scan: false, scanSpeed: "medium", dwell: false, dwellSpeed: "medium", voiceIn: false, look: "auto" };
+export const DEFAULT_PREFS: Prefs = { theme: "system", contrast: false, grey: false, palette: "standard", font: "atkinson", size: "normal", spacing: false, calm: false, motion: false, plain: false, pictures: false, speak: false, captions: false, rate: "normal", scan: false, scanSpeed: "medium", dwell: false, dwellSpeed: "medium", voiceIn: false, buddies: true, look: "auto" };
 /** Text size scales the whole page (every rem), not only body text, so headings, buttons and choices grow too. */
 const SIZES = { normal: "100%", large: "112.5%", larger: "130%" };
 

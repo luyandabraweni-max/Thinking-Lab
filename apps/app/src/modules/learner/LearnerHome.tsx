@@ -6,6 +6,7 @@ import { useServices, type DeviceLearner } from "../../platform";
 import type { Row } from "@tl/adaptation";
 import { domainById, type DomainId, type Unit, type WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
+import { Buddies, type BuddyEvent, type Place } from "../buddies";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
 import { UNSAFE, UnsafeDialog } from "../safety";
 import type { GameId, LabSetup } from "../thinking-lab";
@@ -44,6 +45,9 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   // Check-ins and breaks: how the learner feels shapes this session only, and is never stored.
   const [check, setCheck] = useState<"feelings" | "battery" | "break" | "help" | null>("feelings");
   const [pending, setPending] = useState<(() => void) | null>(null), [short, setShort] = useState(false);
+  // Something Pholo and Hlompho react to (finishing, starting, coming back from a break).
+  const [happened, setHappened] = useState<{ kind: BuddyEvent; n: number }>();
+  const react = (kind: BuddyEvent) => setHappened(h => ({ kind, n: (h?.n ?? 0) + 1 }));
   const [started, setStarted] = useState(0), [asked, setAsked] = useState(0);
   /** Start a lesson or game, asking about energy every couple of activities first. */
   const begin = (run: () => void) => {
@@ -76,14 +80,14 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const closeTalk = useCallback(() => { setTalk(false); talkBtn.current?.focus(); }, []);
   const view = ((): ReactNode => {
     if (unsafe) return <UnsafeDialog older={older} country={null} onClose={() => setUnsafe(false)} />;
-    if (space && check === "feelings") return <Feelings older={older} say={say} onDone={n => setCheck(n === "start" ? null : n)} />;
+    if (space && check === "feelings") return <Feelings older={older} say={say} onDone={n => { setCheck(n === "start" ? null : n); if (n === "start") react("ready"); }} />;
     if (check === "battery") return <BatteryCheck say={say} onDone={c => { setAsked(started); if (c === "break") setCheck("break"); else { if (c === "short") setShort(true); resume(); } }} />;
-    if (check === "break") return <BreakScreen say={say} onReady={resume} />;
+    if (check === "break") return <BreakScreen say={say} onReady={() => { resume(); react("back"); }} />;
     if (check === "help") return <HelpCard say={say} onDone={() => setCheck(null)} />;
     if (space && screen === "avatar") return <AvatarBuilder initial={settings.avatar} older={older} calm={prefs.calm} say={say} onBack={() => setScreen("home")}
       onSave={look => { setSettings(st => ({ ...st, avatar: look })); void space.setAvatar(look); setScreen("home"); }} />;
     if (screen === "myway") return <MyWay prefs={prefs} change={p => { changePrefs(p); void space?.setPrefs({ ...prefs, ...p }); }} onDone={() => setScreen("home")} />;
-    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a)} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
+    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
     if (space && screen === "explore") {
       const choices = { levels: settings.levels, mathsSubject: settings.mathsSubject, curriculum: settings.curriculum };
       return <Suspense fallback={<Loading />}>{domain
@@ -99,7 +103,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       const id = screen === "lab" ? "light" : (screen as GameId), gc = settings.gameChallenge ?? {};
       const setup: LabSetup = { id, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
       if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={setup.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
-      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a)} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
+      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a).then(r => { react("done"); return r; })} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
     }
     const startStep = () => {
       const k = plan?.steps[plan.at]?.key;
@@ -134,9 +138,13 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       </Card>
     );
   })();
+  // Which page Pholo and Hlompho are on, so they talk about it.
+  const place: Place = check === "feelings" ? "feeling" : check === "battery" || check === "break" ? "break" : check === "help" ? "help"
+    : lesson ? "lesson" : screen === "explore" ? (domain ? "domain" : "explore") : screen === "home" || screen === "learn" || screen === "lab" || screen === "myway" || screen === "avatar" ? screen : "game";
   return <>
     {unsafe ? null : <div className="talk-fab"><button ref={talkBtn} className="btn" onClick={() => setTalk(true)}><span className="em" aria-hidden="true">💬</span><span>Talk board</span></button></div>}
     {view}
+    {space && !unsafe && !talk && prefs.buddies !== false ? <Buddies place={place} cohort={space.learner.cohort} calm={prefs.calm} say={say} onHelp={() => setCheck("help")} onBreak={() => setCheck("break")} event={happened} /> : null}
     {talk ? <TalkBoard say={say} onClose={closeTalk} onUnsafe={() => { setTalk(false); raiseConcern("talk board"); }} /> : null}
   </>;
 }
