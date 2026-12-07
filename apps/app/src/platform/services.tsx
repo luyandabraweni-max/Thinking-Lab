@@ -1,4 +1,4 @@
-import { IdbKv, LocalOrgAdmin, LocalSafeguarding, LocalStore, prune, seedDemo, sync, type Account, type Learner, type OrgAdmin, type Safeguarding, type SyncResult } from "@tl/data";
+import { IdbKv, LocalOrgAdmin, LocalSafeguarding, LocalStore, LocalTeamSharing, type TeamSharing, prune, seedDemo, sync, type Account, type Learner, type OrgAdmin, type Safeguarding, type SyncResult } from "@tl/data";
 import { createContext, useContext, type ReactNode } from "react";
 import { DemoAuth, type AuthAdapter } from "./auth";
 import { removeDeviceLearner } from "./learner-lock";
@@ -15,8 +15,11 @@ export interface Services {
   safeguarding(me: Account): Safeguarding;
   /** The organisation admin's totals and staff. */
   admin(me: Account): OrgAdmin;
+  /** A family adds teachers and specialists to their child's team, and takes them off. */
+  team(me: Account): TeamSharing;
   /** A parent or guardian adds their child. Needs the server (it decides the learner's id and links the guardian). */
-  registerLearner(me: Account, child: NewLearner): Promise<void>;
+  /** Adds a child and returns their learner ID. */
+  registerLearner(me: Account, child: NewLearner): Promise<string>;
   /** A parent or guardian deletes their child's profile and everything about them. Needs the server. */
   deleteLearner(me: Account, learnerId: string): Promise<void>;
 }
@@ -27,14 +30,15 @@ export async function createServices(env: ImportMetaEnv = import.meta.env, store
   if (url && key) {
     const link = linkError();
     // Loaded only when connected, so demo and offline try-outs don't download the server library.
-    const [{ createClient }, { SupabaseTransport, SupabaseSafeguarding, SupabaseOrgAdmin }, { SupabaseAuth }] = await Promise.all([import("@supabase/supabase-js"), import("@tl/data/supabase"), import("./supabase-auth")]);
+    const [{ createClient }, { SupabaseTransport, SupabaseSafeguarding, SupabaseOrgAdmin, SupabaseTeamSharing }, { SupabaseAuth }] = await Promise.all([import("@supabase/supabase-js"), import("@tl/data/supabase"), import("./supabase-auth")]);
     const client = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     const transport = new SupabaseTransport(client);
-    const syncNow = async () => ((await client.auth.getSession()).data.session ? sync(store, transport) : null);
+    const syncNow = async () => { const { session } = (await client.auth.getSession()).data; return session ? sync(store, transport, session.user.id) : null; };
     const registerLearner = async (_me: Account, c: NewLearner) => {
-      const { error } = await client.rpc("register_learner", { p_nickname: c.nickname, p_cohort: c.cohort, p_curriculum: c.curriculum, p_level: c.level });
+      const { data, error } = await client.rpc("register_learner", { p_nickname: c.nickname, p_cohort: c.cohort, p_curriculum: c.curriculum, p_level: c.level });
       if (error) throw new Error(navigator.onLine ? error.message : "Adding a child needs an internet connection. Please try again when you're online.");
       await syncNow();
+      return data as string;
     };
     const deleteLearner = async (_me: Account, id: string) => {
       const { error } = await client.rpc("delete_learner", { p_learner: id });
@@ -43,19 +47,21 @@ export async function createServices(env: ImportMetaEnv = import.meta.env, store
       await forget(store, id);
       await syncNow();
     };
-    return { mode: "supabase", store, auth: new SupabaseAuth(client, store, syncNow, link), syncNow, safeguarding: () => new SupabaseSafeguarding(client), admin: me => new SupabaseOrgAdmin(client, me.orgId ?? ""), registerLearner, deleteLearner };
+    return { mode: "supabase", store, auth: new SupabaseAuth(client, store, syncNow, link), syncNow, safeguarding: () => new SupabaseSafeguarding(client), admin: me => new SupabaseOrgAdmin(client, me.orgId ?? ""), team: () => new SupabaseTeamSharing(client), registerLearner, deleteLearner };
   }
   if (!(await store.accounts()).length) await seedDemo(store);
   const registerLearner = async (me: Account, c: NewLearner) => {
-    await store.receive("learners", [{ id: crypto.randomUUID(), orgId: me.orgId ?? "", ...c, guardianIds: [me.id], team: [],
+    const id = crypto.randomUUID();
+    await store.receive("learners", [{ id, orgId: me.orgId ?? "", ...c, guardianIds: [me.id], team: [],
       consent: { guardian: true, support: false, share: false, health: false, law: "POPIA", updatedAt: new Date().toISOString() } }]);
+    return id;
   };
   const deleteLearner = async (me: Account, id: string) => {
     const L = (await store.kv.all("learners")).find(x => x.id === id);
     if (!L || !L.guardianIds.includes(me.id)) throw new Error("Only the child's parent or guardian can delete their profile");
     await forget(store, id);
   };
-  return { mode: "demo", store, auth: new DemoAuth(store), syncNow: async () => null, safeguarding: me => new LocalSafeguarding(store, me), admin: me => new LocalOrgAdmin(store, me), registerLearner, deleteLearner };
+  return { mode: "demo", store, auth: new DemoAuth(store), syncNow: async () => null, safeguarding: me => new LocalSafeguarding(store, me), admin: me => new LocalOrgAdmin(store, me), team: me => new LocalTeamSharing(store, me), registerLearner, deleteLearner };
 }
 
 /** An email link that didn't work comes back with the reason in the address. Read it, then tidy the address. */

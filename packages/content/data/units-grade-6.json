@@ -1809,6 +1809,323 @@
    "done": "Fair solutions help everyone feel respected."
   },
   {
+   "curriculum": "Cambridge",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "camp6-coordinates",
+   "grade": 6,
+   "title": "Coordinates in four quadrants",
+   "topic": "Geometry: coordinates",
+   "category": "Pattern Thinking",
+   "caps": "Cambridge Primary Mathematics (0096), Stage 6: Geometry and measure: read and plot coordinates in all four quadrants",
+   "intention": "Today I am reading and plotting coordinates, including negative ones.",
+   "prompt": "How does a map app know exactly where you are?",
+   "lesson": [
+    {
+     "h": "Axes",
+     "say": "Coordinates use two axes: the x-axis across and the y-axis up. They cross at the origin, (0, 0).",
+     "html": "<p>(x, y): along first, then up</p>"
+    },
+    {
+     "h": "Negative numbers",
+     "say": "Left of the origin, x is negative. Below the origin, y is negative. This makes four quadrants.",
+     "html": "<p>(−3, 2): 3 left, 2 up</p>"
+    },
+    {
+     "h": "Plotting",
+     "say": "Start at the origin. Move along by x, then up or down by y.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Start at (0, 0)</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Move along x</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Move up/down y</span></div>"
+    }
+   ],
+   "example": {
+    "q": "Plot (2, −4).",
+    "steps": [
+     "Start at the origin.",
+     "Move 2 right.",
+     "Move 4 down."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which point is 3 left and 1 up from the origin?",
+     "options": [
+      "(−3, 1)",
+      "(3, −1)",
+      "(1, −3)",
+      "(3, 1)"
+     ],
+     "answer": 0,
+     "hints": [
+      "Left is negative x.",
+      "Up is positive y.",
+      "(−3, 1)."
+     ],
+     "explain": "3 left is x = −3; 1 up is y = 1."
+    },
+    {
+     "type": "mcq",
+     "q": "Which comes first in a coordinate pair?",
+     "options": [
+      "x (along)",
+      "y (up)"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Along the corridor…",
+      "…then up the stairs.",
+      "x first."
+     ],
+     "explain": "The x-coordinate comes first."
+    },
+    {
+     "type": "mcq",
+     "q": "The point (−2, −5) is…",
+     "options": [
+      "left and down from the origin",
+      "right and up",
+      "left and up",
+      "right and down"
+     ],
+     "answer": 0,
+     "hints": [
+      "Negative x is left.",
+      "Negative y is down.",
+      "Left and down."
+     ],
+     "explain": "Both negative: left and down."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Along then up",
+     "Negative directions",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Play battleships on a grid that includes negative coordinates.",
+   "teacher": "Shows reading and plotting coordinates in all four quadrants (Cambridge Primary Mathematics Stage 6).",
+   "done": "x first (along), then y (up or down); negatives go left or down."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "English",
+   "domain": "Communication and Expression",
+   "id": "camp6-inference",
+   "grade": 6,
+   "title": "Reading between the lines",
+   "topic": "Reading: inference",
+   "category": "Flexible Thinking",
+   "caps": "Cambridge Primary English (0058), Stage 6: Reading: infer characters' feelings, thoughts and motives from evidence in the text",
+   "intention": "Today I am working out what the writer suggests but doesn't say.",
+   "prompt": "How can you tell a friend is upset without them saying so?",
+   "lesson": [
+    {
+     "h": "Inference",
+     "say": "Inference means using clues to work out something the writer doesn't say directly.",
+     "html": "<p>Clues + what I know = inference</p>"
+    },
+    {
+     "h": "Read",
+     "say": "Read this. Musa stared at his report and folded it smaller and smaller until it fit in his fist. At supper he said he wasn't hungry.",
+     "html": "<div class=\"passage-text\"><p><b>The report</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Musa stared at his report. He folded it smaller and smaller until it fit inside his fist. At supper, he said he wasn't hungry.</p></div>"
+    },
+    {
+     "h": "Use evidence",
+     "say": "Musa may be worried or ashamed about his report. Folding it small suggests he wants to hide it.",
+     "html": "<p>Point → evidence → explanation</p>"
+    }
+   ],
+   "example": {
+    "q": "What does 'said he wasn't hungry' suggest?",
+    "steps": [
+     "He usually eats supper.",
+     "Worry can take away appetite.",
+     "He is probably upset about the report."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "How is Musa probably feeling?",
+     "options": [
+      "Worried about his report",
+      "Excited about supper",
+      "Bored",
+      "Angry at his sister"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at what he does with the report.",
+      "He hides it.",
+      "Worried."
+     ],
+     "explain": "Hiding the report and losing his appetite suggest he is worried."
+    },
+    {
+     "type": "mcq",
+     "q": "Which clue suggests he wants to hide the report?",
+     "options": [
+      "He folded it until it fit in his fist",
+      "He stared at it",
+      "He ate supper",
+      "He laughed"
+     ],
+     "answer": 0,
+     "hints": [
+      "What did he do to the paper?",
+      "Made it very small.",
+      "Folded into his fist."
+     ],
+     "explain": "Folding it small enough to hide in his fist suggests hiding it."
+    },
+    {
+     "type": "mcq",
+     "q": "What is an inference?",
+     "options": [
+      "A conclusion based on clues",
+      "A word copied from the text",
+      "A spelling rule",
+      "The title of a story"
+     ],
+     "answer": 0,
+     "hints": [
+      "Reading between the lines.",
+      "Using evidence.",
+      "A conclusion."
+     ],
+     "explain": "An inference is a conclusion drawn from clues."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Finding clues",
+     "Point, evidence, explanation",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "While reading together, ask: how do you think this character feels, and what tells you?",
+   "teacher": "Shows inferring feelings and motives with supporting evidence (Cambridge Primary English Stage 6: reading).",
+   "done": "Use clues from the text to work out what isn't said."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "camp6-changes",
+   "grade": 6,
+   "title": "Reversible and irreversible changes",
+   "topic": "Chemistry: changes to materials",
+   "caps": "Cambridge Primary Science (0097), Stage 6: Chemistry: distinguish reversible changes (melting, dissolving) from irreversible changes (burning, cooking)",
+   "intention": "Today I am sorting changes into reversible and irreversible.",
+   "prompt": "Can you turn toast back into bread?",
+   "lesson": [
+    {
+     "h": "Reversible",
+     "say": "A reversible change can be undone. Ice melts to water and can freeze again. Salt dissolves in water and can be got back by evaporating the water.",
+     "html": "<p>Melting · freezing · dissolving</p>"
+    },
+    {
+     "h": "Irreversible",
+     "say": "An irreversible change makes something new and can't be undone. Burning, cooking and rusting are irreversible.",
+     "html": "<p>Burning · cooking · rusting</p>"
+    },
+    {
+     "h": "How to tell",
+     "say": "Ask: can I get the original material back? If not, the change is irreversible.",
+     "html": "<p>Can I get it back?</p>"
+    }
+   ],
+   "example": {
+    "q": "Is making toast reversible?",
+    "steps": [
+     "Heat changes the bread.",
+     "Toast can't become bread again.",
+     "Irreversible."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Sort these changes.",
+     "items": [
+      "Melting chocolate",
+      "Burning paper",
+      "Freezing juice",
+      "Frying an egg"
+     ],
+     "bins": [
+      "Reversible",
+      "Irreversible"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Can you get it back?",
+      "Chocolate and juice can change back.",
+      "Burning and frying can't."
+     ],
+     "explain": "Melting and freezing are reversible; burning and frying are irreversible."
+    },
+    {
+     "type": "mcq",
+     "q": "How can you get salt back from salty water?",
+     "options": [
+      "Let the water evaporate",
+      "Freeze it",
+      "Stir it",
+      "Add sugar"
+     ],
+     "answer": 0,
+     "hints": [
+      "Remove the water.",
+      "Heat or sunshine dries it.",
+      "Evaporation."
+     ],
+     "explain": "Evaporating the water leaves the salt behind."
+    },
+    {
+     "type": "mcq",
+     "q": "Rusting is irreversible because…",
+     "options": [
+      "a new material forms",
+      "it is cold",
+      "it is slow",
+      "iron is heavy"
+     ],
+     "answer": 0,
+     "hints": [
+      "Rust isn't iron any more.",
+      "It's something new.",
+      "A new material."
+     ],
+     "explain": "Rusting forms a new material, so it can't easily be reversed."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Can I get it back?",
+     "Sorting",
+     "The toast example",
+     "Not sure"
+    ]
+   },
+   "parent": "Spot reversible and irreversible changes while cooking: melting butter vs frying an egg.",
+   "teacher": "Shows classifying reversible and irreversible changes and recovering a dissolved solid by evaporation (Cambridge Primary Science Stage 6).",
+   "done": "If you can get it back, it's reversible; if something new forms, it's irreversible."
+  },
+  {
    "subject": "Mathematics",
    "curriculum": "Cambridge",
    "domain": "Logical and Analytical Thinking",
@@ -2166,6 +2483,797 @@
    "parent": "Your child built circuits in theory and sorted conductors from insulators.",
    "teacher": "Shows identifying complete circuits, explaining switches and classifying conductors and insulators.",
    "done": "A complete loop lights the bulb. Metals conduct; plastic insulates."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m6-decimals",
+   "grade": 6,
+   "title": "Decimal fractions",
+   "topic": "Number: decimal fractions",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 6 Mathematics: Number: decimal fractions to two decimal places: place value, ordering and rounding",
+   "intention": "Today I am reading, ordering and rounding decimals.",
+   "prompt": "Why does a price say R12.99?",
+   "lesson": [
+    {
+     "h": "Place value",
+     "say": "After the decimal comma come tenths, then hundredths. In 3,45 the 4 is 4 tenths and the 5 is 5 hundredths.",
+     "html": "<p>3,45 = 3 + 4 tenths + 5 hundredths</p>"
+    },
+    {
+     "h": "Ordering",
+     "say": "Compare the whole numbers first, then the tenths, then the hundredths. 0,7 is bigger than 0,65 because 7 tenths is more than 6 tenths.",
+     "html": "<p>0,7 &gt; 0,65</p>"
+    },
+    {
+     "h": "Rounding",
+     "say": "To round to one decimal place, look at the hundredths digit. 5 or more rounds up. 2,47 becomes 2,5.",
+     "html": "<p>2,47 → 2,5</p>"
+    }
+   ],
+   "example": {
+    "q": "Round 6,83 to one decimal place.",
+    "steps": [
+     "Look at the hundredths: 3.",
+     "3 is less than 5, so round down.",
+     "6,8."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "In 5,72, what is the value of the 7?",
+     "options": [
+      "7 tenths",
+      "7 hundredths",
+      "7 units",
+      "70"
+     ],
+     "answer": 0,
+     "hints": [
+      "First place after the comma.",
+      "That's tenths.",
+      "7 tenths."
+     ],
+     "explain": "The first digit after the comma is tenths."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is bigger?",
+     "options": [
+      "0,8",
+      "0,75"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Compare tenths first.",
+      "8 tenths vs 7 tenths.",
+      "0,8."
+     ],
+     "explain": "0,8 has 8 tenths, more than 7 tenths."
+    },
+    {
+     "type": "num",
+     "q": "Round 4,36 to one decimal place.",
+     "answer": "4,4",
+     "options": [
+      "4,4",
+      "4,3",
+      "4",
+      "4,36"
+     ],
+     "hints": [
+      "Look at the hundredths: 6.",
+      "6 is 5 or more: round up.",
+      "4,4."
+     ],
+     "explain": "4,36 rounds up to 4,4."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Place value",
+     "Comparing tenths first",
+     "Rounding",
+     "Not sure"
+    ]
+   },
+   "parent": "Look at prices in a shop together and say which is more.",
+   "teacher": "Shows place value, ordering and rounding of decimals to two places (CAPS Grade 6 Mathematics: decimal fractions).",
+   "done": "Tenths, then hundredths; compare left to right; 5 or more rounds up."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e6-comparison",
+   "grade": 6,
+   "title": "Degrees of comparison",
+   "topic": "Language structures: degrees of comparison",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 6 English Home Language: Language structures: degrees of comparison of adjectives (positive, comparative, superlative)",
+   "intention": "Today I am comparing with adjectives.",
+   "prompt": "Who is the tallest person in your family?",
+   "lesson": [
+    {
+     "h": "Three degrees",
+     "say": "Positive describes one thing: tall. Comparative compares two: taller. Superlative compares three or more: tallest.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">tall</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">taller</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">tallest</span></div>"
+    },
+    {
+     "h": "Long adjectives",
+     "say": "Longer adjectives use more and most: beautiful, more beautiful, most beautiful.",
+     "html": "<p>more beautiful · most beautiful</p>"
+    },
+    {
+     "h": "Irregular",
+     "say": "Some are special: good, better, best; bad, worse, worst.",
+     "html": "<p>good → better → best</p>"
+    }
+   ],
+   "example": {
+    "q": "Compare two buildings: one is ___ (high) than the other.",
+    "steps": [
+     "Two things: comparative.",
+     "Add -er.",
+     "Higher."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Of all the learners, Thandi is the ___.",
+     "options": [
+      "fastest",
+      "faster",
+      "fast",
+      "most fast"
+     ],
+     "answer": 0,
+     "hints": [
+      "All the learners: more than two.",
+      "Superlative.",
+      "Fastest."
+     ],
+     "explain": "Comparing many: superlative, fastest."
+    },
+    {
+     "type": "mcq",
+     "q": "This book is ___ than that one.",
+     "options": [
+      "more interesting",
+      "interestinger",
+      "most interesting",
+      "interesting"
+     ],
+     "answer": 0,
+     "hints": [
+      "Two books: comparative.",
+      "Long adjective: use more.",
+      "More interesting."
+     ],
+     "explain": "Long adjectives use 'more' for the comparative."
+    },
+    {
+     "type": "mcq",
+     "q": "Good, better, ___",
+     "options": [
+      "best",
+      "goodest",
+      "more good",
+      "bestest"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's irregular.",
+      "Not goodest.",
+      "Best."
+     ],
+     "explain": "Good, better, best."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The three degrees",
+     "More and most",
+     "Irregular adjectives",
+     "Not sure"
+    ]
+   },
+   "parent": "Compare things at home: which is heavier, which is the heaviest?",
+   "teacher": "Shows forming comparative and superlative adjectives, including irregular forms (CAPS Grade 6 English).",
+   "done": "Two things: -er or more. Three or more: -est or most."
+  },
+  {
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "l6-food-labels",
+   "grade": 6,
+   "title": "Reading food labels",
+   "topic": "Health: nutrition and food labels",
+   "caps": "CAPS Grade 6 Life Skills: Personal and social well-being: nutrition: reading food labels to make healthy choices",
+   "intention": "Today I am using a food label to compare foods.",
+   "prompt": "How much sugar is in a cooldrink?",
+   "lesson": [
+    {
+     "h": "The label",
+     "say": "Food labels list ingredients and nutrition information per 100 grams or per serving.",
+     "html": "<p>Energy · sugar · fat · salt (sodium)</p>"
+    },
+    {
+     "h": "Ingredients",
+     "say": "Ingredients are listed from most to least. If sugar is first, the food has a lot of sugar.",
+     "html": "<p>First ingredient = largest amount</p>"
+    },
+    {
+     "h": "Compare per 100 g",
+     "say": "To compare two foods fairly, compare their values per 100 grams.",
+     "html": "<p>Cereal A: 30 g sugar per 100 g · Cereal B: 8 g</p>"
+    }
+   ],
+   "example": {
+    "q": "Which cereal is healthier for sugar: A (30 g/100 g) or B (8 g/100 g)?",
+    "steps": [
+     "Compare per 100 g.",
+     "B has much less sugar.",
+     "B is the healthier choice."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Ingredients are listed…",
+     "options": [
+      "from most to least",
+      "in alphabetical order",
+      "from least to most",
+      "randomly"
+     ],
+     "answer": 0,
+     "hints": [
+      "The biggest amount comes first.",
+      "Most to least.",
+      "Most to least."
+     ],
+     "explain": "Ingredients go from the largest amount to the smallest."
+    },
+    {
+     "type": "mcq",
+     "q": "Why compare foods per 100 g?",
+     "options": [
+      "So the comparison is fair",
+      "Because it's shorter",
+      "To find the price",
+      "To see the colour"
+     ],
+     "answer": 0,
+     "hints": [
+      "Packets are different sizes.",
+      "Same amount for both.",
+      "Fair comparison."
+     ],
+     "explain": "Using the same amount, 100 g, makes the comparison fair."
+    },
+    {
+     "type": "mcq",
+     "q": "A juice lists 'sugar' as its first ingredient. This means…",
+     "options": [
+      "it contains a lot of sugar",
+      "it has no sugar",
+      "it is sugar-free",
+      "it is only water"
+     ],
+     "answer": 0,
+     "hints": [
+      "First means most.",
+      "Sugar is the biggest part.",
+      "A lot of sugar."
+     ],
+     "explain": "First on the list means it has the most of that ingredient."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Reading the list",
+     "Comparing per 100 g",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Compare food labels on two cereals or drinks at home together.",
+   "teacher": "Shows interpreting food labels to compare products and make healthy choices (CAPS Grade 6 Life Skills: nutrition).",
+   "done": "Read the ingredients order and compare per 100 g."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e6-summary",
+   "grade": 6,
+   "title": "Writing a summary",
+   "topic": "Reading: summarising",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 6 English Home Language: Reading and writing: summarise a text by selecting main ideas, in your own words, within a word limit",
+   "intention": "Today I am picking out the main ideas of a text and summarising them.",
+   "prompt": "How would you tell a friend about a long film in one minute?",
+   "lesson": [
+    {
+     "h": "Main ideas",
+     "say": "A summary keeps only the main ideas. Leave out examples, details and repeated points.",
+     "html": "<div class=\"passage-text\"><p><b>Honeybees</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Honeybees live in large groups called colonies. Each colony has one queen, who lays all the eggs. Worker bees, which are all female, collect nectar, make honey and look after the young. Bees also pollinate plants, which helps farmers grow fruit and vegetables.</p></div>"
+    },
+    {
+     "h": "Own words",
+     "say": "Write the ideas in your own words, in full sentences, without copying.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Read</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Underline main ideas</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Rewrite in own words</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Count words</span></div>"
+    },
+    {
+     "h": "Word limit",
+     "say": "Stay within the word limit. Count your words at the end.",
+     "html": "<p>Example summary (25 words): Honeybees live in colonies with one egg-laying queen. Female workers collect nectar, make honey and raise young. Bees also pollinate crops.</p>"
+    }
+   ],
+   "example": {
+    "q": "Which sentence about honeybees is a detail, not a main idea?",
+    "steps": [
+     "Main ideas: colonies, the queen, workers' jobs, pollination.",
+     "'Worker bees are all female' adds detail.",
+     "It could be left out of a short summary."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does a summary include?",
+     "options": [
+      "Only the main ideas",
+      "Every detail",
+      "Your opinion",
+      "Copied sentences"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is shorter than the text.",
+      "Leave out details.",
+      "Main ideas."
+     ],
+     "explain": "A summary keeps only the main ideas."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a main idea of the honeybee text?",
+     "options": [
+      "Bees pollinate plants, which helps farmers",
+      "Bees are small",
+      "Honey is sticky",
+      "Bees are yellow and black"
+     ],
+     "answer": 0,
+     "hints": [
+      "Which one is in the text?",
+      "It explains why bees matter.",
+      "Pollination."
+     ],
+     "explain": "Pollination is one of the text's main ideas."
+    },
+    {
+     "type": "mcq",
+     "q": "Why should a summary be in your own words?",
+     "options": [
+      "It shows you understood the text",
+      "It makes it longer",
+      "Copying is faster",
+      "Teachers like big words"
+     ],
+     "answer": 0,
+     "hints": [
+      "Rewriting needs understanding.",
+      "Copying doesn't prove you understood.",
+      "Understanding."
+     ],
+     "explain": "Using your own words shows you understood the ideas."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Underlining main ideas",
+     "Rewriting",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised summarising a text. Ask them to summarise a news story in three sentences.",
+   "teacher": "Shows selecting main ideas and rewriting them concisely in own words within a word limit (CAPS Grade 6 English Home Language: summary).",
+   "done": "Keep the main ideas, use your own words, and stay within the limit."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m6-angles",
+   "grade": 6,
+   "title": "Angles",
+   "topic": "Space and shape: angles",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 6 Mathematics: Space and shape: recognise, describe and compare angles (acute, right, obtuse, straight and reflex)",
+   "intention": "Today I am naming angles by comparing them with a right angle.",
+   "prompt": "Where can you see a square corner?",
+   "lesson": [
+    {
+     "h": "The right angle",
+     "say": "A right angle is a square corner, like the corner of a page. It measures 90 degrees.",
+     "html": "<p>Right angle = 90°</p>"
+    },
+    {
+     "h": "Smaller and bigger",
+     "say": "An acute angle is smaller than a right angle. An obtuse angle is bigger than a right angle but smaller than a straight line.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Acute: less than 90°</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Right: 90°</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Obtuse: 90° to 180°</span></div>"
+    },
+    {
+     "h": "Straight and reflex",
+     "say": "A straight angle is 180 degrees, a straight line. A reflex angle is bigger than 180 degrees.",
+     "html": "<p>Straight = 180° · Reflex: more than 180°</p>"
+    }
+   ],
+   "example": {
+    "q": "An angle measures 120°. What kind is it?",
+    "steps": [
+     "It is more than 90°.",
+     "It is less than 180°.",
+     "It is obtuse."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What kind of angle is 45°?",
+     "options": [
+      "Acute",
+      "Right",
+      "Obtuse",
+      "Reflex"
+     ],
+     "answer": 0,
+     "hints": [
+      "Compare with 90°.",
+      "It is smaller.",
+      "Acute."
+     ],
+     "explain": "45° is less than 90°, so it is acute."
+    },
+    {
+     "type": "mcq",
+     "q": "What kind of angle is 200°?",
+     "options": [
+      "Reflex",
+      "Obtuse",
+      "Straight",
+      "Acute"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is more than 180°.",
+      "Bigger than a straight line.",
+      "Reflex."
+     ],
+     "explain": "200° is more than 180°, so it is reflex."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these angles.",
+     "items": [
+      "30°",
+      "150°",
+      "80°",
+      "100°"
+     ],
+     "bins": [
+      "Acute",
+      "Obtuse"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Acute is less than 90°.",
+      "Obtuse is between 90° and 180°.",
+      "30° and 80° are acute."
+     ],
+     "explain": "30° and 80° are acute; 150° and 100° are obtuse."
+    },
+    {
+     "type": "num",
+     "q": "How many degrees is a straight angle?",
+     "answer": "180",
+     "options": [
+      "180",
+      "90",
+      "360",
+      "100"
+     ],
+     "hints": [
+      "Two right angles make a straight line.",
+      "90 + 90.",
+      "180."
+     ],
+     "explain": "A straight angle is 180°."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Comparing with 90°",
+     "The angle chain",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child named angles as acute, right, obtuse, straight or reflex. Spot angles in doors opening at different widths.",
+   "teacher": "Shows classifying angles by comparison with right and straight angles (CAPS Grade 6 Mathematics: space and shape).",
+   "done": "Compare with 90° and 180° to name an angle."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ss6-mapungubwe",
+   "grade": 6,
+   "title": "Mapungubwe: an ancient African kingdom",
+   "topic": "History: An ancient African society: Mapungubwe",
+   "caps": "CAPS Grade 6 Social Sciences (History): An ancient African society: Mapungubwe, including trade, wealth and the golden rhinoceros",
+   "intention": "Today I am using evidence to explain why Mapungubwe was a wealthy kingdom.",
+   "prompt": "How do we know about people who lived long ago without writing?",
+   "lesson": [
+    {
+     "h": "Where and when",
+     "say": "Mapungubwe was a kingdom near where the Limpopo and Shashe rivers meet, about 800 years ago. Today it is a World Heritage Site.",
+     "html": "<p>About 1220 to 1290 CE, in today's Limpopo province.</p>"
+    },
+    {
+     "h": "Rich from trade",
+     "say": "Mapungubwe's people traded gold and ivory with traders from the east coast. In return they got glass beads and cloth, some from as far away as India and China.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Gold and ivory</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">East coast traders</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Glass beads and cloth</span></div>"
+    },
+    {
+     "h": "Evidence",
+     "say": "Archaeologists found a small golden rhinoceros, glass beads and the remains of the king's home on top of a hill. These objects are evidence that tells us about the kingdom.",
+     "html": "<p>Objects people left behind are <b>evidence</b> of how they lived.</p>"
+    }
+   ],
+   "example": {
+    "q": "Glass beads from India were found at Mapungubwe. What does that tell us?",
+    "steps": [
+     "The beads weren't made there.",
+     "They must have come from far away.",
+     "So Mapungubwe traded with distant places."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What did Mapungubwe trade to get glass beads and cloth?",
+     "options": [
+      "Gold and ivory",
+      "Cars and phones",
+      "Paper money",
+      "Coal"
+     ],
+     "answer": 0,
+     "hints": [
+      "They were valuable natural goods.",
+      "One comes from elephants.",
+      "Gold and ivory."
+     ],
+     "explain": "Mapungubwe traded gold and ivory."
+    },
+    {
+     "type": "mcq",
+     "q": "Why is the golden rhinoceros important to historians?",
+     "options": [
+      "It is evidence of wealth and skilled craft",
+      "It was used as money",
+      "It shows the weather",
+      "It was a toy"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is made of gold.",
+      "Someone skilled made it.",
+      "It tells us about the kingdom."
+     ],
+     "explain": "The golden rhino shows the kingdom had gold and skilled craftspeople."
+    },
+    {
+     "type": "mcq",
+     "q": "Where was Mapungubwe?",
+     "options": [
+      "Near where the Limpopo and Shashe rivers meet",
+      "In Cape Town",
+      "In Egypt",
+      "On an island"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is in the far north of South Africa.",
+      "Two rivers meet there.",
+      "Limpopo and Shashe."
+     ],
+     "explain": "Mapungubwe was near the meeting of the Limpopo and Shashe rivers."
+    },
+    {
+     "type": "sort",
+     "q": "Which are evidence found at Mapungubwe, and which are not?",
+     "items": [
+      "Golden rhinoceros",
+      "Glass beads",
+      "A video recording",
+      "A printed newspaper"
+     ],
+     "bins": [
+      "Found there",
+      "Not from that time"
+     ],
+     "answer": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "hints": [
+      "There was no electricity 800 years ago.",
+      "There was no printing either.",
+      "The rhino and beads were found."
+     ],
+     "explain": "The golden rhino and glass beads were found; videos and newspapers didn't exist then."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Thinking about evidence",
+     "The trade chain",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned about Mapungubwe, a wealthy African kingdom, and how objects tell us about the past.",
+   "teacher": "Shows using archaeological evidence to explain Mapungubwe's trade and wealth (CAPS Grade 6 History: Mapungubwe).",
+   "done": "Mapungubwe grew rich from trade; objects like the golden rhino are our evidence."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ss6-lat-long",
+   "grade": 6,
+   "title": "Latitude and longitude",
+   "topic": "Geography: Map skills: latitude and longitude",
+   "caps": "CAPS Grade 6 Social Sciences (Geography): Map skills: lines of latitude and longitude, the equator and the prime meridian",
+   "intention": "Today I am using latitude and longitude to describe where places are on Earth.",
+   "prompt": "How could a pilot know exactly where they are over the ocean?",
+   "lesson": [
+    {
+     "h": "Lines around the Earth",
+     "say": "Lines of latitude run across the globe, east to west. The equator is latitude 0 degrees. Places are north or south of it.",
+     "html": "<p><b>Latitude</b>: across, measured north or south of the equator.</p>"
+    },
+    {
+     "h": "Lines from pole to pole",
+     "say": "Lines of longitude run from the North Pole to the South Pole. The prime meridian, through Greenwich in England, is longitude 0 degrees. Places are east or west of it.",
+     "html": "<p><b>Longitude</b>: pole to pole, measured east or west of the prime meridian.</p>"
+    },
+    {
+     "h": "South Africa's position",
+     "say": "South Africa is south of the equator and east of the prime meridian. Johannesburg is at about 26 degrees south, 28 degrees east.",
+     "html": "<p>Johannesburg ≈ 26° S, 28° E</p>"
+    }
+   ],
+   "example": {
+    "q": "Is Cape Town north or south of the equator?",
+    "steps": [
+     "South Africa is in the southern part of the globe.",
+     "The equator runs through central Africa.",
+     "Cape Town is south of the equator."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which line is latitude 0°?",
+     "options": [
+      "The equator",
+      "The prime meridian",
+      "The Tropic of Capricorn",
+      "The North Pole"
+     ],
+     "answer": 0,
+     "hints": [
+      "It runs around the middle of the Earth.",
+      "It splits north from south.",
+      "The equator."
+     ],
+     "explain": "The equator is latitude 0°."
+    },
+    {
+     "type": "mcq",
+     "q": "Lines of longitude run…",
+     "options": [
+      "from pole to pole",
+      "around the middle only",
+      "only across Africa",
+      "along coastlines"
+     ],
+     "answer": 0,
+     "hints": [
+      "They meet at the poles.",
+      "North Pole to South Pole.",
+      "Pole to pole."
+     ],
+     "explain": "Lines of longitude run from the North Pole to the South Pole."
+    },
+    {
+     "type": "mcq",
+     "q": "Johannesburg is about 26° S, 28° E. What does the S mean?",
+     "options": [
+      "South of the equator",
+      "South of the prime meridian",
+      "Summer",
+      "Small"
+     ],
+     "answer": 0,
+     "hints": [
+      "S goes with latitude.",
+      "Latitude is measured from the equator.",
+      "South of the equator."
+     ],
+     "explain": "S means south of the equator."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these: latitude or longitude?",
+     "items": [
+      "The equator",
+      "The prime meridian",
+      "Measured north or south",
+      "Measured east or west"
+     ],
+     "bins": [
+      "Latitude",
+      "Longitude"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "The equator is latitude 0°.",
+      "The prime meridian is longitude 0°.",
+      "Latitude is north-south."
+     ],
+     "explain": "The equator and north-south belong to latitude; the prime meridian and east-west belong to longitude."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Across and pole to pole",
+     "The Johannesburg example",
+     "The sorting",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned to describe places using latitude and longitude. Look up your town's coordinates together.",
+   "teacher": "Shows distinguishing latitude and longitude and reading coordinates relative to the equator and prime meridian (CAPS Grade 6 Geography).",
+   "done": "Latitude is north or south of the equator; longitude is east or west of the prime meridian."
   },
   {
    "curriculum": "IB",
@@ -2822,6 +3930,63 @@
     ]
    ]
   },
+  "camp6-coordinates": {
+   "words": [
+    [
+     "📍",
+     "Coordinates",
+     "two numbers that give a point's position"
+    ],
+    [
+     "➕",
+     "Axis",
+     "a number line on a graph"
+    ],
+    [
+     "🎯",
+     "Origin",
+     "the point (0, 0) where the axes cross"
+    ]
+   ]
+  },
+  "camp6-inference": {
+   "words": [
+    [
+     "🕵️",
+     "Infer",
+     "work something out from clues"
+    ],
+    [
+     "🧾",
+     "Evidence",
+     "words in the text that support an idea"
+    ],
+    [
+     "🤔",
+     "Motive",
+     "the reason someone does something"
+    ]
+   ]
+  },
+  "camp6-changes": {
+   "words": [
+    [
+     "🔁",
+     "Reversible",
+     "can be changed back"
+    ],
+    [
+     "🔥",
+     "Irreversible",
+     "can't be changed back"
+    ],
+    [
+     "☀️",
+     "Evaporate",
+     "turn from liquid into gas"
+    ]
+   ]
+  },
   "camp6-ratio": {
    "words": [
     [
@@ -2881,6 +4046,139 @@
      "🚫",
      "Insulator",
      "does not let electricity through"
+    ]
+   ]
+  },
+  "m6-decimals": {
+   "words": [
+    [
+     "🔟",
+     "Tenth",
+     "one of ten equal parts"
+    ],
+    [
+     "💯",
+     "Hundredth",
+     "one of a hundred equal parts"
+    ],
+    [
+     "🎯",
+     "Round",
+     "change to a simpler, nearby number"
+    ]
+   ]
+  },
+  "e6-comparison": {
+   "words": [
+    [
+     "⚖️",
+     "Comparative",
+     "compares two things: taller"
+    ],
+    [
+     "🏆",
+     "Superlative",
+     "compares three or more: tallest"
+    ],
+    [
+     "✨",
+     "Irregular",
+     "doesn't follow the usual rule"
+    ]
+   ]
+  },
+  "l6-food-labels": {
+   "words": [
+    [
+     "🏷️",
+     "Food label",
+     "information printed on food packaging"
+    ],
+    [
+     "📋",
+     "Ingredients",
+     "what the food is made of"
+    ],
+    [
+     "🍬",
+     "Sugar",
+     "a sweet substance; too much is unhealthy"
+    ]
+   ]
+  },
+  "e6-summary": {
+   "words": [
+    [
+     "🗜️",
+     "Summary",
+     "a short version with only the main ideas"
+    ],
+    [
+     "⭐",
+     "Main idea",
+     "the most important point"
+    ],
+    [
+     "🔢",
+     "Word limit",
+     "the most words you may use"
+    ]
+   ]
+  },
+  "m6-angles": {
+   "words": [
+    [
+     "📐",
+     "Right angle",
+     "a square corner of 90 degrees"
+    ],
+    [
+     "🔪",
+     "Acute",
+     "smaller than a right angle"
+    ],
+    [
+     "🪭",
+     "Obtuse",
+     "bigger than a right angle but less than a straight line"
+    ]
+   ]
+  },
+  "ss6-mapungubwe": {
+   "words": [
+    [
+     "👑",
+     "Kingdom",
+     "a land ruled by a king or queen"
+    ],
+    [
+     "🔍",
+     "Evidence",
+     "things that show us what really happened"
+    ],
+    [
+     "🏺",
+     "Archaeologist",
+     "a person who digs up old objects to learn about the past"
+    ]
+   ]
+  },
+  "ss6-lat-long": {
+   "words": [
+    [
+     "🌐",
+     "Equator",
+     "the line around the middle of the Earth, 0° latitude"
+    ],
+    [
+     "↔️",
+     "Latitude",
+     "how far north or south of the equator a place is"
+    ],
+    [
+     "↕️",
+     "Longitude",
+     "how far east or west of the prime meridian a place is"
     ]
    ]
   },

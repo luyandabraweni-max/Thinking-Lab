@@ -1804,6 +1804,316 @@
    "done": "Safe people respect you. You can always ask for help."
   },
   {
+   "curriculum": "Cambridge",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "camp5-chance",
+   "grade": 5,
+   "title": "Chance",
+   "topic": "Statistics and probability: likelihood",
+   "category": "Flexible Thinking",
+   "caps": "Cambridge Primary Mathematics (0096), Stage 5: Statistics and probability: use the language of chance (impossible, unlikely, even chance, likely, certain)",
+   "intention": "Today I am describing how likely things are.",
+   "prompt": "Will it snow in Durban tomorrow?",
+   "lesson": [
+    {
+     "h": "A scale of chance",
+     "say": "We can describe chance from impossible to certain.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Impossible</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Unlikely</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Even chance</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Likely</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Certain</span></div>"
+    },
+    {
+     "h": "Even chance",
+     "say": "When you flip a coin, heads and tails are equally likely. That's an even chance.",
+     "html": "<p>🪙 Heads or tails: even chance</p>"
+    },
+    {
+     "h": "Using reasons",
+     "say": "Explain your choice. It's unlikely to snow in Durban because it is warm there.",
+     "html": "<p>Give a reason for your answer.</p>"
+    }
+   ],
+   "example": {
+    "q": "A bag has 9 red balls and 1 blue. You pick one without looking. Is red likely?",
+    "steps": [
+     "Most balls are red.",
+     "Blue is only 1 out of 10.",
+     "Picking red is likely."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "The sun will rise tomorrow. How likely?",
+     "options": [
+      "Certain",
+      "Impossible",
+      "Unlikely",
+      "Even chance"
+     ],
+     "answer": 0,
+     "hints": [
+      "Does it happen every day?",
+      "Yes.",
+      "Certain."
+     ],
+     "explain": "The sun rising is certain."
+    },
+    {
+     "type": "mcq",
+     "q": "Rolling a 7 on a normal six-sided dice is…",
+     "options": [
+      "impossible",
+      "likely",
+      "certain",
+      "even chance"
+     ],
+     "answer": 0,
+     "hints": [
+      "The highest number is 6.",
+      "There's no 7.",
+      "Impossible."
+     ],
+     "explain": "A normal dice has no 7, so it's impossible."
+    },
+    {
+     "type": "mcq",
+     "q": "Rolling an even number on a dice is…",
+     "options": [
+      "even chance",
+      "certain",
+      "impossible",
+      "unlikely"
+     ],
+     "answer": 0,
+     "hints": [
+      "Even numbers: 2, 4, 6.",
+      "Odd: 1, 3, 5.",
+      "3 out of 6."
+     ],
+     "explain": "3 out of 6 numbers are even, so it's an even chance."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The chance scale",
+     "Giving reasons",
+     "The bag example",
+     "Not sure"
+    ]
+   },
+   "parent": "Talk about chance during the day: is it likely to rain? Is it certain we'll eat supper?",
+   "teacher": "Shows using the vocabulary of probability and justifying likelihood (Cambridge Primary Mathematics Stage 5).",
+   "done": "Use the chance scale and give a reason."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "English",
+   "domain": "Communication and Expression",
+   "id": "camp5-story-structure",
+   "grade": 5,
+   "title": "Planning a story",
+   "topic": "Writing: narrative structure",
+   "category": "Planning and Organisation",
+   "caps": "Cambridge Primary English (0058), Stage 5: Writing: plan and write narratives with an opening, a build-up, a problem, a resolution and an ending",
+   "intention": "Today I am planning a story with a clear structure.",
+   "prompt": "What makes a story exciting to read?",
+   "lesson": [
+    {
+     "h": "Story mountain",
+     "say": "Many stories follow a story mountain: opening, build-up, problem, resolution and ending.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Opening</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Build-up</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Problem</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Resolution</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Ending</span></div>"
+    },
+    {
+     "h": "The problem",
+     "say": "The problem is the most exciting part. It's when something goes wrong.",
+     "html": "<p>Problem: the climax of the story</p>"
+    },
+    {
+     "h": "Plan before writing",
+     "say": "Write one sentence for each part before you write the whole story.",
+     "html": "<p>Plan → write → check</p>"
+    }
+   ],
+   "example": {
+    "q": "Plan a story about a lost dog.",
+    "steps": [
+     "Opening: Zola walks her dog in the park. Build-up: the dog chases a ball.",
+     "Problem: the dog disappears.",
+     "Resolution: Zola follows barking and finds him. Ending: they walk home happily."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put the parts of the story mountain in order.",
+     "items": [
+      "Opening",
+      "Build-up",
+      "Problem",
+      "Resolution",
+      "Ending"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Start at the beginning.",
+      "The problem is at the top.",
+      "The ending is last."
+     ],
+     "explain": "Opening, build-up, problem, resolution, ending."
+    },
+    {
+     "type": "mcq",
+     "q": "In the lost-dog story, what is the problem?",
+     "options": [
+      "The dog disappears",
+      "Zola walks in the park",
+      "They walk home",
+      "The dog chases a ball"
+     ],
+     "answer": 0,
+     "hints": [
+      "What goes wrong?",
+      "Something is lost.",
+      "The dog disappears."
+     ],
+     "explain": "The dog going missing is the problem."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a resolution?",
+     "options": [
+      "How the problem is solved",
+      "The first sentence",
+      "The title",
+      "A character's name"
+     ],
+     "answer": 0,
+     "hints": [
+      "It resolves something.",
+      "It fixes the problem.",
+      "The solution."
+     ],
+     "explain": "The resolution is how the problem gets solved."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The story mountain",
+     "Planning first",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Plan a story together with one sentence for each part of the story mountain.",
+   "teacher": "Shows planning a narrative using a five-part structure (Cambridge Primary English Stage 5: writing).",
+   "done": "Opening, build-up, problem, resolution, ending."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "camp5-sun-earth-moon",
+   "grade": 5,
+   "title": "The Sun, Earth and Moon",
+   "topic": "Earth and space: day, night and the Moon",
+   "caps": "Cambridge Primary Science (0097), Stage 5: Earth and space: explain day and night, the Earth's orbit and the phases of the Moon",
+   "intention": "Today I am explaining day, night and a year.",
+   "prompt": "Why is it dark at night?",
+   "lesson": [
+    {
+     "h": "Day and night",
+     "say": "The Earth spins on its axis once every 24 hours. The side facing the Sun has day; the side facing away has night.",
+     "html": "<p>1 spin = 1 day (24 hours)</p>"
+    },
+    {
+     "h": "A year",
+     "say": "The Earth also travels around the Sun. One full orbit takes about 365 days: one year.",
+     "html": "<p>1 orbit = 1 year (365 days)</p>"
+    },
+    {
+     "h": "The Moon",
+     "say": "The Moon orbits the Earth about once a month. It doesn't make its own light: it reflects sunlight.",
+     "html": "<p>🌑🌓🌕🌗 phases of the Moon</p>"
+    }
+   ],
+   "example": {
+    "q": "Why does the Sun seem to move across the sky?",
+    "steps": [
+     "The Sun doesn't move around us.",
+     "The Earth spins.",
+     "So the Sun appears to rise and set."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "How many hours does the Earth take to spin once?",
+     "answer": "24",
+     "options": [
+      "24",
+      "12",
+      "365",
+      "7"
+     ],
+     "hints": [
+      "One day and one night.",
+      "A full day.",
+      "24."
+     ],
+     "explain": "The Earth spins once every 24 hours."
+    },
+    {
+     "type": "mcq",
+     "q": "What causes day and night?",
+     "options": [
+      "The Earth spinning on its axis",
+      "The Sun switching off",
+      "The Moon blocking the Sun",
+      "Clouds"
+     ],
+     "answer": 0,
+     "hints": [
+      "The Sun is always shining.",
+      "The Earth turns.",
+      "Spinning."
+     ],
+     "explain": "As the Earth spins, places turn towards and away from the Sun."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does the Moon shine?",
+     "options": [
+      "It reflects light from the Sun",
+      "It is on fire",
+      "It has lamps",
+      "It is a star"
+     ],
+     "answer": 0,
+     "hints": [
+      "It makes no light of its own.",
+      "Light bounces off it.",
+      "Reflects sunlight."
+     ],
+     "explain": "The Moon reflects sunlight."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Spin vs orbit",
+     "The Moon",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Use a torch and a ball to show day and night as the 'Earth' spins.",
+   "teacher": "Shows explaining day and night by rotation, the year by orbit, and moonlight as reflection (Cambridge Primary Science Stage 5).",
+   "done": "Spin = day; orbit = year; the Moon reflects sunlight."
+  },
+  {
    "subject": "Mathematics",
    "curriculum": "Cambridge",
    "domain": "Logical and Analytical Thinking",
@@ -2164,6 +2474,779 @@
    "parent": "Your child learnt how sounds are made and how pitch and loudness change.",
    "teacher": "Shows explaining sound as vibration and relating vibration size and speed to loudness and pitch.",
    "done": "Bigger vibrations: louder. Faster vibrations: higher pitch."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m5-capacity",
+   "grade": 5,
+   "title": "Capacity: millilitres and litres",
+   "topic": "Measurement: capacity and volume",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 5 Mathematics: Measurement: capacity and volume in millilitres and litres, including converting and calculating",
+   "intention": "Today I am measuring and converting millilitres and litres.",
+   "prompt": "How much juice fits in a lunchbox bottle?",
+   "lesson": [
+    {
+     "h": "Units",
+     "say": "We measure liquids in millilitres and litres. 1 litre equals 1 000 millilitres.",
+     "html": "<p>1 ℓ = 1 000 mℓ</p>"
+    },
+    {
+     "h": "Reading a jug",
+     "say": "Read the scale on a measuring jug at eye level, at the top of the liquid.",
+     "html": "<p>Eye level → read the line</p>"
+    },
+    {
+     "h": "Converting",
+     "say": "To change litres to millilitres, multiply by 1 000. 2 litres is 2 000 millilitres.",
+     "html": "<p>2 ℓ = 2 000 mℓ · 500 mℓ = ½ ℓ</p>"
+    }
+   ],
+   "example": {
+    "q": "A 2 ℓ bottle fills cups of 250 mℓ. How many cups?",
+    "steps": [
+     "2 ℓ = 2 000 mℓ.",
+     "2 000 ÷ 250.",
+     "8 cups."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "How many millilitres are in 3 litres?",
+     "answer": "3000",
+     "options": [
+      "3000",
+      "300",
+      "30",
+      "30000"
+     ],
+     "hints": [
+      "1 ℓ = 1 000 mℓ.",
+      "3 × 1 000.",
+      "3 000."
+     ],
+     "explain": "3 × 1 000 = 3 000 mℓ."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is the same as half a litre?",
+     "options": [
+      "500 mℓ",
+      "50 mℓ",
+      "5 000 mℓ",
+      "250 mℓ"
+     ],
+     "answer": 0,
+     "hints": [
+      "1 ℓ = 1 000 mℓ.",
+      "Half of 1 000.",
+      "500 mℓ."
+     ],
+     "explain": "Half of 1 000 mℓ is 500 mℓ."
+    },
+    {
+     "type": "num",
+     "q": "A jug holds 1 ℓ. You pour out 300 mℓ. How many mℓ are left?",
+     "answer": "700",
+     "options": [
+      "700",
+      "1300",
+      "300",
+      "970"
+     ],
+     "hints": [
+      "1 ℓ = 1 000 mℓ.",
+      "1 000 − 300.",
+      "700."
+     ],
+     "explain": "1 000 − 300 = 700 mℓ."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "1 ℓ = 1 000 mℓ",
+     "Reading the jug",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Let your child measure water or milk with a measuring jug when cooking.",
+   "teacher": "Shows converting between litres and millilitres and solving capacity problems (CAPS Grade 5 Mathematics: measurement).",
+   "done": "1 litre = 1 000 millilitres."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e5-prefixes",
+   "grade": 5,
+   "title": "Prefixes and suffixes",
+   "topic": "Language structures: prefixes and suffixes",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 5 English Home Language: Language structures and word building: prefixes (un-, re-, dis-) and suffixes (-ful, -less, -ly)",
+   "intention": "Today I am building new words with prefixes and suffixes.",
+   "prompt": "What does 'unhappy' mean?",
+   "lesson": [
+    {
+     "h": "Prefixes",
+     "say": "A prefix goes at the start of a word and changes its meaning. Un- and dis- mean not; re- means again.",
+     "html": "<p><b>un</b>happy · <b>dis</b>agree · <b>re</b>write</p>"
+    },
+    {
+     "h": "Suffixes",
+     "say": "A suffix goes at the end. -ful means full of; -less means without; -ly often makes an adverb.",
+     "html": "<p>help<b>ful</b> · help<b>less</b> · quick<b>ly</b></p>"
+    },
+    {
+     "h": "Work it out",
+     "say": "Knowing prefixes and suffixes helps you work out new words.",
+     "html": "<p>re + build = build again</p>"
+    }
+   ],
+   "example": {
+    "q": "What does 'careless' mean?",
+    "steps": [
+     "Base word: care.",
+     "-less means without.",
+     "Without care."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does 'reread' mean?",
+     "options": [
+      "Read again",
+      "Not read",
+      "Read quickly",
+      "Full of reading"
+     ],
+     "answer": 0,
+     "hints": [
+      "Re- means again.",
+      "Read + again.",
+      "Read again."
+     ],
+     "explain": "Re- means again: read again."
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means 'without fear'?",
+     "options": [
+      "fearless",
+      "fearful",
+      "unfear",
+      "refear"
+     ],
+     "answer": 0,
+     "hints": [
+      "-less means without.",
+      "Fear + less.",
+      "Fearless."
+     ],
+     "explain": "Fearless means without fear."
+    },
+    {
+     "type": "mcq",
+     "q": "Add a prefix to mean 'not honest'.",
+     "options": [
+      "dishonest",
+      "rehonest",
+      "honestful",
+      "honestless"
+     ],
+     "answer": 0,
+     "hints": [
+      "Dis- means not.",
+      "Dis + honest.",
+      "Dishonest."
+     ],
+     "explain": "Dishonest means not honest."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Prefixes at the start",
+     "Suffixes at the end",
+     "Working out meanings",
+     "Not sure"
+    ]
+   },
+   "parent": "Build word families together: help, helpful, helpless, unhelpful.",
+   "teacher": "Shows forming and interpreting words with common prefixes and suffixes (CAPS Grade 5 English: word building).",
+   "done": "Prefixes go at the start, suffixes at the end; both change meaning."
+  },
+  {
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "l5-germs",
+   "grade": 5,
+   "title": "Germs and staying healthy",
+   "topic": "Health: preventing the spread of illness",
+   "caps": "CAPS Grade 5 Life Skills: Personal and social well-being: health: how germs spread and how to prevent common illnesses",
+   "intention": "Today I am explaining how germs spread and how to stop them.",
+   "prompt": "Why do we wash our hands?",
+   "lesson": [
+    {
+     "h": "What germs are",
+     "say": "Germs are tiny living things, like bacteria and viruses, that can make us sick. They're too small to see.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🦠</p>"
+    },
+    {
+     "h": "How they spread",
+     "say": "Germs spread through coughs and sneezes, dirty hands, unclean water and food that isn't stored properly.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Coughs and sneezes</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Dirty hands</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Unclean water</span></div>"
+    },
+    {
+     "h": "Stopping them",
+     "say": "Wash hands with soap for 20 seconds, cough into your elbow, drink clean water and keep food covered.",
+     "html": "<p>Soap · elbow · clean water · covered food</p>"
+    }
+   ],
+   "example": {
+    "q": "Why cough into your elbow?",
+    "steps": [
+     "Coughs spread germs.",
+     "Hands touch many things.",
+     "Your elbow keeps germs off your hands."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "How long should you wash your hands with soap?",
+     "options": [
+      "About 20 seconds",
+      "1 second",
+      "10 minutes",
+      "No soap needed"
+     ],
+     "answer": 0,
+     "hints": [
+      "About as long as singing 'Happy Birthday' twice.",
+      "Not too short.",
+      "20 seconds."
+     ],
+     "explain": "Wash for about 20 seconds with soap."
+    },
+    {
+     "type": "mcq",
+     "q": "Which spreads germs?",
+     "options": [
+      "Sneezing into your hands",
+      "Washing with soap",
+      "Covering food",
+      "Drinking clean water"
+     ],
+     "answer": 0,
+     "hints": [
+      "Hands then touch things.",
+      "Germs go everywhere.",
+      "Sneezing into hands."
+     ],
+     "explain": "Sneezing into your hands spreads germs to whatever you touch."
+    },
+    {
+     "type": "mcq",
+     "q": "Germs are…",
+     "options": [
+      "tiny living things that can make us sick",
+      "big insects",
+      "a kind of soap",
+      "always helpful"
+     ],
+     "answer": 0,
+     "hints": [
+      "Too small to see.",
+      "Bacteria and viruses.",
+      "Tiny living things."
+     ],
+     "explain": "Germs are tiny living things, like bacteria and viruses."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "How germs spread",
+     "Washing hands",
+     "The elbow trick",
+     "Not sure"
+    ]
+   },
+   "parent": "Practise 20-second handwashing together, singing a song.",
+   "teacher": "Shows explaining how germs spread and preventive hygiene practices (CAPS Grade 5 Life Skills: health).",
+   "done": "Wash with soap, cough into your elbow, keep food and water clean."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e5-friendly-letter",
+   "grade": 5,
+   "title": "Writing a friendly letter",
+   "topic": "Writing: a friendly letter",
+   "category": "Communication",
+   "caps": "CAPS Grade 5 English Home Language: Writing: write a friendly letter using the correct format and an informal register",
+   "intention": "Today I am writing a friendly letter in the right format.",
+   "prompt": "Who would you like to write to, and what would you tell them?",
+   "lesson": [
+    {
+     "h": "The format",
+     "say": "A friendly letter has your address and the date at the top right, a greeting, the body in paragraphs, an ending and your name.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Address and date</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Dear …,</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Body</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Love, …</span></div>"
+    },
+    {
+     "h": "Informal language",
+     "say": "Because you know the person, you can write in a warm, chatty way, as you would speak to them.",
+     "html": "<p>“I can't wait to tell you about our school trip!”</p>"
+    },
+    {
+     "h": "Paragraphs",
+     "say": "Use a new paragraph for each new idea: news, a question for them, and plans.",
+     "html": "<p>One idea per paragraph.</p>"
+    }
+   ],
+   "example": {
+    "q": "How do you begin a letter to your cousin Thabo?",
+    "steps": [
+     "Write your address and the date at the top right.",
+     "Write the greeting: Dear Thabo,",
+     "Start the body on a new line."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Where do you write the date in a friendly letter?",
+     "options": [
+      "At the top right, under your address",
+      "At the very end",
+      "In the greeting",
+      "Nowhere"
+     ],
+     "answer": 0,
+     "hints": [
+      "It goes with your address.",
+      "At the top.",
+      "Top right."
+     ],
+     "explain": "The date goes at the top right, under your address."
+    },
+    {
+     "type": "mcq",
+     "q": "Which greeting suits a friendly letter?",
+     "options": [
+      "Dear Aunt Nomsa,",
+      "To whom it may concern,",
+      "Sir/Madam,",
+      "Attention: Manager"
+     ],
+     "answer": 0,
+     "hints": [
+      "You know this person well.",
+      "It is warm and personal.",
+      "Dear Aunt Nomsa."
+     ],
+     "explain": "'Dear Aunt Nomsa,' is warm and personal."
+    },
+    {
+     "type": "order",
+     "q": "Put the parts of a friendly letter in order.",
+     "items": [
+      "Address and date",
+      "Greeting",
+      "Body",
+      "Ending and name"
+     ],
+     "orderLabel": "top to bottom",
+     "hints": [
+      "Start at the top right.",
+      "Greet before you write news.",
+      "Sign at the end."
+     ],
+     "explain": "Address and date, greeting, body, ending and name."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The format",
+     "Informal language",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child wrote a friendly letter in the correct format. Encourage them to write to a relative.",
+   "teacher": "Shows using the friendly-letter format, paragraphing and an informal register (CAPS Grade 5 English Home Language: writing).",
+   "done": "Address and date, greeting, paragraphs, ending and name."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m5-perimeter-area",
+   "grade": 5,
+   "title": "Perimeter and area",
+   "topic": "Measurement: perimeter and area",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 5 Mathematics: Measurement: perimeter of polygons and area by counting square units",
+   "intention": "Today I am finding the perimeter and area of shapes.",
+   "prompt": "How much fencing would you need around a garden?",
+   "lesson": [
+    {
+     "h": "Perimeter",
+     "say": "Perimeter is the distance all the way around a shape. Add the lengths of all the sides.",
+     "html": "<p>Rectangle 5 cm by 3 cm: 5 + 3 + 5 + 3 = 16 cm</p>"
+    },
+    {
+     "h": "Area",
+     "say": "Area is the amount of flat space inside a shape. We measure it in square units, like square centimetres.",
+     "html": "<p>Count the squares inside: that is the area.</p>"
+    },
+    {
+     "h": "Rectangles",
+     "say": "For a rectangle, you can find the area by multiplying the length by the breadth.",
+     "html": "<p>5 cm × 3 cm = 15 cm²</p>"
+    }
+   ],
+   "example": {
+    "q": "A square has sides of 4 cm. Find its perimeter and area.",
+    "steps": [
+     "Perimeter: 4 + 4 + 4 + 4 = 16 cm.",
+     "Area: 4 × 4 = 16 cm².",
+     "Same number, different units and meaning."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "A rectangle is 6 cm long and 2 cm wide. What is its perimeter in cm?",
+     "answer": "16",
+     "options": [
+      "16",
+      "12",
+      "8",
+      "24"
+     ],
+     "hints": [
+      "Add all four sides.",
+      "6 + 2 + 6 + 2.",
+      "16."
+     ],
+     "explain": "6 + 2 + 6 + 2 = 16 cm."
+    },
+    {
+     "type": "num",
+     "q": "What is the area of that 6 cm by 2 cm rectangle, in cm²?",
+     "answer": "12",
+     "options": [
+      "12",
+      "16",
+      "8",
+      "36"
+     ],
+     "hints": [
+      "Area = length × breadth.",
+      "6 × 2.",
+      "12."
+     ],
+     "explain": "6 × 2 = 12 cm²."
+    },
+    {
+     "type": "mcq",
+     "q": "You want to put a fence around a garden. Do you need the perimeter or the area?",
+     "options": [
+      "Perimeter",
+      "Area"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "A fence goes around the edge.",
+      "Around means perimeter.",
+      "Perimeter."
+     ],
+     "explain": "A fence goes around the edge, so you need the perimeter."
+    },
+    {
+     "type": "mcq",
+     "q": "Which unit is used for area?",
+     "options": [
+      "cm²",
+      "cm",
+      "kg",
+      "ℓ"
+     ],
+     "answer": 0,
+     "hints": [
+      "Area counts squares.",
+      "Square centimetres.",
+      "cm²."
+     ],
+     "explain": "Area is measured in square units, such as cm²."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Around vs inside",
+     "Length × breadth",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child found the perimeter and area of rectangles. Measure a table or room together.",
+   "teacher": "Shows distinguishing perimeter and area and calculating each for rectangles (CAPS Grade 5 Mathematics: measurement).",
+   "done": "Perimeter goes around the edge; area is the space inside."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ss5-first-farmers",
+   "grade": 5,
+   "title": "The first farmers in southern Africa",
+   "topic": "History: The first farmers",
+   "caps": "CAPS Grade 5 Social Sciences (History): The first farmers in southern Africa: settling, farming, iron-working and trade",
+   "intention": "Today I am explaining how farming changed the way people lived.",
+   "prompt": "What do you need to grow your own food?",
+   "lesson": [
+    {
+     "h": "From moving to settling",
+     "say": "Hunter-gatherers moved to find food. About two thousand years ago, farmers came into southern Africa. They planted crops like sorghum and millet and kept cattle, sheep and goats.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Hunting and gathering</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Farming</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Settling in villages</span></div>"
+    },
+    {
+     "h": "Living in villages",
+     "say": "Because crops take months to grow, farmers stayed in one place. They built homesteads, stored grain and lived in larger groups.",
+     "html": "<p>Staying in one place → building homes → bigger communities</p>"
+    },
+    {
+     "h": "Iron and trade",
+     "say": "Many first farmers could smelt iron to make hoes and spears. They traded iron tools, pots and cattle with other communities.",
+     "html": "<p>Iron tools made farming easier, and gave people things to trade.</p>"
+    }
+   ],
+   "example": {
+    "q": "Why did farmers stay in one place?",
+    "steps": [
+     "Crops take months to grow.",
+     "Someone has to plant, look after and harvest them.",
+     "So farmers settled near their fields."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which crops did the first farmers grow?",
+     "options": [
+      "Sorghum and millet",
+      "Potatoes and tomatoes",
+      "Bananas and coffee",
+      "Rice and tea"
+     ],
+     "answer": 0,
+     "hints": [
+      "They were African grains.",
+      "One starts with S.",
+      "Sorghum."
+     ],
+     "explain": "The first farmers in southern Africa grew grains like sorghum and millet."
+    },
+    {
+     "type": "mcq",
+     "q": "How was a farmer's life different from a hunter-gatherer's?",
+     "options": [
+      "Farmers stayed in one place",
+      "Farmers moved every day",
+      "Farmers never kept animals",
+      "Farmers didn't eat plants"
+     ],
+     "answer": 0,
+     "hints": [
+      "Crops need looking after.",
+      "Fields stay where they are.",
+      "They settled."
+     ],
+     "explain": "Farmers settled in one place to look after their crops and animals."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the first farmers make from iron?",
+     "options": [
+      "Hoes and spears",
+      "Cars",
+      "Plastic bottles",
+      "Paper"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of farming tools.",
+      "Something to dig with.",
+      "Hoes."
+     ],
+     "explain": "They smelted iron to make tools like hoes and weapons like spears."
+    },
+    {
+     "type": "order",
+     "q": "Put these in order.",
+     "items": [
+      "Farmers arrive with seeds and animals",
+      "They plant crops",
+      "They stay to harvest",
+      "They build a village"
+     ],
+     "orderLabel": "First to last",
+     "hints": [
+      "Start with arriving.",
+      "You plant before you harvest.",
+      "The village grows last."
+     ],
+     "explain": "Arrive, plant, harvest, and settle into a village."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The before-and-after chain",
+     "The example",
+     "Thinking about iron tools",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how the first farmers settled, farmed and traded in southern Africa.",
+   "teacher": "Shows explaining the shift from hunting and gathering to settled farming, and the role of iron-working and trade (CAPS Grade 5 History: The first farmers).",
+   "done": "Farming meant settling, building villages, making iron tools and trading."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ss5-sa-features",
+   "grade": 5,
+   "title": "Physical features of South Africa",
+   "topic": "Geography: Physical features of South Africa",
+   "caps": "CAPS Grade 5 Social Sciences (Geography): Physical features of South Africa: mountains, rivers, the plateau and the coast",
+   "intention": "Today I am naming South Africa's main physical features and where they are.",
+   "prompt": "What is the highest place you have ever been?",
+   "lesson": [
+    {
+     "h": "Physical features",
+     "say": "Physical features are natural parts of the land, like mountains, rivers, plains and the coast. People didn't build them.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Mountains</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Rivers</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Plateau</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Coast</span></div>"
+    },
+    {
+     "h": "Mountains and the plateau",
+     "say": "Much of the inside of South Africa is a high, flat area called a plateau. The Drakensberg mountains form part of the edge of the plateau, called the Great Escarpment.",
+     "html": "<p>High, flat inland → <b>plateau</b>. Its steep edge → <b>escarpment</b>.</p>"
+    },
+    {
+     "h": "Rivers and coast",
+     "say": "The Orange River is South Africa's longest river. It flows west into the Atlantic Ocean. The Limpopo River forms part of our northern border.",
+     "html": "<p>Atlantic Ocean on the west coast, Indian Ocean on the east coast.</p>"
+    }
+   ],
+   "example": {
+    "q": "Which ocean is on South Africa's east coast?",
+    "steps": [
+     "There are two oceans.",
+     "The Atlantic is on the west.",
+     "The Indian Ocean is on the east."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which of these is a physical feature?",
+     "options": [
+      "A mountain",
+      "A shopping centre",
+      "A road",
+      "A school"
+     ],
+     "answer": 0,
+     "hints": [
+      "Physical features are natural.",
+      "People didn't build it.",
+      "A mountain."
+     ],
+     "explain": "Mountains are natural; shops, roads and schools are built by people."
+    },
+    {
+     "type": "mcq",
+     "q": "What is South Africa's longest river?",
+     "options": [
+      "The Orange River",
+      "The Thames",
+      "The Nile",
+      "The Amazon"
+     ],
+     "answer": 0,
+     "hints": [
+      "It flows west to the Atlantic.",
+      "It is named after a colour.",
+      "Orange."
+     ],
+     "explain": "The Orange River is South Africa's longest river."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a plateau?",
+     "options": [
+      "A high, flat area of land",
+      "A deep valley",
+      "A type of river",
+      "A small island"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is high up.",
+      "It is flat on top.",
+      "High and flat."
+     ],
+     "explain": "A plateau is a large, high, flat area of land."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these features: water or land?",
+     "items": [
+      "Orange River",
+      "Drakensberg",
+      "Indian Ocean",
+      "Plateau"
+     ],
+     "bins": [
+      "Water",
+      "Land"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Rivers and oceans hold water.",
+      "Mountains are land.",
+      "The plateau is land."
+     ],
+     "explain": "The Orange River and Indian Ocean are water; the Drakensberg and the plateau are land."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The list of features",
+     "The example",
+     "Picturing the map",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned South Africa's main physical features: mountains, the plateau, rivers and two oceans.",
+   "teacher": "Shows identifying and describing major physical features of South Africa (CAPS Grade 5 Geography).",
+   "done": "Know the plateau, the Drakensberg, the Orange River and our two oceans."
   },
   {
    "curriculum": "IB",
@@ -2528,6 +3611,189 @@
    "parent": "Your child explored how communities trade and how goods reach shops.",
    "teacher": "How we organise ourselves: shows distinguishing needs and wants and explaining connections in a supply chain (thinker).",
    "done": "Communities are connected: farms, bakeries, transport and shops."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "sid5-road",
+   "grade": 5,
+   "title": "Crossing the road safely",
+   "topic": "Personal safety: road safety",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Life Skills (personal and social well-being: road safety)",
+   "intention": "Today I am learning how to cross the road safely.",
+   "prompt": "Where is a safe place to cross the road?",
+   "lesson": [
+    {
+     "h": "Stop",
+     "say": "Stop at the edge of the road. Don't run.",
+     "html": "<p style=\"font-size:2rem;margin:0\">✋</p>"
+    },
+    {
+     "h": "Look and listen",
+     "say": "Look right, look left, and look right again. Listen for cars.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👀 👂</p>"
+    },
+    {
+     "h": "Cross",
+     "say": "When there are no cars, walk straight across. Use a crossing if there is one.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🚶 🦓</p>"
+    }
+   ],
+   "example": {
+    "q": "You want to cross the road.",
+    "steps": [
+     "Stop.",
+     "Look right, left, right.",
+     "No cars? Walk across."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put the steps in order.",
+     "items": [
+      "Stop",
+      "Look and listen",
+      "Walk across"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "First, stop.",
+      "Then check for cars.",
+      "Then cross."
+     ],
+     "explain": "Stop, look and listen, then walk across."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a safe place to cross?",
+     "pics": [
+      "🦓",
+      "🚗",
+      "🌳"
+     ],
+     "options": [
+      "A crossing",
+      "Between cars",
+      "Behind a tree"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look for the stripes.",
+      "Cars stop there.",
+      "A crossing."
+     ],
+     "explain": "A pedestrian crossing is the safest place."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Stop, look, listen",
+     "The pictures",
+     "Practising",
+     "Not sure"
+    ]
+   },
+   "parent": "Practise crossing roads with your child: stop, look right-left-right, listen, then walk.",
+   "teacher": "Shows sequencing safe road-crossing steps (CAPS for SID: personal safety).",
+   "done": "Stop, look, listen, then walk across."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "id": "sid5-shopping",
+   "grade": 5,
+   "title": "Shopping with a list",
+   "topic": "Money: shopping with a list",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Mathematics (money and measurement: use a picture list to shop and check change)",
+   "intention": "Today I am using a shopping list.",
+   "prompt": "What do we buy at the shop?",
+   "lesson": [
+    {
+     "h": "The list",
+     "say": "A list shows what to buy. Ours has bread and milk.",
+     "html": "<p style=\"font-size:2rem;margin:0\">📝 🍞 🥛</p>"
+    },
+    {
+     "h": "Find and tick",
+     "say": "Find each thing in the shop. Tick it when it is in the basket.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍞 ✅ 🥛 ✅</p>"
+    },
+    {
+     "h": "Pay",
+     "say": "Give the money to the cashier, and wait for your change and your slip.",
+     "html": "<p style=\"font-size:2rem;margin:0\">💵 🧾</p>"
+    }
+   ],
+   "example": {
+    "q": "List: bread, milk. You have bread.",
+    "steps": [
+     "Tick bread.",
+     "Look for milk.",
+     "Then pay."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "List: 🍞 🥛. What is still needed if you have 🍞?",
+     "pics": [
+      "🥛",
+      "🍞",
+      "🍬"
+     ],
+     "options": [
+      "Milk",
+      "Bread",
+      "Sweets"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the list.",
+      "Bread is done.",
+      "Milk."
+     ],
+     "explain": "You still need milk."
+    },
+    {
+     "type": "mcq",
+     "q": "Who do you pay at the shop?",
+     "pics": [
+      "🧑‍💼",
+      "🐱",
+      "🚌"
+     ],
+     "options": [
+      "The cashier",
+      "A cat",
+      "The bus"
+     ],
+     "answer": 0,
+     "hints": [
+      "They work at the till.",
+      "They take the money.",
+      "The cashier."
+     ],
+     "explain": "You pay the cashier."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Ticking the list",
+     "Paying",
+     "The pictures",
+     "Not sure"
+    ]
+   },
+   "parent": "Make a picture shopping list with your child and let them find and tick the items.",
+   "teacher": "Shows following a picture shopping list and completing a simple purchase (CAPS for SID: money).",
+   "done": "Find it, tick it, then pay."
   }
  ],
  "words": {
@@ -2796,6 +4062,63 @@
     ]
    ]
   },
+  "camp5-chance": {
+   "words": [
+    [
+     "🎲",
+     "Chance",
+     "how likely something is to happen"
+    ],
+    [
+     "✅",
+     "Certain",
+     "it will definitely happen"
+    ],
+    [
+     "❌",
+     "Impossible",
+     "it can't happen"
+    ]
+   ]
+  },
+  "camp5-story-structure": {
+   "words": [
+    [
+     "⛰️",
+     "Story mountain",
+     "a plan showing how a story builds up and resolves"
+    ],
+    [
+     "💥",
+     "Problem",
+     "when something goes wrong in a story"
+    ],
+    [
+     "🛠️",
+     "Resolution",
+     "how the problem is solved"
+    ]
+   ]
+  },
+  "camp5-sun-earth-moon": {
+   "words": [
+    [
+     "🌍",
+     "Orbit",
+     "the path one object takes around another"
+    ],
+    [
+     "🔄",
+     "Axis",
+     "an imaginary line the Earth spins around"
+    ],
+    [
+     "🌓",
+     "Phases",
+     "the changing shapes of the Moon we see"
+    ]
+   ]
+  },
   "camp5-fdp": {
    "words": [
     [
@@ -2850,6 +4173,139 @@
      "🎵",
      "Pitch",
      "how high or low a sound is"
+    ]
+   ]
+  },
+  "m5-capacity": {
+   "words": [
+    [
+     "🥛",
+     "Capacity",
+     "how much a container can hold"
+    ],
+    [
+     "💧",
+     "Millilitre",
+     "a tiny amount of liquid (mℓ)"
+    ],
+    [
+     "🍶",
+     "Litre",
+     "1 000 millilitres (ℓ)"
+    ]
+   ]
+  },
+  "e5-prefixes": {
+   "words": [
+    [
+     "⬅️",
+     "Prefix",
+     "letters added to the start of a word"
+    ],
+    [
+     "➡️",
+     "Suffix",
+     "letters added to the end of a word"
+    ],
+    [
+     "🧱",
+     "Base word",
+     "the word you add to"
+    ]
+   ]
+  },
+  "l5-germs": {
+   "words": [
+    [
+     "🦠",
+     "Germ",
+     "a tiny living thing that can make you sick"
+    ],
+    [
+     "🧼",
+     "Soap",
+     "helps wash germs off"
+    ],
+    [
+     "🤧",
+     "Spread",
+     "pass from one person to another"
+    ]
+   ]
+  },
+  "e5-friendly-letter": {
+   "words": [
+    [
+     "✉️",
+     "Letter",
+     "a written message to someone"
+    ],
+    [
+     "👋",
+     "Greeting",
+     "the hello at the start, like Dear Thabo"
+    ],
+    [
+     "¶",
+     "Paragraph",
+     "a group of sentences about one idea"
+    ]
+   ]
+  },
+  "m5-perimeter-area": {
+   "words": [
+    [
+     "🔲",
+     "Perimeter",
+     "the distance all the way around a shape"
+    ],
+    [
+     "⬛",
+     "Area",
+     "the flat space inside a shape"
+    ],
+    [
+     "📏",
+     "Breadth",
+     "how wide something is"
+    ]
+   ]
+  },
+  "ss5-first-farmers": {
+   "words": [
+    [
+     "🌾",
+     "Crop",
+     "a plant people grow for food"
+    ],
+    [
+     "🏘️",
+     "Settle",
+     "stay and live in one place"
+    ],
+    [
+     "⚒️",
+     "Iron",
+     "a strong metal made by heating rock"
+    ]
+   ]
+  },
+  "ss5-sa-features": {
+   "words": [
+    [
+     "⛰️",
+     "Plateau",
+     "a high, flat area of land"
+    ],
+    [
+     "🧗",
+     "Escarpment",
+     "a long, steep slope at the edge of high land"
+    ],
+    [
+     "🏞️",
+     "Physical feature",
+     "a natural part of the land, like a river or mountain"
     ]
    ]
   },
@@ -2912,6 +4368,44 @@
      "🔄",
      "Trade",
      "swap things, or buy them with money"
+    ]
+   ]
+  },
+  "sid5-road": {
+   "words": [
+    [
+     "🛑",
+     "Stop",
+     "stand still"
+    ],
+    [
+     "🦓",
+     "Crossing",
+     "a safe place to cross the road"
+    ],
+    [
+     "🚗",
+     "Traffic",
+     "cars and buses on the road"
+    ]
+   ]
+  },
+  "sid5-shopping": {
+   "words": [
+    [
+     "📝",
+     "List",
+     "the things we need"
+    ],
+    [
+     "✅",
+     "Tick",
+     "a mark to show it is done"
+    ],
+    [
+     "🧑‍💼",
+     "Cashier",
+     "the person you pay at the shop"
     ]
    ]
   }

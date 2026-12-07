@@ -1,4 +1,4 @@
-import { AREAS, CATALOGUE, COHORTS, cohortFor, DEFAULT_LEVEL, lessonsIn, levelName, type Area } from "@tl/content";
+import { AREAS, CATALOGUE, lessonsIn, levelName, subjectLevel, type Area } from "@tl/content";
 import type { Account, Learner, PlanStep } from "@tl/data";
 import { Button, More } from "@tl/ui";
 import { useState } from "react";
@@ -17,10 +17,10 @@ export function NextSession({ me, learner }: { me: Account; learner: Learner }) 
   const [settings, reload] = useLoad(() => s.settings(learner.id), [store, me, learner.id]);
   const [pick, setPick] = useState(""), [said, setSaid] = useState("");
   if (!settings) return <p>Loading…</p>;
-  const level = levelFromName(learner.level) ?? DEFAULT_LEVEL[cohortFor(learner.cohort)];
-  const levelOf = (a: Area) => settings.levels[a] ?? level;
+  // Lessons are offered only for subjects with a level; age never supplies one. Steps already in a plan stay as they are.
+  const level = levelFromName(learner.level), levelOf = (a: Area) => subjectLevel(settings.levels, a, level);
   const choice = { curriculum: settings.curriculum ?? learner.curriculum, maths: settings.mathsSubject };
-  const units = (Object.keys(AREAS) as Area[]).flatMap(a => lessonsIn(CATALOGUE, a, levelOf(a), choice).units).slice(0, 60);
+  const units = (Object.keys(AREAS) as Area[]).flatMap(a => { const at = levelOf(a); return at === null ? [] : lessonsIn(CATALOGUE, a, at, choice).units; }).slice(0, 60);
   const options: PlanStep[] = [...GAME_LIST.map(g => ({ key: `x:${g.id}`, pic: g.pic, label: g.name })), ...units.map(u => ({ key: `u:${u.id}`, pic: "📚", label: u.title })), ...PLAN_KINDS];
   const steps = settings.plan?.steps ?? [];
   const save = async (next: PlanStep[] | null, msg: string) => { await s.setPlan(learner.id, next); setSaid(msg); reload(); void syncNow().catch(() => {}); };
@@ -43,7 +43,7 @@ export function NextSession({ me, learner }: { me: Account; learner: Learner }) 
           <optgroup label="Other">{PLAN_KINDS.map(k => <option key={k.key} value={k.key}>{k.label}</option>)}</optgroup>
         </select></div>
       <div className="tl-row"><Button variant="primary" disabled={!pick || steps.length >= PLAN_MAX} onClick={add}>Add to the plan</Button></div>
-      <p className="note">Lessons follow {name}'s level in each area ({COHORTS[cohortFor(learner.cohort)]}; {(Object.keys(AREAS) as Area[]).map(a => `${AREAS[a][0].toLowerCase()} ${levelName(levelOf(a))}`).join(", ")}).</p>
+      <p className="note">Lessons follow {name}'s level in each area ({(Object.keys(AREAS) as Area[]).map(a => { const at = levelOf(a); return `${AREAS[a][0].toLowerCase()} ${at === null ? "not chosen yet" : levelName(at)}`; }).join(", ")}). Change levels in Levels.</p>
     </div>
   );
 }

@@ -2326,6 +2326,212 @@
    "done": "Healthy relationships are built on respect. You can always ask for help."
   },
   {
+   "curriculum": "IB",
+   "id": "dp11-econ-elasticity",
+   "grade": 11,
+   "subject": "Economics",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "title": "Price elasticity of demand",
+   "topic": "Microeconomics: price elasticity of demand",
+   "caps": "IB Diploma Programme Economics (SL/HL), Unit 2 Microeconomics: price elasticity of demand (PED): calculation, determinants and implications for revenue",
+   "intention": "Today I am calculating PED and explaining what it means for a firm's revenue.",
+   "prompt": "Why might a taxi fare increase hardly change how many people ride?",
+   "lesson": [
+    {
+     "h": "The formula",
+     "say": "Price elasticity of demand measures how much quantity demanded responds to a price change: percentage change in quantity demanded divided by percentage change in price.",
+     "html": "<p>PED = %ΔQd ÷ %ΔP</p>"
+    },
+    {
+     "h": "Elastic or inelastic",
+     "say": "If the absolute value is greater than 1, demand is elastic: very responsive. Less than 1 is inelastic. Necessities with few substitutes tend to be inelastic.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">|PED| &gt; 1: elastic</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">|PED| &lt; 1: inelastic</span></div>"
+    },
+    {
+     "h": "Revenue",
+     "say": "If demand is inelastic, raising the price increases total revenue. If demand is elastic, raising the price lowers total revenue.",
+     "html": "<p>Inelastic: ↑P → ↑TR · Elastic: ↑P → ↓TR</p>"
+    }
+   ],
+   "example": {
+    "q": "Price rises 10%; quantity demanded falls 5%. Find PED and comment.",
+    "steps": [
+     "PED = −5% ÷ 10% = −0.5.",
+     "|PED| = 0.5 < 1, so demand is inelastic.",
+     "Raising the price increases revenue."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Price rises 20%; quantity demanded falls 40%. What is PED?",
+     "options": [
+      "−2",
+      "−0.5",
+      "2.5",
+      "−20"
+     ],
+     "answer": 0,
+     "hints": [
+      "%ΔQd ÷ %ΔP.",
+      "−40 ÷ 20.",
+      "−2."
+     ],
+     "explain": "−40% ÷ 20% = −2: elastic demand."
+    },
+    {
+     "type": "mcq",
+     "q": "Which good is likely to have inelastic demand?",
+     "options": [
+      "Insulin",
+      "A particular brand of crisps",
+      "Cinema tickets",
+      "Designer sneakers"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think necessity and few substitutes.",
+      "People need it to live.",
+      "Insulin."
+     ],
+     "explain": "Insulin is a necessity with no close substitutes, so demand is inelastic."
+    },
+    {
+     "type": "mcq",
+     "q": "Demand is elastic. A firm raises its price. Total revenue will…",
+     "options": [
+      "fall",
+      "rise",
+      "stay the same",
+      "double"
+     ],
+     "answer": 0,
+     "hints": [
+      "Elastic: quantity falls a lot.",
+      "The fall in quantity outweighs the higher price.",
+      "Fall."
+     ],
+     "explain": "With elastic demand, quantity falls proportionally more, so revenue falls."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The formula",
+     "Elastic vs inelastic",
+     "Revenue effects",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child calculated price elasticity of demand, as in IB DP Economics.",
+   "teacher": "Shows calculating and interpreting PED, its determinants and its implications for total revenue (IB DP Economics, microeconomics).",
+   "done": "PED = %ΔQd ÷ %ΔP; inelastic demand means price rises increase revenue."
+  },
+  {
+   "curriculum": "IB",
+   "id": "dp11-va-analysis",
+   "grade": 11,
+   "subject": "Visual Arts",
+   "domain": "Creativity and Metacognition",
+   "category": "Creativity",
+   "title": "Analysing an artwork",
+   "topic": "Comparative study: formal analysis",
+   "caps": "IB Diploma Programme Visual Arts (SL/HL), comparative study: analysing artworks through formal qualities, function and purpose, and cultural context",
+   "intention": "Today I am analysing an artwork's form, meaning and context.",
+   "prompt": "What makes you stop and look at an artwork?",
+   "lesson": [
+    {
+     "h": "Three lenses",
+     "say": "Analyse an artwork through its formal qualities, such as colour, line and composition; its function and purpose; and its cultural context.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Formal qualities</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Function and purpose</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Cultural context</span></div>"
+    },
+    {
+     "h": "An artwork, described",
+     "say": "Imagine a large mural on a township wall: bold reds and yellows, children holding hands in a circle, a dove above them, painted in 1994.",
+     "html": "<div class=\"passage-text\"><p><b>Artwork: a mural, described (made up for practice)</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Bold reds and yellows. Children of many backgrounds hold hands in a circle. A white dove hovers above. Painted on a township wall in 1994.</p></div>"
+    },
+    {
+     "h": "Connecting",
+     "say": "The circle and dove suggest unity and peace. Painted in 1994, the year of South Africa's first democratic election, it celebrates a new beginning.",
+     "html": "<p>Form → meaning → context</p>"
+    }
+   ],
+   "example": {
+    "q": "Analyse the use of colour.",
+    "steps": [
+     "Bold reds and yellows are warm and energetic.",
+     "They create a joyful, hopeful mood.",
+     "This suits a celebration of a new beginning."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is a formal quality?",
+     "options": [
+      "Colour",
+      "The artist's salary",
+      "The wall's owner",
+      "The weather that day"
+     ],
+     "answer": 0,
+     "hints": [
+      "Formal qualities are visual.",
+      "Colour, line, shape.",
+      "Colour."
+     ],
+     "explain": "Colour is a formal, visual quality."
+    },
+    {
+     "type": "mcq",
+     "q": "What does the dove most likely symbolise?",
+     "options": [
+      "Peace",
+      "War",
+      "Wealth",
+      "Winter"
+     ],
+     "answer": 0,
+     "hints": [
+      "A common symbol.",
+      "Often with an olive branch.",
+      "Peace."
+     ],
+     "explain": "A white dove commonly symbolises peace."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does the date, 1994, matter to the analysis?",
+     "options": [
+      "It links the mural to South Africa's first democratic election",
+      "It shows the paint was cheap",
+      "It means the artist was young",
+      "It doesn't matter"
+     ],
+     "answer": 0,
+     "hints": [
+      "What happened in South Africa in 1994?",
+      "A historic election.",
+      "Cultural context."
+     ],
+     "explain": "1994 connects the mural's themes to South Africa's transition to democracy."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The three lenses",
+     "Linking form to meaning",
+     "Context",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child analysed an artwork's form, meaning and context, as in IB DP Visual Arts.",
+   "teacher": "Shows analysing formal qualities, symbolism and cultural context in an integrated way (IB DP Visual Arts, comparative study).",
+   "done": "Look at the form, the purpose and the context, and connect them."
+  },
+  {
    "subject": "English",
    "curriculum": "Cambridge",
    "domain": "Communication and Expression",
@@ -4381,6 +4587,695 @@
    "parent": "Your child described waves and used the wave equation.",
    "teacher": "Shows describing wave properties, distinguishing transverse and longitudinal waves, and applying v = fλ.",
    "done": "Waves carry energy. v = f × λ."
+  },
+  {
+   "subject": "Geography",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "geo11-development",
+   "grade": 11,
+   "title": "Measuring development",
+   "topic": "Development geography: indicators",
+   "caps": "CAPS Grade 11 Geography: Development geography: concepts and indicators of development (economic and social, including the HDI)",
+   "intention": "Today I am using indicators to compare how developed places are.",
+   "prompt": "Is a country with rich people always a well-developed country?",
+   "lesson": [
+    {
+     "h": "What development means",
+     "say": "Development means improving people's quality of life: income, health, education and freedom, not only wealth.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Income</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Health</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Education</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Freedom</span></div>"
+    },
+    {
+     "h": "Indicators",
+     "say": "Economic indicators include GDP per person. Social indicators include life expectancy, literacy and access to clean water.",
+     "html": "<p>GDP per capita · life expectancy · literacy rate</p>"
+    },
+    {
+     "h": "The HDI",
+     "say": "The Human Development Index combines income, life expectancy and education into one number between 0 and 1. Closer to 1 means more developed.",
+     "html": "<p>HDI: 0 (low) to 1 (very high)</p>"
+    }
+   ],
+   "example": {
+    "q": "Country A: GDP per capita high, life expectancy 52. Country B: GDP medium, life expectancy 75. Which is more developed?",
+    "steps": [
+     "Wealth alone isn't development.",
+     "B's people live much longer.",
+     "B may be more developed in human terms; the HDI would show this."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Economic or social indicator?",
+     "items": [
+      "GDP per capita",
+      "Life expectancy",
+      "Average income",
+      "Literacy rate"
+     ],
+     "bins": [
+      "Economic",
+      "Social"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Economic indicators are about money.",
+      "Social ones are about people's lives.",
+      "Life expectancy and literacy are social."
+     ],
+     "explain": "GDP and income are economic; life expectancy and literacy are social."
+    },
+    {
+     "type": "mcq",
+     "q": "What three things does the HDI combine?",
+     "options": [
+      "Income, life expectancy and education",
+      "Population, area and rainfall",
+      "Exports, imports and debt",
+      "Cars, phones and roads"
+     ],
+     "answer": 0,
+     "hints": [
+      "Human development.",
+      "Wealth, health and learning.",
+      "Income, life, education."
+     ],
+     "explain": "The HDI combines income, life expectancy and education."
+    },
+    {
+     "type": "mcq",
+     "q": "Why is GDP per capita alone not enough to measure development?",
+     "options": [
+      "It hides inequality and ignores health and education",
+      "It is too hard to calculate",
+      "It is always zero",
+      "It only counts children"
+     ],
+     "answer": 0,
+     "hints": [
+      "An average can hide big gaps.",
+      "It's only about money.",
+      "Health and education matter."
+     ],
+     "explain": "GDP per capita is an average of money only; it hides inequality and ignores health and education."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Economic vs social",
+     "The HDI",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how development is measured. Discuss what makes life good in your community.",
+   "teacher": "Shows distinguishing economic and social indicators and evaluating composite indices such as the HDI (CAPS Grade 11 Geography: development).",
+   "done": "Development is about quality of life; use several indicators, like the HDI."
+  },
+  {
+   "subject": "History",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "his11-russia",
+   "grade": 11,
+   "title": "The Russian Revolution",
+   "topic": "Communism in Russia: the 1917 revolutions",
+   "caps": "CAPS Grade 11 History: Communism in Russia, 1900–1940: the 1917 revolutions and the rise of the Bolsheviks",
+   "intention": "Today I am explaining why revolution broke out in Russia in 1917.",
+   "prompt": "What makes people overthrow a government?",
+   "lesson": [
+    {
+     "h": "Long-term causes",
+     "say": "Before 1917, Russia was ruled by Tsar Nicholas the Second, with almost total power. Most people were poor peasants and factory workers with few rights.",
+     "html": "<p>Autocracy + poverty + no political voice</p>"
+    },
+    {
+     "h": "Short-term causes",
+     "say": "The First World War brought huge losses, food shortages and inflation. In February 1917, protests in Petrograd forced the Tsar to give up the throne.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">War losses</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Food shortages</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">February Revolution</span></div>"
+    },
+    {
+     "h": "The Bolsheviks",
+     "say": "In October 1917, Lenin's Bolsheviks seized power, promising 'Peace, Land and Bread'. Russia became the first communist state.",
+     "html": "<p>“Peace, Land and Bread”</p>"
+    }
+   ],
+   "example": {
+    "q": "Why was 'Peace, Land and Bread' a powerful slogan?",
+    "steps": [
+     "Peace: soldiers and families wanted the war to end.",
+     "Land: peasants wanted their own land.",
+     "Bread: cities were starving."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Long-term or short-term cause?",
+     "items": [
+      "Centuries of autocratic rule",
+      "Losses in the First World War",
+      "Peasant poverty",
+      "Food shortages in 1917"
+     ],
+     "bins": [
+      "Long-term",
+      "Short-term"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Long-term causes built up over years.",
+      "Short-term ones triggered the revolution.",
+      "The war and 1917 shortages are short-term."
+     ],
+     "explain": "Autocracy and poverty are long-term; war losses and 1917 shortages are short-term."
+    },
+    {
+     "type": "mcq",
+     "q": "Who led the Bolsheviks in October 1917?",
+     "options": [
+      "Lenin",
+      "Tsar Nicholas II",
+      "Stalin",
+      "Napoleon"
+     ],
+     "answer": 0,
+     "hints": [
+      "He returned from exile.",
+      "Not the Tsar.",
+      "Lenin."
+     ],
+     "explain": "Vladimir Lenin led the Bolsheviks."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened in February 1917?",
+     "options": [
+      "The Tsar gave up the throne",
+      "The Bolsheviks seized power",
+      "The war ended",
+      "Stalin became leader"
+     ],
+     "answer": 0,
+     "hints": [
+      "The first revolution of 1917.",
+      "Protests in Petrograd.",
+      "The Tsar abdicated."
+     ],
+     "explain": "The February Revolution forced the Tsar to abdicate."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Long- and short-term causes",
+     "The slogan",
+     "Key people",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned why revolution broke out in Russia in 1917.",
+   "teacher": "Shows distinguishing long- and short-term causes of the 1917 revolutions and explaining Bolshevik support (CAPS Grade 11 History: communism in Russia).",
+   "done": "Autocracy and poverty built up; war and hunger triggered revolution."
+  },
+  {
+   "subject": "Accounting",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "id": "acc11-bank-rec",
+   "grade": 11,
+   "title": "Bank reconciliation",
+   "topic": "Reconciliations: bank reconciliation",
+   "caps": "CAPS Grade 11 Accounting: Reconciliations: comparing the bank statement with the cash journals and preparing a bank reconciliation statement",
+   "intention": "Today I am finding why the bank statement and the business's books don't match.",
+   "prompt": "Why might your bank balance differ from what you wrote down?",
+   "lesson": [
+    {
+     "h": "Why they differ",
+     "say": "The business's records and the bank's records are kept separately. Timing differences and errors mean the balances often differ.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Cash journals</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Compare</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Bank statement</span></div>"
+    },
+    {
+     "h": "Common differences",
+     "say": "Outstanding deposits are recorded by the business but not yet by the bank. Outstanding cheques have been issued but not yet paid by the bank. Bank charges and interest appear only on the statement until recorded.",
+     "html": "<p>Outstanding deposits · outstanding cheques · bank charges</p>"
+    },
+    {
+     "h": "The reconciliation",
+     "say": "First update the cash journals with items only on the statement, like bank charges. Then prepare a reconciliation statement to explain the remaining timing differences.",
+     "html": "<p>1. Update journals → 2. Reconcile the timing differences</p>"
+    }
+   ],
+   "example": {
+    "q": "Bank charges of R85 appear only on the statement. What should the business do?",
+    "steps": [
+     "The bank has already deducted them.",
+     "The business must record them in the Cash Payments Journal.",
+     "This reduces the business's bank balance by R85."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "A deposit is in the business's books but not on the bank statement. It is an…",
+     "options": [
+      "outstanding deposit",
+      "outstanding cheque",
+      "bank charge",
+      "error by the owner"
+     ],
+     "answer": 0,
+     "hints": [
+      "The bank hasn't recorded it yet.",
+      "It's a deposit.",
+      "Outstanding deposit."
+     ],
+     "explain": "It is an outstanding deposit: recorded by the business, not yet by the bank."
+    },
+    {
+     "type": "mcq",
+     "q": "Where does the business record bank charges shown on the statement?",
+     "options": [
+      "Cash Payments Journal",
+      "Cash Receipts Journal",
+      "Debtors Journal",
+      "Nowhere"
+     ],
+     "answer": 0,
+     "hints": [
+      "Charges reduce the bank balance.",
+      "Money going out.",
+      "Cash Payments Journal."
+     ],
+     "explain": "Bank charges are money paid out, recorded in the Cash Payments Journal."
+    },
+    {
+     "type": "mcq",
+     "q": "Why do outstanding cheques cause a difference?",
+     "options": [
+      "The bank hasn't paid them yet",
+      "They were never written",
+      "They are bank charges",
+      "They are deposits"
+     ],
+     "answer": 0,
+     "hints": [
+      "The business has issued them.",
+      "The person hasn't cashed them yet.",
+      "Not yet paid by the bank."
+     ],
+     "explain": "The business recorded the cheques, but the bank hasn't paid them yet."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Spotting timing differences",
+     "Updating journals first",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how businesses reconcile their bank records. Compare a bank statement with a spending list together.",
+   "teacher": "Shows identifying reconciling items and updating cash journals before preparing a bank reconciliation statement (CAPS Grade 11 Accounting).",
+   "done": "Update the journals, then explain the timing differences."
+  },
+  {
+   "subject": "Business Studies",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "bus11-swot",
+   "grade": 11,
+   "title": "SWOT analysis",
+   "topic": "Business opportunities: SWOT analysis",
+   "caps": "CAPS Grade 11 Business Studies: Business opportunity and related factors: using a SWOT analysis to evaluate a business idea",
+   "intention": "Today I am using a SWOT analysis to judge a business idea.",
+   "prompt": "How would you know if your business idea could work?",
+   "lesson": [
+    {
+     "h": "Inside and outside",
+     "say": "A SWOT analysis looks at internal factors, which the business controls, and external factors, which it doesn't.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Strengths (internal)</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Weaknesses (internal)</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Opportunities (external)</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Threats (external)</span></div>"
+    },
+    {
+     "h": "An example",
+     "say": "A learner wants to start a phone-repair stall. Strength: they have repair skills. Weakness: little start-up money. Opportunity: many people in the area have cracked screens. Threat: a big repair shop is opening nearby.",
+     "html": "<p>Skills · little money · cracked screens · new competitor</p>"
+    },
+    {
+     "h": "Using it",
+     "say": "Use strengths to grab opportunities, and plan how to fix weaknesses and handle threats.",
+     "html": "<p>Build on S, fix W, grab O, plan for T.</p>"
+    }
+   ],
+   "example": {
+    "q": "Rising data costs hurt an online business. Which SWOT category?",
+    "steps": [
+     "The business can't control data prices.",
+     "So it's external.",
+     "It harms the business: a threat."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Internal or external?",
+     "items": [
+      "Skilled staff",
+      "A new competitor",
+      "Poor record keeping",
+      "A growing market"
+     ],
+     "bins": [
+      "Internal",
+      "External"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Internal factors are inside the business.",
+      "External ones come from outside.",
+      "Staff and records are internal."
+     ],
+     "explain": "Skilled staff and poor records are internal; competitors and markets are external."
+    },
+    {
+     "type": "mcq",
+     "q": "Load-shedding affects a bakery. Which SWOT category?",
+     "options": [
+      "Threat",
+      "Strength",
+      "Weakness",
+      "Opportunity"
+     ],
+     "answer": 0,
+     "hints": [
+      "Can the bakery control it?",
+      "It's external and harmful.",
+      "Threat."
+     ],
+     "explain": "Load-shedding is external and harmful, so it's a threat."
+    },
+    {
+     "type": "mcq",
+     "q": "A new mall opening nearby could bring more customers. This is a…",
+     "options": [
+      "opportunity",
+      "threat",
+      "weakness",
+      "strength"
+     ],
+     "answer": 0,
+     "hints": [
+      "External.",
+      "Positive.",
+      "Opportunity."
+     ],
+     "explain": "An external, positive factor is an opportunity."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Internal vs external",
+     "The phone-repair example",
+     "Using the analysis",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child used a SWOT analysis to evaluate a business idea. Try one together for a small family project.",
+   "teacher": "Shows classifying factors in a SWOT analysis and using it to evaluate a business opportunity (CAPS Grade 11 Business Studies).",
+   "done": "Strengths and weaknesses are inside; opportunities and threats come from outside."
+  },
+  {
+   "subject": "Physical Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ps11-newton",
+   "grade": 11,
+   "title": "Newton's second law",
+   "topic": "Physics: Newton's laws",
+   "caps": "CAPS Grade 11 Physical Sciences (Physics: mechanics): Newton's laws of motion, including F_net = ma",
+   "intention": "Today I am using Fnet = ma to calculate force, mass and acceleration.",
+   "prompt": "Why is it harder to push a full trolley than an empty one?",
+   "lesson": [
+    {
+     "h": "Net force",
+     "say": "The net force is the overall force on an object after all the forces are added, with their directions. If the forces balance, the net force is zero.",
+     "html": "<p>Net force = all forces added with direction</p>"
+    },
+    {
+     "h": "The second law",
+     "say": "Newton's second law says that the acceleration of an object is directly proportional to the net force on it, and inversely proportional to its mass. We write it as F net equals m times a.",
+     "html": "<p>F<sub>net</sub> = m × a</p>"
+    },
+    {
+     "h": "Using it",
+     "say": "Force is in newtons, mass in kilograms, acceleration in metres per second squared. Rearrange the formula to find what you need.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">F = ma</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">a = F ÷ m</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">m = F ÷ a</span></div>"
+    }
+   ],
+   "example": {
+    "q": "A net force of 30 N acts on a 6 kg box. What is its acceleration?",
+    "steps": [
+     "a = F ÷ m.",
+     "30 ÷ 6.",
+     "a = 5 m/s²."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "A 2 kg ball accelerates at 4 m/s². What net force acts on it, in newtons?",
+     "answer": "8",
+     "options": [
+      "8",
+      "2",
+      "6",
+      "0.5"
+     ],
+     "hints": [
+      "F = m × a.",
+      "2 × 4.",
+      "8."
+     ],
+     "explain": "F = 2 × 4 = 8 N."
+    },
+    {
+     "type": "num",
+     "q": "A net force of 50 N acts on a 10 kg trolley. What is its acceleration in m/s²?",
+     "answer": "5",
+     "options": [
+      "5",
+      "500",
+      "60",
+      "0.2"
+     ],
+     "hints": [
+      "a = F ÷ m.",
+      "50 ÷ 10.",
+      "5."
+     ],
+     "explain": "a = 50 ÷ 10 = 5 m/s²."
+    },
+    {
+     "type": "mcq",
+     "q": "If the same force acts on a heavier object, its acceleration is…",
+     "options": [
+      "smaller",
+      "bigger",
+      "the same",
+      "zero"
+     ],
+     "answer": 0,
+     "hints": [
+      "a = F ÷ m.",
+      "A bigger m means dividing by more.",
+      "Smaller."
+     ],
+     "explain": "With the same force, more mass gives less acceleration."
+    },
+    {
+     "type": "num",
+     "q": "Two people push a box: 40 N to the right and 10 N to the left. What is the net force in newtons?",
+     "answer": "30",
+     "options": [
+      "30",
+      "50",
+      "10",
+      "40"
+     ],
+     "hints": [
+      "The forces are in opposite directions.",
+      "Subtract.",
+      "40 − 10."
+     ],
+     "explain": "40 N − 10 N = 30 N to the right."
+    },
+    {
+     "type": "mcq",
+     "q": "What is the unit of force?",
+     "options": [
+      "Newton (N)",
+      "Kilogram (kg)",
+      "Joule (J)",
+      "Watt (W)"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is named after the scientist.",
+      "Isaac Newton.",
+      "Newton."
+     ],
+     "explain": "Force is measured in newtons, N."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The formula triangle",
+     "Net force",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child used Newton's second law to calculate forces and accelerations.",
+   "teacher": "Shows calculating net force and applying F_net = ma, including rearranging (CAPS Grade 11 Physical Sciences: Newton's laws).",
+   "done": "Fnet = ma: more force, more acceleration; more mass, less acceleration."
+  },
+  {
+   "subject": "Physical Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ps11-imf",
+   "grade": 11,
+   "title": "Intermolecular forces",
+   "topic": "Chemistry: Intermolecular forces",
+   "caps": "CAPS Grade 11 Physical Sciences (Chemistry: matter and materials): intermolecular forces and their effect on boiling point and other physical properties",
+   "intention": "Today I am using intermolecular forces to explain boiling points.",
+   "prompt": "Why does water boil at 100 °C but methane is a gas at room temperature?",
+   "lesson": [
+    {
+     "h": "Between molecules",
+     "say": "Intermolecular forces are attractions between molecules. They are much weaker than the bonds inside a molecule.",
+     "html": "<p>Bonds hold atoms together; intermolecular forces hold molecules near each other.</p>"
+    },
+    {
+     "h": "Kinds of forces",
+     "say": "From weakest to strongest: London forces act between all molecules; dipole-dipole forces act between polar molecules; hydrogen bonds act when hydrogen is bonded to nitrogen, oxygen or fluorine.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">London</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Dipole-dipole</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Hydrogen bonds</span></div>"
+    },
+    {
+     "h": "Effect on boiling point",
+     "say": "To boil a liquid, you must overcome the intermolecular forces. Stronger forces mean more energy is needed, so the boiling point is higher.",
+     "html": "<p>Stronger forces → higher boiling point</p>"
+    }
+   ],
+   "example": {
+    "q": "Why does water have a high boiling point for such a small molecule?",
+    "steps": [
+     "Water has hydrogen bonded to oxygen.",
+     "So water molecules form hydrogen bonds.",
+     "These strong forces need a lot of energy to overcome."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which intermolecular force is the strongest?",
+     "options": [
+      "Hydrogen bonds",
+      "London forces",
+      "Dipole-dipole forces",
+      "They are all equal"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of water.",
+      "It needs H bonded to N, O or F.",
+      "Hydrogen bonds."
+     ],
+     "explain": "Hydrogen bonds are the strongest of the three."
+    },
+    {
+     "type": "mcq",
+     "q": "Stronger intermolecular forces give a…",
+     "options": [
+      "higher boiling point",
+      "lower boiling point",
+      "lower melting point",
+      "smaller molecule"
+     ],
+     "answer": 0,
+     "hints": [
+      "More energy is needed to separate molecules.",
+      "So you must heat it more.",
+      "Higher boiling point."
+     ],
+     "explain": "Stronger forces need more energy to overcome, so the boiling point is higher."
+    },
+    {
+     "type": "mcq",
+     "q": "Which molecule can form hydrogen bonds?",
+     "options": [
+      "H₂O",
+      "CH₄",
+      "CO₂",
+      "Cl₂"
+     ],
+     "answer": 0,
+     "hints": [
+      "H must be bonded to N, O or F.",
+      "Look for O–H.",
+      "Water."
+     ],
+     "explain": "Water has H bonded to O, so it forms hydrogen bonds."
+    },
+    {
+     "type": "order",
+     "q": "Order these forces from weakest to strongest.",
+     "items": [
+      "London forces",
+      "Dipole-dipole forces",
+      "Hydrogen bonds"
+     ],
+     "orderLabel": "weakest to strongest",
+     "hints": [
+      "London forces act between all molecules.",
+      "Hydrogen bonds are a strong special case.",
+      "Dipole-dipole is in between."
+     ],
+     "explain": "London, then dipole-dipole, then hydrogen bonds."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The strength order",
+     "Linking to boiling point",
+     "The water example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how the forces between molecules explain why substances boil at different temperatures.",
+   "teacher": "Shows ranking intermolecular forces and relating their strength to boiling point (CAPS Grade 11 Physical Sciences: intermolecular forces).",
+   "done": "Stronger forces between molecules mean a higher boiling point."
   },
   {
    "curriculum": "IB",
@@ -6765,6 +7660,44 @@
     ]
    ]
   },
+  "dp11-econ-elasticity": {
+   "words": [
+    [
+     "📉",
+     "Elasticity",
+     "how much demand responds to a price change"
+    ],
+    [
+     "🛒",
+     "Demand",
+     "how much people want to buy at each price"
+    ],
+    [
+     "💰",
+     "Total revenue",
+     "price times quantity sold"
+    ]
+   ]
+  },
+  "dp11-va-analysis": {
+   "words": [
+    [
+     "🎨",
+     "Formal qualities",
+     "visual features like colour, line and shape"
+    ],
+    [
+     "🕊️",
+     "Symbol",
+     "something that stands for an idea"
+    ],
+    [
+     "🌍",
+     "Context",
+     "the time and place an artwork was made"
+    ]
+   ]
+  },
   "cam11-eng-compare": {
    "words": [
     [
@@ -7067,6 +8000,120 @@
      "↕️",
      "Transverse",
      "vibrates at right angles to the way the wave travels"
+    ]
+   ]
+  },
+  "geo11-development": {
+   "words": [
+    [
+     "📈",
+     "Development",
+     "improving people's quality of life"
+    ],
+    [
+     "📏",
+     "Indicator",
+     "a measure that shows how something is doing"
+    ],
+    [
+     "🌍",
+     "HDI",
+     "a score combining income, health and education"
+    ]
+   ]
+  },
+  "his11-russia": {
+   "words": [
+    [
+     "👑",
+     "Tsar",
+     "the emperor of Russia"
+    ],
+    [
+     "🔥",
+     "Revolution",
+     "a sudden overthrow of a government"
+    ],
+    [
+     "☭",
+     "Communism",
+     "a system where property is owned by the community"
+    ]
+   ]
+  },
+  "acc11-bank-rec": {
+   "words": [
+    [
+     "🏧",
+     "Bank statement",
+     "the bank's record of an account"
+    ],
+    [
+     "⏳",
+     "Outstanding",
+     "recorded by one side but not yet by the other"
+    ],
+    [
+     "🔗",
+     "Reconcile",
+     "find and explain why two records differ"
+    ]
+   ]
+  },
+  "bus11-swot": {
+   "words": [
+    [
+     "💪",
+     "Strength",
+     "something the business does well"
+    ],
+    [
+     "🎯",
+     "Opportunity",
+     "an outside chance to grow"
+    ],
+    [
+     "⚠️",
+     "Threat",
+     "an outside danger to the business"
+    ]
+   ]
+  },
+  "ps11-newton": {
+   "words": [
+    [
+     "💪",
+     "Force",
+     "a push or a pull"
+    ],
+    [
+     "⚖️",
+     "Net force",
+     "all the forces added together, with their directions"
+    ],
+    [
+     "🧱",
+     "Mass",
+     "how much matter something has, in kilograms"
+    ]
+   ]
+  },
+  "ps11-imf": {
+   "words": [
+    [
+     "🧲",
+     "Intermolecular force",
+     "an attraction between molecules"
+    ],
+    [
+     "♨️",
+     "Boiling point",
+     "the temperature at which a liquid turns into a gas"
+    ],
+    [
+     "💧",
+     "Hydrogen bond",
+     "a strong attraction between molecules like water"
     ]
    ]
   },

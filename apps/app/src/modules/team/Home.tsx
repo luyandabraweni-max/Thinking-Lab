@@ -1,3 +1,4 @@
+import { AREAS, levelFromName, levelWhenAdded, subjectLevel, type Area } from "@tl/content";
 import { type Account, type AvatarLook, type Learner } from "@tl/data";
 import { Button, Card, More } from "@tl/ui";
 import { lazy, Suspense, useState } from "react";
@@ -26,7 +27,12 @@ export function TeamHome({ me, onOpen, onHandOver }: { me: Account; onOpen: (lea
   const { store } = useServices();
   const [rows, reload] = useLoad(async () => {
     const s = store.as(me), ls = await s.learners();
-    return Promise.all(ls.map(async L => { const st = await s.settings(L.id); return { L, unread: await s.unread(L.id), curriculum: st.curriculum, avatar: st.avatar ?? null }; }));
+    return Promise.all(ls.map(async L => {
+      const st = await s.settings(L.id), main = levelFromName(L.level);
+      // A subject with no level chosen (age never supplies one): the adults are reminded to choose.
+      const needsLevel = (Object.keys(AREAS) as Area[]).some(a => subjectLevel(st.levels, a, main) === null);
+      return { L, unread: await s.unread(L.id), curriculum: st.curriculum, avatar: st.avatar ?? null, needsLevel };
+    }));
   }, [store, me]);
 
   const [reviewing, setReviewing] = useState(false), [tracking, setTracking] = useState(false);
@@ -45,15 +51,16 @@ export function TeamHome({ me, onOpen, onHandOver }: { me: Account; onOpen: (lea
     {professional ? <SafeguardingPanel me={me} /> : null}
     {!rows ? <p>Loading…</p> : rows.length === 0 ? <Card><p className="tl-muted">{me.role === "guardian" ? "No children yet. Add your child below to get started." : "No families have shared a learner with you yet."}</p></Card> :
       <ul className="tl-cards" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-        {rows.map(({ L, unread, curriculum, avatar }) => (
+        {rows.map(({ L, unread, curriculum, avatar, needsLevel }) => (
           <li key={L.id}><Card as="article">
             <div className="tl-row" style={{ gap: 14, flexWrap: "nowrap" }}>
               <LearnerFace name={L.nickname} look={avatar} />
               <div style={{ minWidth: 0 }}>
                 <h2>{L.nickname}</h2>
-                <p className="tl-muted">{curriculumOf(L, curriculum)}, {L.level}</p>
+                <p className="tl-muted">{curriculumOf(L, curriculum)}, {levelWhenAdded(L.level)}</p>
               </div>
             </div>
+            {needsLevel ? <p><span className="tl-badge"><span aria-hidden="true">🎚️</span>Levels to choose: open, then Levels</span></p> : null}
             {unread ? <p><span className="tl-badge"><span aria-hidden="true">💬</span>{unread} new message{unread > 1 ? "s" : ""}</span></p> : null}
             <div className="tl-row">
               <Button variant="primary" onClick={() => onHandOver(L)}><span aria-hidden="true">👋</span>Hand over to {L.nickname}</Button>

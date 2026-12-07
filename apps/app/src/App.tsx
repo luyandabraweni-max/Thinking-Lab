@@ -4,9 +4,13 @@ import type { SpeechEngine } from "@tl/voice";
 import { VoiceProvider } from "@tl/voice/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SetPassword, SignIn } from "./modules/auth";
+import { Buddies, type Place } from "./modules/buddies";
 import { LearnerHome } from "./modules/learner";
 import { HandOver, LearnerPage, TeamHome } from "./modules/team";
 import { ServicesProvider, WhoContext, type DeviceLearner, type Services } from "./platform";
+
+// Where Pholo is on the sign-in pages, from the sign-in step on screen.
+const SIGN_IN_PLACE: Record<string, Place> = { doors: "front", adult: "adult-sign-in", code: "adult-sign-in", register: "register", learners: "who", pictures: "password" };
 
 // The shell: which module is on screen. Modules talk to each other only through the props passed here.
 type View = { at: "front" } | { at: "home" } | { at: "learner"; id: string } | { at: "handover"; learner: Learner } | { at: "space"; learner: DeviceLearner };
@@ -20,6 +24,7 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
   // Opening the app from the sign-in link in an email: the person is already signed in. Until that's checked, the app
   // says so, rather than showing the sign-in form. A link opened in another tab signs this tab in too.
   const [starting, setStarting] = useState(true);
+  const [signInStep, setSignInStep] = useState("doors");
   useEffect(() => {
     let live = true;
     const check = () => services.auth.session()
@@ -54,11 +59,12 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
             {me && pw && view.at !== "space" ? <SetPassword change={pw === "change"} onDone={() => setPw(null)} /> : null}
             {starting && !me ? <section className="card"><p role="status">Signing you in…</p></section>
               : view.at === "space" ? <LearnerHome learner={view.learner} onDone={() => setView({ at: "front" })} />
-              : !me ? <SignIn key={String(registering)} registering={registering} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })} />
+              : !me ? <SignIn key={String(registering)} registering={registering} onStep={setSignInStep} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })} />
               : view.at === "learner" ? <LearnerPage me={me} learnerId={view.id} onBack={() => setView({ at: "home" })} />
               : view.at === "handover" ? <HandOver me={me} learner={view.learner} onStart={l => void signOut({ at: "space", learner: l })} onBack={() => setView({ at: "home" })} />
               : <TeamHome me={me} onOpen={id => setView({ at: "learner", id })} onHandOver={learner => setView({ at: "handover", learner })} />}
           </main>
+          {view.at !== "space" && !starting ? <Buddies place={!me ? SIGN_IN_PLACE[signInStep] ?? "front" : view.at === "learner" ? "learner-page" : view.at === "handover" ? "handover" : "parent-home"} /> : null}
         </WhoContext.Provider>
       </VoiceProvider>
     </ServicesProvider>

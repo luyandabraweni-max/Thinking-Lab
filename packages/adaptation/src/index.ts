@@ -1,4 +1,4 @@
-import { ALL_LEVELS, AREAS, areaOf, CATALOGUE, DEFAULT_LEVEL, levelName, type Area, type Cohort } from "@tl/content";
+import { ALL_LEVELS, AREAS, areaOf, CATALOGUE, levelName, subjectLevel, type Area, type Cohort } from "@tl/content";
 
 // The adaptation layer, ported from the live app (js/core/adapt.js) as pure functions: everything comes in as
 // arguments, so the same rules run on the device during a session and anywhere else that needs them.
@@ -99,7 +99,8 @@ export function adaptList(rows: Row[], off?: AdaptSettings["off"]): [string, str
 }
 
 export interface LevelSuggestion { key: string; area: Area; to: number; text: string; why: string }
-export interface LearnerLevels { rows: Row[]; cohort: Cohort; level?: number; levels?: Partial<Record<Area, number>>; decisions?: Record<string, { d: "yes" | "no"; at: number }> }
+/** level: the main level (none when not chosen yet). cohort is kept for callers, but never decides a level. */
+export interface LearnerLevels { rows: Row[]; cohort: Cohort; level?: number; levels?: Partial<Record<string, number>>; decisions?: Record<string, { d: "yes" | "no"; at: number }> }
 /** A change of level in one learning area, with its evidence. Never applied without an adult choosing it. */
 export function levelSuggestions(L: LearnerLevels, now = Date.now()): LevelSuggestion[] {
   const out: LevelSuggestion[] = [], dec = L.decisions ?? {};
@@ -108,7 +109,9 @@ export function levelSuggestions(L: LearnerLevels, now = Date.now()): LevelSugge
     return null;
   };
   for (const a of Object.keys(AREAS) as Area[]) {
-    const g = L.levels?.[a] ?? L.level ?? DEFAULT_LEVEL[L.cohort], name = AREAS[a][0].toLowerCase();
+    const at = subjectLevel(L.levels ?? {}, a, L.level ?? null);
+    if (at === null) continue; // no level chosen for this subject: nothing to suggest moving from
+    const g = at, name = AREAS[a][0].toLowerCase();
     const ar = L.rows.filter(r => r[2] !== "open" && inArea(r, a, g));
     if (new Set(ar.map(r => r[0])).size < ADAPT.minDays) continue;
     const more = ar.slice(-ADAPT.moreQs), alone = more.filter(r => r[2] === "alone").length, up = nearest(a, g, 1);

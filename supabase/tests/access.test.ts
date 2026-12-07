@@ -381,3 +381,94 @@ describe("the multidisciplinary intake", () => {
     expect(await rows(SPECIALIST, "intake_team")).toEqual([]);
   });
 });
+
+describe("a family adding people to their child's team", () => {
+  it("adds teachers and specialists by email, invites the rest until they register, and only the family can", async () => {
+    const TEACHER = "00000000-0000-4000-8000-000000000021", NEWBIE = "00000000-0000-4000-8000-000000000022", MUM = "00000000-0000-4000-8000-000000000023";
+    await adult(db, TEACHER, "Team Teacher");
+    const org = (await db.query<{ id: string }>("insert into public.organisations (name, kind) values ('Teacher practice', 'families') returning id")).rows[0]!.id;
+    await db.query("insert into public.memberships (user_id, org_id, role) values ($1, $2, 'teacher')", [TEACHER, org]);
+    const owl = (await db.query<{ id: string }>("select id from public.learners where nickname = 'Calm Owl'")).rows[0]!.id;
+    const call = (who: string, sql: string, args: unknown[]) => as(db, who, q => q<{ r: unknown }>(sql, args)).then(r => r[0]?.r);
+    const team = async () => (await db.query<{ user_id: string }>("select user_id from public.learner_team where learner_id = $1 order by user_id", [owl])).rows.map(r => r.user_id);
+    const invites = () => call(OTHER_PARENT, "select public.team_invites_for($1) as r", [owl]) as Promise<{ email: string }[]>;
+
+    // Someone with a teacher account joins at once, with no health access
+    expect(await call(OTHER_PARENT, "select public.invite_to_team($1, $2) as r", [owl, ` ${TEACHER.toUpperCase()}@Example.org `])).toBe("added");
+    expect(await team()).toEqual([TEACHER]);
+    expect((await db.query("select health_access from public.learner_team where learner_id = $1", [owl])).rows).toEqual([{ health_access: false }]);
+    // Only the child's family, a real email, and never a family account or yourself
+    await expect(call(PARENT, "select public.invite_to_team($1, $2) as r", [owl, "x@example.org"])).rejects.toThrow(/Only the child's parent or guardian/);
+    await expect(call(TEACHER, "select public.invite_to_team($1, $2) as r", [owl, "x@example.org"])).rejects.toThrow(/Only the child's parent or guardian/);
+    await expect(call(OTHER_PARENT, "select public.invite_to_team($1, $2) as r", [owl, "not an email"])).rejects.toThrow(/check the email/);
+    await expect(call(OTHER_PARENT, "select public.invite_to_team($1, $2) as r", [owl, `${STRANGER}@example.org`])).rejects.toThrow(/family account/);
+    await expect(call(OTHER_PARENT, "select public.invite_to_team($1, $2) as r", [owl, `${OTHER_PARENT}@example.org`])).rejects.toThrow(/your own email/);
+    await expect(call(PARENT, "select public.team_invites_for($1) as r", [owl])).rejects.toThrow(/Only the child's parent or guardian/);
+
+    // Anyone else is invited, and joins when they register as a teacher or specialist; a family account never joins
+    expect(await call(OTHER_PARENT, "select public.invite_to_team($1, $2) as r", [owl, "new.person@example.org"])).toBe("invited");
+    expect(await call(OTHER_PARENT, "select public.invite_to_team($1, $2) as r", [owl, "a.mum@example.org"])).toBe("invited");
+    expect((await invites()).map(i => i.email)).toEqual(["new.person@example.org", "a.mum@example.org"]);
+    await db.query("insert into auth.users (id, email) values ($1, 'a.mum@example.org'), ($2, 'new.person@example.org')", [MUM, NEWBIE]);
+    await as(db, MUM, q => q("select public.register_adult('A Mum', 'guardian')"));
+    await as(db, NEWBIE, q => q("select public.register_adult('New Person', 'specialist', 'Speech-language therapist')"));
+    expect(await team()).toEqual([TEACHER, NEWBIE].sort());
+    expect((await invites()).map(i => i.email)).toEqual(["a.mum@example.org"]);
+    await as(db, OTHER_PARENT, q => q("select public.cancel_team_invite($1, $2)", [owl, "A.Mum@example.org"]));
+    expect(await invites()).toEqual([]);
+
+    // The family takes someone off the team; nobody else can
+    await as(db, NEWBIE, q => q("delete from public.learner_team where learner_id = $1 and user_id = $2", [owl, TEACHER]));
+    expect(await team()).toContain(TEACHER);
+    await as(db, OTHER_PARENT, q => q("delete from public.learner_team where learner_id = $1 and user_id = $2", [owl, NEWBIE]));
+    expect(await team()).toEqual([TEACHER]);
+  });
+});
+
+// 20261203090000_game_challenge.sql: changes merge key by key, so two adults' changes to different subjects or games both
+// stay; the game challenge follows the same permissions as every setting; nothing else is touched.
+describe("levels and game challenge, changed by different adults", () => {
+  type Row = { id: string; levels: Record<string, unknown>; gameChallenge: Record<string, string>; adaptOff: unknown; avatar: unknown; plan: unknown; decisions: unknown; curriculum: unknown };
+  const mine = async (who: string) => ((await pull(who)).learner_settings as unknown as Row[]).find(r => r.id === kid)!;
+  const change = (n: number, row: object) => ({ id: uuid(900 + n), table: "learner_settings", row: { id: kid, log: [{ date: "2026-12-03", text: `change ${n}`, by: "Test" }], ...row } });
+  const attempts = () => as(db, PARENT, q => q<{ n: number }>("select count(*)::int as n from public.attempts where learner_id = $1", [kid])).then(r => r[0]!.n);
+
+  it("keeps both adults' changes to different subjects, and leaves other settings and records alone", async () => {
+    const before = await mine(PARENT), attemptsBefore = await attempts();
+    // Both devices last saw the same levels; each sends only the subject it changed.
+    expect((await push(PARENT, [change(1, { levelChanges: { science: 4 } })])).applied).toHaveLength(1);
+    expect((await push(SPECIALIST, [change(2, { levelChanges: { life: 5 } })])).applied).toHaveLength(1);
+    const after = await mine(SPECIALIST);
+    expect(after.levels).toMatchObject({ ...before.levels, science: 4, life: 5 });
+    for (const k of ["adaptOff", "avatar", "plan", "decisions", "curriculum", "gameChallenge"] as const) expect(after[k], k).toEqual(before[k]);
+    expect(await attempts()).toBe(attemptsBefore);
+  });
+  it("records a subject left unassigned, and takes a subject back to the main level", async () => {
+    expect((await push(PARENT, [change(3, { levelChanges: { science: -100, life: "main" } })])).applied).toHaveLength(1);
+    const after = await mine(PARENT);
+    expect(after.levels.science).toBe(-100);
+    expect("life" in after.levels).toBe(false);
+  });
+  it("still accepts the whole levels map from an older app, as before", async () => {
+    expect((await push(PARENT, [change(4, { levels: { maths: 6 } })])).applied).toHaveLength(1);
+    expect((await mine(PARENT)).levels).toEqual({ maths: 6 });
+  });
+  it("refuses level changes that are not levels", async () => {
+    expect((await push(PARENT, [change(5, { levelChanges: { maths: "Grade 9" } })])).rejected).toHaveLength(1);
+  });
+  it("keeps both adults' game challenge changes, removes one on request, and refuses anything else", async () => {
+    expect((await mine(PARENT)).gameChallenge).toEqual({}); // nothing set: the learner chooses
+    expect((await push(PARENT, [change(6, { gameChallengeChanges: { all: "gentler" } })])).applied).toHaveLength(1);
+    expect((await push(SPECIALIST, [change(7, { gameChallengeChanges: { light: "challenging" } })])).applied).toHaveLength(1);
+    expect((await mine(PARENT)).gameChallenge).toEqual({ all: "gentler", light: "challenging" });
+    expect((await push(PARENT, [change(8, { gameChallengeChanges: { all: "unset" } })])).applied).toHaveLength(1);
+    expect((await mine(PARENT)).gameChallenge).toEqual({ light: "challenging" });
+    expect((await push(PARENT, [change(9, { gameChallengeChanges: { all: "hard" } })])).rejected).toHaveLength(1);
+    expect((await push(PARENT, [change(10, { gameChallengeChanges: { chess: "gentler" } })])).rejected).toHaveLength(1);
+  });
+  it("lets only the family and the learner's team change the game challenge", async () => {
+    expect((await push(STRANGER, [change(11, { gameChallengeChanges: { all: "challenging" } })])).rejected).toHaveLength(1);
+    expect((await push(OTHER_PARENT, [change(12, { levelChanges: { maths: 1 } })])).rejected).toHaveLength(1);
+    expect((await mine(PARENT)).gameChallenge).toEqual({ light: "challenging" });
+  });
+});

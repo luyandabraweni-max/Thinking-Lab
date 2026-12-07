@@ -77,3 +77,32 @@ describe("sync", () => {
     expect(res.pending).toBe(0);
   });
 });
+
+describe("levels and game challenge", () => {
+  const lastRow = async () => ((await store.kv.outbox()).at(-1)!.row) as unknown as Record<string, unknown>;
+  it("sends only the subjects that changed, keeps the three states apart, and never touches attempts", async () => {
+    const parent = await who(DEMO.parent), attempts = (await parent.attempts(DEMO.kid)).length;
+    const st = await parent.changeLevels(DEMO.kid, { maths: 3, life: -100 }, "Levels: Maths Grade 3, Life skills not chosen yet");
+    expect(st.levels).toMatchObject({ maths: 3, life: -100 });
+    expect(await lastRow()).toMatchObject({ levelChanges: { maths: 3, life: -100 }, log: [{ text: "Levels: Maths Grade 3, Life skills not chosen yet", by: "Demo Parent" }] });
+    const back = await parent.changeLevels(DEMO.kid, { maths: "main" }, "Levels: Maths follows the main level");
+    expect("maths" in back.levels).toBe(false);
+    expect((await lastRow()).levelChanges).toEqual({ maths: "main" });
+    expect((await parent.attempts(DEMO.kid)).length).toBe(attempts);
+  });
+  it("lets the family and team set the game challenge, for all games or one, and refuses anything else", async () => {
+    const parent = await who(DEMO.parent), specialist = await who(DEMO.specialist);
+    await parent.changeGameChallenge(DEMO.kid, { all: "gentler" }, "Thinking Lab challenge: all games easier start");
+    expect((await lastRow()).gameChallengeChanges).toEqual({ all: "gentler" });
+    const st = await specialist.changeGameChallenge(DEMO.kid, { light: "challenging" }, "Thinking Lab challenge: Light the Village more of a challenge");
+    expect(st.gameChallenge).toEqual({ all: "gentler", light: "challenging" });
+    expect((await parent.changeGameChallenge(DEMO.kid, { all: "unset" }, "Thinking Lab challenge: all games, the learner chooses")).gameChallenge).toEqual({ light: "challenging" });
+    await expect(parent.changeGameChallenge(DEMO.kid, { chess: "gentler" }, "x")).rejects.toThrow();
+    await expect(parent.changeGameChallenge(DEMO.kid, { all: "hard" as never }, "x")).rejects.toThrow();
+    await expect((await who(DEMO.admin)).changeGameChallenge(DEMO.kid, { all: "gentler" }, "x")).rejects.toBeInstanceOf(AccessDenied);
+  });
+  it("gives a learner's own space no way to change levels or the game challenge", async () => {
+    const space = await store.learnerSpace((await store.account(DEMO.parent))!, DEMO.kid);
+    for (const m of ["changeLevels", "changeGameChallenge", "changeSettings"]) expect(m in space, m).toBe(false);
+  });
+});

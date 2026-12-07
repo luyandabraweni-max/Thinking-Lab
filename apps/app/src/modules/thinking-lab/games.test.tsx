@@ -2,16 +2,17 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Exercise } from "./Exercise";
-import type { GameId } from "./catalogue";
-import type { Band, LabRun } from "./kit";
+import { GAME_LIST, type GameId } from "./catalogue";
+import type { Band, LabSetup } from "./kit";
 import { LITERAL_TASKS } from "./games/literal/logic";
 import { IW_LEVELS } from "./games/invent/logic";
 
 // Every game played from Begin to the finish screen, as younger and older learners, with movement off so nothing waits.
-const runOf = (id: GameId, band: Band): LabRun => ({ id, band, learnerName: "Brave Meerkat", W: (k, g) => (band === "older" ? g : k), reduceMotion: true, say: () => {} });
+// band picks both the version (via the challenge) and the wording here; the two are independent in the app (see below).
+const runOf = (id: GameId, band: Band): LabSetup => ({ id, challenge: band === "older" ? "challenging" : "gentler", learnerName: "Brave Meerkat", W: (k, g) => (band === "older" ? g : k), reduceMotion: true, say: () => {} });
 async function play(id: GameId, band: Band, steps: (u: ReturnType<typeof userEvent.setup>) => Promise<void>) {
   const user = userEvent.setup(), onSave = vi.fn(async () => {});
-  render(<Exercise run={runOf(id, band)} onSave={onSave} onBack={() => {}} />);
+  render(<Exercise setup={runOf(id, band)} onSave={onSave} onBack={() => {}} />);
   await user.click(screen.getByRole("button", { name: "Begin" }));
   await steps(user);
   // Reflection: always the first choice, then the finish screen
@@ -87,5 +88,16 @@ describe("every Thinking Lab game", () => {
   it.each([["rule", "younger"], ["rule", "older"], ["describe", "younger"], ["describe", "older"], ["light", "older"]] as [GameId, Band][])("%s (%s): moving on without an answer is always possible", async (id, band) => {
     const saved = await play(id, band, u => moveOnUntil(u, () => !!document.querySelector(".choices .choice") && !screen.queryByRole("button", { name: /Move on without/ })));
     expect(saved.every(a => a.status === "notyet")).toBe(true);
+  });
+});
+
+// Each game keeps the primary learning domain it had when the domains were introduced (2 December 2026).
+describe("game domains", () => {
+  it("keeps every game in its primary domain, with the official name read from the central list", () => {
+    expect(Object.fromEntries(GAME_LIST.map(g => [g.id, g.domainId]))).toEqual({
+      light: "logical-analytical", rule: "inquiry-systems", story: "communication-expression", invent: "creativity-metacognition",
+      literal: "logical-analytical", veld: "inquiry-systems", describe: "communication-expression", sure: "creativity-metacognition"
+    });
+    expect(GAME_LIST.find(g => g.id === "veld")!.domain).toBe("Inquiry and Systems Thinking");
   });
 });

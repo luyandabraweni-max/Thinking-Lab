@@ -36,6 +36,7 @@ The "fewer choices" rule switches itself off. Questions that start with 2 choice
 
 - "Not now" hides a suggestion for 2 weeks.
 - A suggestion only offers a level that has lessons in that area.
+- No suggestion is made for a subject without a level. Age never supplies one (docs/learning-domains.md, "Ages").
 - Every change is listed under **Changes made**, with the date and who made it.
 - **Support used**: the specialist's recent sessions table shows hints, "made easier", "moved on", "took a break" and "answered very quickly" for each question.
 

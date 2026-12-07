@@ -1,5 +1,5 @@
 import { toRow, type ItemRecord } from "@tl/adaptation";
-import type { Attempt } from "@tl/data";
+import type { Attempt, GameChallenge } from "@tl/data";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GAMES, THINK, type GameId } from "./catalogue";
 
@@ -7,18 +7,25 @@ import { GAMES, THINK, type GameId } from "./catalogue";
 // specific), moving on without penalty, a reflection that can be chosen or drawn, and a record of HOW the learner
 // worked (tests, changes, predictions), not only the answer.
 
+/**
+ * Which version of a game's content to play: "younger" is the gentler version, "older" the more challenging one.
+ * Set from the game challenge (an adult's setting or the learner's choice), never from age. Wording is separate (W).
+ */
 export type Band = "younger" | "older";
+export const BAND_OF: Record<GameChallenge, Band> = { gentler: "younger", challenging: "older" };
 export interface LabRun {
   id: GameId;
   band: Band;
   /** The learner's nickname, for Story Weaver's "Me". */
   learnerName: string;
-  /** Respectful wording for older learners: W("game", "activity"). */
+  /** Wording by the learner's age band (presentation only, never difficulty): W("game", "activity"). */
   W: (kid: string, grown: string) => string;
   reduceMotion: boolean;
   /** Reads text aloud when the learner has read-aloud on. Screen readers get it from the status regions anyway. */
   say: (text: string) => void;
 }
+/** Starting a game: everything but the version, plus the adult's challenge setting (null: the learner chooses). */
+export type LabSetup = Omit<LabRun, "band"> & { challenge: GameChallenge | null };
 export type GameItem = ItemRecord & { title: string; checks: number; [extra: string]: unknown };
 export const newRec = (title: string, extra: Partial<GameItem> = {}): GameItem =>
   ({ title, checks: 0, hints: 0, firstMatched: null, latestMatched: false, movedOn: false, mode: "choose", exampleOpened: false, ...extra });

@@ -4,11 +4,12 @@ import { VoiceField } from "@tl/voice/react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useServices, type DeviceLearner } from "../../platform";
 import type { Row } from "@tl/adaptation";
-import type { Unit, WordHelp } from "@tl/content";
+import { domainById, type DomainId, type Unit, type WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
+import { Buddies, type BuddyEvent, type Place } from "../buddies";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
 import { UNSAFE, UnsafeDialog } from "../safety";
-import type { GameId, LabRun } from "../thinking-lab";
+import type { GameId, LabSetup } from "../thinking-lab";
 import { PLAN_KINDS, PLAN_MAX } from "./plan";
 import { AvatarBuilder, AvatarStage } from "../avatar";
 import { BATTERY_EVERY, BatteryCheck, BreakScreen, Feelings, HelpCard, TalkBoard } from "../wellbeing";
@@ -18,6 +19,8 @@ const LearnHome = lazy(() => import("../learning").then(m => ({ default: m.Learn
 const Lesson = lazy(() => import("../learning").then(m => ({ default: m.Lesson })));
 const LabHome = lazy(() => import("../thinking-lab").then(m => ({ default: m.LabHome })));
 const Exercise = lazy(() => import("../thinking-lab").then(m => ({ default: m.Exercise })));
+const Explore = lazy(() => import("../explore").then(m => ({ default: m.Explore })));
+const DomainPage = lazy(() => import("../explore").then(m => ({ default: m.DomainPage })));
 const Loading = () => <section className="card"><p role="status">Getting it ready…</p></section>;
 
 const STICKERS = ["Thank you!", "That made me happy", "I'm proud", "Can you help me?"];
@@ -33,13 +36,18 @@ export function LearnerHome(props: { learner: DeviceLearner; onDone: () => void 
 function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner: DeviceLearner; onDone: () => void; prefs: Prefs; changePrefs: (p: Partial<Prefs>) => void; say: (t: string) => void }) {
   const { store } = useServices();
   const [space, setSpace] = useState<LearnerSpace>(), [inbox, setInbox] = useState<Message[]>([]), [text, setText] = useState(""), [note, setNote] = useState<ReactNode>("");
-  const [screen, setScreen] = useState<"home" | "lab" | "learn" | "myway" | "avatar" | GameId>("home");
+  const [screen, setScreen] = useState<"home" | "lab" | "learn" | "explore" | "myway" | "avatar" | GameId>("home");
+  // Explore: the open domain (none: the four domains), and whether a game was started from it, so the learner returns there.
+  const [domain, setDomain] = useState<DomainId | null>(null), [fromExplore, setFromExplore] = useState(false);
   const [settings, setSettings] = useState<LearnerSettings>(defaultSettings(learner.learnerId));
   const [lesson, setLesson] = useState<{ unit: Unit; words?: WordHelp; history: Row[] } | null>(null), [unsafe, setUnsafe] = useState(false);
   const [plan, setPlan] = useState<{ steps: PlanStep[]; by: string | null; at: number } | null>(null);
   // Check-ins and breaks: how the learner feels shapes this session only, and is never stored.
   const [check, setCheck] = useState<"feelings" | "battery" | "break" | "help" | null>("feelings");
   const [pending, setPending] = useState<(() => void) | null>(null), [short, setShort] = useState(false);
+  // Something Pholo and Hlompho react to (finishing, starting, coming back from a break).
+  const [happened, setHappened] = useState<{ kind: BuddyEvent; n: number }>();
+  const react = (kind: BuddyEvent) => setHappened(h => ({ kind, n: (h?.n ?? 0) + 1 }));
   const [started, setStarted] = useState(0), [asked, setAsked] = useState(0);
   /** Start a lesson or game, asking about energy every couple of activities first. */
   const begin = (run: () => void) => {
@@ -72,19 +80,30 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const closeTalk = useCallback(() => { setTalk(false); talkBtn.current?.focus(); }, []);
   const view = ((): ReactNode => {
     if (unsafe) return <UnsafeDialog older={older} country={null} onClose={() => setUnsafe(false)} />;
-    if (space && check === "feelings") return <Feelings older={older} say={say} onDone={n => setCheck(n === "start" ? null : n)} />;
+    if (space && check === "feelings") return <Feelings older={older} say={say} onDone={n => { setCheck(n === "start" ? null : n); if (n === "start") react("ready"); }} />;
     if (check === "battery") return <BatteryCheck say={say} onDone={c => { setAsked(started); if (c === "break") setCheck("break"); else { if (c === "short") setShort(true); resume(); } }} />;
-    if (check === "break") return <BreakScreen say={say} onReady={resume} />;
+    if (check === "break") return <BreakScreen say={say} onReady={() => { resume(); react("back"); }} />;
     if (check === "help") return <HelpCard say={say} onDone={() => setCheck(null)} />;
     if (space && screen === "avatar") return <AvatarBuilder initial={settings.avatar} older={older} calm={prefs.calm} say={say} onBack={() => setScreen("home")}
       onSave={look => { setSettings(st => ({ ...st, avatar: look })); void space.setAvatar(look); setScreen("home"); }} />;
     if (screen === "myway") return <MyWay prefs={prefs} change={p => { changePrefs(p); void space?.setPrefs({ ...prefs, ...p }); }} onDone={() => setScreen("home")} />;
-    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a)} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} onBack={() => { setLesson(null); setShort(false); }} /></Suspense>;
+    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
+    if (space && screen === "explore") {
+      const choices = { levels: settings.levels, mathsSubject: settings.mathsSubject, curriculum: settings.curriculum };
+      return <Suspense fallback={<Loading />}>{domain
+        ? <DomainPage key={domain} learner={space.learner} choices={choices} domain={domain} chosen={prefs.look} calm={prefs.calm} say={say}
+            onGame={id => { setFromExplore(true); begin(() => setScreen(id as GameId)); }} onLesson={id => { setFromExplore(true); begin(() => void openLesson(id)); }}
+            onDomain={setDomain} onBack={() => setDomain(null)} />
+        : <Explore chosen={prefs.look} cohort={space.learner.cohort} say={say} onOpen={setDomain} onHome={() => setScreen("home")} />}</Suspense>;
+    }
     if (space && screen === "learn") return <Suspense fallback={<Loading />}><LearnHome learner={space.learner} levels={settings.levels} mathsSubject={settings.mathsSubject} curriculum={settings.curriculum} onPick={id => begin(() => void openLesson(id))} onBack={() => setScreen("home")} /></Suspense>;
     if (space && screen !== "home") {
-      const run: LabRun = { id: screen === "lab" ? "light" : (screen as GameId), band: older ? "older" : "younger", learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
-      if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={run.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
-      return <Suspense fallback={<Loading />}><Exercise key={screen} run={run} onSave={a => space.record(a)} onBack={() => setScreen("lab")} /></Suspense>;
+      // Wording follows the age band (presentation only). Difficulty follows the adults' setting for this game, else for
+      // all games; with neither, the learner chooses at the start. Age never decides difficulty.
+      const id = screen === "lab" ? "light" : (screen as GameId), gc = settings.gameChallenge ?? {};
+      const setup: LabSetup = { id, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
+      if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={setup.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
+      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a).then(r => { react("done"); return r; })} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
     }
     const startStep = () => {
       const k = plan?.steps[plan.at]?.key;
@@ -104,7 +123,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
         {settings.avatar ? <AvatarStage look={settings.avatar} size={120} calm={prefs.calm} say={say} /> : null}
         <h1>Hello, {learner.nickname}</h1>
       </div>
-        <div className="row"><Button variant="primary" onClick={() => setScreen("learn")}>Learn</Button><Button variant="primary" onClick={() => setScreen("lab")}>Thinking Lab</Button><Button onClick={() => setScreen("myway")}><span aria-hidden="true">🎛️</span>My way</Button><Button onClick={() => setScreen("avatar")}><span aria-hidden="true">🎨</span>{settings.avatar ? "Change my character" : "Make my character"}</Button><Button onClick={() => setCheck("break")}><span aria-hidden="true">🌿</span>Take a break</Button><Button onClick={() => setCheck("help")}><span aria-hidden="true">🙋</span>I need help</Button></div>
+        <div className="row"><Button variant="primary" onClick={() => setScreen("learn")}>Learn</Button><Button variant="primary" onClick={() => setScreen("lab")}>Thinking Lab</Button><Button variant="primary" onClick={() => { setDomain(null); setScreen("explore"); }}>Explore</Button><Button onClick={() => setScreen("myway")}><span aria-hidden="true">🎛️</span>My way</Button><Button onClick={() => setScreen("avatar")}><span aria-hidden="true">🎨</span>{settings.avatar ? "Change my character" : "Make my character"}</Button><Button onClick={() => setCheck("break")}><span aria-hidden="true">🌿</span>Take a break</Button><Button onClick={() => setCheck("help")}><span aria-hidden="true">🙋</span>I need help</Button></div>
         <MyPlan plan={plan} onStart={startStep} onSave={steps => { setPlan({ steps, by: null, at: 0 }); say(`Your plan: ${steps.map(x => x.label).join(", ")}.`); }} />
         <h2>Messages for you</h2>
         {inbox.length ? <ol className="tl-stack" style={{ listStyle: "none", padding: 0, margin: 0 }}>{inbox.map(m => <li key={m.id}><Card as="article"><p className="tl-muted"><b>{m.fromRole === "learner" ? "You" : m.fromName}</b></p><p>{m.body}</p></Card></li>)}</ol>
@@ -119,9 +138,13 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       </Card>
     );
   })();
+  // Which page Pholo and Hlompho are on, so they talk about it.
+  const place: Place = check === "feelings" ? "feeling" : check === "battery" || check === "break" ? "break" : check === "help" ? "help"
+    : lesson ? "lesson" : screen === "explore" ? (domain ? "domain" : "explore") : screen === "home" || screen === "learn" || screen === "lab" || screen === "myway" || screen === "avatar" ? screen : "game";
   return <>
     {unsafe ? null : <div className="talk-fab"><button ref={talkBtn} className="btn" onClick={() => setTalk(true)}><span className="em" aria-hidden="true">💬</span><span>Talk board</span></button></div>}
     {view}
+    {space && !unsafe && !talk && prefs.buddies !== false ? <Buddies place={place} cohort={space.learner.cohort} calm={prefs.calm} say={say} onHelp={() => setCheck("help")} onBreak={() => setCheck("break")} event={happened} /> : null}
     {talk ? <TalkBoard say={say} onClose={closeTalk} onUnsafe={() => { setTalk(false); raiseConcern("talk board"); }} /> : null}
   </>;
 }
