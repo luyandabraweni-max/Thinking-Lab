@@ -1831,6 +1831,321 @@
    "done": "Wild animals look after themselves in their own homes."
   },
   {
+   "subject": "Creative Arts",
+   "domain": "Creativity and Metacognition",
+   "category": "Creativity",
+   "id": "ca-fp-rhythm",
+   "grade": 0,
+   "upTo": 3,
+   "title": "Clapping rhythms",
+   "topic": "Performing arts: beat and rhythm",
+   "caps": "CAPS Foundation Phase Life Skills (Creative Arts: performing arts): keep a steady beat and copy simple rhythm patterns",
+   "intention": "Today I am keeping a steady beat and copying a rhythm.",
+   "prompt": "Can you clap along to a song you like?",
+   "lesson": [
+    {
+     "h": "The beat",
+     "say": "The beat is the steady pulse in music, like a heartbeat. It stays the same speed. Tap your knee in time: one, two, three, four.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👏 👏 👏 👏</p>"
+    },
+    {
+     "h": "Rhythm",
+     "say": "A rhythm is a pattern of long and short sounds. Clap: long, long, short-short, long.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👏 — 👏 — 👏👏 👏</p>"
+    },
+    {
+     "h": "Echo it",
+     "say": "Listen to a rhythm, then clap it back exactly. That's called an echo.",
+     "html": "<p>Listen → clap it back</p>"
+    }
+   ],
+   "example": {
+    "q": "Clap 'Ma-ma, Ba-ba, Nkuku!' What is the rhythm?",
+    "steps": [
+     "Say it slowly.",
+     "Each syllable is a clap.",
+     "Ma-ma (2), Ba-ba (2), Nku-ku (2): six claps."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the beat?",
+     "options": [
+      "A steady pulse that stays the same speed",
+      "A loud noise",
+      "A song's words",
+      "A drum"
+     ],
+     "answer": 0,
+     "hints": [
+      "Like a heartbeat.",
+      "It doesn't speed up or slow down.",
+      "Steady pulse."
+     ],
+     "explain": "The beat is a steady pulse, like a heartbeat."
+    },
+    {
+     "type": "num",
+     "q": "How many claps for 'ba-na-na'?",
+     "answer": "3",
+     "options": [
+      "3",
+      "2",
+      "1",
+      "6"
+     ],
+     "hints": [
+      "Clap each part.",
+      "ba · na · na.",
+      "3."
+     ],
+     "explain": "Ba-na-na has 3 syllables: 3 claps."
+    },
+    {
+     "type": "mcq",
+     "q": "Echoing a rhythm means…",
+     "options": [
+      "clapping it back exactly",
+      "clapping something different",
+      "being quiet",
+      "singing loudly"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of an echo in a cave.",
+      "It repeats what it hears.",
+      "Clap it back."
+     ],
+     "explain": "An echo copies the rhythm exactly."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Tapping the beat",
+     "Clapping syllables",
+     "Echoing",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child kept a steady beat and copied rhythms. Clap the syllables in family members' names together.",
+   "teacher": "Shows keeping a steady beat and echoing simple rhythm patterns (CAPS Foundation Phase Life Skills: Creative Arts, performing arts).",
+   "done": "The beat stays steady; the rhythm is the pattern you clap."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "er-draw-label",
+   "grade": 0,
+   "title": "Drawing and labelling",
+   "topic": "Emergent writing: drawing and labelling",
+   "category": "Communication",
+   "caps": "CAPS Grade R English Home Language: Emergent writing: draw pictures to convey a message and 'write' labels",
+   "intention": "Today I am drawing a picture and giving it a label.",
+   "prompt": "What would you like to draw today?",
+   "lesson": [
+    {
+     "h": "Pictures tell stories",
+     "say": "A picture can tell people something. If you draw your family, people can see who is in your family.",
+     "html": "<p>👩‍👧‍👦 My family</p>"
+    },
+    {
+     "h": "A label",
+     "say": "A label is a word next to a picture that says what it is. You can write the first sound, or ask a grown-up to help.",
+     "html": "<p>🐶 → <b>dog</b></p>"
+    },
+    {
+     "h": "Your turn",
+     "say": "Draw something you love. Then write a label, even if it is only the first letter.",
+     "html": "<p>Draw → say the word → write a label</p>"
+    }
+   ],
+   "example": {
+    "q": "You drew a sun. What label could you write?",
+    "steps": [
+     "Say the word: sun.",
+     "Listen to the first sound: s.",
+     "Write 's', or the whole word 'sun'."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "🐱 Which label goes with this picture?",
+     "options": [
+      "cat",
+      "dog",
+      "sun",
+      "bus"
+     ],
+     "answer": 0,
+     "hints": [
+      "What animal is it?",
+      "It says meow.",
+      "Cat."
+     ],
+     "explain": "The picture shows a cat."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a label?",
+     "options": [
+      "A word that says what a picture is",
+      "A colour",
+      "A song",
+      "A shape"
+     ],
+     "answer": 0,
+     "hints": [
+      "It goes next to a picture.",
+      "It is a word.",
+      "It names the picture."
+     ],
+     "explain": "A label is a word that names what is in the picture."
+    },
+    {
+     "type": "mcq",
+     "q": "☀️ What is the first sound of this word?",
+     "options": [
+      "s",
+      "m",
+      "b",
+      "t"
+     ],
+     "answer": 0,
+     "hints": [
+      "Say 'sun' slowly.",
+      "Ssss-un.",
+      "s."
+     ],
+     "explain": "Sun starts with the sound s."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Saying the word",
+     "Listening for the first sound",
+     "Drawing",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised drawing and writing labels. Let them label drawings, even with one letter.",
+   "teacher": "Shows conveying meaning through drawing and attempting labels using initial sounds (CAPS Grade R English Home Language: emergent writing).",
+   "done": "Draw it, say it, and write a label."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "mr-sorting-data",
+   "grade": 0,
+   "title": "Sorting and counting",
+   "topic": "Data handling: sorting objects",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade R Mathematics: Data handling: sort a collection of objects and count how many in each group",
+   "intention": "Today I am sorting things into groups and counting them.",
+   "prompt": "How could you sort your toys?",
+   "lesson": [
+    {
+     "h": "Sorting",
+     "say": "We can sort things into groups that are the same in some way, like by colour or by shape.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍎🍎🍌🍌🍌</p>"
+    },
+    {
+     "h": "Counting each group",
+     "say": "After sorting, count each group. Here there are two apples and three bananas.",
+     "html": "<p>Apples: 2. Bananas: 3.</p>"
+    },
+    {
+     "h": "Which has more?",
+     "say": "Now we can say which group has more. Three bananas is more than two apples.",
+     "html": "<p>3 is more than 2.</p>"
+    }
+   ],
+   "example": {
+    "q": "🔴🔴🔵: how many red?",
+    "steps": [
+     "Look for the red ones.",
+     "Count them: one, two.",
+     "There are 2 red."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "🍎🍎🍎🍌: how many apples?",
+     "answer": "3",
+     "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     "hints": [
+      "Point to each apple.",
+      "One, two, three.",
+      "3."
+     ],
+     "explain": "There are 3 apples."
+    },
+    {
+     "type": "sort",
+     "q": "Sort by shape.",
+     "items": [
+      "⚪",
+      "🟥",
+      "⚪",
+      "🟥"
+     ],
+     "bins": [
+      "Circles",
+      "Squares"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Circles are round.",
+      "Squares have corners.",
+      "Round ones go together."
+     ],
+     "explain": "The round ones are circles; the ones with corners are squares."
+    },
+    {
+     "type": "mcq",
+     "q": "🐶🐶🐱: which group has more?",
+     "options": [
+      "Dogs",
+      "Cats"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Count the dogs.",
+      "Count the cats.",
+      "2 is more than 1."
+     ],
+     "explain": "There are 2 dogs and 1 cat, so there are more dogs."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Sorting first",
+     "Counting each group",
+     "The pictures",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child sorted objects into groups and counted them. Sort laundry or toys together and count each group.",
+   "teacher": "Shows sorting a collection by one attribute and comparing group sizes (CAPS Grade R Mathematics: data handling).",
+   "done": "Sort into groups, then count each group."
+  },
+  {
    "curriculum": "CAPS-SID",
    "domain": "Logical and Analytical Thinking",
    "category": "Pattern Thinking",
@@ -2245,6 +2560,63 @@
      "🐕",
      "Tame",
      "looked after by people"
+    ]
+   ]
+  },
+  "ca-fp-rhythm": {
+   "words": [
+    [
+     "💓",
+     "Beat",
+     "a steady pulse, like a heartbeat"
+    ],
+    [
+     "👏",
+     "Rhythm",
+     "a pattern of long and short sounds"
+    ],
+    [
+     "🔁",
+     "Echo",
+     "copy exactly what you hear"
+    ]
+   ]
+  },
+  "er-draw-label": {
+   "words": [
+    [
+     "✏️",
+     "Draw",
+     "make a picture with a pencil or crayon"
+    ],
+    [
+     "🏷️",
+     "Label",
+     "a word that says what a picture is"
+    ],
+    [
+     "🔤",
+     "Sound",
+     "what a letter says"
+    ]
+   ]
+  },
+  "mr-sorting-data": {
+   "words": [
+    [
+     "🧺",
+     "Sort",
+     "put things that are the same together"
+    ],
+    [
+     "🔢",
+     "Count",
+     "say one number for each thing"
+    ],
+    [
+     "⬆️",
+     "More",
+     "a bigger number"
     ]
    ]
   },

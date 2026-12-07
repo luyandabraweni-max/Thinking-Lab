@@ -4383,6 +4383,260 @@
    "done": "Waves carry energy. v = f × λ."
   },
   {
+   "subject": "Physical Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ps11-newton",
+   "grade": 11,
+   "title": "Newton's second law",
+   "topic": "Physics: Newton's laws",
+   "caps": "CAPS Grade 11 Physical Sciences (Physics: mechanics): Newton's laws of motion, including F_net = ma",
+   "intention": "Today I am using Fnet = ma to calculate force, mass and acceleration.",
+   "prompt": "Why is it harder to push a full trolley than an empty one?",
+   "lesson": [
+    {
+     "h": "Net force",
+     "say": "The net force is the overall force on an object after all the forces are added, with their directions. If the forces balance, the net force is zero.",
+     "html": "<p>Net force = all forces added with direction</p>"
+    },
+    {
+     "h": "The second law",
+     "say": "Newton's second law says that the acceleration of an object is directly proportional to the net force on it, and inversely proportional to its mass. We write it as F net equals m times a.",
+     "html": "<p>F<sub>net</sub> = m × a</p>"
+    },
+    {
+     "h": "Using it",
+     "say": "Force is in newtons, mass in kilograms, acceleration in metres per second squared. Rearrange the formula to find what you need.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">F = ma</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">a = F ÷ m</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">m = F ÷ a</span></div>"
+    }
+   ],
+   "example": {
+    "q": "A net force of 30 N acts on a 6 kg box. What is its acceleration?",
+    "steps": [
+     "a = F ÷ m.",
+     "30 ÷ 6.",
+     "a = 5 m/s²."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "A 2 kg ball accelerates at 4 m/s². What net force acts on it, in newtons?",
+     "answer": "8",
+     "options": [
+      "8",
+      "2",
+      "6",
+      "0.5"
+     ],
+     "hints": [
+      "F = m × a.",
+      "2 × 4.",
+      "8."
+     ],
+     "explain": "F = 2 × 4 = 8 N."
+    },
+    {
+     "type": "num",
+     "q": "A net force of 50 N acts on a 10 kg trolley. What is its acceleration in m/s²?",
+     "answer": "5",
+     "options": [
+      "5",
+      "500",
+      "60",
+      "0.2"
+     ],
+     "hints": [
+      "a = F ÷ m.",
+      "50 ÷ 10.",
+      "5."
+     ],
+     "explain": "a = 50 ÷ 10 = 5 m/s²."
+    },
+    {
+     "type": "mcq",
+     "q": "If the same force acts on a heavier object, its acceleration is…",
+     "options": [
+      "smaller",
+      "bigger",
+      "the same",
+      "zero"
+     ],
+     "answer": 0,
+     "hints": [
+      "a = F ÷ m.",
+      "A bigger m means dividing by more.",
+      "Smaller."
+     ],
+     "explain": "With the same force, more mass gives less acceleration."
+    },
+    {
+     "type": "num",
+     "q": "Two people push a box: 40 N to the right and 10 N to the left. What is the net force in newtons?",
+     "answer": "30",
+     "options": [
+      "30",
+      "50",
+      "10",
+      "40"
+     ],
+     "hints": [
+      "The forces are in opposite directions.",
+      "Subtract.",
+      "40 − 10."
+     ],
+     "explain": "40 N − 10 N = 30 N to the right."
+    },
+    {
+     "type": "mcq",
+     "q": "What is the unit of force?",
+     "options": [
+      "Newton (N)",
+      "Kilogram (kg)",
+      "Joule (J)",
+      "Watt (W)"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is named after the scientist.",
+      "Isaac Newton.",
+      "Newton."
+     ],
+     "explain": "Force is measured in newtons, N."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The formula triangle",
+     "Net force",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child used Newton's second law to calculate forces and accelerations.",
+   "teacher": "Shows calculating net force and applying F_net = ma, including rearranging (CAPS Grade 11 Physical Sciences: Newton's laws).",
+   "done": "Fnet = ma: more force, more acceleration; more mass, less acceleration."
+  },
+  {
+   "subject": "Physical Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ps11-imf",
+   "grade": 11,
+   "title": "Intermolecular forces",
+   "topic": "Chemistry: Intermolecular forces",
+   "caps": "CAPS Grade 11 Physical Sciences (Chemistry: matter and materials): intermolecular forces and their effect on boiling point and other physical properties",
+   "intention": "Today I am using intermolecular forces to explain boiling points.",
+   "prompt": "Why does water boil at 100 °C but methane is a gas at room temperature?",
+   "lesson": [
+    {
+     "h": "Between molecules",
+     "say": "Intermolecular forces are attractions between molecules. They are much weaker than the bonds inside a molecule.",
+     "html": "<p>Bonds hold atoms together; intermolecular forces hold molecules near each other.</p>"
+    },
+    {
+     "h": "Kinds of forces",
+     "say": "From weakest to strongest: London forces act between all molecules; dipole-dipole forces act between polar molecules; hydrogen bonds act when hydrogen is bonded to nitrogen, oxygen or fluorine.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">London</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Dipole-dipole</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Hydrogen bonds</span></div>"
+    },
+    {
+     "h": "Effect on boiling point",
+     "say": "To boil a liquid, you must overcome the intermolecular forces. Stronger forces mean more energy is needed, so the boiling point is higher.",
+     "html": "<p>Stronger forces → higher boiling point</p>"
+    }
+   ],
+   "example": {
+    "q": "Why does water have a high boiling point for such a small molecule?",
+    "steps": [
+     "Water has hydrogen bonded to oxygen.",
+     "So water molecules form hydrogen bonds.",
+     "These strong forces need a lot of energy to overcome."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which intermolecular force is the strongest?",
+     "options": [
+      "Hydrogen bonds",
+      "London forces",
+      "Dipole-dipole forces",
+      "They are all equal"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of water.",
+      "It needs H bonded to N, O or F.",
+      "Hydrogen bonds."
+     ],
+     "explain": "Hydrogen bonds are the strongest of the three."
+    },
+    {
+     "type": "mcq",
+     "q": "Stronger intermolecular forces give a…",
+     "options": [
+      "higher boiling point",
+      "lower boiling point",
+      "lower melting point",
+      "smaller molecule"
+     ],
+     "answer": 0,
+     "hints": [
+      "More energy is needed to separate molecules.",
+      "So you must heat it more.",
+      "Higher boiling point."
+     ],
+     "explain": "Stronger forces need more energy to overcome, so the boiling point is higher."
+    },
+    {
+     "type": "mcq",
+     "q": "Which molecule can form hydrogen bonds?",
+     "options": [
+      "H₂O",
+      "CH₄",
+      "CO₂",
+      "Cl₂"
+     ],
+     "answer": 0,
+     "hints": [
+      "H must be bonded to N, O or F.",
+      "Look for O–H.",
+      "Water."
+     ],
+     "explain": "Water has H bonded to O, so it forms hydrogen bonds."
+    },
+    {
+     "type": "order",
+     "q": "Order these forces from weakest to strongest.",
+     "items": [
+      "London forces",
+      "Dipole-dipole forces",
+      "Hydrogen bonds"
+     ],
+     "orderLabel": "weakest to strongest",
+     "hints": [
+      "London forces act between all molecules.",
+      "Hydrogen bonds are a strong special case.",
+      "Dipole-dipole is in between."
+     ],
+     "explain": "London, then dipole-dipole, then hydrogen bonds."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The strength order",
+     "Linking to boiling point",
+     "The water example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how the forces between molecules explain why substances boil at different temperatures.",
+   "teacher": "Shows ranking intermolecular forces and relating their strength to boiling point (CAPS Grade 11 Physical Sciences: intermolecular forces).",
+   "done": "Stronger forces between molecules mean a higher boiling point."
+  },
+  {
    "curriculum": "IB",
    "subject": "Mathematics: Analysis and Approaches",
    "domain": "Logical and Analytical Thinking",
@@ -7067,6 +7321,44 @@
      "↕️",
      "Transverse",
      "vibrates at right angles to the way the wave travels"
+    ]
+   ]
+  },
+  "ps11-newton": {
+   "words": [
+    [
+     "💪",
+     "Force",
+     "a push or a pull"
+    ],
+    [
+     "⚖️",
+     "Net force",
+     "all the forces added together, with their directions"
+    ],
+    [
+     "🧱",
+     "Mass",
+     "how much matter something has, in kilograms"
+    ]
+   ]
+  },
+  "ps11-imf": {
+   "words": [
+    [
+     "🧲",
+     "Intermolecular force",
+     "an attraction between molecules"
+    ],
+    [
+     "♨️",
+     "Boiling point",
+     "the temperature at which a liquid turns into a gas"
+    ],
+    [
+     "💧",
+     "Hydrogen bond",
+     "a strong attraction between molecules like water"
     ]
    ]
   },

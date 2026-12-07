@@ -2467,6 +2467,490 @@
    "done": "Photosynthesis takes carbon dioxide in; respiration, decay and burning release it."
   },
   {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e9-review",
+   "grade": 9,
+   "title": "Writing a review",
+   "topic": "Writing: a review",
+   "category": "Communication",
+   "caps": "CAPS Grade 9 English Home Language: Writing: transactional and creative texts, including a review of a book, film or performance",
+   "intention": "Today I am writing a review that gives an opinion with reasons.",
+   "prompt": "What was the last film or book you'd recommend, and why?",
+   "lesson": [
+    {
+     "h": "What a review does",
+     "say": "A review tells readers what something is about and whether it is worth their time. It gives an opinion backed by reasons and examples.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Introduce it</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Brief summary</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Strengths and weaknesses</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Recommendation</span></div>"
+    },
+    {
+     "h": "No spoilers",
+     "say": "Give enough of the story to interest readers, but don't give away the ending.",
+     "html": "<p>Summarise the set-up, not the ending.</p>"
+    },
+    {
+     "h": "Support your opinion",
+     "say": "Don't just say a film was good. Say why: the acting, the story, the music, the message. Give a specific example.",
+     "html": "<div class=\"passage-text\"><p><b>Extract from a review</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>“<i>Rain on Tin Roofs</i> is a gentle, funny film about a family in the Karoo. The grandmother steals every scene with her dry humour, though the middle drags a little. Watch it with your family.”</p></div>"
+    }
+   ],
+   "example": {
+    "q": "Turn 'The book was boring' into a supported opinion.",
+    "steps": [
+     "Say what was weak.",
+     "Give a reason or example.",
+     "“The book's slow opening, with three chapters of description, may lose some readers.”"
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What must a good review include?",
+     "options": [
+      "An opinion supported by reasons and examples",
+      "The whole plot, including the ending",
+      "Only the title",
+      "A list of the actors"
+     ],
+     "answer": 0,
+     "hints": [
+      "Opinions need support.",
+      "Avoid spoilers.",
+      "Reasons and examples."
+     ],
+     "explain": "A review gives an opinion with reasons and examples."
+    },
+    {
+     "type": "mcq",
+     "q": "In the extract, which is a weakness of the film?",
+     "options": [
+      "The middle drags a little",
+      "The grandmother is funny",
+      "It is set in the Karoo",
+      "It is a family film"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look for a criticism.",
+      "'though' introduces it.",
+      "The middle drags."
+     ],
+     "explain": "'The middle drags a little' is a weakness."
+    },
+    {
+     "type": "mcq",
+     "q": "Why should a review avoid spoilers?",
+     "options": [
+      "So readers can still enjoy the story",
+      "Because endings are boring",
+      "To make the review longer",
+      "Because reviewers don't know the ending"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of the reader.",
+      "They haven't seen it yet.",
+      "Keep the surprise."
+     ],
+     "explain": "Avoiding spoilers lets readers enjoy the story themselves."
+    },
+    {
+     "type": "order",
+     "q": "Put the parts of a review in order.",
+     "items": [
+      "Introduce the title and type",
+      "Give a brief summary",
+      "Discuss strengths and weaknesses",
+      "Make a recommendation"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Start by introducing it.",
+      "Summarise before judging.",
+      "Recommend at the end."
+     ],
+     "explain": "Introduce, summarise, evaluate, recommend."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Supporting opinions",
+     "The structure",
+     "The extract",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child wrote a review with a supported opinion. Ask them to review a show you watched together.",
+   "teacher": "Shows structuring a review and supporting evaluative judgements with reasons and examples (CAPS Grade 9 English Home Language: writing).",
+   "done": "Introduce, summarise without spoilers, give reasons, recommend."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m9-volume",
+   "grade": 9,
+   "title": "Volume and surface area of prisms",
+   "topic": "Measurement: surface area and volume of 3-D objects",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 9 Mathematics: Measurement: surface area and volume of cubes, rectangular prisms, triangular prisms and cylinders",
+   "intention": "Today I am calculating the volume and surface area of prisms.",
+   "prompt": "How much water fits in a fish tank?",
+   "lesson": [
+    {
+     "h": "Volume of a prism",
+     "say": "The volume of any prism is the area of its base multiplied by its height.",
+     "html": "<p>V = area of base × height</p>"
+    },
+    {
+     "h": "Rectangular prism",
+     "say": "For a rectangular prism, that is length times breadth times height. Volume is in cubic units.",
+     "html": "<p>V = l × b × h (cm³)</p>"
+    },
+    {
+     "h": "Surface area",
+     "say": "Surface area is the total area of all the faces. A rectangular prism has six faces, in three matching pairs.",
+     "html": "<p>SA = 2(lb + lh + bh)</p>"
+    }
+   ],
+   "example": {
+    "q": "A box is 5 cm long, 4 cm wide and 3 cm high. Find its volume.",
+    "steps": [
+     "V = l × b × h.",
+     "5 × 4 × 3.",
+     "60 cm³."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "A cube has sides of 3 cm. What is its volume in cm³?",
+     "answer": "27",
+     "options": [
+      "27",
+      "9",
+      "18",
+      "54"
+     ],
+     "hints": [
+      "V = 3 × 3 × 3.",
+      "3 × 3 = 9.",
+      "9 × 3."
+     ],
+     "explain": "3 × 3 × 3 = 27 cm³."
+    },
+    {
+     "type": "num",
+     "q": "A rectangular prism is 10 cm × 2 cm × 4 cm. What is its volume in cm³?",
+     "answer": "80",
+     "options": [
+      "80",
+      "16",
+      "112",
+      "40"
+     ],
+     "hints": [
+      "Multiply all three.",
+      "10 × 2 = 20.",
+      "20 × 4."
+     ],
+     "explain": "10 × 2 × 4 = 80 cm³."
+    },
+    {
+     "type": "num",
+     "q": "What is the surface area of a cube with sides of 2 cm, in cm²?",
+     "answer": "24",
+     "options": [
+      "24",
+      "8",
+      "12",
+      "16"
+     ],
+     "hints": [
+      "A cube has 6 faces.",
+      "Each face is 2 × 2 = 4 cm².",
+      "6 × 4."
+     ],
+     "explain": "6 faces × 4 cm² = 24 cm²."
+    },
+    {
+     "type": "mcq",
+     "q": "You want to know how much water a tank holds. Do you need the volume or the surface area?",
+     "options": [
+      "Volume",
+      "Surface area"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Water fills the space inside.",
+      "Space inside is volume.",
+      "Volume."
+     ],
+     "explain": "The space inside is the volume."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Base area × height",
+     "Counting faces",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child calculated the volume and surface area of boxes. Measure a cereal box together.",
+   "teacher": "Shows calculating volume and surface area of rectangular prisms and cubes (CAPS Grade 9 Mathematics: measurement).",
+   "done": "Volume = base area × height; surface area adds up every face."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ss9-turning-points",
+   "grade": 9,
+   "title": "Turning points: 1976",
+   "topic": "History: Turning points in South African history: 1976",
+   "caps": "CAPS Grade 9 Social Sciences (History): Turning points in South African history: the 1976 Soweto uprising and its significance",
+   "intention": "Today I am using sources to explain why 1976 was a turning point.",
+   "prompt": "What makes an event a turning point?",
+   "lesson": [
+    {
+     "h": "The cause",
+     "say": "In 1974 the apartheid government ordered that some school subjects be taught in Afrikaans to black learners. Many learners and teachers did not understand Afrikaans well, and saw it as the language of oppression.",
+     "html": "<p>A policy many learners saw as unfair → protest</p>"
+    },
+    {
+     "h": "16 June 1976",
+     "say": "On 16 June 1976, thousands of learners in Soweto marched peacefully against the policy. Police opened fire. Hector Pieterson, aged 12, was among the children killed. Protests spread across the country.",
+     "html": "<p>16 June is now Youth Day in South Africa.</p>"
+    },
+    {
+     "h": "A turning point",
+     "say": "A turning point changes the direction of history. After 1976, many young people joined the struggle against apartheid, and the world paid more attention to South Africa.",
+     "html": "<div class=\"passage-text\"><p><b>Source: a learner remembers</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>“We were singing as we walked. We had placards, not weapons. We only wanted to learn in a language we understood.”</p></div>"
+    }
+   ],
+   "example": {
+    "q": "Why is the source above useful to a historian?",
+    "steps": [
+     "It is a first-hand account from a learner.",
+     "It shows how the marchers saw the protest.",
+     "A historian would compare it with other sources."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What policy did learners protest against in 1976?",
+     "options": [
+      "Being taught some subjects in Afrikaans",
+      "Wearing school uniform",
+      "Shorter holidays",
+      "Learning maths"
+     ],
+     "answer": 0,
+     "hints": [
+      "It was about language.",
+      "Many didn't understand the language well.",
+      "Afrikaans as a teaching language."
+     ],
+     "explain": "Learners protested against having some subjects taught in Afrikaans."
+    },
+    {
+     "type": "mcq",
+     "q": "What is 16 June now called in South Africa?",
+     "options": [
+      "Youth Day",
+      "Freedom Day",
+      "Heritage Day",
+      "Workers' Day"
+     ],
+     "answer": 0,
+     "hints": [
+      "It honours young people.",
+      "The marchers were learners.",
+      "Youth Day."
+     ],
+     "explain": "16 June is Youth Day, remembering the 1976 learners."
+    },
+    {
+     "type": "mcq",
+     "q": "Why do historians call 1976 a turning point?",
+     "options": [
+      "It changed the direction of the struggle against apartheid",
+      "Nothing changed afterwards",
+      "It ended apartheid that year",
+      "It was the first school in Soweto"
+     ],
+     "answer": 0,
+     "hints": [
+      "Apartheid didn't end in 1976.",
+      "Many young people joined the struggle.",
+      "The direction changed."
+     ],
+     "explain": "1976 brought many young people into the struggle and increased world attention."
+    },
+    {
+     "type": "mcq",
+     "q": "A historian reads a learner's memory of the march. What should they do next?",
+     "options": [
+      "Compare it with other sources",
+      "Believe every word without checking",
+      "Ignore it because it is personal",
+      "Change the words"
+     ],
+     "answer": 0,
+     "hints": [
+      "One source gives one view.",
+      "Historians check and compare.",
+      "Compare sources."
+     ],
+     "explain": "Historians compare sources to build a fuller, more reliable picture."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The cause and effect",
+     "Reading the source",
+     "The idea of a turning point",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned why the 1976 Soweto uprising was a turning point. Talk about what Youth Day means to your family.",
+   "teacher": "Shows explaining the causes and significance of the 1976 uprising and evaluating a first-hand source (CAPS Grade 9 History: turning points).",
+   "done": "1976 was a turning point: learners' protest changed the struggle against apartheid."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ss9-resources",
+   "grade": 9,
+   "title": "Using resources sustainably",
+   "topic": "Geography: Resource use and sustainability",
+   "caps": "CAPS Grade 9 Social Sciences (Geography): Resource use and sustainability: renewable and non-renewable resources, and conserving water and energy",
+   "intention": "Today I am sorting resources and suggesting ways to use them sustainably.",
+   "prompt": "What would happen if a resource ran out?",
+   "lesson": [
+    {
+     "h": "Two kinds of resources",
+     "say": "Renewable resources can be replaced naturally, like sunlight, wind and water. Non-renewable resources, like coal and oil, took millions of years to form and will run out.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Renewable: sun, wind, water</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Non-renewable: coal, oil, gas</span></div>"
+    },
+    {
+     "h": "South Africa's energy",
+     "say": "Most of South Africa's electricity still comes from burning coal. This pollutes the air and adds to climate change. Solar and wind power are growing.",
+     "html": "<p>Sunny, windy country → great potential for solar and wind power.</p>"
+    },
+    {
+     "h": "Sustainability",
+     "say": "Using resources sustainably means meeting our needs today without leaving too little for people in the future. Saving water and energy helps.",
+     "html": "<p>Use less, reuse, recycle, and choose renewable energy.</p>"
+    }
+   ],
+   "example": {
+    "q": "Is water a renewable resource?",
+    "steps": [
+     "Rain refills rivers and dams.",
+     "So water is renewed by nature.",
+     "But in a dry country like ours, we must still use it carefully."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Sort these resources.",
+     "items": [
+      "Sunlight",
+      "Coal",
+      "Wind",
+      "Oil"
+     ],
+     "bins": [
+      "Renewable",
+      "Non-renewable"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones nature keeps replacing?",
+      "Coal and oil took millions of years.",
+      "Sun and wind keep coming."
+     ],
+     "explain": "Sunlight and wind are renewable; coal and oil are non-renewable."
+    },
+    {
+     "type": "mcq",
+     "q": "Where does most of South Africa's electricity come from?",
+     "options": [
+      "Burning coal",
+      "Wind farms",
+      "Nuclear only",
+      "Burning wood"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is a fossil fuel.",
+      "South Africa mines a lot of it.",
+      "Coal."
+     ],
+     "explain": "Most of South Africa's electricity still comes from coal-fired power stations."
+    },
+    {
+     "type": "mcq",
+     "q": "What does 'sustainable' mean?",
+     "options": [
+      "Meeting our needs without leaving too little for the future",
+      "Using everything up quickly",
+      "Only using expensive things",
+      "Never using any resources"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about future generations.",
+      "It's about lasting.",
+      "Not leaving too little."
+     ],
+     "explain": "Sustainable use meets today's needs without harming the future."
+    },
+    {
+     "type": "mcq",
+     "q": "Which action saves water at home?",
+     "options": [
+      "Turning off the tap while brushing teeth",
+      "Leaving the hose running",
+      "Bathing three times a day",
+      "Washing a car with a running hose"
+     ],
+     "answer": 0,
+     "hints": [
+      "Which one uses less?",
+      "A running tap wastes water.",
+      "Turn it off."
+     ],
+     "explain": "Turning off the tap while brushing saves many litres a day."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Sorting the resources",
+     "The sustainability idea",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned about renewable and non-renewable resources. Choose one way to save water or electricity at home this week.",
+   "teacher": "Shows classifying resources and proposing sustainable practices in a South African context (CAPS Grade 9 Geography).",
+   "done": "Use non-renewable resources carefully and choose renewable ones where we can."
+  },
+  {
    "curriculum": "IB",
    "subject": "Mathematics",
    "domain": "Logical and Analytical Thinking",
@@ -3616,6 +4100,82 @@
      "🏭",
      "Fossil fuels",
      "coal, oil and gas, made from things that lived long ago"
+    ]
+   ]
+  },
+  "e9-review": {
+   "words": [
+    [
+     "⭐",
+     "Review",
+     "writing that says what you think of a book, film or show"
+    ],
+    [
+     "🙊",
+     "Spoiler",
+     "telling the ending before someone sees it"
+    ],
+    [
+     "👍",
+     "Recommend",
+     "say someone should try it"
+    ]
+   ]
+  },
+  "m9-volume": {
+   "words": [
+    [
+     "📦",
+     "Prism",
+     "a 3-D shape with the same shape all the way through"
+    ],
+    [
+     "🧊",
+     "Volume",
+     "how much space is inside a 3-D shape"
+    ],
+    [
+     "🎁",
+     "Surface area",
+     "the total area of all the faces"
+    ]
+   ]
+  },
+  "ss9-turning-points": {
+   "words": [
+    [
+     "↪️",
+     "Turning point",
+     "an event that changes the direction of history"
+    ],
+    [
+     "📢",
+     "Protest",
+     "showing in public that you disagree"
+    ],
+    [
+     "📄",
+     "Source",
+     "something that gives information about the past"
+    ]
+   ]
+  },
+  "ss9-resources": {
+   "words": [
+    [
+     "☀️",
+     "Renewable",
+     "can be replaced by nature"
+    ],
+    [
+     "⛏️",
+     "Non-renewable",
+     "will run out because nature can't replace it quickly"
+    ],
+    [
+     "♻️",
+     "Sustainable",
+     "able to continue for a long time without harming the future"
     ]
    ]
   },

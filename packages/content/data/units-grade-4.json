@@ -2193,6 +2193,595 @@
    "done": "Solids keep their shape, liquids flow, gases spread out."
   },
   {
+   "subject": "Creative Arts",
+   "domain": "Creativity and Metacognition",
+   "category": "Creativity",
+   "id": "ca-ip-colour",
+   "grade": 4,
+   "upTo": 6,
+   "title": "Colour and mood",
+   "topic": "Visual arts: the colour wheel and mood",
+   "caps": "CAPS Intermediate Phase Life Skills (Creative Arts: visual arts): elements of art, including the colour wheel and warm and cool colours",
+   "intention": "Today I am using warm and cool colours to create a mood.",
+   "prompt": "What colour would you paint a calm, sleepy picture?",
+   "lesson": [
+    {
+     "h": "The colour wheel",
+     "say": "The primary colours are red, yellow and blue. Mix two primaries to make a secondary colour: red and yellow make orange, yellow and blue make green, blue and red make purple.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🔴🟡🔵 → 🟠🟢🟣</p>"
+    },
+    {
+     "h": "Warm and cool",
+     "say": "Warm colours like red, orange and yellow feel energetic or hot. Cool colours like blue, green and purple feel calm or cold.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Warm: red, orange, yellow</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Cool: blue, green, purple</span></div>"
+    },
+    {
+     "h": "Mood",
+     "say": "Artists choose colours to create a mood. A sunset in orange and red feels warm; a night sea in blues feels calm.",
+     "html": "<p>Colour choice → mood</p>"
+    }
+   ],
+   "example": {
+    "q": "You want a picture to feel exciting. Which colours?",
+    "steps": [
+     "Exciting means energetic.",
+     "Warm colours feel energetic.",
+     "Use reds, oranges and yellows."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which two primary colours make green?",
+     "options": [
+      "Yellow and blue",
+      "Red and blue",
+      "Red and yellow",
+      "Green and white"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of grass and sky.",
+      "One is the sun's colour.",
+      "Yellow and blue."
+     ],
+     "explain": "Yellow and blue make green."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these colours.",
+     "items": [
+      "Red",
+      "Blue",
+      "Orange",
+      "Green"
+     ],
+     "bins": [
+      "Warm",
+      "Cool"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Warm colours remind you of fire.",
+      "Cool colours remind you of water.",
+      "Red and orange are warm."
+     ],
+     "explain": "Red and orange are warm; blue and green are cool."
+    },
+    {
+     "type": "mcq",
+     "q": "Which colours would best show a calm, peaceful scene?",
+     "options": [
+      "Cool blues and greens",
+      "Bright reds and oranges",
+      "Black only",
+      "Neon pink"
+     ],
+     "answer": 0,
+     "hints": [
+      "Calm colours are cool.",
+      "Think of water.",
+      "Blues and greens."
+     ],
+     "explain": "Cool colours like blue and green feel calm."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The colour wheel",
+     "Warm and cool",
+     "Thinking about mood",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how warm and cool colours create mood. Make a picture together that feels calm, then one that feels exciting.",
+   "teacher": "Shows mixing secondary colours and choosing warm or cool colours to communicate mood (CAPS Intermediate Phase Life Skills: Creative Arts, visual arts).",
+   "done": "Warm colours feel lively; cool colours feel calm."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e4-dictionary",
+   "grade": 4,
+   "title": "Using a dictionary",
+   "topic": "Language structures: dictionary skills",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 4 English Home Language: Language structures and conventions: alphabetical order and using a dictionary to find meanings",
+   "intention": "Today I am putting words in alphabetical order and finding them in a dictionary.",
+   "prompt": "How do you find a word you don't know?",
+   "lesson": [
+    {
+     "h": "Alphabetical order",
+     "say": "A dictionary lists words in alphabetical order, from A to Z. If two words start with the same letter, look at the second letter.",
+     "html": "<p><b>ca</b>t, <b>co</b>w, <b>cu</b>p</p>"
+    },
+    {
+     "h": "Guide words",
+     "say": "At the top of each dictionary page are guide words: the first and last words on that page. They help you find your word quickly.",
+     "html": "<p>Guide words: <b>bat — bell</b>. Is 'bee' on this page? Yes.</p>"
+    },
+    {
+     "h": "Reading an entry",
+     "say": "An entry gives the word, its meaning, and sometimes how to say it and an example sentence.",
+     "html": "<p><b>brave</b> (adjective): ready to face danger or pain.</p>"
+    }
+   ],
+   "example": {
+    "q": "Put in order: zebra, apple, mango.",
+    "steps": [
+     "Look at the first letters: z, a, m.",
+     "In the alphabet: a, m, z.",
+     "apple, mango, zebra."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put these words in alphabetical order.",
+     "items": [
+      "dog",
+      "fish",
+      "lion",
+      "snake"
+     ],
+     "orderLabel": "A to Z",
+     "hints": [
+      "Look at the first letters.",
+      "d, f, l, s.",
+      "d comes first."
+     ],
+     "explain": "dog, fish, lion, snake."
+    },
+    {
+     "type": "order",
+     "q": "These all start with 'b'. Put them in alphabetical order.",
+     "items": [
+      "ball",
+      "bird",
+      "boat",
+      "bus"
+     ],
+     "orderLabel": "A to Z",
+     "hints": [
+      "Look at the second letter.",
+      "a, i, o, u.",
+      "ball comes first."
+     ],
+     "explain": "ball, bird, boat, bus: by the second letter."
+    },
+    {
+     "type": "mcq",
+     "q": "Guide words on a page are 'fan — fit'. Which word is on this page?",
+     "options": [
+      "fig",
+      "fog",
+      "ant",
+      "fun"
+     ],
+     "answer": 0,
+     "hints": [
+      "It must come between fan and fit.",
+      "Look at the second and third letters.",
+      "fig."
+     ],
+     "explain": "'fig' comes between 'fan' and 'fit'."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Looking at the second letter",
+     "Guide words",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised alphabetical order and using guide words in a dictionary. Look up a new word together.",
+   "teacher": "Shows ordering words alphabetically to the second letter and using guide words (CAPS Grade 4 English Home Language: dictionary skills).",
+   "done": "Use alphabetical order and the guide words to find a word fast."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m4-time",
+   "grade": 4,
+   "title": "Time: clocks and calendars",
+   "topic": "Measurement: time",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 4 Mathematics: Measurement: time, including analogue and digital clocks, 12- and 24-hour time, and calendars",
+   "intention": "Today I am reading 12-hour and 24-hour time and working out how long things take.",
+   "prompt": "What time does school start, and how long is a school day?",
+   "lesson": [
+    {
+     "h": "12-hour and 24-hour time",
+     "say": "In 12-hour time we say a.m. before midday and p.m. after midday. In 24-hour time, afternoon hours continue past 12: 1 p.m. is 13:00.",
+     "html": "<p>3:30 p.m. = 15:30</p>"
+    },
+    {
+     "h": "Elapsed time",
+     "say": "To find how long something takes, count on from the start time to the end time, in hours and then minutes.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Start 08:15</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">+ 2 h → 10:15</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">+ 30 min → 10:45</span></div>"
+    },
+    {
+     "h": "Calendars",
+     "say": "A calendar shows days, weeks and months. There are 7 days in a week and 12 months in a year.",
+     "html": "<p>1 week = 7 days · 1 year = 12 months</p>"
+    }
+   ],
+   "example": {
+    "q": "A film starts at 14:00 and ends at 15:45. How long is it?",
+    "steps": [
+     "14:00 to 15:00 is 1 hour.",
+     "15:00 to 15:45 is 45 minutes.",
+     "1 hour 45 minutes."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is 4 p.m. in 24-hour time?",
+     "options": [
+      "16:00",
+      "04:00",
+      "14:00",
+      "40:00"
+     ],
+     "answer": 0,
+     "hints": [
+      "Add 12 to afternoon hours.",
+      "4 + 12.",
+      "16:00."
+     ],
+     "explain": "4 p.m. is 16:00."
+    },
+    {
+     "type": "mcq",
+     "q": "A lesson starts at 09:10 and lasts 45 minutes. When does it end?",
+     "options": [
+      "09:55",
+      "10:55",
+      "09:45",
+      "10:10"
+     ],
+     "answer": 0,
+     "hints": [
+      "Add 45 minutes to 09:10.",
+      "10 + 45 = 55.",
+      "09:55."
+     ],
+     "explain": "09:10 + 45 minutes = 09:55."
+    },
+    {
+     "type": "num",
+     "q": "How many days are in 3 weeks?",
+     "answer": "21",
+     "options": [
+      "21",
+      "10",
+      "14",
+      "30"
+     ],
+     "hints": [
+      "1 week is 7 days.",
+      "3 × 7.",
+      "21."
+     ],
+     "explain": "3 × 7 = 21 days."
+    },
+    {
+     "type": "mcq",
+     "q": "What is 19:30 in 12-hour time?",
+     "options": [
+      "7:30 p.m.",
+      "9:30 p.m.",
+      "7:30 a.m.",
+      "1:30 p.m."
+     ],
+     "answer": 0,
+     "hints": [
+      "Subtract 12 from 19.",
+      "19 − 12 = 7.",
+      "It is evening."
+     ],
+     "explain": "19:30 is 7:30 p.m."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Adding 12 for p.m.",
+     "Counting on",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child converted between 12-hour and 24-hour time and calculated how long things take. Ask them to read times on a phone or bus timetable.",
+   "teacher": "Shows converting between 12- and 24-hour time, calculating elapsed time and using calendar facts (CAPS Grade 4 Mathematics: time).",
+   "done": "Add 12 for p.m. times, and count on hours then minutes."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ss4-transport",
+   "grade": 4,
+   "title": "Transport through time",
+   "topic": "History: Transport through time",
+   "caps": "CAPS Grade 4 Social Sciences (History): Transport through time: transport on land, on water and in the air, and how it changed people's lives",
+   "intention": "Today I am putting ways of travelling in order from long ago to now.",
+   "prompt": "How did people travel before there were cars?",
+   "lesson": [
+    {
+     "h": "Long ago",
+     "say": "Long ago, people walked, rode animals like horses and oxen, or travelled in ox-wagons. A journey that takes a few hours today could take weeks.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Walking</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Ox-wagon</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Steam train</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Car</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Aeroplane</span></div>"
+    },
+    {
+     "h": "Things changed",
+     "say": "Steam trains in the 1800s carried people and goods much faster. Later came cars, buses and aeroplanes. Each change made travel quicker.",
+     "html": "<p>Faster transport meant people could visit, trade and work further from home.</p>"
+    },
+    {
+     "h": "Old and new together",
+     "say": "Some old ways are still used today. People still walk and ride bicycles, and in some places donkey carts still carry goods.",
+     "html": "<p>History helps us see what changed and what stayed the same.</p>"
+    }
+   ],
+   "example": {
+    "q": "Which came first: the steam train or the aeroplane?",
+    "steps": [
+     "Steam trains were used in the 1800s.",
+     "Aeroplanes came in the 1900s.",
+     "The steam train came first."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put these in order, from long ago to now.",
+     "items": [
+      "Walking",
+      "Ox-wagon",
+      "Steam train",
+      "Aeroplane"
+     ],
+     "orderLabel": "Oldest first",
+     "hints": [
+      "Which way needs no machine at all?",
+      "Animals came before engines.",
+      "Flying came last."
+     ],
+     "explain": "Walking, then ox-wagons, then steam trains, then aeroplanes."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did steam trains change people's lives?",
+     "options": [
+      "They carried people and goods much faster",
+      "They were slower than walking",
+      "They could fly",
+      "They only carried animals"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about speed.",
+      "Goods could reach markets sooner.",
+      "Faster travel."
+     ],
+     "explain": "Steam trains moved people and goods much faster than ox-wagons."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these: long ago or today?",
+     "items": [
+      "Ox-wagon",
+      "Electric car",
+      "Horse and cart",
+      "Aeroplane"
+     ],
+     "bins": [
+      "Long ago",
+      "Today"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones need an engine?",
+      "Animals pulled the old ones.",
+      "Electric cars and aeroplanes are modern."
+     ],
+     "explain": "Ox-wagons and horse carts are from long ago; electric cars and aeroplanes are modern."
+    },
+    {
+     "type": "mcq",
+     "q": "Which way of travelling is still used today, as it was long ago?",
+     "options": [
+      "Walking",
+      "Steam trains everywhere",
+      "Ox-wagons on highways",
+      "Hot-air balloons to school"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of what you did today.",
+      "It needs no machine.",
+      "Walking."
+     ],
+     "explain": "People still walk, just as they did long ago."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The timeline",
+     "Comparing old and new",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child put ways of travelling in order and talked about how transport changed people's lives. Ask how their grandparents travelled.",
+   "teacher": "Shows sequencing transport from past to present and explaining one effect of change (CAPS Grade 4 History: Transport through time).",
+   "done": "Transport changed from walking and animals to trains, cars and aeroplanes."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ss4-map-grid",
+   "grade": 4,
+   "title": "Finding places on a grid map",
+   "topic": "Geography: Map skills",
+   "caps": "CAPS Grade 4 Social Sciences (Geography): Places where people live and map skills: symbols, keys and grid references",
+   "intention": "Today I am finding places on a map with a key and a grid.",
+   "prompt": "How could you tell someone where your school is on a map?",
+   "lesson": [
+    {
+     "h": "Symbols and a key",
+     "say": "Maps use small pictures called symbols. The key tells you what each symbol means, like a cross for a clinic or a flag for a school.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Symbol</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Key</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Meaning</span></div>"
+    },
+    {
+     "h": "A grid",
+     "say": "Many maps have a grid of squares. Letters go across the bottom and numbers go up the side. Each square has a name, like B3.",
+     "html": "<p>Read the <b>letter</b> first, then the <b>number</b>: B3.</p>"
+    },
+    {
+     "h": "Using a grid reference",
+     "say": "To find B3, go along to column B, then up to row 3. Where they meet is the square you want.",
+     "html": "<p>Along the corridor, then up the stairs.</p>"
+    }
+   ],
+   "example": {
+    "q": "The clinic is in column C, row 2. What is its grid reference?",
+    "steps": [
+     "Letter first: C.",
+     "Then the number: 2.",
+     "The grid reference is C2."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does a map key tell you?",
+     "options": [
+      "What each symbol means",
+      "Where to buy a map",
+      "The name of the person who drew it",
+      "How old the map is"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the small table on a map.",
+      "It explains the pictures.",
+      "Symbol meanings."
+     ],
+     "explain": "The key explains what each symbol on the map stands for."
+    },
+    {
+     "type": "mcq",
+     "q": "A shop is in column A, row 4. What is its grid reference?",
+     "options": [
+      "A4",
+      "4A",
+      "A",
+      "4"
+     ],
+     "answer": 0,
+     "hints": [
+      "Letter first.",
+      "Then the number.",
+      "A4."
+     ],
+     "explain": "Write the letter first and then the number: A4."
+    },
+    {
+     "type": "mcq",
+     "q": "To find square D1, what do you do first?",
+     "options": [
+      "Go along to column D",
+      "Go up to row 1",
+      "Look for the key",
+      "Turn the map over"
+     ],
+     "answer": 0,
+     "hints": [
+      "Letters go across.",
+      "Along the corridor first.",
+      "Column D."
+     ],
+     "explain": "Go along to the letter first, then up to the number."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these: is it a letter part or a number part of a grid reference?",
+     "items": [
+      "B",
+      "3",
+      "E",
+      "1"
+     ],
+     "bins": [
+      "Letter (across)",
+      "Number (up)"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Letters are A, B, C…",
+      "Numbers are 1, 2, 3…",
+      "B and E are letters."
+     ],
+     "explain": "B and E tell you the column; 3 and 1 tell you the row."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The key",
+     "Along then up",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child used a map key and grid references like B3. Try finding places on a map of your area together.",
+   "teacher": "Shows interpreting map symbols with a key and reading simple alphanumeric grid references (CAPS Grade 4 Geography: map skills).",
+   "done": "Use the key for symbols, and read the letter then the number to find a square."
+  },
+  {
    "curriculum": "IB",
    "subject": "Mathematics",
    "domain": "Logical and Analytical Thinking",
@@ -2882,6 +3471,101 @@
      "🌡️",
      "Melt",
      "change from solid to liquid"
+    ]
+   ]
+  },
+  "ca-ip-colour": {
+   "words": [
+    [
+     "🎨",
+     "Primary colour",
+     "red, yellow or blue: colours you can't mix"
+    ],
+    [
+     "🔥",
+     "Warm colour",
+     "red, orange or yellow"
+    ],
+    [
+     "❄️",
+     "Cool colour",
+     "blue, green or purple"
+    ]
+   ]
+  },
+  "e4-dictionary": {
+   "words": [
+    [
+     "📕",
+     "Dictionary",
+     "a book that gives the meanings of words"
+    ],
+    [
+     "🔤",
+     "Alphabetical order",
+     "in the order of the letters A to Z"
+    ],
+    [
+     "🧭",
+     "Guide words",
+     "the first and last words on a dictionary page"
+    ]
+   ]
+  },
+  "m4-time": {
+   "words": [
+    [
+     "🕰️",
+     "Analogue clock",
+     "a clock with hands"
+    ],
+    [
+     "⌚",
+     "24-hour time",
+     "time written from 00:00 to 23:59"
+    ],
+    [
+     "⏳",
+     "Elapsed time",
+     "how much time has passed"
+    ]
+   ]
+  },
+  "ss4-transport": {
+   "words": [
+    [
+     "🐂",
+     "Ox-wagon",
+     "a cart pulled by oxen"
+    ],
+    [
+     "🚂",
+     "Steam train",
+     "an old train with an engine that burns coal to make steam"
+    ],
+    [
+     "⏳",
+     "Long ago",
+     "a time far in the past"
+    ]
+   ]
+  },
+  "ss4-map-grid": {
+   "words": [
+    [
+     "🗺️",
+     "Map",
+     "a drawing of a place from above"
+    ],
+    [
+     "🔑",
+     "Key",
+     "a list that explains the symbols on a map"
+    ],
+    [
+     "#️⃣",
+     "Grid",
+     "lines that make squares on a map"
     ]
    ]
   },

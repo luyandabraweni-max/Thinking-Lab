@@ -2502,6 +2502,843 @@
    "parent": "Your child explained how light reflects off mirrors and bends in water.",
    "teacher": "Shows applying the law of reflection with reference to the normal and explaining refraction in terms of change of speed.",
    "done": "Reflection: angles equal. Refraction: speed changes, so direction changes."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e8-passive",
+   "grade": 8,
+   "title": "Active and passive voice",
+   "topic": "Language structures: active and passive voice",
+   "category": "Flexible Thinking",
+   "caps": "CAPS Grade 8 English Home Language: Language structures and conventions: active and passive voice",
+   "intention": "Today I am changing sentences between the active and the passive voice.",
+   "prompt": "Who did it? Does the sentence tell you?",
+   "lesson": [
+    {
+     "h": "Active voice",
+     "say": "In the active voice, the subject does the action: The learner wrote the essay.",
+     "html": "<p><b>The learner</b> wrote the essay.</p>"
+    },
+    {
+     "h": "Passive voice",
+     "say": "In the passive voice, the action is done to the subject: The essay was written by the learner. It uses a form of 'to be' and the past participle.",
+     "html": "<p><b>The essay</b> was written by the learner.</p>"
+    },
+    {
+     "h": "Why use it?",
+     "say": "The passive is useful when the doer is unknown or unimportant, as in news reports and science: The window was broken.",
+     "html": "<p>“The road was closed.” Who closed it isn't the point.</p>"
+    }
+   ],
+   "example": {
+    "q": "Change to passive: The dog chased the cat.",
+    "steps": [
+     "The object 'the cat' becomes the subject.",
+     "Use 'was' plus the past participle: was chased.",
+     "The cat was chased by the dog."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which sentence is in the passive voice?",
+     "options": [
+      "The match was won by our team.",
+      "Our team won the match.",
+      "Our team is winning.",
+      "We will win."
+     ],
+     "answer": 0,
+     "hints": [
+      "Look for 'was' plus a past participle.",
+      "Look for 'by'.",
+      "Was won by."
+     ],
+     "explain": "'The match was won by our team' is passive."
+    },
+    {
+     "type": "mcq",
+     "q": "Change to passive: The chef cooked the meal.",
+     "options": [
+      "The meal was cooked by the chef.",
+      "The chef was cooked by the meal.",
+      "The meal cooks the chef.",
+      "The chef is cooking the meal."
+     ],
+     "answer": 0,
+     "hints": [
+      "The meal becomes the subject.",
+      "Use 'was cooked'.",
+      "Add 'by the chef'."
+     ],
+     "explain": "The meal was cooked by the chef."
+    },
+    {
+     "type": "mcq",
+     "q": "Change to active: The song was sung by the choir.",
+     "options": [
+      "The choir sang the song.",
+      "The song sang the choir.",
+      "The choir was singing.",
+      "The song is sung."
+     ],
+     "answer": 0,
+     "hints": [
+      "Who did the action?",
+      "The choir.",
+      "The choir sang the song."
+     ],
+     "explain": "The choir sang the song."
+    },
+    {
+     "type": "mcq",
+     "q": "When is the passive voice most useful?",
+     "options": [
+      "When the doer is unknown or unimportant",
+      "In every sentence",
+      "Only in poems",
+      "When you want to be informal"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of 'The window was broken.'",
+      "We may not know who.",
+      "Unknown doer."
+     ],
+     "explain": "The passive is useful when the doer is unknown or not important."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Swapping subject and object",
+     "The 'was' plus participle pattern",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised the active and passive voice. Spot passive sentences in a newspaper together.",
+   "teacher": "Shows transforming sentences between active and passive voice and explaining the passive's purpose (CAPS Grade 8 English Home Language).",
+   "done": "Active: the subject acts. Passive: the subject is acted on, with 'was' plus the past participle."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m8-averages",
+   "grade": 8,
+   "title": "Mean, median and mode",
+   "topic": "Data handling: summarising data",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 8 Mathematics: Data handling: summarise data with measures of central tendency (mean, median, mode) and the range",
+   "intention": "Today I am finding the mean, median, mode and range of a data set.",
+   "prompt": "What does 'average' really mean?",
+   "lesson": [
+    {
+     "h": "Mean",
+     "say": "The mean is the total of all the values divided by how many values there are.",
+     "html": "<p>Mean = total ÷ number of values</p>"
+    },
+    {
+     "h": "Median and mode",
+     "say": "The median is the middle value when the data is in order. The mode is the value that appears most often.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Order the data</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Middle → median</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Most often → mode</span></div>"
+    },
+    {
+     "h": "Range",
+     "say": "The range is the highest value minus the lowest. It shows how spread out the data is.",
+     "html": "<p>Range = highest − lowest</p>"
+    }
+   ],
+   "example": {
+    "q": "Test marks: 4, 7, 7, 8, 9. Find the mean, median, mode and range.",
+    "steps": [
+     "Mean: 35 ÷ 5 = 7.",
+     "Median: the middle value is 7. Mode: 7 appears twice.",
+     "Range: 9 − 4 = 5."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "Find the mean of 2, 4, 6, 8.",
+     "answer": "5",
+     "options": [
+      "5",
+      "4",
+      "20",
+      "6"
+     ],
+     "hints": [
+      "Add them: 20.",
+      "There are 4 values.",
+      "20 ÷ 4."
+     ],
+     "explain": "20 ÷ 4 = 5."
+    },
+    {
+     "type": "num",
+     "q": "Find the median of 3, 9, 5, 1, 7.",
+     "answer": "5",
+     "options": [
+      "5",
+      "9",
+      "3",
+      "7"
+     ],
+     "hints": [
+      "Put them in order: 1, 3, 5, 7, 9.",
+      "Find the middle.",
+      "5."
+     ],
+     "explain": "In order, 1, 3, 5, 7, 9: the middle value is 5."
+    },
+    {
+     "type": "num",
+     "q": "Find the mode of 2, 3, 3, 4, 3, 5.",
+     "answer": "3",
+     "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "hints": [
+      "Which value appears most?",
+      "3 appears three times.",
+      "3."
+     ],
+     "explain": "3 appears most often, so the mode is 3."
+    },
+    {
+     "type": "num",
+     "q": "Find the range of 12, 5, 20, 8.",
+     "answer": "15",
+     "options": [
+      "15",
+      "20",
+      "5",
+      "45"
+     ],
+     "hints": [
+      "Highest is 20.",
+      "Lowest is 5.",
+      "20 − 5."
+     ],
+     "explain": "20 − 5 = 15."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Ordering first",
+     "The four measures",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child found the mean, median, mode and range. Try them on the family's ages.",
+   "teacher": "Shows calculating mean, median, mode and range for a small data set (CAPS Grade 8 Mathematics: data handling).",
+   "done": "Mean shares out the total, median is the middle, mode is most common, range is the spread."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ss8-mineral-revolution",
+   "grade": 8,
+   "title": "The mineral revolution",
+   "topic": "History: The mineral revolution in South Africa",
+   "caps": "CAPS Grade 8 Social Sciences (History): The mineral revolution in South Africa: diamonds, gold, migrant labour and how they changed the country",
+   "intention": "Today I am explaining causes and effects of the mineral revolution.",
+   "prompt": "How can one discovery change a whole country?",
+   "lesson": [
+    {
+     "h": "Diamonds and gold",
+     "say": "Diamonds were found near Kimberley in the late 1860s, and gold on the Witwatersrand in 1886. Mining towns grew very quickly, and Johannesburg was founded.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Diamonds, Kimberley, 1867</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Gold, Witwatersrand, 1886</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Johannesburg grows</span></div>"
+    },
+    {
+     "h": "Migrant labour",
+     "say": "Mines needed many workers. Men came from across southern Africa as migrant labourers. They lived in compounds, were paid low wages and were separated from their families.",
+     "html": "<p>Migrant labour: working far from home for long periods.</p>"
+    },
+    {
+     "h": "Cause and effect",
+     "say": "Historians ask what caused an event and what its effects were. The mineral revolution brought wealth, railways and cities, but also hardship and laws that controlled black workers.",
+     "html": "<p>One cause can have many effects, good and harmful.</p>"
+    }
+   ],
+   "example": {
+    "q": "Why did Johannesburg grow so quickly after 1886?",
+    "steps": [
+     "Gold was found on the Witwatersrand.",
+     "Thousands of people came to work and trade.",
+     "A town grew into a city in a few years."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Where was gold discovered in 1886?",
+     "options": [
+      "The Witwatersrand",
+      "Kimberley",
+      "Cape Town",
+      "Durban"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is where Johannesburg is today.",
+      "Its name means 'ridge of white waters'.",
+      "Witwatersrand."
+     ],
+     "explain": "Gold was discovered on the Witwatersrand in 1886."
+    },
+    {
+     "type": "mcq",
+     "q": "What was a migrant labourer?",
+     "options": [
+      "A worker who travelled far from home to work for long periods",
+      "A mine owner",
+      "A tourist",
+      "A farmer who never left home"
+     ],
+     "answer": 0,
+     "hints": [
+      "Migrant means moving.",
+      "They left their families.",
+      "Working far from home."
+     ],
+     "explain": "Migrant labourers left home to work far away, often for many months."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these effects of the mineral revolution.",
+     "items": [
+      "Railways were built",
+      "Families were separated",
+      "Cities grew",
+      "Workers were paid low wages"
+     ],
+     "bins": [
+      "Growth",
+      "Hardship"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones built the country up?",
+      "Which ones hurt workers?",
+      "Railways and cities were growth."
+     ],
+     "explain": "Railways and cities show growth; separated families and low wages show hardship."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a cause, not an effect, of the mineral revolution?",
+     "options": [
+      "The discovery of diamonds and gold",
+      "The growth of Johannesburg",
+      "Migrant labour",
+      "New railways"
+     ],
+     "answer": 0,
+     "hints": [
+      "A cause comes first.",
+      "What started everything?",
+      "The discovery."
+     ],
+     "explain": "The discovery of minerals caused the other changes."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Cause and effect",
+     "The sorting",
+     "The timeline",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how the discovery of diamonds and gold changed South Africa, for better and worse.",
+   "teacher": "Shows identifying causes and effects of the mineral revolution, including migrant labour (CAPS Grade 8 History).",
+   "done": "Diamonds and gold brought cities and railways, but also migrant labour and hardship."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ss8-time-zones",
+   "grade": 8,
+   "title": "Time zones",
+   "topic": "Geography: Maps and globes: time zones",
+   "caps": "CAPS Grade 8 Social Sciences (Geography): Maps and globes: longitude and time zones, and calculating time differences",
+   "intention": "Today I am calculating the time in other parts of the world.",
+   "prompt": "Why is it night in some countries while it is day here?",
+   "lesson": [
+    {
+     "h": "The Earth turns",
+     "say": "The Earth turns once every 24 hours. As it turns, different places face the Sun. So it can't be the same time everywhere.",
+     "html": "<p>360° ÷ 24 hours = 15° of longitude per hour</p>"
+    },
+    {
+     "h": "Time zones",
+     "say": "The world is divided into time zones. Places east of the prime meridian are ahead of Greenwich time. Places west are behind. South Africa is 2 hours ahead of Greenwich.",
+     "html": "<p>South Africa: GMT + 2</p>"
+    },
+    {
+     "h": "Calculating",
+     "say": "To find the time somewhere else, find the difference in hours, then add if the place is further east, or subtract if it is further west.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Find the difference</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">East: add</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">West: subtract</span></div>"
+    }
+   ],
+   "example": {
+    "q": "It is 12:00 in South Africa (GMT+2). What time is it in London (GMT+0)?",
+    "steps": [
+     "The difference is 2 hours.",
+     "London is west of South Africa.",
+     "Subtract: it is 10:00 in London."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "How many degrees of longitude make one hour of time difference?",
+     "answer": "15",
+     "options": [
+      "15",
+      "24",
+      "360",
+      "10"
+     ],
+     "hints": [
+      "The Earth turns 360° in 24 hours.",
+      "360 ÷ 24.",
+      "15."
+     ],
+     "explain": "360° ÷ 24 hours = 15° per hour."
+    },
+    {
+     "type": "mcq",
+     "q": "It is 14:00 in South Africa (GMT+2). What time is it in London (GMT+0)?",
+     "options": [
+      "12:00",
+      "16:00",
+      "14:00",
+      "10:00"
+     ],
+     "answer": 0,
+     "hints": [
+      "The difference is 2 hours.",
+      "London is west, so subtract.",
+      "14 − 2."
+     ],
+     "explain": "London is 2 hours behind: 14:00 − 2 hours = 12:00."
+    },
+    {
+     "type": "mcq",
+     "q": "It is 09:00 in South Africa (GMT+2). What time is it in Dubai (GMT+4)?",
+     "options": [
+      "11:00",
+      "07:00",
+      "09:00",
+      "13:00"
+     ],
+     "answer": 0,
+     "hints": [
+      "The difference is 2 hours.",
+      "Dubai is further east, so add.",
+      "9 + 2."
+     ],
+     "explain": "Dubai is 2 hours ahead: 09:00 + 2 hours = 11:00."
+    },
+    {
+     "type": "mcq",
+     "q": "Why do places have different times?",
+     "options": [
+      "Because the Earth turns, so places face the Sun at different times",
+      "Because clocks are broken",
+      "Because of the seasons",
+      "Because some countries are bigger"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about day and night.",
+      "The Earth spins.",
+      "Different places face the Sun."
+     ],
+     "explain": "As the Earth turns, places face the Sun at different times, so their times differ."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "East add, west subtract",
+     "The 15° rule",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned to calculate time differences between countries. Try working out the time where a relative lives.",
+   "teacher": "Shows relating longitude to time and calculating time differences across time zones (CAPS Grade 8 Geography: maps and globes).",
+   "done": "15° is one hour; add going east, subtract going west."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "ib8-linear-equations",
+   "grade": 8,
+   "title": "Solving linear equations",
+   "topic": "Algebra: linear equations",
+   "category": "Problem Solving",
+   "caps": "IB MYP year 3 Mathematics: Algebra: forming and solving linear equations (criterion A: knowing and understanding)",
+   "intention": "Today I am forming and solving linear equations.",
+   "prompt": "How can you find a missing number using balance?",
+   "lesson": [
+    {
+     "h": "Statement of inquiry",
+     "say": "Statement of inquiry: Representing situations as equations helps us find unknowns and make decisions. Key concept: Logic. Global context: Orientation in space and time.",
+     "html": "<p><b>Statement of inquiry:</b> Representing situations as equations helps us find unknowns and make decisions.</p><p>Key concept: <b>Logic</b> · Global context: <b>Orientation in space and time</b></p>"
+    },
+    {
+     "h": "Keep it balanced",
+     "say": "An equation is like a balance. Whatever you do to one side, do to the other.",
+     "html": "<p>2x + 3 = 11 → subtract 3 → 2x = 8 → divide by 2 → x = 4</p>"
+    },
+    {
+     "h": "Forming an equation",
+     "say": "Turn words into algebra. A taxi charges R10 plus R5 per kilometre, and a trip cost R45. Then 10 plus 5k equals 45.",
+     "html": "<p>10 + 5k = 45</p>"
+    }
+   ],
+   "example": {
+    "q": "Solve 10 + 5k = 45.",
+    "steps": [
+     "Subtract 10: 5k = 35.",
+     "Divide by 5: k = 7.",
+     "The trip was 7 km."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "Solve 3x − 4 = 11. What is x?",
+     "answer": "5",
+     "options": [
+      "5",
+      "3",
+      "7",
+      "15"
+     ],
+     "hints": [
+      "Add 4 to both sides.",
+      "3x = 15.",
+      "Divide by 3."
+     ],
+     "explain": "3x = 15, so x = 5."
+    },
+    {
+     "type": "num",
+     "q": "Solve 2(x + 1) = 14. What is x?",
+     "answer": "6",
+     "options": [
+      "6",
+      "7",
+      "13",
+      "5"
+     ],
+     "hints": [
+      "Divide both sides by 2.",
+      "x + 1 = 7.",
+      "Subtract 1."
+     ],
+     "explain": "x + 1 = 7, so x = 6."
+    },
+    {
+     "type": "mcq",
+     "q": "A number doubled, plus 6, is 20. Which equation matches?",
+     "options": [
+      "2n + 6 = 20",
+      "n + 6 = 20",
+      "2(n + 6) = 20",
+      "6n + 2 = 20"
+     ],
+     "answer": 0,
+     "hints": [
+      "Doubled means 2n.",
+      "Then add 6.",
+      "2n + 6."
+     ],
+     "explain": "Double the number (2n), then add 6: 2n + 6 = 20."
+    },
+    {
+     "type": "num",
+     "q": "Solve 2n + 6 = 20. What is n?",
+     "answer": "7",
+     "options": [
+      "7",
+      "13",
+      "14",
+      "10"
+     ],
+     "hints": [
+      "Subtract 6.",
+      "2n = 14.",
+      "Divide by 2."
+     ],
+     "explain": "2n = 14, so n = 7."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Keeping the balance",
+     "Forming equations",
+     "The taxi example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child formed and solved linear equations from real situations.",
+   "teacher": "Shows forming linear equations from contexts and solving them using inverse operations (MYP year 3 Mathematics, criterion A).",
+   "done": "Do the same to both sides until the unknown is alone."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Language and Literature",
+   "domain": "Communication and Expression",
+   "id": "ib8-ll-persuasion",
+   "grade": 8,
+   "title": "Persuasive speeches",
+   "topic": "Rhetoric in speeches",
+   "category": "Communication",
+   "caps": "IB MYP year 3 Language and Literature: analysing persuasive techniques in speeches and creating a persuasive text (criteria A and C)",
+   "intention": "Today I am spotting persuasive techniques and using them in my own writing.",
+   "prompt": "What makes a speech stick in your mind?",
+   "lesson": [
+    {
+     "h": "Statement of inquiry",
+     "say": "Statement of inquiry: Speakers use language deliberately to influence how audiences think and act. Key concept: Communication. Global context: Fairness and development.",
+     "html": "<p><b>Statement of inquiry:</b> Speakers use language deliberately to influence how audiences think and act.</p><p>Key concept: <b>Communication</b> · Global context: <b>Fairness and development</b></p>"
+    },
+    {
+     "h": "Ethos, pathos, logos",
+     "say": "Persuasion appeals to trust in the speaker, called ethos; to feelings, called pathos; and to logic and evidence, called logos.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Ethos: trust</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Pathos: feelings</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Logos: logic</span></div>"
+    },
+    {
+     "h": "Techniques",
+     "say": "Speakers use repetition, rhetorical questions, the rule of three and inclusive pronouns like 'we'.",
+     "html": "<div class=\"passage-text\"><p>“We can clean this river. We can protect this river. We <i>will</i> protect this river. Who else will, if not us?” <span class=\"muted\">(a 2to.iQ text)</span></p></div>"
+    }
+   ],
+   "example": {
+    "q": "Name two techniques in the river speech.",
+    "steps": [
+     "'We can … We can … We will…' is repetition and the rule of three.",
+     "'Who else will, if not us?' is a rhetorical question.",
+     "'We' makes the audience feel included."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "'Who else will, if not us?' is an example of…",
+     "options": [
+      "a rhetorical question",
+      "a statistic",
+      "a simile",
+      "an expert opinion"
+     ],
+     "answer": 0,
+     "hints": [
+      "Does it expect an answer?",
+      "It makes the audience think.",
+      "Rhetorical question."
+     ],
+     "explain": "It is a question asked for effect, not for an answer."
+    },
+    {
+     "type": "mcq",
+     "q": "Which appeal uses facts and evidence?",
+     "options": [
+      "Logos",
+      "Pathos",
+      "Ethos",
+      "Rhyme"
+     ],
+     "answer": 0,
+     "hints": [
+      "Logic.",
+      "It starts with the same letters.",
+      "Logos."
+     ],
+     "explain": "Logos appeals to logic and evidence."
+    },
+    {
+     "type": "mcq",
+     "q": "Why do speakers say 'we' instead of 'you'?",
+     "options": [
+      "It makes the audience feel part of the cause",
+      "It is shorter",
+      "It sounds more formal",
+      "It avoids responsibility"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about belonging.",
+      "We includes the speaker and audience.",
+      "Inclusion."
+     ],
+     "explain": "'We' makes listeners feel included and responsible together."
+    },
+    {
+     "type": "mcq",
+     "q": "'Over 2 000 tonnes of plastic enter our rivers each year.' This appeals mainly to…",
+     "options": [
+      "logos",
+      "pathos",
+      "ethos",
+      "humour"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is a number.",
+      "Numbers are evidence.",
+      "Logos."
+     ],
+     "explain": "A statistic is evidence, so it appeals to logos."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Ethos, pathos, logos",
+     "Spotting techniques",
+     "The river speech",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child analysed persuasive speeches. Watch a short speech together and spot the techniques.",
+   "teacher": "Shows identifying rhetorical appeals and techniques and explaining their effect on an audience (MYP year 3 Language and Literature, criteria A and C).",
+   "done": "Persuasion uses trust, feeling and logic, with techniques like repetition and questions."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ib8-sci-chemical-change",
+   "grade": 8,
+   "title": "Physical and chemical changes",
+   "topic": "Chemistry: physical and chemical change",
+   "caps": "IB MYP year 3 Sciences: Chemistry: distinguishing physical and chemical changes from evidence (criterion A: knowing and understanding)",
+   "intention": "Today I am using evidence to decide whether a change is physical or chemical.",
+   "prompt": "Can you un-bake a cake?",
+   "lesson": [
+    {
+     "h": "Statement of inquiry",
+     "say": "Statement of inquiry: Evidence from observations helps us explain how matter changes. Key concept: Change. Global context: Scientific and technical innovation.",
+     "html": "<p><b>Statement of inquiry:</b> Evidence from observations helps us explain how matter changes.</p><p>Key concept: <b>Change</b> · Global context: <b>Scientific and technical innovation</b></p>"
+    },
+    {
+     "h": "Physical changes",
+     "say": "In a physical change, no new substance forms. Melting, freezing, dissolving and cutting are physical changes, and they can often be reversed.",
+     "html": "<p>Ice → water: still H₂O</p>"
+    },
+    {
+     "h": "Chemical changes",
+     "say": "In a chemical change, new substances form. Evidence includes a gas being given off, a colour change, light or heat, or a new solid forming.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Gas bubbles</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Colour change</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Heat or light</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">New solid</span></div>"
+    }
+   ],
+   "example": {
+    "q": "Is rusting a physical or chemical change?",
+    "steps": [
+     "Iron turns into reddish-brown rust.",
+     "Rust is a new substance, iron oxide.",
+     "So it is a chemical change."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Sort these changes.",
+     "items": [
+      "Melting ice",
+      "Burning wood",
+      "Dissolving salt",
+      "Baking a cake"
+     ],
+     "bins": [
+      "Physical",
+      "Chemical"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Does a new substance form?",
+      "Burning and baking make new substances.",
+      "Melting and dissolving don't."
+     ],
+     "explain": "Melting and dissolving are physical; burning and baking are chemical."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is evidence of a chemical change?",
+     "options": [
+      "Bubbles of a new gas form",
+      "The substance changes shape",
+      "Water evaporates",
+      "Sugar dissolves"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look for a new substance.",
+      "A new gas is new.",
+      "Gas bubbles."
+     ],
+     "explain": "Producing a new gas is evidence of a chemical change."
+    },
+    {
+     "type": "mcq",
+     "q": "Why can't you 'un-bake' a cake?",
+     "options": [
+      "New substances formed in a chemical change",
+      "It is too hot",
+      "The cake is too big",
+      "Baking is a physical change"
+     ],
+     "answer": 0,
+     "hints": [
+      "What happened to the ingredients?",
+      "They reacted.",
+      "New substances."
+     ],
+     "explain": "Baking is a chemical change: new substances formed and it can't easily be reversed."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Looking for evidence",
+     "Sorting the changes",
+     "The rust example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned to tell physical and chemical changes apart using evidence. Spot both kinds while cooking.",
+   "teacher": "Shows classifying changes as physical or chemical using observable evidence (MYP year 3 Sciences, criterion A).",
+   "done": "New substance? Chemical change. Same substance? Physical change."
   }
  ],
  "words": {
@@ -2835,6 +3672,139 @@
      "📐",
      "Normal",
      "a line at right angles to the surface"
+    ]
+   ]
+  },
+  "e8-passive": {
+   "words": [
+    [
+     "🏃",
+     "Active voice",
+     "the subject does the action"
+    ],
+    [
+     "📦",
+     "Passive voice",
+     "the action is done to the subject"
+    ],
+    [
+     "🧑",
+     "Subject",
+     "who or what the sentence is about"
+    ]
+   ]
+  },
+  "m8-averages": {
+   "words": [
+    [
+     "➗",
+     "Mean",
+     "the total shared equally between all the values"
+    ],
+    [
+     "🎯",
+     "Median",
+     "the middle value when the data is in order"
+    ],
+    [
+     "🔁",
+     "Mode",
+     "the value that appears most often"
+    ]
+   ]
+  },
+  "ss8-mineral-revolution": {
+   "words": [
+    [
+     "💎",
+     "Mineral",
+     "a natural material dug from the ground, like gold or diamonds"
+    ],
+    [
+     "🧳",
+     "Migrant labourer",
+     "a worker who leaves home for a long time to work far away"
+    ],
+    [
+     "➡️",
+     "Effect",
+     "what happens because of something else"
+    ]
+   ]
+  },
+  "ss8-time-zones": {
+   "words": [
+    [
+     "🕐",
+     "Time zone",
+     "an area of the world that uses the same time"
+    ],
+    [
+     "🌍",
+     "Prime meridian",
+     "the line of 0° longitude, through Greenwich in England"
+    ],
+    [
+     "➕",
+     "Ahead",
+     "at a later time on the clock"
+    ]
+   ]
+  },
+  "ib8-linear-equations": {
+   "words": [
+    [
+     "⚖️",
+     "Equation",
+     "a statement that two things are equal"
+    ],
+    [
+     "❓",
+     "Unknown",
+     "the number you are trying to find"
+    ],
+    [
+     "🔄",
+     "Inverse operation",
+     "the opposite operation, like subtract for add"
+    ]
+   ]
+  },
+  "ib8-ll-persuasion": {
+   "words": [
+    [
+     "📣",
+     "Persuade",
+     "get someone to agree or act"
+    ],
+    [
+     "❔",
+     "Rhetorical question",
+     "a question asked to make people think, not to be answered"
+    ],
+    [
+     "🧠",
+     "Logos",
+     "persuading with logic and evidence"
+    ]
+   ]
+  },
+  "ib8-sci-chemical-change": {
+   "words": [
+    [
+     "🧪",
+     "Chemical change",
+     "a change that makes a new substance"
+    ],
+    [
+     "🧊",
+     "Physical change",
+     "a change where no new substance forms"
+    ],
+    [
+     "🔍",
+     "Evidence",
+     "what you observe that supports an idea"
     ]
    ]
   }

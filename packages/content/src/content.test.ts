@@ -22,7 +22,7 @@ describe("content", () => {
       const pack = await loadPack(packOf(g));
       expect(pack.units.map(u => u.id)).toEqual(CATALOGUE.filter(u => u.grade === g).map(u => u.id));
     }
-    expect(CATALOGUE).toHaveLength(346);
+    expect(CATALOGUE).toHaveLength(397); // 346, plus 51 written to fill curriculum gaps (December 2026)
   });
   it("has complete, answerable questions in every lesson", async () => {
     const bad: string[] = [];

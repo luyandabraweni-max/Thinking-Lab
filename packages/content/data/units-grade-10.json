@@ -4373,6 +4373,406 @@
    "done": "Energy is transferred, never destroyed. Efficiency = useful ÷ total."
   },
   {
+   "subject": "Creative Arts",
+   "domain": "Creativity and Metacognition",
+   "category": "Creativity",
+   "id": "ca-fet-design",
+   "grade": 10,
+   "upTo": 12,
+   "title": "Design thinking",
+   "topic": "Design: from a brief to a prototype",
+   "caps": "Creative skills for Grades 10 to 12 (supports CAPS Design, Visual Arts and Life Orientation): the design-thinking process from a brief to a tested prototype",
+   "intention": "Today I am using design thinking to solve a real problem creatively.",
+   "prompt": "What everyday problem at school would you redesign?",
+   "lesson": [
+    {
+     "h": "The process",
+     "say": "Design thinking has five stages: empathise with the users, define the problem, ideate many ideas, prototype one quickly, and test it with users.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Empathise</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Define</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Ideate</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Prototype</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Test</span></div>"
+    },
+    {
+     "h": "A brief",
+     "say": "A design brief states the problem, the users and the limits. Example: design a way for learners to carry water bottles without spills, costing under R20.",
+     "html": "<p>Problem · users · constraints</p>"
+    },
+    {
+     "h": "Many ideas first",
+     "say": "In the ideate stage, aim for many ideas before judging any. Wild ideas can lead to practical ones.",
+     "html": "<p>Quantity first, then choose.</p>"
+    }
+   ],
+   "example": {
+    "q": "Learners complain that the library is too noisy. Start design thinking.",
+    "steps": [
+     "Empathise: interview learners and the librarian.",
+     "Define: 'Learners who want to study can't find a quiet space at lunch.'",
+     "Ideate: zones, sound panels, a booking system, headphones…"
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put the design-thinking stages in order.",
+     "items": [
+      "Empathise",
+      "Define",
+      "Ideate",
+      "Prototype",
+      "Test"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Start with the users.",
+      "Ideas come after the problem is defined.",
+      "Test comes last."
+     ],
+     "explain": "Empathise, define, ideate, prototype, test."
+    },
+    {
+     "type": "mcq",
+     "q": "Why do designers empathise first?",
+     "options": [
+      "To understand what users really need",
+      "To save time",
+      "To choose colours",
+      "To build the final product"
+     ],
+     "answer": 0,
+     "hints": [
+      "Who is the design for?",
+      "Their needs matter.",
+      "Understand users."
+     ],
+     "explain": "Empathising reveals users' real needs before solving."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a constraint in a design brief?",
+     "options": [
+      "It must cost under R20",
+      "Learners are thirsty",
+      "Water bottles exist",
+      "Design is fun"
+     ],
+     "answer": 0,
+     "hints": [
+      "A constraint is a limit.",
+      "Money is a common limit.",
+      "Under R20."
+     ],
+     "explain": "A budget limit is a constraint."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a prototype?",
+     "options": [
+      "A quick, rough model to test an idea",
+      "The final product",
+      "A written report",
+      "A complaint"
+     ],
+     "answer": 0,
+     "hints": [
+      "It comes before the final version.",
+      "It's for testing.",
+      "A quick model."
+     ],
+     "explain": "A prototype is a quick model made to test an idea with users."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The five stages",
+     "The brief",
+     "The library example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned design thinking. Pick a small problem at home and brainstorm ten ideas together.",
+   "teacher": "Shows applying the design-thinking process to a brief, including constraints and prototyping (creative skills supporting CAPS Design, Visual Arts and LO).",
+   "done": "Empathise, define, ideate, prototype, test."
+  },
+  {
+   "subject": "Physical Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ps10-atom",
+   "grade": 10,
+   "title": "Inside the atom",
+   "topic": "Chemistry: The atom and atomic structure",
+   "caps": "CAPS Grade 10 Physical Sciences (Chemistry: matter and materials): the atom: protons, neutrons, electrons, atomic number and mass number",
+   "intention": "Today I am working out the particles in an atom from its atomic number and mass number.",
+   "prompt": "What is everything made of?",
+   "lesson": [
+    {
+     "h": "Three particles",
+     "say": "An atom has a tiny nucleus made of protons and neutrons. Electrons move around the nucleus. Protons are positive, electrons are negative and neutrons have no charge.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Proton: +</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Neutron: 0</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Electron: −</span></div>"
+    },
+    {
+     "h": "Atomic number",
+     "say": "The atomic number, Z, is the number of protons. It tells you which element it is. In a neutral atom, the number of electrons equals the number of protons.",
+     "html": "<p>Z = protons = electrons (neutral atom)</p>"
+    },
+    {
+     "h": "Mass number",
+     "say": "The mass number, A, is protons plus neutrons. So neutrons equal A minus Z.",
+     "html": "<p>Neutrons = A − Z</p>"
+    }
+   ],
+   "example": {
+    "q": "Sodium has Z = 11 and A = 23. How many neutrons does it have?",
+    "steps": [
+     "Neutrons = A − Z.",
+     "23 − 11.",
+     "12 neutrons."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "Carbon has Z = 6 and A = 12. How many neutrons?",
+     "answer": "6",
+     "options": [
+      "6",
+      "12",
+      "18",
+      "0"
+     ],
+     "hints": [
+      "Neutrons = A − Z.",
+      "12 − 6.",
+      "6."
+     ],
+     "explain": "12 − 6 = 6 neutrons."
+    },
+    {
+     "type": "num",
+     "q": "Oxygen has Z = 8. How many electrons does a neutral oxygen atom have?",
+     "answer": "8",
+     "options": [
+      "8",
+      "16",
+      "4",
+      "0"
+     ],
+     "hints": [
+      "Neutral means no overall charge.",
+      "Electrons equal protons.",
+      "8."
+     ],
+     "explain": "A neutral atom has as many electrons as protons: 8."
+    },
+    {
+     "type": "mcq",
+     "q": "What does the atomic number tell you?",
+     "options": [
+      "The number of protons",
+      "The number of neutrons",
+      "The mass of the atom",
+      "The number of atoms"
+     ],
+     "answer": 0,
+     "hints": [
+      "It identifies the element.",
+      "Z counts one particle.",
+      "Protons."
+     ],
+     "explain": "The atomic number is the number of protons."
+    },
+    {
+     "type": "sort",
+     "q": "Where is each particle found?",
+     "items": [
+      "Proton",
+      "Electron",
+      "Neutron"
+     ],
+     "bins": [
+      "In the nucleus",
+      "Around the nucleus"
+     ],
+     "answer": [
+      0,
+      1,
+      0
+     ],
+     "hints": [
+      "The nucleus holds the heavy particles.",
+      "One particle moves around it.",
+      "Electrons are outside."
+     ],
+     "explain": "Protons and neutrons are in the nucleus; electrons are around it."
+    },
+    {
+     "type": "num",
+     "q": "Chlorine has Z = 17 and 18 neutrons. What is its mass number?",
+     "answer": "35",
+     "options": [
+      "35",
+      "17",
+      "18",
+      "1"
+     ],
+     "hints": [
+      "A = protons + neutrons.",
+      "17 + 18.",
+      "35."
+     ],
+     "explain": "17 + 18 = 35."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The A − Z rule",
+     "The particle chart",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child worked out the protons, neutrons and electrons in atoms.",
+   "teacher": "Shows using atomic number and mass number to find subatomic particles (CAPS Grade 10 Physical Sciences: the atom).",
+   "done": "Z is protons; A is protons plus neutrons; neutrons = A − Z."
+  },
+  {
+   "subject": "Physical Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ps10-motion",
+   "grade": 10,
+   "title": "Speed, velocity and acceleration",
+   "topic": "Physics: Motion in one dimension",
+   "caps": "CAPS Grade 10 Physical Sciences (Physics: mechanics): motion in one dimension: distance, displacement, speed, velocity and acceleration",
+   "intention": "Today I am calculating speed, velocity and acceleration.",
+   "prompt": "Is a car going 60 km/h always going the same way?",
+   "lesson": [
+    {
+     "h": "Distance and displacement",
+     "say": "Distance is how far you travel. Displacement is how far you are from where you started, in a straight line, with a direction. Distance is a scalar; displacement is a vector.",
+     "html": "<p>Walk 3 m east, then 3 m west: distance 6 m, displacement 0 m.</p>"
+    },
+    {
+     "h": "Speed and velocity",
+     "say": "Average speed is distance divided by time. Velocity is displacement divided by time, so it has a direction.",
+     "html": "<p>v = Δx ÷ Δt</p>"
+    },
+    {
+     "h": "Acceleration",
+     "say": "Acceleration is how fast velocity changes: change in velocity divided by time. It is measured in metres per second squared.",
+     "html": "<p>a = (v<sub>f</sub> − v<sub>i</sub>) ÷ Δt</p>"
+    }
+   ],
+   "example": {
+    "q": "A taxi speeds up from 0 m/s to 20 m/s in 10 s. What is its acceleration?",
+    "steps": [
+     "Change in velocity = 20 − 0 = 20 m/s.",
+     "Divide by time: 20 ÷ 10.",
+     "a = 2 m/s²."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "A runner covers 100 m in 20 s. What is the average speed in m/s?",
+     "answer": "5",
+     "options": [
+      "5",
+      "2000",
+      "0.2",
+      "120"
+     ],
+     "hints": [
+      "Speed = distance ÷ time.",
+      "100 ÷ 20.",
+      "5."
+     ],
+     "explain": "100 m ÷ 20 s = 5 m/s."
+    },
+    {
+     "type": "num",
+     "q": "A cyclist speeds up from 4 m/s to 10 m/s in 3 s. What is the acceleration in m/s²?",
+     "answer": "2",
+     "options": [
+      "2",
+      "6",
+      "3",
+      "14"
+     ],
+     "hints": [
+      "Change in velocity = 10 − 4.",
+      "6 ÷ 3.",
+      "2."
+     ],
+     "explain": "(10 − 4) ÷ 3 = 2 m/s²."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a vector quantity?",
+     "options": [
+      "Displacement",
+      "Distance",
+      "Speed",
+      "Time"
+     ],
+     "answer": 0,
+     "hints": [
+      "A vector has a direction.",
+      "Which one says how far and which way?",
+      "Displacement."
+     ],
+     "explain": "Displacement has size and direction, so it is a vector."
+    },
+    {
+     "type": "num",
+     "q": "You walk 5 m north, then 5 m south. What is your displacement in metres?",
+     "answer": "0",
+     "options": [
+      "0",
+      "10",
+      "5",
+      "25"
+     ],
+     "hints": [
+      "Where do you end up?",
+      "Back where you started.",
+      "0."
+     ],
+     "explain": "You end where you started, so the displacement is 0 m."
+    },
+    {
+     "type": "mcq",
+     "q": "What is the unit of acceleration?",
+     "options": [
+      "m/s²",
+      "m/s",
+      "m",
+      "s"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is velocity per second.",
+      "m/s divided by s.",
+      "m/s²."
+     ],
+     "explain": "Acceleration is measured in metres per second squared, m/s²."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The formulas",
+     "Distance vs displacement",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child calculated speed, velocity and acceleration, and learned how distance and displacement differ.",
+   "teacher": "Shows distinguishing scalars and vectors and calculating average speed and acceleration (CAPS Grade 10 Physical Sciences: motion in one dimension).",
+   "done": "Velocity has direction; acceleration is change in velocity over time."
+  },
+  {
    "curriculum": "IB",
    "subject": "Mathematics",
    "domain": "Logical and Analytical Thinking",
@@ -7230,6 +7630,63 @@
      "♻️",
      "Renewable",
      "will not run out, like sun and wind"
+    ]
+   ]
+  },
+  "ca-fet-design": {
+   "words": [
+    [
+     "📋",
+     "Design brief",
+     "a short description of the problem, users and limits"
+    ],
+    [
+     "🧱",
+     "Constraint",
+     "a limit, like cost or size"
+    ],
+    [
+     "🛠️",
+     "Prototype",
+     "a quick model to test an idea"
+    ]
+   ]
+  },
+  "ps10-atom": {
+   "words": [
+    [
+     "⚛️",
+     "Atom",
+     "the smallest part of an element"
+    ],
+    [
+     "➕",
+     "Proton",
+     "a positive particle in the nucleus"
+    ],
+    [
+     "➖",
+     "Electron",
+     "a negative particle that moves around the nucleus"
+    ]
+   ]
+  },
+  "ps10-motion": {
+   "words": [
+    [
+     "📏",
+     "Displacement",
+     "how far you are from the start, in a straight line, with a direction"
+    ],
+    [
+     "🏎️",
+     "Velocity",
+     "speed in a certain direction"
+    ],
+    [
+     "🚀",
+     "Acceleration",
+     "how quickly velocity changes"
     ]
    ]
   },

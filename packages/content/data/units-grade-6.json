@@ -2168,6 +2168,492 @@
    "done": "A complete loop lights the bulb. Metals conduct; plastic insulates."
   },
   {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e6-summary",
+   "grade": 6,
+   "title": "Writing a summary",
+   "topic": "Reading: summarising",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 6 English Home Language: Reading and writing: summarise a text by selecting main ideas, in your own words, within a word limit",
+   "intention": "Today I am picking out the main ideas of a text and summarising them.",
+   "prompt": "How would you tell a friend about a long film in one minute?",
+   "lesson": [
+    {
+     "h": "Main ideas",
+     "say": "A summary keeps only the main ideas. Leave out examples, details and repeated points.",
+     "html": "<div class=\"passage-text\"><p><b>Honeybees</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Honeybees live in large groups called colonies. Each colony has one queen, who lays all the eggs. Worker bees, which are all female, collect nectar, make honey and look after the young. Bees also pollinate plants, which helps farmers grow fruit and vegetables.</p></div>"
+    },
+    {
+     "h": "Own words",
+     "say": "Write the ideas in your own words, in full sentences, without copying.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Read</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Underline main ideas</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Rewrite in own words</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Count words</span></div>"
+    },
+    {
+     "h": "Word limit",
+     "say": "Stay within the word limit. Count your words at the end.",
+     "html": "<p>Example summary (25 words): Honeybees live in colonies with one egg-laying queen. Female workers collect nectar, make honey and raise young. Bees also pollinate crops.</p>"
+    }
+   ],
+   "example": {
+    "q": "Which sentence about honeybees is a detail, not a main idea?",
+    "steps": [
+     "Main ideas: colonies, the queen, workers' jobs, pollination.",
+     "'Worker bees are all female' adds detail.",
+     "It could be left out of a short summary."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does a summary include?",
+     "options": [
+      "Only the main ideas",
+      "Every detail",
+      "Your opinion",
+      "Copied sentences"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is shorter than the text.",
+      "Leave out details.",
+      "Main ideas."
+     ],
+     "explain": "A summary keeps only the main ideas."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a main idea of the honeybee text?",
+     "options": [
+      "Bees pollinate plants, which helps farmers",
+      "Bees are small",
+      "Honey is sticky",
+      "Bees are yellow and black"
+     ],
+     "answer": 0,
+     "hints": [
+      "Which one is in the text?",
+      "It explains why bees matter.",
+      "Pollination."
+     ],
+     "explain": "Pollination is one of the text's main ideas."
+    },
+    {
+     "type": "mcq",
+     "q": "Why should a summary be in your own words?",
+     "options": [
+      "It shows you understood the text",
+      "It makes it longer",
+      "Copying is faster",
+      "Teachers like big words"
+     ],
+     "answer": 0,
+     "hints": [
+      "Rewriting needs understanding.",
+      "Copying doesn't prove you understood.",
+      "Understanding."
+     ],
+     "explain": "Using your own words shows you understood the ideas."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Underlining main ideas",
+     "Rewriting",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised summarising a text. Ask them to summarise a news story in three sentences.",
+   "teacher": "Shows selecting main ideas and rewriting them concisely in own words within a word limit (CAPS Grade 6 English Home Language: summary).",
+   "done": "Keep the main ideas, use your own words, and stay within the limit."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m6-angles",
+   "grade": 6,
+   "title": "Angles",
+   "topic": "Space and shape: angles",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 6 Mathematics: Space and shape: recognise, describe and compare angles (acute, right, obtuse, straight and reflex)",
+   "intention": "Today I am naming angles by comparing them with a right angle.",
+   "prompt": "Where can you see a square corner?",
+   "lesson": [
+    {
+     "h": "The right angle",
+     "say": "A right angle is a square corner, like the corner of a page. It measures 90 degrees.",
+     "html": "<p>Right angle = 90°</p>"
+    },
+    {
+     "h": "Smaller and bigger",
+     "say": "An acute angle is smaller than a right angle. An obtuse angle is bigger than a right angle but smaller than a straight line.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Acute: less than 90°</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Right: 90°</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Obtuse: 90° to 180°</span></div>"
+    },
+    {
+     "h": "Straight and reflex",
+     "say": "A straight angle is 180 degrees, a straight line. A reflex angle is bigger than 180 degrees.",
+     "html": "<p>Straight = 180° · Reflex: more than 180°</p>"
+    }
+   ],
+   "example": {
+    "q": "An angle measures 120°. What kind is it?",
+    "steps": [
+     "It is more than 90°.",
+     "It is less than 180°.",
+     "It is obtuse."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What kind of angle is 45°?",
+     "options": [
+      "Acute",
+      "Right",
+      "Obtuse",
+      "Reflex"
+     ],
+     "answer": 0,
+     "hints": [
+      "Compare with 90°.",
+      "It is smaller.",
+      "Acute."
+     ],
+     "explain": "45° is less than 90°, so it is acute."
+    },
+    {
+     "type": "mcq",
+     "q": "What kind of angle is 200°?",
+     "options": [
+      "Reflex",
+      "Obtuse",
+      "Straight",
+      "Acute"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is more than 180°.",
+      "Bigger than a straight line.",
+      "Reflex."
+     ],
+     "explain": "200° is more than 180°, so it is reflex."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these angles.",
+     "items": [
+      "30°",
+      "150°",
+      "80°",
+      "100°"
+     ],
+     "bins": [
+      "Acute",
+      "Obtuse"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Acute is less than 90°.",
+      "Obtuse is between 90° and 180°.",
+      "30° and 80° are acute."
+     ],
+     "explain": "30° and 80° are acute; 150° and 100° are obtuse."
+    },
+    {
+     "type": "num",
+     "q": "How many degrees is a straight angle?",
+     "answer": "180",
+     "options": [
+      "180",
+      "90",
+      "360",
+      "100"
+     ],
+     "hints": [
+      "Two right angles make a straight line.",
+      "90 + 90.",
+      "180."
+     ],
+     "explain": "A straight angle is 180°."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Comparing with 90°",
+     "The angle chain",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child named angles as acute, right, obtuse, straight or reflex. Spot angles in doors opening at different widths.",
+   "teacher": "Shows classifying angles by comparison with right and straight angles (CAPS Grade 6 Mathematics: space and shape).",
+   "done": "Compare with 90° and 180° to name an angle."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "ss6-mapungubwe",
+   "grade": 6,
+   "title": "Mapungubwe: an ancient African kingdom",
+   "topic": "History: An ancient African society: Mapungubwe",
+   "caps": "CAPS Grade 6 Social Sciences (History): An ancient African society: Mapungubwe, including trade, wealth and the golden rhinoceros",
+   "intention": "Today I am using evidence to explain why Mapungubwe was a wealthy kingdom.",
+   "prompt": "How do we know about people who lived long ago without writing?",
+   "lesson": [
+    {
+     "h": "Where and when",
+     "say": "Mapungubwe was a kingdom near where the Limpopo and Shashe rivers meet, about 800 years ago. Today it is a World Heritage Site.",
+     "html": "<p>About 1220 to 1290 CE, in today's Limpopo province.</p>"
+    },
+    {
+     "h": "Rich from trade",
+     "say": "Mapungubwe's people traded gold and ivory with traders from the east coast. In return they got glass beads and cloth, some from as far away as India and China.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Gold and ivory</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">East coast traders</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Glass beads and cloth</span></div>"
+    },
+    {
+     "h": "Evidence",
+     "say": "Archaeologists found a small golden rhinoceros, glass beads and the remains of the king's home on top of a hill. These objects are evidence that tells us about the kingdom.",
+     "html": "<p>Objects people left behind are <b>evidence</b> of how they lived.</p>"
+    }
+   ],
+   "example": {
+    "q": "Glass beads from India were found at Mapungubwe. What does that tell us?",
+    "steps": [
+     "The beads weren't made there.",
+     "They must have come from far away.",
+     "So Mapungubwe traded with distant places."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What did Mapungubwe trade to get glass beads and cloth?",
+     "options": [
+      "Gold and ivory",
+      "Cars and phones",
+      "Paper money",
+      "Coal"
+     ],
+     "answer": 0,
+     "hints": [
+      "They were valuable natural goods.",
+      "One comes from elephants.",
+      "Gold and ivory."
+     ],
+     "explain": "Mapungubwe traded gold and ivory."
+    },
+    {
+     "type": "mcq",
+     "q": "Why is the golden rhinoceros important to historians?",
+     "options": [
+      "It is evidence of wealth and skilled craft",
+      "It was used as money",
+      "It shows the weather",
+      "It was a toy"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is made of gold.",
+      "Someone skilled made it.",
+      "It tells us about the kingdom."
+     ],
+     "explain": "The golden rhino shows the kingdom had gold and skilled craftspeople."
+    },
+    {
+     "type": "mcq",
+     "q": "Where was Mapungubwe?",
+     "options": [
+      "Near where the Limpopo and Shashe rivers meet",
+      "In Cape Town",
+      "In Egypt",
+      "On an island"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is in the far north of South Africa.",
+      "Two rivers meet there.",
+      "Limpopo and Shashe."
+     ],
+     "explain": "Mapungubwe was near the meeting of the Limpopo and Shashe rivers."
+    },
+    {
+     "type": "sort",
+     "q": "Which are evidence found at Mapungubwe, and which are not?",
+     "items": [
+      "Golden rhinoceros",
+      "Glass beads",
+      "A video recording",
+      "A printed newspaper"
+     ],
+     "bins": [
+      "Found there",
+      "Not from that time"
+     ],
+     "answer": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "hints": [
+      "There was no electricity 800 years ago.",
+      "There was no printing either.",
+      "The rhino and beads were found."
+     ],
+     "explain": "The golden rhino and glass beads were found; videos and newspapers didn't exist then."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Thinking about evidence",
+     "The trade chain",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned about Mapungubwe, a wealthy African kingdom, and how objects tell us about the past.",
+   "teacher": "Shows using archaeological evidence to explain Mapungubwe's trade and wealth (CAPS Grade 6 History: Mapungubwe).",
+   "done": "Mapungubwe grew rich from trade; objects like the golden rhino are our evidence."
+  },
+  {
+   "subject": "Social Sciences",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "ss6-lat-long",
+   "grade": 6,
+   "title": "Latitude and longitude",
+   "topic": "Geography: Map skills: latitude and longitude",
+   "caps": "CAPS Grade 6 Social Sciences (Geography): Map skills: lines of latitude and longitude, the equator and the prime meridian",
+   "intention": "Today I am using latitude and longitude to describe where places are on Earth.",
+   "prompt": "How could a pilot know exactly where they are over the ocean?",
+   "lesson": [
+    {
+     "h": "Lines around the Earth",
+     "say": "Lines of latitude run across the globe, east to west. The equator is latitude 0 degrees. Places are north or south of it.",
+     "html": "<p><b>Latitude</b>: across, measured north or south of the equator.</p>"
+    },
+    {
+     "h": "Lines from pole to pole",
+     "say": "Lines of longitude run from the North Pole to the South Pole. The prime meridian, through Greenwich in England, is longitude 0 degrees. Places are east or west of it.",
+     "html": "<p><b>Longitude</b>: pole to pole, measured east or west of the prime meridian.</p>"
+    },
+    {
+     "h": "South Africa's position",
+     "say": "South Africa is south of the equator and east of the prime meridian. Johannesburg is at about 26 degrees south, 28 degrees east.",
+     "html": "<p>Johannesburg ≈ 26° S, 28° E</p>"
+    }
+   ],
+   "example": {
+    "q": "Is Cape Town north or south of the equator?",
+    "steps": [
+     "South Africa is in the southern part of the globe.",
+     "The equator runs through central Africa.",
+     "Cape Town is south of the equator."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which line is latitude 0°?",
+     "options": [
+      "The equator",
+      "The prime meridian",
+      "The Tropic of Capricorn",
+      "The North Pole"
+     ],
+     "answer": 0,
+     "hints": [
+      "It runs around the middle of the Earth.",
+      "It splits north from south.",
+      "The equator."
+     ],
+     "explain": "The equator is latitude 0°."
+    },
+    {
+     "type": "mcq",
+     "q": "Lines of longitude run…",
+     "options": [
+      "from pole to pole",
+      "around the middle only",
+      "only across Africa",
+      "along coastlines"
+     ],
+     "answer": 0,
+     "hints": [
+      "They meet at the poles.",
+      "North Pole to South Pole.",
+      "Pole to pole."
+     ],
+     "explain": "Lines of longitude run from the North Pole to the South Pole."
+    },
+    {
+     "type": "mcq",
+     "q": "Johannesburg is about 26° S, 28° E. What does the S mean?",
+     "options": [
+      "South of the equator",
+      "South of the prime meridian",
+      "Summer",
+      "Small"
+     ],
+     "answer": 0,
+     "hints": [
+      "S goes with latitude.",
+      "Latitude is measured from the equator.",
+      "South of the equator."
+     ],
+     "explain": "S means south of the equator."
+    },
+    {
+     "type": "sort",
+     "q": "Sort these: latitude or longitude?",
+     "items": [
+      "The equator",
+      "The prime meridian",
+      "Measured north or south",
+      "Measured east or west"
+     ],
+     "bins": [
+      "Latitude",
+      "Longitude"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "The equator is latitude 0°.",
+      "The prime meridian is longitude 0°.",
+      "Latitude is north-south."
+     ],
+     "explain": "The equator and north-south belong to latitude; the prime meridian and east-west belong to longitude."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Across and pole to pole",
+     "The Johannesburg example",
+     "The sorting",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned to describe places using latitude and longitude. Look up your town's coordinates together.",
+   "teacher": "Shows distinguishing latitude and longitude and reading coordinates relative to the equator and prime meridian (CAPS Grade 6 Geography).",
+   "done": "Latitude is north or south of the equator; longitude is east or west of the prime meridian."
+  },
+  {
    "curriculum": "IB",
    "subject": "Mathematics",
    "domain": "Logical and Analytical Thinking",
@@ -2881,6 +3367,82 @@
      "🚫",
      "Insulator",
      "does not let electricity through"
+    ]
+   ]
+  },
+  "e6-summary": {
+   "words": [
+    [
+     "🗜️",
+     "Summary",
+     "a short version with only the main ideas"
+    ],
+    [
+     "⭐",
+     "Main idea",
+     "the most important point"
+    ],
+    [
+     "🔢",
+     "Word limit",
+     "the most words you may use"
+    ]
+   ]
+  },
+  "m6-angles": {
+   "words": [
+    [
+     "📐",
+     "Right angle",
+     "a square corner of 90 degrees"
+    ],
+    [
+     "🔪",
+     "Acute",
+     "smaller than a right angle"
+    ],
+    [
+     "🪭",
+     "Obtuse",
+     "bigger than a right angle but less than a straight line"
+    ]
+   ]
+  },
+  "ss6-mapungubwe": {
+   "words": [
+    [
+     "👑",
+     "Kingdom",
+     "a land ruled by a king or queen"
+    ],
+    [
+     "🔍",
+     "Evidence",
+     "things that show us what really happened"
+    ],
+    [
+     "🏺",
+     "Archaeologist",
+     "a person who digs up old objects to learn about the past"
+    ]
+   ]
+  },
+  "ss6-lat-long": {
+   "words": [
+    [
+     "🌐",
+     "Equator",
+     "the line around the middle of the Earth, 0° latitude"
+    ],
+    [
+     "↔️",
+     "Latitude",
+     "how far north or south of the equator a place is"
+    ],
+    [
+     "↕️",
+     "Longitude",
+     "how far east or west of the prime meridian a place is"
     ]
    ]
   },

@@ -2030,6 +2030,236 @@
    "done": "A force is a push or a pull. Bigger forces make bigger changes."
   },
   {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e3-invitation",
+   "grade": 3,
+   "title": "Writing an invitation",
+   "topic": "Writing: an invitation",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 3 English Home Language: Writing: write a short message or invitation, including the necessary information",
+   "intention": "Today I am writing an invitation with all the important information.",
+   "prompt": "What do your friends need to know to come to your party?",
+   "lesson": [
+    {
+     "h": "Why invite?",
+     "say": "An invitation asks someone to come to an event. It must give all the information they need.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">What?</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">When?</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Where?</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Who from?</span></div>"
+    },
+    {
+     "h": "The parts",
+     "say": "Say what the event is, the date and time, the place, and who is inviting. You can also ask them to reply.",
+     "html": "<div class=\"passage-text\"><p><b>Invitation</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Dear Lerato,<br>Please come to my birthday party!<br>Date: Saturday 14 March<br>Time: 2 p.m. to 5 p.m.<br>Place: 12 Acacia Street<br>Please reply by 10 March.<br>From Sipho</p></div>"
+    },
+    {
+     "h": "Check it",
+     "say": "Read it as if you were the guest. Could you get there at the right time and place?",
+     "html": "<p>Read it as the guest.</p>"
+    }
+   ],
+   "example": {
+    "q": "What is missing? 'Come to my party on Saturday at 2 p.m. From Sipho.'",
+    "steps": [
+     "What: a party. When: Saturday, 2 p.m.",
+     "Who from: Sipho.",
+     "Missing: where the party is."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which information must an invitation have?",
+     "options": [
+      "What, when and where",
+      "Your favourite food",
+      "A long story",
+      "Your shoe size"
+     ],
+     "answer": 0,
+     "hints": [
+      "What does the guest need to know?",
+      "The event, the time and the place.",
+      "What, when, where."
+     ],
+     "explain": "Guests need to know what the event is, when it is and where it is."
+    },
+    {
+     "type": "mcq",
+     "q": "In the example invitation, where is the party?",
+     "options": [
+      "12 Acacia Street",
+      "Saturday",
+      "2 p.m.",
+      "Lerato's house"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look for 'Place'.",
+      "It is an address.",
+      "12 Acacia Street."
+     ],
+     "explain": "The place is 12 Acacia Street."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does the invitation say 'Please reply by 10 March'?",
+     "options": [
+      "So Sipho knows who is coming",
+      "Because it's a rule for all letters",
+      "To make it longer",
+      "So Lerato can buy a gift"
+     ],
+     "answer": 0,
+     "hints": [
+      "Sipho is planning the party.",
+      "He needs to know numbers.",
+      "Who is coming."
+     ],
+     "explain": "A reply tells the host who is coming, so they can plan."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "What, when, where",
+     "Reading as the guest",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child wrote an invitation with all the key information. Help them write a real one for a family event.",
+   "teacher": "Shows writing a functional text (invitation) with complete information for the reader (CAPS Grade 3 English Home Language: writing).",
+   "done": "Say what, when and where, and who it is from."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m3-symmetry",
+   "grade": 3,
+   "title": "Lines of symmetry",
+   "topic": "Space and shape: symmetry",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 3 Mathematics: Space and shape: recognise lines of symmetry in 2-D shapes and pictures",
+   "intention": "Today I am finding lines of symmetry.",
+   "prompt": "What do you notice about a butterfly's wings?",
+   "lesson": [
+    {
+     "h": "Two matching halves",
+     "say": "A shape is symmetrical if you can fold it so the two halves match exactly. The fold line is called the line of symmetry.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🦋</p>"
+    },
+    {
+     "h": "More than one line",
+     "say": "Some shapes have more than one line of symmetry. A square has four. A circle has many.",
+     "html": "<p>Square: 4 lines of symmetry.</p>"
+    },
+    {
+     "h": "No line",
+     "say": "Some shapes have no line of symmetry, because no fold makes the halves match.",
+     "html": "<p>Try folding: do the halves match?</p>"
+    }
+   ],
+   "example": {
+    "q": "Does the letter A have a line of symmetry?",
+    "steps": [
+     "Imagine folding A down the middle, top to bottom.",
+     "The left and right halves match.",
+     "Yes, it has a vertical line of symmetry."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is a line of symmetry?",
+     "options": [
+      "A fold line where both halves match",
+      "The longest side of a shape",
+      "A line that goes round the shape",
+      "Any line inside a shape"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about folding.",
+      "Both sides are the same.",
+      "Matching halves."
+     ],
+     "explain": "A line of symmetry divides a shape into two matching halves."
+    },
+    {
+     "type": "num",
+     "q": "How many lines of symmetry does a square have?",
+     "answer": "4",
+     "options": [
+      "4",
+      "2",
+      "1",
+      "0"
+     ],
+     "hints": [
+      "Fold it top to bottom and side to side.",
+      "Also corner to corner, both ways.",
+      "4."
+     ],
+     "explain": "A square has 4 lines of symmetry: 2 straight and 2 diagonal."
+    },
+    {
+     "type": "sort",
+     "q": "Which letters have a line of symmetry?",
+     "items": [
+      "A",
+      "F",
+      "M",
+      "J"
+     ],
+     "bins": [
+      "Symmetrical",
+      "Not symmetrical"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Fold each letter down the middle.",
+      "A and M match.",
+      "F and J don't."
+     ],
+     "explain": "A and M have a line of symmetry; F and J don't."
+    },
+    {
+     "type": "mcq",
+     "q": "Which of these is symmetrical?",
+     "options": [
+      "A butterfly",
+      "A hand print of one hand",
+      "The letter G",
+      "A question mark"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at both wings.",
+      "They match.",
+      "A butterfly."
+     ],
+     "explain": "A butterfly's wings match on both sides."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Imagining the fold",
+     "The square example",
+     "Sorting the letters",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child found lines of symmetry in shapes and letters. Fold paper shapes together to test them.",
+   "teacher": "Shows identifying lines of symmetry in 2-D shapes and letters (CAPS Grade 3 Mathematics: space and shape).",
+   "done": "Fold it in your mind: if both halves match, that's a line of symmetry."
+  },
+  {
    "curriculum": "CAPS-SID",
    "domain": "Communication and Expression",
    "category": "Communication",
@@ -2889,6 +3119,44 @@
      "🫷",
      "Pull",
      "move something towards you"
+    ]
+   ]
+  },
+  "e3-invitation": {
+   "words": [
+    [
+     "💌",
+     "Invitation",
+     "a message asking someone to come to an event"
+    ],
+    [
+     "📅",
+     "Date",
+     "the day, month and year"
+    ],
+    [
+     "↩️",
+     "Reply",
+     "an answer back"
+    ]
+   ]
+  },
+  "m3-symmetry": {
+   "words": [
+    [
+     "🦋",
+     "Symmetry",
+     "both halves match exactly"
+    ],
+    [
+     "📏",
+     "Line of symmetry",
+     "the fold line where both halves match"
+    ],
+    [
+     "🪞",
+     "Match",
+     "look exactly the same"
     ]
    ]
   },

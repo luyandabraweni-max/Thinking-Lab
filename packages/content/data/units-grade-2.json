@@ -2078,6 +2078,226 @@
    "done": "Choose a material whose properties suit the job."
   },
   {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e2-recount",
+   "grade": 2,
+   "title": "Writing a recount",
+   "topic": "Writing: a recount",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 2 English Home Language: Writing: write a recount of a personal experience using time words in the past tense",
+   "intention": "Today I am writing about something that happened, in order.",
+   "prompt": "What did you do last weekend?",
+   "lesson": [
+    {
+     "h": "What is a recount?",
+     "say": "A recount tells about something that already happened, in the order it happened.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">First</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Next</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Then</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Finally</span></div>"
+    },
+    {
+     "h": "Time words",
+     "say": "Time words like first, next, then and finally help the reader follow the order.",
+     "html": "<p><b>First</b> we packed lunch. <b>Then</b> we walked to the park.</p>"
+    },
+    {
+     "h": "Past tense",
+     "say": "A recount is written in the past tense, because it already happened: went, saw, played.",
+     "html": "<p>go → went · see → saw · play → played</p>"
+    }
+   ],
+   "example": {
+    "q": "Start a recount about a trip to the zoo.",
+    "steps": [
+     "Say when and where: On Saturday we went to the zoo.",
+     "Use a time word: First we saw the lions.",
+     "Use the past tense: saw, went."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put this recount in order.",
+     "items": [
+      "First we woke up early.",
+      "Next we ate breakfast.",
+      "Then we caught the bus.",
+      "Finally we arrived at Gran's house."
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Look at the time words.",
+      "First comes first.",
+      "Finally comes last."
+     ],
+     "explain": "First, next, then, finally."
+    },
+    {
+     "type": "mcq",
+     "q": "Which sentence is in the past tense?",
+     "options": [
+      "We played soccer.",
+      "We play soccer.",
+      "We will play soccer.",
+      "Let's play soccer."
+     ],
+     "answer": 0,
+     "hints": [
+      "It already happened.",
+      "Look for -ed.",
+      "Played."
+     ],
+     "explain": "'We played soccer' happened already, so it is past tense."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a time word?",
+     "options": [
+      "Then",
+      "Happy",
+      "Ball",
+      "Blue"
+     ],
+     "answer": 0,
+     "hints": [
+      "It tells you when.",
+      "It helps with order.",
+      "Then."
+     ],
+     "explain": "'Then' is a time word that shows order."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Time words",
+     "Past tense",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child wrote a recount in order using time words. Ask them to tell you about their day using first, next, then and finally.",
+   "teacher": "Shows sequencing a personal recount with time connectives in the past tense (CAPS Grade 2 English Home Language: writing).",
+   "done": "A recount uses time words and the past tense."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m2-tally",
+   "grade": 2,
+   "title": "Tallies and pictographs",
+   "topic": "Data handling: tallies and pictographs",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 2 Mathematics: Data handling: collect and organise data with tally marks, and read pictographs",
+   "intention": "Today I am counting with tally marks and reading a pictograph.",
+   "prompt": "How could you find out the class's favourite fruit?",
+   "lesson": [
+    {
+     "h": "Tally marks",
+     "say": "A tally mark is a short line for each thing you count. The fifth line crosses the first four, so you can count in fives.",
+     "html": "<p style=\"font-size:2rem;margin:0\">|||| ||</p><p>That is 5 + 2 = 7.</p>"
+    },
+    {
+     "h": "A pictograph",
+     "say": "A pictograph uses small pictures to show data. Each picture stands for one, or sometimes for more than one.",
+     "html": "<p>🍎🍎🍎 apple · 🍌🍌 banana</p>"
+    },
+    {
+     "h": "Reading it",
+     "say": "To read a pictograph, count the pictures in each row. The longest row is the most popular.",
+     "html": "<p>Most popular: apple (3).</p>"
+    }
+   ],
+   "example": {
+    "q": "How many is |||| |||?",
+    "steps": [
+     "The crossed group is 5.",
+     "Then 3 more.",
+     "5 + 3 = 8."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "How many is |||| ||||?",
+     "answer": "10",
+     "options": [
+      "10",
+      "8",
+      "9",
+      "5"
+     ],
+     "hints": [
+      "Each crossed group is 5.",
+      "There are two groups.",
+      "5 + 5."
+     ],
+     "explain": "Two groups of five make 10."
+    },
+    {
+     "type": "num",
+     "q": "How many is |||| |?",
+     "answer": "6",
+     "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+     ],
+     "hints": [
+      "One group of 5.",
+      "Then one more.",
+      "5 + 1."
+     ],
+     "explain": "5 + 1 = 6."
+    },
+    {
+     "type": "mcq",
+     "q": "Pictograph: 🍊🍊🍊🍊 oranges, 🍇🍇 grapes. Which fruit is more popular?",
+     "options": [
+      "Oranges",
+      "Grapes"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Count each row.",
+      "4 and 2.",
+      "4 is more."
+     ],
+     "explain": "4 oranges is more than 2 grapes."
+    },
+    {
+     "type": "num",
+     "q": "In a pictograph, each ⭐ means 2 children. A row has ⭐⭐⭐. How many children?",
+     "answer": "6",
+     "options": [
+      "6",
+      "3",
+      "5",
+      "2"
+     ],
+     "hints": [
+      "Each star is 2.",
+      "Count in twos: 2, 4, 6.",
+      "6."
+     ],
+     "explain": "3 stars × 2 = 6 children."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Counting in fives",
+     "The pictograph",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child counted with tally marks and read a pictograph. Make a tally of cars of different colours passing your home.",
+   "teacher": "Shows recording with tally marks in groups of five and interpreting pictographs, including a 1:2 key (CAPS Grade 2 Mathematics: data handling).",
+   "done": "Cross every fifth tally, and count the pictures in each row."
+  },
+  {
    "curriculum": "CAPS-SID",
    "domain": "Logical and Analytical Thinking",
    "category": "Problem Solving",
@@ -2888,6 +3108,44 @@
      "💧",
      "Waterproof",
      "does not let water through"
+    ]
+   ]
+  },
+  "e2-recount": {
+   "words": [
+    [
+     "📖",
+     "Recount",
+     "telling what happened, in order"
+    ],
+    [
+     "⏰",
+     "Time word",
+     "a word like first, next or then"
+    ],
+    [
+     "⏪",
+     "Past tense",
+     "words that show it already happened"
+    ]
+   ]
+  },
+  "m2-tally": {
+   "words": [
+    [
+     "✏️",
+     "Tally mark",
+     "a short line drawn for each thing you count"
+    ],
+    [
+     "🖼️",
+     "Pictograph",
+     "a chart that uses pictures to show how many"
+    ],
+    [
+     "🗝️",
+     "Key",
+     "tells you what each picture stands for"
     ]
    ]
   },
