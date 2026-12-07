@@ -1934,6 +1934,281 @@
    "done": "The beat stays steady; the rhythm is the pattern you clap."
   },
   {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "mr-number-stories",
+   "grade": 0,
+   "title": "Number stories",
+   "topic": "Problem solving: adding and taking away in stories",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade R Mathematics: Problem solving: solve and explain number stories (adding and taking away) up to 10 with objects",
+   "intention": "Today I am solving number stories with counters.",
+   "prompt": "You have 2 sweets and get 1 more. How many now?",
+   "lesson": [
+    {
+     "h": "A number story",
+     "say": "Thabo has 3 apples. Mom gives him 2 more. How many apples now?",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍎🍎🍎 + 🍎🍎</p>"
+    },
+    {
+     "h": "Count them all",
+     "say": "Put them together and count: one, two, three, four, five.",
+     "html": "<p>3 and 2 more makes 5.</p>"
+    },
+    {
+     "h": "Taking away",
+     "say": "Lerato has 4 balloons. 1 floats away. Count what is left: 3.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🎈🎈🎈🎈 → 🎈🎈🎈</p>"
+    }
+   ],
+   "example": {
+    "q": "5 birds sit on a wire. 2 fly away. How many are left?",
+    "steps": [
+     "Start with 5.",
+     "Take away 2.",
+     "3 are left."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "2 cats and 2 more cats. How many cats?",
+     "answer": "4",
+     "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "hints": [
+      "Put them together.",
+      "Count: 1, 2, 3, 4.",
+      "4."
+     ],
+     "explain": "2 and 2 more makes 4."
+    },
+    {
+     "type": "num",
+     "q": "🍪🍪🍪🍪🍪 You eat 1. How many are left?",
+     "answer": "4",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+     ],
+     "hints": [
+      "Start with 5.",
+      "Take 1 away.",
+      "4."
+     ],
+     "explain": "5 take away 1 leaves 4."
+    },
+    {
+     "type": "mcq",
+     "q": "Does 'gets more' mean add or take away?",
+     "options": [
+      "Add",
+      "Take away"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "More means bigger.",
+      "The number grows.",
+      "Add."
+     ],
+     "explain": "Getting more means adding."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Using counters",
+     "Counting all",
+     "The pictures",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child solved number stories. Make up stories with real objects at home.",
+   "teacher": "Shows solving addition and subtraction stories up to 10 using concrete objects (CAPS Grade R Mathematics: problem solving).",
+   "done": "Count them all when adding; count what's left when taking away."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "er-books",
+   "grade": 0,
+   "title": "How books work",
+   "topic": "Emergent reading: print awareness",
+   "category": "Communication",
+   "caps": "CAPS Grade R English Home Language: Emergent reading: hold a book correctly, turn pages and know that print is read from left to right",
+   "intention": "Today I am learning how to hold and read a book.",
+   "prompt": "What is your favourite book?",
+   "lesson": [
+    {
+     "h": "The cover",
+     "say": "The front cover shows the title and a picture. Hold the book the right way up.",
+     "html": "<p style=\"font-size:2rem;margin:0\">📕</p>"
+    },
+    {
+     "h": "Turn the pages",
+     "say": "Turn one page at a time, from the front to the back.",
+     "html": "<p>Front → back</p>"
+    },
+    {
+     "h": "Left to right",
+     "say": "We read words from left to right, and from the top to the bottom.",
+     "html": "<p style=\"font-size:2rem;margin:0\">➡️</p>"
+    }
+   ],
+   "example": {
+    "q": "Where do you start reading on a page?",
+    "steps": [
+     "Look at the top.",
+     "Start on the left.",
+     "Read to the right."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which way do we read words?",
+     "options": [
+      "Left to right",
+      "Right to left",
+      "Bottom to top"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Follow your finger.",
+      "Start on the left.",
+      "Left to right."
+     ],
+     "explain": "We read from left to right."
+    },
+    {
+     "type": "mcq",
+     "q": "Where is the title of a book?",
+     "options": [
+      "On the front cover",
+      "On the last page only",
+      "On the spine only",
+      "Nowhere"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the front.",
+      "Big letters and a picture.",
+      "The front cover."
+     ],
+     "explain": "The title is on the front cover."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Holding the book",
+     "Turning pages",
+     "Left to right",
+     "Not sure"
+    ]
+   },
+   "parent": "Let your child hold the book and turn the pages when you read together.",
+   "teacher": "Shows book-handling skills and awareness of print direction (CAPS Grade R English: emergent reading).",
+   "done": "Front cover first, one page at a time, left to right."
+  },
+  {
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "lr-family",
+   "grade": 0,
+   "title": "My family",
+   "topic": "Beginning knowledge: my family",
+   "caps": "CAPS Grade R Life Skills: Beginning knowledge and personal and social well-being: my family and the people who care for me",
+   "intention": "Today I am talking about my family.",
+   "prompt": "Who lives in your home?",
+   "lesson": [
+    {
+     "h": "Families",
+     "say": "A family is the people who love and care for you. Every family is different.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👨‍👩‍👧 👵👦 👩‍👦</p>"
+    },
+    {
+     "h": "Who cares for me",
+     "say": "Some children live with a mom and dad, some with a granny, an aunt or one parent. All families are special.",
+     "html": "<p>Every family is special.</p>"
+    },
+    {
+     "h": "Helping",
+     "say": "Family members help each other. You can help too: pack away toys, lay the table.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🧸 🍽️</p>"
+    }
+   ],
+   "example": {
+    "q": "How can you help your family?",
+    "steps": [
+     "Think of jobs at home.",
+     "Pack away toys.",
+     "Lay the table."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is a family?",
+     "options": [
+      "People who love and care for you",
+      "A kind of food",
+      "A game",
+      "A colour"
+     ],
+     "answer": 0,
+     "hints": [
+      "Who looks after you?",
+      "They love you.",
+      "People who care."
+     ],
+     "explain": "A family is the people who love and care for you."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a way to help at home?",
+     "pics": [
+      "🧸",
+      "😠",
+      "🛌"
+     ],
+     "options": [
+      "Pack away toys",
+      "Shout",
+      "Stay in bed all day"
+     ],
+     "answer": 0,
+     "hints": [
+      "Which one is helpful?",
+      "Tidying up.",
+      "Pack away toys."
+     ],
+     "explain": "Packing away toys helps your family."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Talking about my family",
+     "Ways to help",
+     "The pictures",
+     "Not sure"
+    ]
+   },
+   "parent": "Draw your family together and talk about how each person helps.",
+   "teacher": "Shows describing own family and recognising different family structures (CAPS Grade R Life Skills).",
+   "done": "Families care for us, and we help them too."
+  },
+  {
    "subject": "English Home Language",
    "domain": "Communication and Expression",
    "id": "er-draw-label",
@@ -2372,6 +2647,100 @@
    "parent": "Your child named and matched red, yellow and blue.",
    "teacher": "Shows recognising, naming and matching three colours (Life Skills: beginning knowledge).",
    "done": "Red, yellow and blue are all around us."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "category": "Communication",
+   "id": "sid0-listen",
+   "grade": 0,
+   "title": "Listen and do",
+   "topic": "Listening: follow one instruction",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Language (listening and speaking: respond to a simple one-step instruction)",
+   "intention": "Today I am listening and doing one thing.",
+   "prompt": "Can you clap your hands?",
+   "lesson": [
+    {
+     "h": "Listen",
+     "say": "Listen carefully. Look at the person talking.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👂</p>"
+    },
+    {
+     "h": "Do it",
+     "say": "Now do it. Clap your hands!",
+     "html": "<p style=\"font-size:2rem;margin:0\">👏</p>"
+    },
+    {
+     "h": "Well done",
+     "say": "You listened and you did it. Well done!",
+     "html": "<p style=\"font-size:2rem;margin:0\">⭐</p>"
+    }
+   ],
+   "example": {
+    "q": "Stand up.",
+    "steps": [
+     "Listen: stand up.",
+     "Do it: stand.",
+     "Well done!"
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Touch your nose. Which picture?",
+     "pics": [
+      "👃",
+      "👂",
+      "👟"
+     ],
+     "options": [
+      "Nose",
+      "Ear",
+      "Shoe"
+     ],
+     "answer": 0,
+     "hints": [
+      "Your nose is on your face.",
+      "You smell with it.",
+      "Nose."
+     ],
+     "explain": "👃 is a nose."
+    },
+    {
+     "type": "mcq",
+     "q": "Wave hello. Which picture?",
+     "pics": [
+      "👋",
+      "👏",
+      "🦶"
+     ],
+     "options": [
+      "Wave",
+      "Clap",
+      "Foot"
+     ],
+     "answer": 0,
+     "hints": [
+      "Move your hand.",
+      "Hello!",
+      "Wave."
+     ],
+     "explain": "👋 is a wave."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Looking at the person",
+     "The pictures",
+     "Doing it",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised following one instruction. Give one clear instruction at a time and praise them.",
+   "teacher": "Shows attending and responding to a one-step instruction (CAPS for SID: listening and speaking).",
+   "done": "Listen, then do it."
   }
  ],
  "words": {
@@ -2582,6 +2951,63 @@
     ]
    ]
   },
+  "mr-number-stories": {
+   "words": [
+    [
+     "➕",
+     "Add",
+     "put together to make more"
+    ],
+    [
+     "➖",
+     "Take away",
+     "remove some so there are fewer"
+    ],
+    [
+     "🔢",
+     "How many",
+     "the number you get when you count"
+    ]
+   ]
+  },
+  "er-books": {
+   "words": [
+    [
+     "📕",
+     "Cover",
+     "the outside of a book"
+    ],
+    [
+     "📄",
+     "Page",
+     "one sheet of a book"
+    ],
+    [
+     "➡️",
+     "Left to right",
+     "the way we read words"
+    ]
+   ]
+  },
+  "lr-family": {
+   "words": [
+    [
+     "👨‍👩‍👧",
+     "Family",
+     "people who love and care for you"
+    ],
+    [
+     "🤝",
+     "Help",
+     "do something useful for someone"
+    ],
+    [
+     "❤️",
+     "Care",
+     "look after"
+    ]
+   ]
+  },
   "er-draw-label": {
    "words": [
     [
@@ -2655,6 +3081,25 @@
      "🟰",
      "Same",
      "just like the other one"
+    ]
+   ]
+  },
+  "sid0-listen": {
+   "words": [
+    [
+     "👂",
+     "Listen",
+     "hear what someone says"
+    ],
+    [
+     "👀",
+     "Look",
+     "use your eyes"
+    ],
+    [
+     "✋",
+     "Do",
+     "make it happen"
     ]
    ]
   }

@@ -1660,6 +1660,426 @@
    "done": "Know the warning signs and play in safe places."
   },
   {
+   "curriculum": "Cambridge",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "camp3-fractions",
+   "grade": 3,
+   "title": "Halves and quarters",
+   "topic": "Number: fractions",
+   "category": "Problem Solving",
+   "caps": "Cambridge Primary Mathematics (0096), Stage 3: Number: understand and find halves and quarters of shapes and small quantities",
+   "intention": "Today I am finding halves and quarters.",
+   "prompt": "How would you share a pizza fairly between four people?",
+   "lesson": [
+    {
+     "h": "Equal parts",
+     "say": "A fraction is an equal part of a whole. A half is one of two equal parts. A quarter is one of four equal parts.",
+     "html": "<p>½ = 1 of 2 equal parts · ¼ = 1 of 4 equal parts</p>"
+    },
+    {
+     "h": "Of a number",
+     "say": "To find a half of 8, share 8 into 2 equal groups: 4. To find a quarter of 8, share into 4 groups: 2.",
+     "html": "<p>½ of 8 = 4 · ¼ of 8 = 2</p>"
+    },
+    {
+     "h": "Equal matters",
+     "say": "Parts must be equal. Cutting a pizza into one big and one small piece isn't halves.",
+     "html": "<p>Equal parts only!</p>"
+    }
+   ],
+   "example": {
+    "q": "What is a quarter of 12?",
+    "steps": [
+     "Share 12 into 4 equal groups.",
+     "12 ÷ 4.",
+     "3."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "What is half of 10?",
+     "answer": "5",
+     "options": [
+      "5",
+      "2",
+      "20",
+      "10"
+     ],
+     "hints": [
+      "Share into 2 groups.",
+      "10 ÷ 2.",
+      "5."
+     ],
+     "explain": "Half of 10 is 5."
+    },
+    {
+     "type": "num",
+     "q": "What is a quarter of 16?",
+     "answer": "4",
+     "options": [
+      "4",
+      "8",
+      "2",
+      "12"
+     ],
+     "hints": [
+      "Share into 4 groups.",
+      "16 ÷ 4.",
+      "4."
+     ],
+     "explain": "A quarter of 16 is 4."
+    },
+    {
+     "type": "mcq",
+     "q": "How many quarters make a whole?",
+     "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+     ],
+     "answer": 0,
+     "hints": [
+      "Quarters are 4 equal parts.",
+      "All four together.",
+      "4."
+     ],
+     "explain": "4 quarters make 1 whole."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Equal parts",
+     "Sharing into groups",
+     "The pizza idea",
+     "Not sure"
+    ]
+   },
+   "parent": "Share snacks into halves and quarters together, checking the parts are equal.",
+   "teacher": "Shows finding halves and quarters of shapes and quantities, recognising equal parts (Cambridge Primary Mathematics Stage 3).",
+   "done": "Halves are 2 equal parts; quarters are 4 equal parts."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "English",
+   "domain": "Communication and Expression",
+   "id": "camp3-instructions",
+   "grade": 3,
+   "title": "Writing instructions",
+   "topic": "Writing: instructions",
+   "category": "Planning and Organisation",
+   "caps": "Cambridge Primary English (0058), Stage 3: Writing: write instructions with a goal, a list of equipment, numbered steps and command verbs",
+   "intention": "Today I am writing clear instructions.",
+   "prompt": "How would you teach a friend to make a sandwich?",
+   "lesson": [
+    {
+     "h": "The parts",
+     "say": "Instructions have a title saying the goal, a list of what you need, and numbered steps in order.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Goal</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">You will need</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Numbered steps</span></div>"
+    },
+    {
+     "h": "Command verbs",
+     "say": "Each step starts with a command verb that tells you what to do: cut, mix, pour, place.",
+     "html": "<p><b>Cut</b> the bread. <b>Spread</b> the butter.</p>"
+    },
+    {
+     "h": "Clear and short",
+     "say": "Keep each step short and in the right order.",
+     "html": "<div class=\"passage-text\"><p><b>How to plant a seed</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>You will need: a pot, soil, a seed, water.<br>1. <b>Fill</b> the pot with soil.<br>2. <b>Push</b> the seed into the soil.<br>3. <b>Water</b> it gently.</p></div>"
+    }
+   ],
+   "example": {
+    "q": "Turn 'You should maybe put water in the cup' into a command.",
+    "steps": [
+     "Start with the verb.",
+     "Remove extra words.",
+     "Pour water into the cup."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is a command verb?",
+     "options": [
+      "Mix",
+      "Happy",
+      "Bowl",
+      "Slowly"
+     ],
+     "answer": 0,
+     "hints": [
+      "It tells you to do something.",
+      "An action word.",
+      "Mix."
+     ],
+     "explain": "'Mix' is a command verb."
+    },
+    {
+     "type": "order",
+     "q": "Put the seed instructions in order.",
+     "items": [
+      "Fill the pot with soil",
+      "Push the seed into the soil",
+      "Water it gently"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Soil comes first.",
+      "Then the seed.",
+      "Water last."
+     ],
+     "explain": "Fill, push, water."
+    },
+    {
+     "type": "mcq",
+     "q": "Why are instruction steps numbered?",
+     "options": [
+      "To show the order",
+      "To look pretty",
+      "To make them longer",
+      "Because of maths"
+     ],
+     "answer": 0,
+     "hints": [
+      "Order matters.",
+      "Do step 1, then step 2.",
+      "To show order."
+     ],
+     "explain": "Numbers show the order to follow."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The parts of instructions",
+     "Command verbs",
+     "Numbering",
+     "Not sure"
+    ]
+   },
+   "parent": "Ask your child to write instructions for a simple task, then follow them exactly.",
+   "teacher": "Shows writing procedural text with equipment list, numbered steps and imperative verbs (Cambridge Primary English Stage 3: writing).",
+   "done": "Goal, what you need, numbered steps that start with command verbs."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "camp3-plant-needs",
+   "grade": 3,
+   "title": "What plants need",
+   "topic": "Biology: plants",
+   "caps": "Cambridge Primary Science (0097), Stage 3: Biology: investigate how plants need water, light and a suitable temperature to grow well",
+   "intention": "Today I am finding out what plants need to grow well.",
+   "prompt": "What would happen to a plant kept in a dark cupboard?",
+   "lesson": [
+    {
+     "h": "Plant needs",
+     "say": "Plants need water, light, air and a suitable temperature to grow well.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Water</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Light</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Air</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Warmth</span></div>"
+    },
+    {
+     "h": "A fair test",
+     "say": "Grow two similar plants. Give one light and keep one in the dark. Keep everything else the same.",
+     "html": "<p>Change only one thing: light.</p>"
+    },
+    {
+     "h": "Results",
+     "say": "The plant in the dark grows pale and weak. The plant in the light grows green and strong.",
+     "html": "<p>Light → green and healthy</p>"
+    }
+   ],
+   "example": {
+    "q": "A plant's leaves droop. What might it need?",
+    "steps": [
+     "Drooping leaves often mean thirst.",
+     "Check the soil: is it dry?",
+     "It probably needs water."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "A plant kept in the dark will…",
+     "options": [
+      "grow pale and weak",
+      "grow faster and greener",
+      "turn into a flower",
+      "not change"
+     ],
+     "answer": 0,
+     "hints": [
+      "Plants need light.",
+      "Without it they can't make food well.",
+      "Pale and weak."
+     ],
+     "explain": "Without light, a plant grows pale and weak."
+    },
+    {
+     "type": "mcq",
+     "q": "In a fair test about light, what should you change?",
+     "options": [
+      "Only the light",
+      "The water, soil and light",
+      "Nothing",
+      "The type of plant"
+     ],
+     "answer": 0,
+     "hints": [
+      "Change one thing only.",
+      "We are testing light.",
+      "Only light."
+     ],
+     "explain": "Change only the light so the test is fair."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is NOT something a plant needs to grow?",
+     "options": [
+      "Music",
+      "Water",
+      "Light",
+      "Air"
+     ],
+     "answer": 0,
+     "hints": [
+      "Three are real needs.",
+      "One is just for fun.",
+      "Music."
+     ],
+     "explain": "Plants need water, light and air, not music."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The four needs",
+     "The fair test",
+     "The results",
+     "Not sure"
+    ]
+   },
+   "parent": "Do the light test at home with two seedlings: one on a sunny windowsill and one in a cupboard.",
+   "teacher": "Shows identifying plants' needs and planning a fair test changing one variable (Cambridge Primary Science Stage 3: biology).",
+   "done": "Plants need water, light, air and warmth; test one thing at a time."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "pyp3-sci-forces",
+   "grade": 3,
+   "title": "Pushes and pulls",
+   "topic": "How the world works: forces",
+   "caps": "IB PYP Science, transdisciplinary theme 'How the world works': forces are pushes and pulls that change how things move",
+   "intention": "Today I am finding pushes and pulls and what they do.",
+   "prompt": "How do you make a swing go higher?",
+   "lesson": [
+    {
+     "h": "Central idea",
+     "say": "Central idea: Forces change the way objects move. Key concept: Causation. Today we are inquirers.",
+     "html": "<p><b>Central idea:</b> Forces change the way objects move.</p><p>Key concept: <b>Causation</b> · Learner profile: <b>Inquirers</b></p>"
+    },
+    {
+     "h": "Push or pull",
+     "say": "A force is a push or a pull. Kicking a ball is a push. Opening a drawer is a pull.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Push: kick a ball</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Pull: open a drawer</span></div>"
+    },
+    {
+     "h": "What forces do",
+     "say": "Forces can start something moving, stop it, speed it up, slow it down or change its direction.",
+     "html": "<p>Start · stop · speed up · slow down · turn</p>"
+    }
+   ],
+   "example": {
+    "q": "How does a goalkeeper use a force?",
+    "steps": [
+     "The ball flies towards the goal.",
+     "The goalkeeper pushes it away.",
+     "The push changes the ball's direction."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Push or pull?",
+     "items": [
+      "Kicking a ball",
+      "Opening a door towards you",
+      "Pressing a button",
+      "Tug of war"
+     ],
+     "bins": [
+      "Push",
+      "Pull"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Push moves things away.",
+      "Pull brings things closer.",
+      "Kicking and pressing are pushes."
+     ],
+     "explain": "Kicking and pressing are pushes; opening a door towards you and tug of war are pulls."
+    },
+    {
+     "type": "mcq",
+     "q": "What can a force NOT do?",
+     "options": [
+      "Change a ball's colour",
+      "Start it moving",
+      "Stop it",
+      "Change its direction"
+     ],
+     "answer": 0,
+     "hints": [
+      "Forces change movement.",
+      "Colour isn't movement.",
+      "Colour."
+     ],
+     "explain": "Forces change movement, not colour."
+    },
+    {
+     "type": "mcq",
+     "q": "To make a swing go higher, you…",
+     "options": [
+      "push harder",
+      "push more gently",
+      "stop pushing",
+      "pull it backwards and let go only once"
+     ],
+     "answer": 0,
+     "hints": [
+      "A bigger force…",
+      "…makes a bigger change.",
+      "Push harder."
+     ],
+     "explain": "A bigger push gives the swing more speed, so it goes higher."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Push vs pull",
+     "What forces do",
+     "The goalkeeper example",
+     "Not sure"
+    ]
+   },
+   "parent": "Find pushes and pulls in the playground or kitchen.",
+   "teacher": "Shows identifying pushes and pulls and their effects on motion (IB PYP Science, How the world works).",
+   "done": "Forces are pushes and pulls that change how things move."
+  },
+  {
    "subject": "Mathematics",
    "curriculum": "Cambridge",
    "domain": "Logical and Analytical Thinking",
@@ -2028,6 +2448,312 @@
    "parent": "Your child learnt how pushes and pulls make things move.",
    "teacher": "Shows identifying forces as pushes and pulls and describing their effects on movement.",
    "done": "A force is a push or a pull. Bigger forces make bigger changes."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m3-bar-graphs",
+   "grade": 3,
+   "title": "Bar graphs",
+   "topic": "Data handling: bar graphs",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 3 Mathematics: Data handling: collect, organise and represent data in bar graphs, and answer questions about it",
+   "intention": "Today I am reading a bar graph.",
+   "prompt": "How could you show how many learners walk, take a taxi or come by car?",
+   "lesson": [
+    {
+     "h": "Bars",
+     "say": "A bar graph uses bars to show how many. The taller the bar, the more there are.",
+     "html": "<p>Walk ▇▇▇▇▇▇ 6 · Taxi ▇▇▇▇ 4 · Car ▇▇ 2</p>"
+    },
+    {
+     "h": "Axes",
+     "say": "One axis shows the categories. The other shows the numbers. Read across from the top of a bar.",
+     "html": "<p>Category → number</p>"
+    },
+    {
+     "h": "Compare",
+     "say": "Six walk and two come by car, so four more walk than come by car.",
+     "html": "<p>6 − 2 = 4 more</p>"
+    }
+   ],
+   "example": {
+    "q": "How many learners are in the graph altogether?",
+    "steps": [
+     "Walk 6, taxi 4, car 2.",
+     "6 + 4 + 2.",
+     "12 learners."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which way do most learners travel?",
+     "options": [
+      "Walk",
+      "Taxi",
+      "Car"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Find the tallest bar.",
+      "Walk has 6.",
+      "Walk."
+     ],
+     "explain": "Walk has the tallest bar (6)."
+    },
+    {
+     "type": "num",
+     "q": "How many more walk than take a taxi?",
+     "answer": "2",
+     "options": [
+      "2",
+      "10",
+      "4",
+      "6"
+     ],
+     "hints": [
+      "Walk 6, taxi 4.",
+      "6 − 4.",
+      "2."
+     ],
+     "explain": "6 − 4 = 2 more."
+    },
+    {
+     "type": "num",
+     "q": "How many come by taxi or car?",
+     "answer": "6",
+     "options": [
+      "6",
+      "4",
+      "2",
+      "8"
+     ],
+     "hints": [
+      "Taxi 4, car 2.",
+      "4 + 2.",
+      "6."
+     ],
+     "explain": "4 + 2 = 6."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Reading the bars",
+     "Comparing",
+     "The total",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child read a bar graph. Make one about the family's favourite foods.",
+   "teacher": "Shows interpreting bar graphs and answering comparison questions (CAPS Grade 3 Mathematics: data handling).",
+   "done": "The taller the bar, the more there are."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e3-plurals",
+   "grade": 3,
+   "title": "Plurals",
+   "topic": "Language structures: plurals",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 3 English Home Language: Language structures: regular plurals with -s, -es and -ies, and some irregular plurals",
+   "intention": "Today I am changing words from one to more than one.",
+   "prompt": "One cat, two…?",
+   "lesson": [
+    {
+     "h": "Add -s",
+     "say": "Most words add s: cat, cats; book, books.",
+     "html": "<p>cat → cat<b>s</b></p>"
+    },
+    {
+     "h": "Add -es",
+     "say": "Words ending in s, x, ch or sh add es: bus, buses; box, boxes.",
+     "html": "<p>box → box<b>es</b> · church → church<b>es</b></p>"
+    },
+    {
+     "h": "-y to -ies, and special ones",
+     "say": "A consonant before y: change y to ies: baby, babies. Some words are special: child, children; mouse, mice.",
+     "html": "<p>baby → bab<b>ies</b> · child → children</p>"
+    }
+   ],
+   "example": {
+    "q": "What is the plural of 'fox'?",
+    "steps": [
+     "Fox ends in x.",
+     "Add es.",
+     "Foxes."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Plural of 'dish'?",
+     "options": [
+      "dishes",
+      "dishs",
+      "dishies",
+      "dish"
+     ],
+     "answer": 0,
+     "hints": [
+      "It ends in sh.",
+      "Add es.",
+      "Dishes."
+     ],
+     "explain": "Words ending in sh add es: dishes."
+    },
+    {
+     "type": "mcq",
+     "q": "Plural of 'story'?",
+     "options": [
+      "stories",
+      "storys",
+      "storyes",
+      "storeys"
+     ],
+     "answer": 0,
+     "hints": [
+      "Consonant + y.",
+      "Change y to ies.",
+      "Stories."
+     ],
+     "explain": "Story → stories."
+    },
+    {
+     "type": "mcq",
+     "q": "Plural of 'child'?",
+     "options": [
+      "children",
+      "childs",
+      "childes",
+      "childies"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's a special word.",
+      "Not -s.",
+      "Children."
+     ],
+     "explain": "Child is irregular: children."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The -s rule",
+     "The -es rule",
+     "Special words",
+     "Not sure"
+    ]
+   },
+   "parent": "Play a plurals game with things around the house.",
+   "teacher": "Shows forming regular and some irregular plurals (CAPS Grade 3 English: language structures).",
+   "done": "Add -s, -es or -ies, and remember the special ones."
+  },
+  {
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "l3-rights",
+   "grade": 3,
+   "title": "Children's rights and responsibilities",
+   "topic": "Personal and social well-being: rights and responsibilities",
+   "caps": "CAPS Grade 3 Life Skills: Personal and social well-being: children's rights and the responsibilities that go with them",
+   "intention": "Today I am matching rights with responsibilities.",
+   "prompt": "What do all children deserve?",
+   "lesson": [
+    {
+     "h": "Rights",
+     "say": "Every child has rights, like the right to be safe, to go to school, to have food and to be treated fairly.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Safety</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Education</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Food and shelter</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Fairness</span></div>"
+    },
+    {
+     "h": "Responsibilities",
+     "say": "Rights come with responsibilities. If I have the right to learn, I have the responsibility to listen and let others learn.",
+     "html": "<p>Right to learn → responsibility to let others learn</p>"
+    },
+    {
+     "h": "Getting help",
+     "say": "If your rights aren't respected, tell a trusted adult. You can also call Childline on 116.",
+     "html": "<p>Childline: 116</p>"
+    }
+   ],
+   "example": {
+    "q": "Right: to be safe at school. Responsibility?",
+    "steps": [
+     "Others also have the right to be safe.",
+     "So I must not hurt or bully anyone.",
+     "Treat others safely and kindly."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is a children's right?",
+     "options": [
+      "To go to school",
+      "To have a phone",
+      "To stay up late",
+      "To eat sweets daily"
+     ],
+     "answer": 0,
+     "hints": [
+      "Something every child needs.",
+      "Learning.",
+      "Education."
+     ],
+     "explain": "Every child has the right to education."
+    },
+    {
+     "type": "mcq",
+     "q": "You have the right to be heard. What is your responsibility?",
+     "options": [
+      "Listen to others too",
+      "Shout over others",
+      "Never speak",
+      "Ignore the teacher"
+     ],
+     "answer": 0,
+     "hints": [
+      "Others have the same right.",
+      "Take turns.",
+      "Listen too."
+     ],
+     "explain": "Being heard comes with the responsibility to listen to others."
+    },
+    {
+     "type": "mcq",
+     "q": "Which number is Childline?",
+     "options": [
+      "116",
+      "10111",
+      "112",
+      "911"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's three digits.",
+      "It's free for children.",
+      "116."
+     ],
+     "explain": "Childline South Africa is 116."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Rights",
+     "Matching responsibilities",
+     "Getting help",
+     "Not sure"
+    ]
+   },
+   "parent": "Talk about rights and responsibilities at home: right to play, responsibility to tidy up.",
+   "teacher": "Shows identifying children's rights and linked responsibilities, and where to get help (CAPS Grade 3 Life Skills).",
+   "done": "Every right comes with a responsibility."
   },
   {
    "subject": "English Home Language",
@@ -2869,6 +3595,100 @@
    "parent": "Your child explored how patterns and colours in art share meaning.",
    "teacher": "How we express ourselves: shows recognising patterns and symbols in cultural art forms and creating a personal pattern (open-minded).",
    "done": "Patterns, colours and symbols can say who we are."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "id": "sid3-shapes",
+   "grade": 3,
+   "title": "Shapes around me",
+   "topic": "Space and shape: shapes in daily life",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Mathematics (space and shape: recognise circles, squares and triangles in everyday objects)",
+   "intention": "Today I am finding shapes in things I use.",
+   "prompt": "What shape is a plate?",
+   "lesson": [
+    {
+     "h": "Circle",
+     "say": "A plate is round. It is a circle.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍽️ ⚪</p>"
+    },
+    {
+     "h": "Square",
+     "say": "A window can be a square.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🪟 🟥</p>"
+    },
+    {
+     "h": "Triangle",
+     "say": "A slice of pizza is a triangle.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍕 🔺</p>"
+    }
+   ],
+   "example": {
+    "q": "What shape is a clock?",
+    "steps": [
+     "Look at the clock.",
+     "It is round.",
+     "A circle."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is round like a circle?",
+     "pics": [
+      "🍽️",
+      "🍕",
+      "🪟"
+     ],
+     "options": [
+      "Plate",
+      "Pizza slice",
+      "Window"
+     ],
+     "answer": 0,
+     "hints": [
+      "Round, no corners.",
+      "You eat from it.",
+      "Plate."
+     ],
+     "explain": "A plate is round like a circle."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a triangle?",
+     "pics": [
+      "🔺",
+      "⚪",
+      "🟥"
+     ],
+     "options": [
+      "Triangle",
+      "Circle",
+      "Square"
+     ],
+     "answer": 0,
+     "hints": [
+      "Three sides.",
+      "Like pizza.",
+      "Triangle."
+     ],
+     "explain": "🔺 is a triangle."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The pictures",
+     "Looking around",
+     "Naming shapes",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child found shapes in everyday things. Name shapes when you lay the table.",
+   "teacher": "Shows recognising basic 2-D shapes in everyday objects (CAPS for SID: space and shape).",
+   "done": "Plates are circles, windows can be squares, pizza slices are triangles."
   }
  ],
  "words": {
@@ -3060,6 +3880,82 @@
     ]
    ]
   },
+  "camp3-fractions": {
+   "words": [
+    [
+     "½",
+     "Half",
+     "one of two equal parts"
+    ],
+    [
+     "¼",
+     "Quarter",
+     "one of four equal parts"
+    ],
+    [
+     "⚖️",
+     "Equal",
+     "the same size"
+    ]
+   ]
+  },
+  "camp3-instructions": {
+   "words": [
+    [
+     "📋",
+     "Instructions",
+     "steps that tell you how to do something"
+    ],
+    [
+     "🏃",
+     "Command verb",
+     "a doing word that tells you what to do"
+    ],
+    [
+     "🔢",
+     "Step",
+     "one part of a set of instructions"
+    ]
+   ]
+  },
+  "camp3-plant-needs": {
+   "words": [
+    [
+     "💧",
+     "Water",
+     "what plants drink through their roots"
+    ],
+    [
+     "☀️",
+     "Light",
+     "what plants use to make food"
+    ],
+    [
+     "⚖️",
+     "Fair test",
+     "a test where you change only one thing"
+    ]
+   ]
+  },
+  "pyp3-sci-forces": {
+   "words": [
+    [
+     "👉",
+     "Force",
+     "a push or a pull"
+    ],
+    [
+     "🚪",
+     "Pull",
+     "move something towards you"
+    ],
+    [
+     "⚽",
+     "Push",
+     "move something away from you"
+    ]
+   ]
+  },
   "camp3-time": {
    "words": [
     [
@@ -3119,6 +4015,63 @@
      "🫷",
      "Pull",
      "move something towards you"
+    ]
+   ]
+  },
+  "m3-bar-graphs": {
+   "words": [
+    [
+     "📊",
+     "Bar graph",
+     "a graph that uses bars to show how many"
+    ],
+    [
+     "📏",
+     "Axis",
+     "a line on a graph with labels or numbers"
+    ],
+    [
+     "🏷️",
+     "Category",
+     "a group, like walk, taxi or car"
+    ]
+   ]
+  },
+  "e3-plurals": {
+   "words": [
+    [
+     "👥",
+     "Plural",
+     "more than one"
+    ],
+    [
+     "1️⃣",
+     "Singular",
+     "just one"
+    ],
+    [
+     "✨",
+     "Irregular",
+     "doesn't follow the usual rule"
+    ]
+   ]
+  },
+  "l3-rights": {
+   "words": [
+    [
+     "⚖️",
+     "Right",
+     "something every person should have"
+    ],
+    [
+     "📋",
+     "Responsibility",
+     "something you should do"
+    ],
+    [
+     "📞",
+     "Childline",
+     "a free helpline for children: 116"
     ]
    ]
   },
@@ -3267,6 +4220,25 @@
      "🔣",
      "Symbol",
      "a picture or sign that stands for something"
+    ]
+   ]
+  },
+  "sid3-shapes": {
+   "words": [
+    [
+     "⚪",
+     "Circle",
+     "a round shape"
+    ],
+    [
+     "🟥",
+     "Square",
+     "a shape with four same sides"
+    ],
+    [
+     "🔺",
+     "Triangle",
+     "a shape with three sides"
     ]
    ]
   }

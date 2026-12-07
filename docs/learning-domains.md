@@ -111,7 +111,7 @@ Purple (Communication and Expression), green (Logical and Analytical Thinking), 
 
 ## Curriculum development: Creativity and Metacognition
 
-Creativity and Metacognition has far fewer lessons than the other domains: 35 of 397 (four Creative Arts lessons, one per phase, were added in December 2026 and are shown to every curriculum). At most levels a learner finds 1 to 4 lessons in it, and at **Adult learning there are none** in every curriculum except CAPS for SID. IB has none at Grades 2 and 5, and CAPS for SID has none at Early years, Grade R and Grade 1. Its two Thinking Lab games (Invention Workshop, How Sure Am I?) are always available. No lessons have been invented to fill the gap: new lessons for this domain are a curriculum development task.
+Creativity and Metacognition has far fewer lessons than the other domains: 41 of 484 (Creative Arts lessons for every phase, early-years feelings and IB Visual Arts were added in December 2026). At most levels a learner finds 1 to 4 lessons in it, and at **Adult learning there are none** in every curriculum except CAPS for SID. IB has none at Grades 2 and 5, and CAPS for SID has none at Early years, Grade R and Grade 1. Its two Thinking Lab games (Invention Workshop, How Sure Am I?) are always available. No lessons have been invented to fill the gap: new lessons for this domain are a curriculum development task.
 
 ## Future integration: real-world skills
 

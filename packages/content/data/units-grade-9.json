@@ -2467,6 +2467,312 @@
    "done": "Photosynthesis takes carbon dioxide in; respiration, decay and burning release it."
   },
   {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m9-interest",
+   "grade": 9,
+   "title": "Simple and compound interest",
+   "topic": "Financial mathematics: interest",
+   "category": "Problem Solving",
+   "caps": "CAPS Grade 9 Mathematics: Financial mathematics: simple and compound interest, hire purchase and exchange rates",
+   "intention": "Today I am calculating simple and compound interest.",
+   "prompt": "Is it better to earn interest on interest?",
+   "lesson": [
+    {
+     "h": "Simple interest",
+     "say": "Simple interest is earned only on the original amount. Interest equals principal times rate times time.",
+     "html": "<p>I = P × r × n</p>"
+    },
+    {
+     "h": "Compound interest",
+     "say": "Compound interest is earned on the original amount and on interest already earned. The amount grows faster.",
+     "html": "<p>A = P(1 + i)<sup>n</sup></p>"
+    },
+    {
+     "h": "Compare",
+     "say": "R1 000 at 10% for 2 years: simple gives R1 200; compound gives R1 210.",
+     "html": "<p>Simple: R1 200 · Compound: R1 210</p>"
+    }
+   ],
+   "example": {
+    "q": "R2 000 at 5% simple interest for 3 years. Find the interest.",
+    "steps": [
+     "I = P × r × n.",
+     "2 000 × 0,05 × 3.",
+     "R300."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "R500 at 10% simple interest for 2 years. Interest in rand?",
+     "answer": "100",
+     "options": [
+      "100",
+      "50",
+      "200",
+      "110"
+     ],
+     "hints": [
+      "I = P × r × n.",
+      "500 × 0,1 × 2.",
+      "100."
+     ],
+     "explain": "500 × 0,1 × 2 = R100."
+    },
+    {
+     "type": "num",
+     "q": "R1 000 at 10% compound interest for 2 years. Final amount in rand?",
+     "answer": "1210",
+     "options": [
+      "1210",
+      "1200",
+      "1100",
+      "1020"
+     ],
+     "hints": [
+      "Year 1: 1 000 × 1,1 = 1 100.",
+      "Year 2: 1 100 × 1,1.",
+      "1 210."
+     ],
+     "explain": "1 000 × 1,1² = R1 210."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does compound interest grow faster?",
+     "options": [
+      "Interest is earned on interest",
+      "The rate is always higher",
+      "It lasts longer",
+      "It is paid in cash"
+     ],
+     "answer": 0,
+     "hints": [
+      "What is the interest added to?",
+      "The growing total.",
+      "Interest on interest."
+     ],
+     "explain": "Compound interest earns interest on previous interest."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The two formulas",
+     "Comparing growth",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Talk about savings accounts and why starting early helps with compound interest.",
+   "teacher": "Shows calculating simple and compound interest and comparing growth (CAPS Grade 9 Mathematics: financial mathematics).",
+   "done": "Simple: only on the principal. Compound: interest on interest."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e9-perspective",
+   "grade": 9,
+   "title": "Narrative perspective",
+   "topic": "Literature: narrator and point of view",
+   "category": "Flexible Thinking",
+   "caps": "CAPS Grade 9 English Home Language: Literature: narrative point of view (first person, third person limited and omniscient) and its effect",
+   "intention": "Today I am identifying the narrator's point of view and its effect.",
+   "prompt": "How would a story change if the villain told it?",
+   "lesson": [
+    {
+     "h": "First person",
+     "say": "A first-person narrator is a character in the story, using I. We see only what they know.",
+     "html": "<p>“I opened the door and froze.”</p>"
+    },
+    {
+     "h": "Third person",
+     "say": "A third-person narrator uses he, she and they. A limited narrator follows one character's thoughts; an omniscient narrator knows everyone's thoughts.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">First: I</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Third limited: one mind</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Third omniscient: all minds</span></div>"
+    },
+    {
+     "h": "Effect",
+     "say": "First person feels close and personal but can be unreliable. Omniscient gives the full picture and can build dramatic irony.",
+     "html": "<p>Perspective shapes what readers know and feel.</p>"
+    }
+   ],
+   "example": {
+    "q": "'Lebo smiled, but inside she was furious. Across the room, Sam had no idea.' Which perspective?",
+    "steps": [
+     "He/she: third person.",
+     "We know both Lebo's and Sam's minds.",
+     "Third person omniscient."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "'I couldn't believe my eyes.' Which perspective?",
+     "options": [
+      "First person",
+      "Third person limited",
+      "Third person omniscient",
+      "Second person"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the pronoun.",
+      "I.",
+      "First person."
+     ],
+     "explain": "'I' shows a first-person narrator."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a possible limitation of a first-person narrator?",
+     "options": [
+      "They may be biased or unreliable",
+      "They know everything",
+      "They never use 'I'",
+      "They can't feel emotions"
+     ],
+     "answer": 0,
+     "hints": [
+      "We only get their view.",
+      "They might not tell the whole truth.",
+      "Unreliable."
+     ],
+     "explain": "First-person narrators share only their view and may be biased."
+    },
+    {
+     "type": "mcq",
+     "q": "An omniscient narrator…",
+     "options": [
+      "knows all characters' thoughts",
+      "is always the villain",
+      "uses only 'I'",
+      "knows nothing"
+     ],
+     "answer": 0,
+     "hints": [
+      "Omni means all.",
+      "All-knowing.",
+      "All thoughts."
+     ],
+     "explain": "An omniscient narrator knows every character's thoughts."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Spotting pronouns",
+     "Limited vs omniscient",
+     "Thinking about effect",
+     "Not sure"
+    ]
+   },
+   "parent": "Retell a family event from different people's points of view.",
+   "teacher": "Shows identifying narrative perspective and evaluating its effect on the reader (CAPS Grade 9 English: literature).",
+   "done": "Who tells the story shapes what we know and feel."
+  },
+  {
+   "subject": "Life Orientation",
+   "domain": "Creativity and Metacognition",
+   "category": "Emotional Readiness",
+   "id": "lo9-conflict",
+   "grade": 9,
+   "title": "Resolving conflict",
+   "topic": "Development of the self in society: conflict resolution",
+   "caps": "CAPS Grade 9 Life Orientation: Development of the self in society: conflict resolution skills, including I-statements and compromise",
+   "intention": "Today I am using steps to resolve a conflict fairly.",
+   "prompt": "What usually happens when people argue by shouting?",
+   "lesson": [
+    {
+     "h": "Stay calm",
+     "say": "First, cool down. Take a breath before you respond.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Cool down</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Listen</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Use I-statements</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Find a solution</span></div>"
+    },
+    {
+     "h": "I-statements",
+     "say": "Say how you feel without blaming: 'I feel upset when my things are borrowed without asking' rather than 'You always take my stuff!'",
+     "html": "<p>I feel… when… because…</p>"
+    },
+    {
+     "h": "Win-win",
+     "say": "Look for a compromise where both people get something they need.",
+     "html": "<p>Both sides give a little → both gain</p>"
+    }
+   ],
+   "example": {
+    "q": "Two friends both want the last computer for a project. Find a win-win.",
+    "steps": [
+     "Each explains what they need.",
+     "Share: 30 minutes each.",
+     "Or work on one project together."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is an I-statement?",
+     "options": [
+      "I feel hurt when I'm left out",
+      "You never include me!",
+      "You're so selfish",
+      "Whatever"
+     ],
+     "answer": 0,
+     "hints": [
+      "It starts with 'I feel'.",
+      "No blaming.",
+      "The first one."
+     ],
+     "explain": "It describes your feelings without blaming."
+    },
+    {
+     "type": "order",
+     "q": "Put the conflict resolution steps in order.",
+     "items": [
+      "Cool down",
+      "Listen to each other",
+      "Use I-statements",
+      "Agree on a solution"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Calm comes first.",
+      "Listen before speaking.",
+      "Agree at the end."
+     ],
+     "explain": "Cool down, listen, use I-statements, agree on a solution."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a compromise?",
+     "options": [
+      "Each side gives a little to reach agreement",
+      "One side wins everything",
+      "Ignoring the problem",
+      "Fighting it out"
+     ],
+     "answer": 0,
+     "hints": [
+      "Both people give something up.",
+      "Meet in the middle.",
+      "Each gives a little."
+     ],
+     "explain": "A compromise means both sides give a little."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Staying calm",
+     "I-statements",
+     "Finding a win-win",
+     "Not sure"
+    ]
+   },
+   "parent": "Practise turning a 'you' complaint into an I-statement together.",
+   "teacher": "Shows applying conflict resolution steps, I-statements and compromise (CAPS Grade 9 LO).",
+   "done": "Cool down, listen, use I-statements and look for a win-win."
+  },
+  {
    "subject": "English Home Language",
    "domain": "Communication and Expression",
    "id": "e9-review",
@@ -2702,6 +3008,226 @@
    "parent": "Your child calculated the volume and surface area of boxes. Measure a cereal box together.",
    "teacher": "Shows calculating volume and surface area of rectangular prisms and cubes (CAPS Grade 9 Mathematics: measurement).",
    "done": "Volume = base area × height; surface area adds up every face."
+  },
+  {
+   "subject": "Technology",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "tech9-logic-gates",
+   "grade": 9,
+   "title": "Logic gates",
+   "topic": "Electrical systems and control: logic gates",
+   "caps": "CAPS Grade 9 Technology: Electrical systems and control: switches and logic gates (AND, OR, NOT) with truth tables",
+   "intention": "Today I am using AND, OR and NOT gates to control a circuit.",
+   "prompt": "How does a car know to beep when a door is open and the key is in?",
+   "lesson": [
+    {
+     "h": "On and off",
+     "say": "In control systems, 1 means on and 0 means off. A logic gate takes inputs and gives an output.",
+     "html": "<p>1 = on · 0 = off</p>"
+    },
+    {
+     "h": "AND and OR",
+     "say": "An AND gate gives 1 only if both inputs are 1, like two switches in series. An OR gate gives 1 if either input is 1, like two switches in parallel.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">AND: both</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">OR: either</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">NOT: the opposite</span></div>"
+    },
+    {
+     "h": "Truth tables",
+     "say": "A truth table lists every combination of inputs and the output.",
+     "html": "<p>AND: 0,0→0 · 0,1→0 · 1,0→0 · 1,1→1</p>"
+    }
+   ],
+   "example": {
+    "q": "A bank vault opens only if two managers turn their keys. Which gate?",
+    "steps": [
+     "Both keys are needed.",
+     "Both inputs must be 1.",
+     "An AND gate."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "An OR gate has inputs 1 and 0. What is the output?",
+     "options": [
+      "1",
+      "0"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "OR needs at least one input on.",
+      "One input is 1.",
+      "1."
+     ],
+     "explain": "OR gives 1 if either input is 1."
+    },
+    {
+     "type": "mcq",
+     "q": "A doorbell rings if the front OR back button is pressed. Which gate?",
+     "options": [
+      "OR",
+      "AND",
+      "NOT"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Either button works.",
+      "Either means OR.",
+      "OR."
+     ],
+     "explain": "Either input turns it on, so it's an OR gate."
+    },
+    {
+     "type": "mcq",
+     "q": "What does a NOT gate do?",
+     "options": [
+      "Gives the opposite of its input",
+      "Needs two inputs",
+      "Always gives 1",
+      "Always gives 0"
+     ],
+     "answer": 0,
+     "hints": [
+      "It has one input.",
+      "It flips it.",
+      "The opposite."
+     ],
+     "explain": "A NOT gate inverts its input: 1 becomes 0, and 0 becomes 1."
+    },
+    {
+     "type": "mcq",
+     "q": "Two switches in series behave like which gate?",
+     "options": [
+      "AND",
+      "OR",
+      "NOT"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "In series, current must pass both.",
+      "Both must be closed.",
+      "AND."
+     ],
+     "explain": "Switches in series both have to be closed, like an AND gate."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "AND, OR, NOT",
+     "Truth tables",
+     "The vault example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how logic gates make decisions in electronic systems.",
+   "teacher": "Shows describing AND, OR and NOT gates, completing truth tables and matching gates to real systems (CAPS Grade 9 Technology).",
+   "done": "AND needs both, OR needs either, NOT flips it."
+  },
+  {
+   "subject": "Economic and Management Sciences",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Planning and Organisation",
+   "id": "ems9-ownership",
+   "grade": 9,
+   "title": "Forms of business ownership",
+   "topic": "Entrepreneurship: forms of ownership",
+   "caps": "CAPS Grade 9 Economic and Management Sciences: Entrepreneurship: forms of ownership (sole trader, partnership, private company) and their features",
+   "intention": "Today I am comparing ways to own a business.",
+   "prompt": "Would you rather start a business alone or with friends?",
+   "lesson": [
+    {
+     "h": "Sole trader",
+     "say": "A sole trader is owned by one person, who keeps all the profit but also carries all the risk. Their personal belongings can be used to pay business debts.",
+     "html": "<p>One owner · all profit · unlimited liability</p>"
+    },
+    {
+     "h": "Partnership",
+     "say": "A partnership has two or more owners who share the work, the money and the risk. A written agreement helps avoid conflict.",
+     "html": "<p>Shared skills and money · shared risk</p>"
+    },
+    {
+     "h": "Private company",
+     "say": "A private company, with Pty Ltd in its name, is a separate legal person. Owners have limited liability: they can only lose what they invested.",
+     "html": "<p>Pty Ltd · limited liability</p>"
+    }
+   ],
+   "example": {
+    "q": "Thandi bakes cakes alone from home. Which form of ownership?",
+    "steps": [
+     "One owner.",
+     "She runs it herself.",
+     "A sole trader."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Who carries all the risk in a sole trader business?",
+     "options": [
+      "The single owner",
+      "The government",
+      "The customers",
+      "The bank"
+     ],
+     "answer": 0,
+     "hints": [
+      "Sole means one.",
+      "One owner, all risk.",
+      "The owner."
+     ],
+     "explain": "The sole trader carries all the risk alone."
+    },
+    {
+     "type": "mcq",
+     "q": "What does 'limited liability' mean?",
+     "options": [
+      "Owners can only lose what they invested",
+      "The business can't make a profit",
+      "Only one owner is allowed",
+      "The business pays no tax"
+     ],
+     "answer": 0,
+     "hints": [
+      "It protects owners' personal belongings.",
+      "Losses are limited.",
+      "Only what they put in."
+     ],
+     "explain": "With limited liability, owners can lose only the money they invested."
+    },
+    {
+     "type": "mcq",
+     "q": "Three friends start a car wash together and share profits. What is it?",
+     "options": [
+      "A partnership",
+      "A sole trader",
+      "A public company",
+      "A franchise"
+     ],
+     "answer": 0,
+     "hints": [
+      "Several owners.",
+      "They share.",
+      "A partnership."
+     ],
+     "explain": "Two or more owners sharing a business form a partnership."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Comparing the three",
+     "Liability",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child compared ways of owning a business. Talk about a local business and which form it might be.",
+   "teacher": "Shows comparing sole traders, partnerships and private companies, including liability (CAPS Grade 9 EMS: entrepreneurship).",
+   "done": "Sole trader: one owner, all risk. Partnership: shared. Pty Ltd: limited liability."
   },
   {
    "subject": "Social Sciences",
@@ -4103,6 +4629,63 @@
     ]
    ]
   },
+  "m9-interest": {
+   "words": [
+    [
+     "💰",
+     "Principal",
+     "the money you start with"
+    ],
+    [
+     "📈",
+     "Interest",
+     "extra money earned or paid for using money"
+    ],
+    [
+     "🔁",
+     "Compound",
+     "interest earned on interest too"
+    ]
+   ]
+  },
+  "e9-perspective": {
+   "words": [
+    [
+     "👁️",
+     "Narrator",
+     "the voice telling the story"
+    ],
+    [
+     "🙋",
+     "First person",
+     "told by a character using I"
+    ],
+    [
+     "🌍",
+     "Omniscient",
+     "knowing everything, including all characters' thoughts"
+    ]
+   ]
+  },
+  "lo9-conflict": {
+   "words": [
+    [
+     "⚔️",
+     "Conflict",
+     "a disagreement or fight"
+    ],
+    [
+     "🙋",
+     "I-statement",
+     "saying how you feel without blaming"
+    ],
+    [
+     "🤝",
+     "Compromise",
+     "each side gives a little to agree"
+    ]
+   ]
+  },
   "e9-review": {
    "words": [
     [
@@ -4138,6 +4721,44 @@
      "🎁",
      "Surface area",
      "the total area of all the faces"
+    ]
+   ]
+  },
+  "tech9-logic-gates": {
+   "words": [
+    [
+     "🚪",
+     "Logic gate",
+     "a device that decides an output from its inputs"
+    ],
+    [
+     "📋",
+     "Truth table",
+     "a table of every input and the output"
+    ],
+    [
+     "🔁",
+     "Input",
+     "a signal going in, on (1) or off (0)"
+    ]
+   ]
+  },
+  "ems9-ownership": {
+   "words": [
+    [
+     "🧍",
+     "Sole trader",
+     "a business owned by one person"
+    ],
+    [
+     "🤝",
+     "Partnership",
+     "a business owned by two or more people"
+    ],
+    [
+     "🛡️",
+     "Limited liability",
+     "owners can lose only what they invested"
     ]
    ]
   },

@@ -2678,6 +2678,551 @@
    "done": "Enzymes lower activation energy; too much heat or extreme pH denatures them."
   },
   {
+   "curriculum": "IB",
+   "id": "dp12-his-sources",
+   "grade": 12,
+   "subject": "History",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "title": "Evaluating sources (OPVL)",
+   "topic": "Paper 1 skills: origin, purpose, value and limitation",
+   "caps": "IB Diploma Programme History (SL/HL), Paper 1: evaluating sources with reference to origin, purpose, value and limitation (OPVL)",
+   "intention": "Today I am evaluating a source's value and limitations using its origin and purpose.",
+   "prompt": "Is a government press release a reliable source about a protest?",
+   "lesson": [
+    {
+     "h": "OPVL",
+     "say": "Evaluate a source by its origin: who made it, when and where; its purpose: why it was made; then its value and limitations for a historian.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Origin</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Purpose</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Value</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Limitation</span></div>"
+    },
+    {
+     "h": "Read the source",
+     "say": "Read the source.",
+     "html": "<div class=\"passage-text\"><p><b>Source A: government statement, 22 March 1960 (made up for practice)</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>“Police at Sharpeville acted in self-defence when a crowd of thousands armed with weapons attacked the police station. Order has been restored.”</p></div>"
+    },
+    {
+     "h": "Link O and P to V and L",
+     "say": "A strong evaluation links origin and purpose to value and limitation. The statement is valuable for showing the government's official position, but limited because its purpose was to justify police actions.",
+     "html": "<p>Purpose to justify → value: official view · limitation: likely one-sided</p>"
+    }
+   ],
+   "example": {
+    "q": "Give one limitation of Source A.",
+    "steps": [
+     "Origin: the government, the day after.",
+     "Purpose: to justify the police and calm the public.",
+     "Limitation: it is likely to omit or distort evidence that the crowd was largely peaceful."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the purpose of Source A most likely to be?",
+     "options": [
+      "To justify the police's actions",
+      "To criticise the police",
+      "To record weather",
+      "To entertain readers"
+     ],
+     "answer": 0,
+     "hints": [
+      "Who wrote it?",
+      "The government.",
+      "Justify."
+     ],
+     "explain": "As a government statement, its purpose is to justify the police's actions."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a value of Source A to a historian?",
+     "options": [
+      "It shows the official government position at the time",
+      "It proves exactly what happened",
+      "It is neutral",
+      "It gives victims' views"
+     ],
+     "answer": 0,
+     "hints": [
+      "What can we learn from who wrote it?",
+      "The government's view.",
+      "Official position."
+     ],
+     "explain": "It is valuable as evidence of how the government presented events."
+    },
+    {
+     "type": "sort",
+     "q": "Origin/purpose or value/limitation?",
+     "items": [
+      "Written by the government on 22 March 1960",
+      "Likely one-sided",
+      "Intended to restore public confidence",
+      "Shows the official response"
+     ],
+     "bins": [
+      "Origin or purpose",
+      "Value or limitation"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Origin and purpose describe the source.",
+      "Value and limitation evaluate it.",
+      "Dates and intentions are O/P."
+     ],
+     "explain": "Who, when and intention are origin and purpose; one-sidedness and showing the official view are limitation and value."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "OPVL",
+     "Linking purpose to limitation",
+     "The source",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child practised evaluating historical sources, as in IB DP History Paper 1.",
+   "teacher": "Shows applying OPVL and explicitly linking origin and purpose to value and limitation (IB DP History, Paper 1).",
+   "done": "Origin and purpose explain the value and limitations of a source."
+  },
+  {
+   "subject": "Geography",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "geo12-cyclones",
+   "grade": 12,
+   "title": "Tropical cyclones",
+   "topic": "Climate and weather: tropical cyclones",
+   "caps": "CAPS Grade 12 Geography: Climate and weather: tropical cyclones (conditions, development, impacts and management)",
+   "intention": "Today I am explaining how tropical cyclones form and how to manage their impact.",
+   "prompt": "Why do cyclones hit Mozambique but not Cape Town?",
+   "lesson": [
+    {
+     "h": "Conditions",
+     "say": "Tropical cyclones form over warm oceans of at least 26.5 degrees Celsius, between about 5 and 25 degrees from the equator, where air is moist and winds don't vary much with height.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Warm ocean ≥ 26.5 °C</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">5°–25° latitude</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Moist air</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Low wind shear</span></div>"
+    },
+    {
+     "h": "Structure",
+     "say": "A cyclone has a calm eye surrounded by the eye wall, with the strongest winds and heaviest rain. In the Southern Hemisphere, winds spiral clockwise.",
+     "html": "<p>Eye (calm) · eye wall (most violent) · spiral rain bands</p>"
+    },
+    {
+     "h": "Impacts and management",
+     "say": "Cyclones bring storm surges, floods and wind damage. Early warnings, evacuation plans and strong buildings reduce harm.",
+     "html": "<p>Example: Cyclone Idai, 2019, devastated Beira in Mozambique.</p>"
+    }
+   ],
+   "example": {
+    "q": "Why do cyclones weaken over land?",
+    "steps": [
+     "Their energy comes from warm, moist ocean air.",
+     "Over land that supply is cut off.",
+     "Friction with the land also slows the winds."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the minimum sea temperature needed for a tropical cyclone?",
+     "options": [
+      "About 26.5 °C",
+      "About 10 °C",
+      "About 0 °C",
+      "About 40 °C"
+     ],
+     "answer": 0,
+     "hints": [
+      "The ocean must be warm.",
+      "Tropical waters.",
+      "26.5 °C."
+     ],
+     "explain": "Cyclones need ocean water of at least about 26.5 °C."
+    },
+    {
+     "type": "mcq",
+     "q": "In the Southern Hemisphere, cyclone winds spiral…",
+     "options": [
+      "clockwise",
+      "anticlockwise",
+      "straight",
+      "upwards only"
+     ],
+     "answer": 0,
+     "hints": [
+      "The Coriolis force deflects winds to the left in the south.",
+      "It's the opposite of the north.",
+      "Clockwise."
+     ],
+     "explain": "Southern Hemisphere cyclones spiral clockwise."
+    },
+    {
+     "type": "mcq",
+     "q": "Which part of a cyclone is calm?",
+     "options": [
+      "The eye",
+      "The eye wall",
+      "The rain bands",
+      "The edges"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is in the centre.",
+      "Air sinks there.",
+      "The eye."
+     ],
+     "explain": "The eye at the centre is calm, with sinking air."
+    },
+    {
+     "type": "mcq",
+     "q": "Which action best reduces loss of life?",
+     "options": [
+      "Early warning and evacuation",
+      "Building on the beach",
+      "Ignoring forecasts",
+      "Cutting down mangroves"
+     ],
+     "answer": 0,
+     "hints": [
+      "People need time to move.",
+      "Warnings save lives.",
+      "Early warning."
+     ],
+     "explain": "Early warning systems and evacuation save lives."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The conditions",
+     "The structure",
+     "The Idai example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how tropical cyclones form and how communities prepare.",
+   "teacher": "Shows explaining conditions for and structure of tropical cyclones, impacts and management strategies (CAPS Grade 12 Geography: climate and weather).",
+   "done": "Warm oceans feed cyclones; warnings and planning reduce harm."
+  },
+  {
+   "subject": "History",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "his12-trc",
+   "grade": 12,
+   "title": "The Truth and Reconciliation Commission",
+   "topic": "The coming of democracy: the TRC",
+   "caps": "CAPS Grade 12 History: Remembering the past: the Truth and Reconciliation Commission (TRC), its aims, debates and legacy",
+   "intention": "Today I am evaluating the aims and achievements of the TRC.",
+   "prompt": "Can a country heal without punishing everyone who did wrong?",
+   "lesson": [
+    {
+     "h": "Why the TRC?",
+     "say": "The TRC was set up in 1995, chaired by Archbishop Desmond Tutu, to investigate gross human rights violations from 1960 to 1994, and to help the country move forward.",
+     "html": "<p>Truth · amnesty · reparation · reconciliation</p>"
+    },
+    {
+     "h": "How it worked",
+     "say": "Victims told their stories in public hearings. Perpetrators could apply for amnesty if they made full disclosure and their acts were politically motivated.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Human rights hearings</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Amnesty hearings</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Reparations</span></div>"
+    },
+    {
+     "h": "Debates",
+     "say": "Supporters say it uncovered truth peacefully and helped avoid civil war. Critics say many perpetrators were never prosecuted, and reparations to victims were small and slow.",
+     "html": "<div class=\"passage-text\"><p><b>Source: a victim's relative</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>“I came to hear the truth. Now I know what happened to my son. But knowing is not the same as justice.”</p></div>"
+    }
+   ],
+   "example": {
+    "q": "What does the source suggest about the TRC?",
+    "steps": [
+     "The speaker valued learning the truth.",
+     "But felt justice was not done.",
+     "It shows both a strength and a criticism of the TRC."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Who chaired the TRC?",
+     "options": [
+      "Archbishop Desmond Tutu",
+      "Nelson Mandela",
+      "F.W. de Klerk",
+      "Thabo Mbeki"
+     ],
+     "answer": 0,
+     "hints": [
+      "A church leader.",
+      "Nobel Peace Prize winner.",
+      "Tutu."
+     ],
+     "explain": "Archbishop Desmond Tutu chaired the TRC."
+    },
+    {
+     "type": "mcq",
+     "q": "What did perpetrators need to do to get amnesty?",
+     "options": [
+      "Fully disclose politically motivated acts",
+      "Pay a fine",
+      "Leave the country",
+      "Apologise on TV only"
+     ],
+     "answer": 0,
+     "hints": [
+      "Truth was the price.",
+      "Full disclosure.",
+      "Political motive."
+     ],
+     "explain": "Amnesty required full disclosure of politically motivated acts."
+    },
+    {
+     "type": "sort",
+     "q": "Strength or criticism of the TRC?",
+     "items": [
+      "Uncovered the truth about many crimes",
+      "Few perpetrators were prosecuted",
+      "Allowed victims to be heard",
+      "Reparations were small and slow"
+     ],
+     "bins": [
+      "Strength",
+      "Criticism"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones helped victims and truth?",
+      "Which ones left people unhappy?",
+      "Truth and being heard are strengths."
+     ],
+     "explain": "Uncovering truth and hearing victims are strengths; few prosecutions and slow reparations are criticisms."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Aims and process",
+     "Weighing both sides",
+     "The source",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child evaluated the Truth and Reconciliation Commission. Ask what they think justice means.",
+   "teacher": "Shows explaining the TRC's aims and processes and evaluating its legacy using a source (CAPS Grade 12 History).",
+   "done": "The TRC chose truth and amnesty to build peace, but debates about justice remain."
+  },
+  {
+   "subject": "Accounting",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "id": "acc12-ratios",
+   "grade": 12,
+   "title": "Interpreting financial statements",
+   "topic": "Companies: analysis and interpretation with ratios",
+   "caps": "CAPS Grade 12 Accounting: Companies: analysis and interpretation of financial statements using ratios (liquidity, profitability, returns)",
+   "intention": "Today I am using ratios to comment on a company's performance.",
+   "prompt": "How could you tell if a company is safe to invest in?",
+   "lesson": [
+    {
+     "h": "Why ratios?",
+     "say": "Ratios turn financial statements into comparable numbers. They help shareholders and lenders judge liquidity, profitability and returns.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Liquidity</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Profitability</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Returns</span></div>"
+    },
+    {
+     "h": "Liquidity",
+     "say": "The current ratio is current assets divided by current liabilities. It shows if the company can pay short-term debts. The acid-test ratio leaves out inventory.",
+     "html": "<p>Current ratio = CA ÷ CL</p>"
+    },
+    {
+     "h": "Profitability",
+     "say": "The net profit percentage on sales is net profit divided by sales, times 100. Compare it with last year and with similar companies.",
+     "html": "<p>Net profit % = net profit ÷ sales × 100</p>"
+    }
+   ],
+   "example": {
+    "q": "Current assets R600 000; current liabilities R300 000. Comment.",
+    "steps": [
+     "Current ratio = 600 000 ÷ 300 000 = 2 : 1.",
+     "Current assets cover current liabilities twice.",
+     "The company can comfortably pay its short-term debts."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Current assets R450 000; current liabilities R300 000. What is the current ratio?",
+     "options": [
+      "1.5 : 1",
+      "2 : 1",
+      "0.67 : 1",
+      "3 : 1"
+     ],
+     "answer": 0,
+     "hints": [
+      "CA ÷ CL.",
+      "450 ÷ 300.",
+      "1.5."
+     ],
+     "explain": "450 000 ÷ 300 000 = 1.5 : 1."
+    },
+    {
+     "type": "num",
+     "q": "Net profit R80 000 on sales of R400 000. What is the net profit percentage?",
+     "answer": "20",
+     "options": [
+      "20",
+      "5",
+      "80",
+      "40"
+     ],
+     "hints": [
+      "Net profit ÷ sales × 100.",
+      "80 000 ÷ 400 000 = 0.2.",
+      "× 100."
+     ],
+     "explain": "80 000 ÷ 400 000 × 100 = 20%."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does the acid-test ratio exclude inventory?",
+     "options": [
+      "Inventory may not turn into cash quickly",
+      "Inventory is a liability",
+      "Inventory has no value",
+      "It is required by law to ignore it"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about how fast it becomes cash.",
+      "Stock must first be sold.",
+      "Not quickly liquid."
+     ],
+     "explain": "Inventory may take time to sell, so it isn't counted as quickly available cash."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Choosing the right ratio",
+     "Commenting, not only calculating",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child used ratios to judge a company's financial health.",
+   "teacher": "Shows calculating and interpreting liquidity and profitability ratios (CAPS Grade 12 Accounting: analysis and interpretation).",
+   "done": "Calculate the ratio, then comment on what it means."
+  },
+  {
+   "subject": "Business Studies",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "bus12-ethics",
+   "grade": 12,
+   "title": "Ethics and professionalism",
+   "topic": "Ethics and professionalism",
+   "caps": "CAPS Grade 12 Business Studies: Ethics and professionalism: unethical business practices and how businesses deal with them",
+   "intention": "Today I am identifying unethical business practices and suggesting how to deal with them.",
+   "prompt": "Is everything legal also ethical?",
+   "lesson": [
+    {
+     "h": "Ethics and professionalism",
+     "say": "Ethics is about doing what is morally right. Professionalism is about doing the job to a high standard. A business can act legally but still unethically.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Ethics: right vs wrong</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Professionalism: high standards</span></div>"
+    },
+    {
+     "h": "Unethical practices",
+     "say": "Examples include pricing goods unfairly in poor areas, taking bribes, misusing company time and resources, sexual harassment, and false advertising.",
+     "html": "<p>Unfair pricing · bribery · misuse of resources · false advertising</p>"
+    },
+    {
+     "h": "Dealing with it",
+     "say": "Businesses can adopt a code of ethics, train staff, protect whistle-blowers and take disciplinary action.",
+     "html": "<p>Code of ethics · training · whistle-blowing · discipline</p>"
+    }
+   ],
+   "example": {
+    "q": "A shop doubles the price of bread during a crisis. Is this ethical?",
+    "steps": [
+     "It may be legal.",
+     "It takes advantage of people in need.",
+     "It is unethical: unfair pricing."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is an unethical practice?",
+     "options": [
+      "Accepting a bribe to award a tender",
+      "Paying staff on time",
+      "Giving honest product information",
+      "Recycling waste"
+     ],
+     "answer": 0,
+     "hints": [
+      "Which one is corrupt?",
+      "Tenders should be fair.",
+      "Bribery."
+     ],
+     "explain": "Accepting a bribe is unethical and corrupt."
+    },
+    {
+     "type": "mcq",
+     "q": "How can a business encourage ethical behaviour?",
+     "options": [
+      "Adopt and enforce a code of ethics",
+      "Ignore complaints",
+      "Punish whistle-blowers",
+      "Hide its finances"
+     ],
+     "answer": 0,
+     "hints": [
+      "A clear set of rules helps.",
+      "It must be enforced.",
+      "A code of ethics."
+     ],
+     "explain": "A code of ethics, enforced consistently, guides behaviour."
+    },
+    {
+     "type": "mcq",
+     "q": "Can something be legal but unethical?",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Think about price hikes in a crisis.",
+      "Not every unfair act is illegal.",
+      "Yes."
+     ],
+     "explain": "Yes: some practices are legal but still morally wrong."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Legal vs ethical",
+     "The examples",
+     "Ways to respond",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child discussed ethics in business. Talk about a news story involving business ethics.",
+   "teacher": "Shows identifying unethical practices and recommending ways businesses can promote ethical, professional conduct (CAPS Grade 12 Business Studies).",
+   "done": "Legal isn't always ethical; codes, training and whistle-blowing help."
+  },
+  {
    "subject": "Physical Sciences",
    "domain": "Inquiry and Systems Thinking",
    "category": "Problem Solving",
@@ -5227,6 +5772,101 @@
      "🔥",
      "Denatured",
      "changed in shape so it no longer works"
+    ]
+   ]
+  },
+  "dp12-his-sources": {
+   "words": [
+    [
+     "📜",
+     "Source",
+     "something that gives evidence about the past"
+    ],
+    [
+     "🎯",
+     "Purpose",
+     "why a source was made"
+    ],
+    [
+     "⚠️",
+     "Limitation",
+     "a reason to be careful when using a source"
+    ]
+   ]
+  },
+  "geo12-cyclones": {
+   "words": [
+    [
+     "🌀",
+     "Tropical cyclone",
+     "a huge rotating storm that forms over warm oceans"
+    ],
+    [
+     "👁️",
+     "Eye",
+     "the calm centre of a cyclone"
+    ],
+    [
+     "🌊",
+     "Storm surge",
+     "a rise in sea level pushed by storm winds"
+    ]
+   ]
+  },
+  "his12-trc": {
+   "words": [
+    [
+     "⚖️",
+     "Amnesty",
+     "being pardoned for a crime"
+    ],
+    [
+     "🕊️",
+     "Reconciliation",
+     "rebuilding peace between people who were in conflict"
+    ],
+    [
+     "💰",
+     "Reparation",
+     "payment or help to make up for harm done"
+    ]
+   ]
+  },
+  "acc12-ratios": {
+   "words": [
+    [
+     "➗",
+     "Ratio",
+     "a comparison of two amounts"
+    ],
+    [
+     "💧",
+     "Liquidity",
+     "how easily a business can pay short-term debts"
+    ],
+    [
+     "📈",
+     "Profitability",
+     "how well a business makes a profit"
+    ]
+   ]
+  },
+  "bus12-ethics": {
+   "words": [
+    [
+     "🧭",
+     "Ethics",
+     "knowing and doing what is morally right"
+    ],
+    [
+     "👔",
+     "Professionalism",
+     "doing your job to a high standard"
+    ],
+    [
+     "📣",
+     "Whistle-blower",
+     "someone who reports wrongdoing"
     ]
    ]
   },

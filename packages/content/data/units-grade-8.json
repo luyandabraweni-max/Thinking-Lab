@@ -2504,6 +2504,338 @@
    "done": "Reflection: angles equal. Refraction: speed changes, so direction changes."
   },
   {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m8-exponent-laws",
+   "grade": 8,
+   "title": "Laws of exponents",
+   "topic": "Exponents: laws of exponents",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 8 Mathematics: Exponents: laws of exponents (multiplying and dividing powers with the same base, power of a power, zero exponent)",
+   "intention": "Today I am simplifying with the laws of exponents.",
+   "prompt": "What is 2 to the power 10?",
+   "lesson": [
+    {
+     "h": "Multiplying",
+     "say": "When you multiply powers with the same base, add the exponents.",
+     "html": "<p>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></p>"
+    },
+    {
+     "h": "Dividing",
+     "say": "When you divide powers with the same base, subtract the exponents.",
+     "html": "<p>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></p>"
+    },
+    {
+     "h": "Powers and zero",
+     "say": "A power of a power multiplies the exponents. Anything, except zero, to the power zero is 1.",
+     "html": "<p>(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> · a<sup>0</sup> = 1</p>"
+    }
+   ],
+   "example": {
+    "q": "Simplify x³ × x⁴.",
+    "steps": [
+     "Same base, multiplying.",
+     "Add exponents: 3 + 4.",
+     "x⁷."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Simplify 2⁵ × 2³.",
+     "options": [
+      "2⁸",
+      "2¹⁵",
+      "4⁸",
+      "2²"
+     ],
+     "answer": 0,
+     "hints": [
+      "Add the exponents.",
+      "5 + 3.",
+      "2⁸."
+     ],
+     "explain": "2⁵ × 2³ = 2⁸."
+    },
+    {
+     "type": "mcq",
+     "q": "Simplify y⁹ ÷ y⁶.",
+     "options": [
+      "y³",
+      "y¹⁵",
+      "y⁵⁴",
+      "1"
+     ],
+     "answer": 0,
+     "hints": [
+      "Subtract the exponents.",
+      "9 − 6.",
+      "y³."
+     ],
+     "explain": "y⁹ ÷ y⁶ = y³."
+    },
+    {
+     "type": "num",
+     "q": "What is 7⁰?",
+     "answer": "1",
+     "options": [
+      "1",
+      "0",
+      "7",
+      "70"
+     ],
+     "hints": [
+      "Any non-zero number to the power 0…",
+      "…equals 1.",
+      "1."
+     ],
+     "explain": "Any non-zero base to the power 0 is 1."
+    },
+    {
+     "type": "mcq",
+     "q": "Simplify (a²)³.",
+     "options": [
+      "a⁶",
+      "a⁵",
+      "a⁸",
+      "a²³"
+     ],
+     "answer": 0,
+     "hints": [
+      "Power of a power: multiply.",
+      "2 × 3.",
+      "a⁶."
+     ],
+     "explain": "(a²)³ = a⁶."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Add when multiplying",
+     "Subtract when dividing",
+     "Power of a power",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child simplified expressions with the laws of exponents.",
+   "teacher": "Shows applying the laws of exponents with the same base, including zero exponents (CAPS Grade 8 Mathematics).",
+   "done": "Multiply: add exponents. Divide: subtract. Power of a power: multiply."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e8-news-report",
+   "grade": 8,
+   "title": "Writing a news report",
+   "topic": "Writing: news report",
+   "category": "Planning and Organisation",
+   "caps": "CAPS Grade 8 English Home Language: Writing: transactional texts, including a newspaper report with headline, lead paragraph and the 5 Ws",
+   "intention": "Today I am writing a news report with a headline and a strong lead.",
+   "prompt": "What makes you click on a news story?",
+   "lesson": [
+    {
+     "h": "Headline",
+     "say": "A headline is short and catchy, and often leaves out small words.",
+     "html": "<p><b>Learners Rescue Stranded Dolphin</b></p>"
+    },
+    {
+     "h": "The lead",
+     "say": "The first paragraph, the lead, answers who, what, when, where and why.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Who</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">What</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">When</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Where</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Why</span></div>"
+    },
+    {
+     "h": "Inverted pyramid",
+     "say": "Put the most important information first, then details, then background. Use the third person and quotes from witnesses.",
+     "html": "<p>Most important → details → background</p>"
+    }
+   ],
+   "example": {
+    "q": "Write a lead: learners from Ikhwezi High cleaned Durban beach on Saturday for Clean-Up Day.",
+    "steps": [
+     "Who: learners from Ikhwezi High. What: cleaned the beach.",
+     "When: Saturday. Where: Durban.",
+     "Why: for Clean-Up Day."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is the best headline?",
+     "options": [
+      "Floods Close Five Schools",
+      "Something happened with some water and schools",
+      "I think the weather was bad",
+      "Once upon a time"
+     ],
+     "answer": 0,
+     "hints": [
+      "Short and specific.",
+      "No 'I'.",
+      "Floods Close Five Schools."
+     ],
+     "explain": "It's short, specific and in headline style."
+    },
+    {
+     "type": "mcq",
+     "q": "What does the lead paragraph answer?",
+     "options": [
+      "The 5 Ws",
+      "Only the date",
+      "The writer's opinion",
+      "A riddle"
+     ],
+     "answer": 0,
+     "hints": [
+      "Who, what, when, where, why.",
+      "Five questions.",
+      "The 5 Ws."
+     ],
+     "explain": "The lead answers who, what, when, where and why."
+    },
+    {
+     "type": "mcq",
+     "q": "News reports are written in the…",
+     "options": [
+      "third person",
+      "first person",
+      "second person",
+      "future tense only"
+     ],
+     "answer": 0,
+     "hints": [
+      "Reporters report on others.",
+      "He, she, they.",
+      "Third person."
+     ],
+     "explain": "News reports use the third person."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The headline",
+     "The 5 Ws",
+     "The inverted pyramid",
+     "Not sure"
+    ]
+   },
+   "parent": "Read a news story together and find the 5 Ws in the first paragraph.",
+   "teacher": "Shows structuring a news report with headline, 5 Ws lead and inverted-pyramid order (CAPS Grade 8 English: transactional writing).",
+   "done": "Catchy headline, 5 Ws first, most important information at the top."
+  },
+  {
+   "subject": "Life Orientation",
+   "domain": "Creativity and Metacognition",
+   "category": "Emotional Readiness",
+   "id": "lo8-stress",
+   "grade": 8,
+   "title": "Managing stress",
+   "topic": "Development of the self in society: coping with stress",
+   "caps": "CAPS Grade 8 Life Orientation: Development of the self in society: recognising stress and using healthy coping strategies",
+   "intention": "Today I am recognising stress and choosing healthy ways to cope.",
+   "prompt": "How does your body feel before a test?",
+   "lesson": [
+    {
+     "h": "Signs of stress",
+     "say": "Stress can show in your body, like a fast heartbeat or headaches; in feelings, like worry or irritability; and in behaviour, like trouble sleeping.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Body</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Feelings</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Behaviour</span></div>"
+    },
+    {
+     "h": "Healthy coping",
+     "say": "Healthy ways to cope include breathing slowly, exercise, talking to someone, breaking tasks into steps and getting enough sleep.",
+     "html": "<p>Breathe · move · talk · plan · sleep</p>"
+    },
+    {
+     "h": "Box breathing",
+     "say": "Try box breathing: breathe in for 4, hold for 4, breathe out for 4, hold for 4.",
+     "html": "<p>In 4 · hold 4 · out 4 · hold 4</p>"
+    }
+   ],
+   "example": {
+    "q": "You have three tests next week and feel overwhelmed. What helps?",
+    "steps": [
+     "Break it down: make a study timetable.",
+     "Take breaks and sleep well.",
+     "Talk to someone if you're struggling."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Healthy or unhealthy coping?",
+     "items": [
+      "Going for a walk",
+      "Skipping meals",
+      "Talking to a friend",
+      "Staying up all night"
+     ],
+     "bins": [
+      "Healthy",
+      "Unhealthy"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones look after you?",
+      "Skipping meals and sleep hurt you.",
+      "Walks and talking help."
+     ],
+     "explain": "Walking and talking help; skipping meals and sleep make stress worse."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a physical sign of stress?",
+     "options": [
+      "A fast heartbeat",
+      "Feeling calm",
+      "Sleeping well",
+      "Laughing"
+     ],
+     "answer": 0,
+     "hints": [
+      "Something your body does.",
+      "Your heart races.",
+      "Fast heartbeat."
+     ],
+     "explain": "A fast heartbeat is a physical sign of stress."
+    },
+    {
+     "type": "mcq",
+     "q": "Box breathing means…",
+     "options": [
+      "breathing in, holding, out, holding, each for 4",
+      "holding your breath for a minute",
+      "breathing as fast as you can",
+      "breathing into a box"
+     ],
+     "answer": 0,
+     "hints": [
+      "It has four equal sides.",
+      "Four counts each.",
+      "In 4, hold 4, out 4, hold 4."
+     ],
+     "explain": "Box breathing uses four equal counts: in, hold, out, hold."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Recognising signs",
+     "Healthy coping",
+     "Box breathing",
+     "Not sure"
+    ]
+   },
+   "parent": "Practise box breathing together, and talk about what helps each of you when stressed.",
+   "teacher": "Shows identifying signs of stress and selecting healthy coping strategies (CAPS Grade 8 LO).",
+   "done": "Notice the signs, breathe, plan, and talk to someone."
+  },
+  {
    "subject": "English Home Language",
    "domain": "Communication and Expression",
    "id": "e8-passive",
@@ -2740,6 +3072,219 @@
    "parent": "Your child found the mean, median, mode and range. Try them on the family's ages.",
    "teacher": "Shows calculating mean, median, mode and range for a small data set (CAPS Grade 8 Mathematics: data handling).",
    "done": "Mean shares out the total, median is the middle, mode is most common, range is the spread."
+  },
+  {
+   "subject": "Technology",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "tech8-levers",
+   "grade": 8,
+   "title": "Levers",
+   "topic": "Mechanical systems: levers",
+   "caps": "CAPS Grade 8 Technology: Mechanical systems and control: levers (first, second and third class) and mechanical advantage",
+   "intention": "Today I am identifying the three classes of lever.",
+   "prompt": "How can a small push lift something heavy?",
+   "lesson": [
+    {
+     "h": "Parts of a lever",
+     "say": "A lever is a rigid bar that turns on a pivot called the fulcrum. The effort is the force you apply; the load is what you move.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Effort</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Fulcrum</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Load</span></div>"
+    },
+    {
+     "h": "Three classes",
+     "say": "First class: the fulcrum is in the middle, like a see-saw. Second class: the load is in the middle, like a wheelbarrow. Third class: the effort is in the middle, like tweezers.",
+     "html": "<p>Middle part: <b>F</b>ulcrum = 1st · <b>L</b>oad = 2nd · <b>E</b>ffort = 3rd (FLE: 1, 2, 3)</p>"
+    },
+    {
+     "h": "Mechanical advantage",
+     "say": "Mechanical advantage is load divided by effort. A value bigger than 1 means the lever makes the job easier.",
+     "html": "<p>MA = load ÷ effort</p>"
+    }
+   ],
+   "example": {
+    "q": "A wheelbarrow lifts 600 N with an effort of 200 N. Find the mechanical advantage.",
+    "steps": [
+     "MA = load ÷ effort.",
+     "600 ÷ 200.",
+     "MA = 3."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What class of lever is a see-saw?",
+     "options": [
+      "First class",
+      "Second class",
+      "Third class"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Where is the fulcrum?",
+      "In the middle.",
+      "First class."
+     ],
+     "explain": "The fulcrum is in the middle, so it is a first-class lever."
+    },
+    {
+     "type": "mcq",
+     "q": "In a wheelbarrow, what is in the middle?",
+     "options": [
+      "The load",
+      "The fulcrum",
+      "The effort"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "The wheel is the fulcrum, at one end.",
+      "You lift at the other end.",
+      "The load is in the middle."
+     ],
+     "explain": "The load is between the wheel (fulcrum) and your hands (effort)."
+    },
+    {
+     "type": "num",
+     "q": "A crowbar lifts a 900 N rock with 300 N of effort. What is the mechanical advantage?",
+     "answer": "3",
+     "options": [
+      "3",
+      "1200",
+      "600",
+      "0.3"
+     ],
+     "hints": [
+      "MA = load ÷ effort.",
+      "900 ÷ 300.",
+      "3."
+     ],
+     "explain": "900 ÷ 300 = 3."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "FLE: 1, 2, 3",
+     "Mechanical advantage",
+     "The wheelbarrow example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned the three classes of lever. Find a see-saw, a wheelbarrow and tweezers at home or in the park.",
+   "teacher": "Shows identifying lever classes and calculating mechanical advantage (CAPS Grade 8 Technology: mechanical systems).",
+   "done": "Look at what's in the middle to name the lever; MA = load ÷ effort."
+  },
+  {
+   "subject": "Economic and Management Sciences",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Planning and Organisation",
+   "id": "ems8-budget",
+   "grade": 8,
+   "title": "Making a budget",
+   "topic": "Financial literacy: income, expenditure and budgets",
+   "caps": "CAPS Grade 8 Economic and Management Sciences: Financial literacy: income and expenditure, and drawing up a personal budget",
+   "intention": "Today I am drawing up a budget and checking it balances.",
+   "prompt": "Why do some people run out of money before month-end?",
+   "lesson": [
+    {
+     "h": "Income and expenditure",
+     "say": "Income is money coming in, like pocket money or a wage. Expenditure is money going out, on things like food, transport and airtime.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Income: in</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Expenditure: out</span></div>"
+    },
+    {
+     "h": "A budget",
+     "say": "A budget is a plan for your money. List expected income, then planned expenses. Fixed expenses stay the same each month; variable expenses change.",
+     "html": "<p>Fixed: rent, school fees · Variable: food, airtime</p>"
+    },
+    {
+     "h": "Surplus or deficit",
+     "say": "Income minus expenditure gives a surplus if positive and a deficit if negative. A surplus can be saved.",
+     "html": "<p>Income − expenditure = surplus (+) or deficit (−)</p>"
+    }
+   ],
+   "example": {
+    "q": "Pocket money R300; transport R120, airtime R80, snacks R60. Surplus or deficit?",
+    "steps": [
+     "Expenses: 120 + 80 + 60 = R260.",
+     "300 − 260 = R40.",
+     "A surplus of R40, which can be saved."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "Income R500; expenses R350. What is the surplus in rand?",
+     "answer": "150",
+     "options": [
+      "150",
+      "850",
+      "350",
+      "50"
+     ],
+     "hints": [
+      "Income − expenses.",
+      "500 − 350.",
+      "150."
+     ],
+     "explain": "R500 − R350 = R150 surplus."
+    },
+    {
+     "type": "sort",
+     "q": "Fixed or variable expense?",
+     "items": [
+      "Monthly rent",
+      "Groceries",
+      "School fees",
+      "Airtime"
+     ],
+     "bins": [
+      "Fixed",
+      "Variable"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which stay the same every month?",
+      "Rent and fees are set.",
+      "Food and airtime change."
+     ],
+     "explain": "Rent and school fees are fixed; groceries and airtime vary."
+    },
+    {
+     "type": "mcq",
+     "q": "Expenses are bigger than income. This is called a…",
+     "options": [
+      "deficit",
+      "surplus",
+      "profit",
+      "saving"
+     ],
+     "answer": 0,
+     "hints": [
+      "You spend more than you earn.",
+      "It is negative.",
+      "Deficit."
+     ],
+     "explain": "Spending more than you earn is a deficit."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Income vs expenditure",
+     "Fixed vs variable",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child drew up a budget. Let them plan the spending for a small family outing.",
+   "teacher": "Shows compiling a personal budget, classifying expenses and calculating surplus or deficit (CAPS Grade 8 EMS: financial literacy).",
+   "done": "Plan income and expenses; aim for a surplus to save."
   },
   {
    "subject": "Social Sciences",
@@ -3675,6 +4220,63 @@
     ]
    ]
   },
+  "m8-exponent-laws": {
+   "words": [
+    [
+     "⬆️",
+     "Exponent",
+     "the small number showing how many times to multiply"
+    ],
+    [
+     "🧱",
+     "Base",
+     "the number being multiplied"
+    ],
+    [
+     "0️⃣",
+     "Zero exponent",
+     "any non-zero number to the power 0 is 1"
+    ]
+   ]
+  },
+  "e8-news-report": {
+   "words": [
+    [
+     "📰",
+     "Headline",
+     "the short title of a news story"
+    ],
+    [
+     "🥇",
+     "Lead",
+     "the first paragraph with the 5 Ws"
+    ],
+    [
+     "💬",
+     "Quote",
+     "someone's exact words"
+    ]
+   ]
+  },
+  "lo8-stress": {
+   "words": [
+    [
+     "😰",
+     "Stress",
+     "how your body and mind react to pressure"
+    ],
+    [
+     "🛠️",
+     "Coping",
+     "dealing with something difficult"
+    ],
+    [
+     "🌬️",
+     "Box breathing",
+     "breathing in equal counts of four"
+    ]
+   ]
+  },
   "e8-passive": {
    "words": [
     [
@@ -3710,6 +4312,44 @@
      "🔁",
      "Mode",
      "the value that appears most often"
+    ]
+   ]
+  },
+  "tech8-levers": {
+   "words": [
+    [
+     "⚖️",
+     "Fulcrum",
+     "the point a lever turns on"
+    ],
+    [
+     "💪",
+     "Effort",
+     "the force you apply"
+    ],
+    [
+     "🪨",
+     "Load",
+     "the thing being moved"
+    ]
+   ]
+  },
+  "ems8-budget": {
+   "words": [
+    [
+     "📋",
+     "Budget",
+     "a plan for your money"
+    ],
+    [
+     "💵",
+     "Income",
+     "money coming in"
+    ],
+    [
+     "🧾",
+     "Expenditure",
+     "money going out"
     ]
    ]
   },

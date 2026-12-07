@@ -1743,6 +1743,426 @@
    "done": "Kind words and actions help everyone feel good."
   },
   {
+   "curriculum": "Cambridge",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "camp1-position",
+   "grade": 1,
+   "title": "Where is it?",
+   "topic": "Geometry: position and direction",
+   "category": "Pattern Thinking",
+   "caps": "Cambridge Primary Mathematics (0096), Stage 1: Geometry and measure: describe position using words such as above, below, next to, in front of and behind",
+   "intention": "Today I am using position words to say where things are.",
+   "prompt": "Where is your bag right now?",
+   "lesson": [
+    {
+     "h": "Position words",
+     "say": "Position words tell us where something is: on, under, next to, in front of and behind.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">on</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">under</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">next to</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">in front of</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">behind</span></div>"
+    },
+    {
+     "h": "Look",
+     "say": "The cat is on the box. The ball is under the table.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🐱📦 · ⚽ under 🪑</p>"
+    },
+    {
+     "h": "Say it",
+     "say": "Use a whole sentence: The cup is next to the plate.",
+     "html": "<p>The cup is <b>next to</b> the plate.</p>"
+    }
+   ],
+   "example": {
+    "q": "The dog is in the kennel. Where is the dog?",
+    "steps": [
+     "Look at the dog.",
+     "It is inside the kennel.",
+     "The dog is in the kennel."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "The bird is ___ the tree (higher than it).",
+     "options": [
+      "above",
+      "under",
+      "behind",
+      "in"
+     ],
+     "answer": 0,
+     "hints": [
+      "Higher means up.",
+      "Over the top.",
+      "Above."
+     ],
+     "explain": "Higher than the tree means above it."
+    },
+    {
+     "type": "mcq",
+     "q": "Which word means the opposite of 'in front of'?",
+     "options": [
+      "behind",
+      "on",
+      "under",
+      "next to"
+     ],
+     "answer": 0,
+     "hints": [
+      "Front and…",
+      "Back.",
+      "Behind."
+     ],
+     "explain": "The opposite of in front of is behind."
+    },
+    {
+     "type": "mcq",
+     "q": "Your shoes are on the floor, below the bed. They are ___ the bed.",
+     "options": [
+      "under",
+      "on",
+      "above",
+      "inside"
+     ],
+     "answer": 0,
+     "hints": [
+      "Below means lower.",
+      "Beneath it.",
+      "Under."
+     ],
+     "explain": "Below the bed means under it."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The position words",
+     "The pictures",
+     "Saying sentences",
+     "Not sure"
+    ]
+   },
+   "parent": "Play 'Where is it?' at home using on, under, next to, in front of and behind.",
+   "teacher": "Shows using positional language to describe location (Cambridge Primary Mathematics Stage 1: position and direction).",
+   "done": "Use position words like on, under and behind to say where things are."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "English",
+   "domain": "Communication and Expression",
+   "id": "camp1-retell",
+   "grade": 1,
+   "title": "Retelling a story",
+   "topic": "Speaking and listening: retelling",
+   "category": "Communication",
+   "caps": "Cambridge Primary English (0058), Stage 1: Speaking and listening: listen to a story and retell the main events in order",
+   "intention": "Today I am retelling a story in order.",
+   "prompt": "What is your favourite story?",
+   "lesson": [
+    {
+     "h": "Listen",
+     "say": "Listen to this story. Tumi planted a seed. She watered it every day. One morning, a green shoot came up. Tumi smiled.",
+     "html": "<div class=\"passage-text\"><p><b>Tumi's seed</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Tumi planted a seed. She watered it every day. One morning, a green shoot came up. Tumi smiled.</p></div>"
+    },
+    {
+     "h": "Beginning, middle, end",
+     "say": "A story has a beginning, a middle and an end.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Beginning: planted</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Middle: watered</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">End: shoot came up</span></div>"
+    },
+    {
+     "h": "Retell it",
+     "say": "Use first, then and at the end to retell it.",
+     "html": "<p>First… Then… At the end…</p>"
+    }
+   ],
+   "example": {
+    "q": "Retell Tumi's story in three parts.",
+    "steps": [
+     "First, Tumi planted a seed.",
+     "Then she watered it every day.",
+     "At the end, a shoot came up."
+    ]
+   },
+   "questions": [
+    {
+     "type": "order",
+     "q": "Put the story in order.",
+     "items": [
+      "Tumi planted a seed",
+      "She watered it every day",
+      "A green shoot came up"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "What happened first?",
+      "Then she looked after it.",
+      "The shoot came last."
+     ],
+     "explain": "Planted, watered, shoot came up."
+    },
+    {
+     "type": "mcq",
+     "q": "How did Tumi feel at the end?",
+     "options": [
+      "Happy",
+      "Angry",
+      "Scared",
+      "Sleepy"
+     ],
+     "answer": 0,
+     "hints": [
+      "What did she do?",
+      "She smiled.",
+      "Happy."
+     ],
+     "explain": "She smiled, so she felt happy."
+    },
+    {
+     "type": "mcq",
+     "q": "Which word helps you start retelling?",
+     "options": [
+      "First",
+      "Blue",
+      "Table",
+      "Jump"
+     ],
+     "answer": 0,
+     "hints": [
+      "It tells you the order.",
+      "It means at the start.",
+      "First."
+     ],
+     "explain": "'First' is a good word to begin retelling."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Listening",
+     "Beginning, middle, end",
+     "Using order words",
+     "Not sure"
+    ]
+   },
+   "parent": "After a bedtime story, ask your child to retell it with first, then and at the end.",
+   "teacher": "Shows recalling and sequencing the main events of a heard story (Cambridge Primary English Stage 1: speaking and listening).",
+   "done": "First, then, at the end."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "camp1-senses",
+   "grade": 1,
+   "title": "My five senses",
+   "topic": "Biology: humans and the senses",
+   "caps": "Cambridge Primary Science (0097), Stage 1: Biology: identify the senses and the body parts linked to them",
+   "intention": "Today I am matching each sense to the part of my body that uses it.",
+   "prompt": "How do you know a cake is in the oven before you see it?",
+   "lesson": [
+    {
+     "h": "Five senses",
+     "say": "We have five senses: sight, hearing, smell, taste and touch.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👀 👂 👃 👅 ✋</p>"
+    },
+    {
+     "h": "Body parts",
+     "say": "We see with our eyes, hear with our ears, smell with our nose, taste with our tongue and feel with our skin.",
+     "html": "<p>eyes · ears · nose · tongue · skin</p>"
+    },
+    {
+     "h": "Senses keep us safe",
+     "say": "Smelling smoke or hearing a car helps keep us safe.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🔥👃 · 🚗👂</p>"
+    }
+   ],
+   "example": {
+    "q": "Which sense tells you a cake is baking before you see it?",
+    "steps": [
+     "You can't see it yet.",
+     "You notice a lovely smell.",
+     "Smell, using your nose."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which body part do you hear with?",
+     "options": [
+      "Ears",
+      "Eyes",
+      "Nose",
+      "Tongue"
+     ],
+     "answer": 0,
+     "hints": [
+      "Sound goes in here.",
+      "On the sides of your head.",
+      "Ears."
+     ],
+     "explain": "We hear with our ears."
+    },
+    {
+     "type": "mcq",
+     "q": "You touch ice. Which sense tells you it is cold?",
+     "options": [
+      "Touch",
+      "Sight",
+      "Hearing",
+      "Taste"
+     ],
+     "answer": 0,
+     "hints": [
+      "You feel it with your skin.",
+      "Feeling.",
+      "Touch."
+     ],
+     "explain": "Touch, through your skin, tells you it is cold."
+    },
+    {
+     "type": "num",
+     "q": "How many senses do we have?",
+     "answer": "5",
+     "options": [
+      "5",
+      "3",
+      "2",
+      "10"
+     ],
+     "hints": [
+      "Count them: sight, hearing…",
+      "…smell, taste, touch.",
+      "5."
+     ],
+     "explain": "We have 5 senses."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The five senses",
+     "Matching body parts",
+     "Staying safe",
+     "Not sure"
+    ]
+   },
+   "parent": "Play a senses game: guess foods by smell or objects by touch with eyes closed.",
+   "teacher": "Shows naming the five senses and linking each to a body part (Cambridge Primary Science Stage 1: biology).",
+   "done": "Eyes see, ears hear, nose smells, tongue tastes, skin feels."
+  },
+  {
+   "curriculum": "IB",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "pyp1-sci-materials",
+   "grade": 1,
+   "title": "What is it made of?",
+   "topic": "How the world works: materials",
+   "caps": "IB PYP Science, transdisciplinary theme 'How the world works': exploring materials and their properties (hard, soft, bendy, waterproof)",
+   "intention": "Today I am finding out what things are made of and how they feel.",
+   "prompt": "What is your raincoat made of?",
+   "lesson": [
+    {
+     "h": "Central idea",
+     "say": "Central idea: Materials have properties that make them useful for different jobs. Key concept: Function. Today we are inquirers.",
+     "html": "<p><b>Central idea:</b> Materials have properties that make them useful for different jobs.</p><p>Key concept: <b>Function</b> · Learner profile: <b>Inquirers</b></p>"
+    },
+    {
+     "h": "Properties",
+     "say": "Materials can be hard or soft, bendy or stiff, and waterproof or not.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Hard / soft</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Bendy / stiff</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Waterproof?</span></div>"
+    },
+    {
+     "h": "The right job",
+     "say": "A raincoat is plastic because plastic is waterproof. A window is glass because we can see through it.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🧥 plastic · 🪟 glass</p>"
+    }
+   ],
+   "example": {
+    "q": "Why are cushions soft?",
+    "steps": [
+     "We sit on them.",
+     "Soft materials are comfortable.",
+     "So cushions are made of soft fabric and foam."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which material is waterproof?",
+     "options": [
+      "Plastic",
+      "Paper",
+      "Cotton",
+      "Bread"
+     ],
+     "answer": 0,
+     "hints": [
+      "Water runs off it.",
+      "Raincoats use it.",
+      "Plastic."
+     ],
+     "explain": "Plastic is waterproof."
+    },
+    {
+     "type": "sort",
+     "q": "Hard or soft?",
+     "items": [
+      "Rock",
+      "Pillow",
+      "Metal spoon",
+      "Wool"
+     ],
+     "bins": [
+      "Hard",
+      "Soft"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Press it in your mind.",
+      "Rocks and spoons don't squash.",
+      "Pillows and wool do."
+     ],
+     "explain": "Rock and metal are hard; pillows and wool are soft."
+    },
+    {
+     "type": "mcq",
+     "q": "Why are windows made of glass?",
+     "options": [
+      "We can see through it",
+      "It is soft",
+      "It is bendy",
+      "It is warm"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look through a window.",
+      "Light comes through.",
+      "See-through."
+     ],
+     "explain": "Glass is transparent, so we can see through it."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Feeling materials",
+     "Matching to jobs",
+     "Being an inquirer",
+     "Not sure"
+    ]
+   },
+   "parent": "Go on a materials hunt at home: find something hard, soft, bendy and waterproof.",
+   "teacher": "Shows describing material properties and linking them to function (IB PYP Science, How the world works).",
+   "done": "Materials are chosen for their properties."
+  },
+  {
    "subject": "Mathematics",
    "curriculum": "Cambridge",
    "domain": "Logical and Analytical Thinking",
@@ -2135,6 +2555,318 @@
    "parent": "Your child sorted things into living and not living.",
    "teacher": "Shows identifying characteristics of living things and classifying objects.",
    "done": "Living things grow, need food and water, and make new living things."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m1-days",
+   "grade": 1,
+   "title": "Days of the week",
+   "topic": "Measurement: time (days and times of day)",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 1 Mathematics: Measurement: time: days of the week, and morning, afternoon and night",
+   "intention": "Today I am naming the days of the week in order.",
+   "prompt": "What day is it today?",
+   "lesson": [
+    {
+     "h": "Seven days",
+     "say": "There are 7 days in a week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Mon</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Tue</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Wed</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Thu</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Fri</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Sat</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Sun</span></div>"
+    },
+    {
+     "h": "Before and after",
+     "say": "Tuesday comes after Monday and before Wednesday.",
+     "html": "<p>Mon → <b>Tue</b> → Wed</p>"
+    },
+    {
+     "h": "Times of day",
+     "say": "We wake up in the morning, eat lunch in the afternoon and sleep at night.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🌅 ☀️ 🌙</p>"
+    }
+   ],
+   "example": {
+    "q": "What day comes after Friday?",
+    "steps": [
+     "Say the days: … Thursday, Friday…",
+     "The next one is…",
+     "Saturday."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "How many days are in a week?",
+     "answer": "7",
+     "options": [
+      "7",
+      "5",
+      "10",
+      "12"
+     ],
+     "hints": [
+      "Count Monday to Sunday.",
+      "Mon, Tue, Wed, Thu, Fri, Sat, Sun.",
+      "7."
+     ],
+     "explain": "There are 7 days in a week."
+    },
+    {
+     "type": "mcq",
+     "q": "What day comes after Wednesday?",
+     "options": [
+      "Thursday",
+      "Tuesday",
+      "Friday",
+      "Monday"
+     ],
+     "answer": 0,
+     "hints": [
+      "Mon, Tue, Wed…",
+      "Next is…",
+      "Thursday."
+     ],
+     "explain": "Thursday comes after Wednesday."
+    },
+    {
+     "type": "order",
+     "q": "Put these in order.",
+     "items": [
+      "Morning",
+      "Afternoon",
+      "Night"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "When do you wake up?",
+      "Then lunch.",
+      "Then bed."
+     ],
+     "explain": "Morning, afternoon, night."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Saying the days",
+     "Before and after",
+     "Times of day",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child named the days of the week. Say the days together each morning.",
+   "teacher": "Shows sequencing days of the week and times of day (CAPS Grade 1 Mathematics: time).",
+   "done": "Monday to Sunday: seven days, in order."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e1-adjectives",
+   "grade": 1,
+   "title": "Describing words",
+   "topic": "Language structures: adjectives",
+   "category": "Communication",
+   "caps": "CAPS Grade 1 English Home Language: Language structures: use adjectives (describing words) to add detail",
+   "intention": "Today I am using describing words.",
+   "prompt": "How would you describe your favourite toy?",
+   "lesson": [
+    {
+     "h": "Describing words",
+     "say": "Adjectives describe things. They tell us colour, size or how something feels.",
+     "html": "<p>a <b>red</b> ball · a <b>big</b> dog</p>"
+    },
+    {
+     "h": "More detail",
+     "say": "Adjectives make sentences more interesting: The cat sat. The fluffy grey cat sat.",
+     "html": "<p>The <b>fluffy grey</b> cat sat.</p>"
+    },
+    {
+     "h": "Senses",
+     "say": "Use your senses: soft, loud, sweet, cold.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">soft</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">loud</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">sweet</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">cold</span></div>"
+    }
+   ],
+   "example": {
+    "q": "Add an adjective: The ___ sun.",
+    "steps": [
+     "What is the sun like?",
+     "It is hot and bright.",
+     "The hot sun."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which word is an adjective?",
+     "options": [
+      "happy",
+      "run",
+      "the",
+      "and"
+     ],
+     "answer": 0,
+     "hints": [
+      "It describes.",
+      "It tells how someone feels.",
+      "Happy."
+     ],
+     "explain": "'Happy' describes, so it is an adjective."
+    },
+    {
+     "type": "mcq",
+     "q": "The ___ elephant stomped.",
+     "options": [
+      "huge",
+      "ran",
+      "slowly",
+      "and"
+     ],
+     "answer": 0,
+     "hints": [
+      "Describe the elephant.",
+      "Elephants are big.",
+      "Huge."
+     ],
+     "explain": "'Huge' describes the elephant."
+    },
+    {
+     "type": "mcq",
+     "q": "Which sentence has more detail?",
+     "options": [
+      "The small brown puppy barked.",
+      "The puppy barked."
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Look for describing words.",
+      "Small and brown.",
+      "The first one."
+     ],
+     "explain": "'Small' and 'brown' add detail."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Finding describing words",
+     "Using my senses",
+     "Adding detail",
+     "Not sure"
+    ]
+   },
+   "parent": "Play 'describe it': take turns describing objects with three adjectives.",
+   "teacher": "Shows identifying and using adjectives to add detail (CAPS Grade 1 English: language structures).",
+   "done": "Adjectives describe things."
+  },
+  {
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "l1-helpers",
+   "grade": 1,
+   "title": "Community helpers",
+   "topic": "Beginning knowledge: people who help us",
+   "caps": "CAPS Grade 1 Life Skills: Beginning knowledge: community helpers and how they keep us safe and healthy",
+   "intention": "Today I am naming people who help in our community.",
+   "prompt": "Who helps you when you are sick?",
+   "lesson": [
+    {
+     "h": "Helpers",
+     "say": "Nurses help sick people. Police officers keep us safe. Firefighters put out fires. Teachers help us learn.",
+     "html": "<p style=\"font-size:2rem;margin:0\">👩‍⚕️ 👮 👩‍🚒 👩‍🏫</p>"
+    },
+    {
+     "h": "Emergency",
+     "say": "In an emergency, call 10111 for the police or 10177 for an ambulance.",
+     "html": "<p>Police 10111 · Ambulance 10177</p>"
+    },
+    {
+     "h": "Thank you",
+     "say": "Community helpers work hard. We can say thank you.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🙏</p>"
+    }
+   ],
+   "example": {
+    "q": "There is a fire. Who helps?",
+    "steps": [
+     "Fires are dangerous.",
+     "Firefighters put them out.",
+     "Call for help: firefighters."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Who helps when you are sick?",
+     "pics": [
+      "👩‍⚕️",
+      "👩‍🍳",
+      "🧑‍🌾"
+     ],
+     "options": [
+      "Nurse",
+      "Chef",
+      "Farmer"
+     ],
+     "answer": 0,
+     "hints": [
+      "They work at a clinic.",
+      "They care for sick people.",
+      "Nurse."
+     ],
+     "explain": "Nurses help sick people."
+    },
+    {
+     "type": "mcq",
+     "q": "Which number calls the police?",
+     "options": [
+      "10111",
+      "123",
+      "999",
+      "555"
+     ],
+     "answer": 0,
+     "hints": [
+      "It starts with 10.",
+      "Five digits.",
+      "10111."
+     ],
+     "explain": "The police number in South Africa is 10111."
+    },
+    {
+     "type": "mcq",
+     "q": "Who puts out fires?",
+     "pics": [
+      "👩‍🚒",
+      "👩‍🏫",
+      "👮"
+     ],
+     "options": [
+      "Firefighter",
+      "Teacher",
+      "Police officer"
+     ],
+     "answer": 0,
+     "hints": [
+      "They use hoses.",
+      "A big red truck.",
+      "Firefighter."
+     ],
+     "explain": "Firefighters put out fires."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The helpers",
+     "Emergency numbers",
+     "Saying thank you",
+     "Not sure"
+    ]
+   },
+   "parent": "Learn the emergency numbers 10111 and 10177 together.",
+   "teacher": "Shows identifying community helpers and emergency numbers (CAPS Grade 1 Life Skills: beginning knowledge).",
+   "done": "Many people help us; know who to call in an emergency."
   },
   {
    "subject": "English Home Language",
@@ -2966,6 +3698,100 @@
    "parent": "Your child explored food, sleep and exercise choices that keep them healthy.",
    "teacher": "Who we are: shows identifying healthy choices and taking responsibility for wellbeing (balanced).",
    "done": "Healthy food, water, sleep and play keep me strong."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "id": "sid1-match",
+   "grade": 1,
+   "title": "Matching pairs",
+   "topic": "Number concept: matching",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Mathematics (pre-number skills: matching identical objects)",
+   "intention": "Today I am finding things that are the same.",
+   "prompt": "Can you find two shoes that match?",
+   "lesson": [
+    {
+     "h": "The same",
+     "say": "These two are the same. They match.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🧦 🧦</p>"
+    },
+    {
+     "h": "Not the same",
+     "say": "These are not the same. A sock and a cup don't match.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🧦 ☕</p>"
+    },
+    {
+     "h": "Find the pair",
+     "say": "Look for the one that is the same.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🍎 → 🍎</p>"
+    }
+   ],
+   "example": {
+    "q": "Find the same: 🚗",
+    "steps": [
+     "Look at 🚗.",
+     "Find another 🚗.",
+     "They match."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which matches 🍌?",
+     "pics": [
+      "🍌",
+      "🍎",
+      "🥕"
+     ],
+     "options": [
+      "Banana",
+      "Apple",
+      "Carrot"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the shape.",
+      "It is yellow.",
+      "Banana."
+     ],
+     "explain": "🍌 matches 🍌."
+    },
+    {
+     "type": "mcq",
+     "q": "Which matches 👟?",
+     "pics": [
+      "👟",
+      "🧢",
+      "👕"
+     ],
+     "options": [
+      "Shoe",
+      "Cap",
+      "Shirt"
+     ],
+     "answer": 0,
+     "hints": [
+      "You wear it on your foot.",
+      "It looks the same.",
+      "Shoe."
+     ],
+     "explain": "👟 matches 👟."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Looking carefully",
+     "The pictures",
+     "Finding pairs",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child matched identical objects. Pair socks together after washing.",
+   "teacher": "Shows matching identical objects as a pre-number skill (CAPS for SID: Mathematics).",
+   "done": "Look carefully to find the same."
   }
  ],
  "words": {
@@ -3147,6 +3973,82 @@
     ]
    ]
   },
+  "camp1-position": {
+   "words": [
+    [
+     "⬆️",
+     "Above",
+     "higher than something"
+    ],
+    [
+     "⬇️",
+     "Under",
+     "lower than something, beneath it"
+    ],
+    [
+     "↔️",
+     "Next to",
+     "right beside something"
+    ]
+   ]
+  },
+  "camp1-retell": {
+   "words": [
+    [
+     "🔁",
+     "Retell",
+     "tell a story again in your own words"
+    ],
+    [
+     "🏁",
+     "Beginning",
+     "the start of a story"
+    ],
+    [
+     "🔚",
+     "End",
+     "the last part of a story"
+    ]
+   ]
+  },
+  "camp1-senses": {
+   "words": [
+    [
+     "👀",
+     "Sense",
+     "a way your body knows about the world"
+    ],
+    [
+     "👅",
+     "Taste",
+     "the sense your tongue uses"
+    ],
+    [
+     "✋",
+     "Touch",
+     "the sense your skin uses"
+    ]
+   ]
+  },
+  "pyp1-sci-materials": {
+   "words": [
+    [
+     "🧱",
+     "Material",
+     "what something is made of"
+    ],
+    [
+     "☔",
+     "Waterproof",
+     "doesn't let water through"
+    ],
+    [
+     "🪟",
+     "Transparent",
+     "you can see through it"
+    ]
+   ]
+  },
   "camp1-bonds": {
    "words": [
     [
@@ -3196,6 +4098,63 @@
      "🍂",
      "Once alive",
      "it was alive before, like a dry leaf"
+    ]
+   ]
+  },
+  "m1-days": {
+   "words": [
+    [
+     "📅",
+     "Week",
+     "seven days"
+    ],
+    [
+     "🌅",
+     "Morning",
+     "the early part of the day"
+    ],
+    [
+     "🌙",
+     "Night",
+     "when it is dark and we sleep"
+    ]
+   ]
+  },
+  "e1-adjectives": {
+   "words": [
+    [
+     "🎨",
+     "Adjective",
+     "a describing word"
+    ],
+    [
+     "🔴",
+     "Colour",
+     "red, blue, green and more"
+    ],
+    [
+     "📏",
+     "Size",
+     "how big or small something is"
+    ]
+   ]
+  },
+  "l1-helpers": {
+   "words": [
+    [
+     "👩‍⚕️",
+     "Nurse",
+     "someone who cares for sick people"
+    ],
+    [
+     "👮",
+     "Police officer",
+     "someone who keeps people safe"
+    ],
+    [
+     "🚑",
+     "Emergency",
+     "a dangerous situation needing help fast"
     ]
    ]
   },
@@ -3334,6 +4293,25 @@
      "😴",
      "Rest",
      "sleep or stay still so your body can recover"
+    ]
+   ]
+  },
+  "sid1-match": {
+   "words": [
+    [
+     "🧦",
+     "Same",
+     "looks just like the other"
+    ],
+    [
+     "👯",
+     "Pair",
+     "two that go together"
+    ],
+    [
+     "🔍",
+     "Look",
+     "use your eyes carefully"
     ]
    ]
   }

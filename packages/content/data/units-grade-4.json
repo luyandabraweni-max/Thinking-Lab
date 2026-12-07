@@ -1818,6 +1818,315 @@
    "done": "Calm words solve more problems than angry ones."
   },
   {
+   "curriculum": "Cambridge",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "camp4-perimeter",
+   "grade": 4,
+   "title": "Perimeter",
+   "topic": "Geometry and measure: perimeter",
+   "category": "Problem Solving",
+   "caps": "Cambridge Primary Mathematics (0096), Stage 4: Geometry and measure: draw rectangles and measure and calculate their perimeter",
+   "intention": "Today I am calculating the perimeter of rectangles.",
+   "prompt": "How long is a walk all the way around a sports field?",
+   "lesson": [
+    {
+     "h": "What perimeter is",
+     "say": "Perimeter is the total distance around the outside of a shape.",
+     "html": "<p>Walk all the way around the edge.</p>"
+    },
+    {
+     "h": "Rectangles",
+     "say": "A rectangle has two pairs of equal sides. Add the length and width, then double it.",
+     "html": "<p>Perimeter = 2 × (length + width)</p>"
+    },
+    {
+     "h": "Units",
+     "say": "Perimeter is a length, so it's measured in centimetres or metres.",
+     "html": "<p>cm, m</p>"
+    }
+   ],
+   "example": {
+    "q": "A rectangle is 7 cm by 3 cm. Find its perimeter.",
+    "steps": [
+     "7 + 3 = 10.",
+     "Double it: 2 × 10.",
+     "20 cm."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "A rectangle is 5 m by 2 m. What is its perimeter in m?",
+     "answer": "14",
+     "options": [
+      "14",
+      "10",
+      "7",
+      "20"
+     ],
+     "hints": [
+      "5 + 2 = 7.",
+      "Double it.",
+      "14."
+     ],
+     "explain": "2 × (5 + 2) = 14 m."
+    },
+    {
+     "type": "num",
+     "q": "A square has sides of 6 cm. What is its perimeter in cm?",
+     "answer": "24",
+     "options": [
+      "24",
+      "36",
+      "12",
+      "6"
+     ],
+     "hints": [
+      "A square has 4 equal sides.",
+      "4 × 6.",
+      "24."
+     ],
+     "explain": "4 × 6 = 24 cm."
+    },
+    {
+     "type": "mcq",
+     "q": "Which unit could you use for perimeter?",
+     "options": [
+      "Metres",
+      "Litres",
+      "Kilograms",
+      "Seconds"
+     ],
+     "answer": 0,
+     "hints": [
+      "Perimeter is a length.",
+      "Length is measured in…",
+      "Metres."
+     ],
+     "explain": "Perimeter is a length, measured in metres or centimetres."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Adding then doubling",
+     "Squares",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Measure the perimeter of a table or rug at home together.",
+   "teacher": "Shows calculating the perimeter of rectangles and squares (Cambridge Primary Mathematics Stage 4: geometry and measure).",
+   "done": "Perimeter = 2 × (length + width)."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "English",
+   "domain": "Communication and Expression",
+   "id": "camp4-poetry",
+   "grade": 4,
+   "title": "Reading a poem",
+   "topic": "Reading: poetry and imagery",
+   "category": "Communication",
+   "caps": "Cambridge Primary English (0058), Stage 4: Reading: explore how poets use imagery, rhythm and sound effects",
+   "intention": "Today I am finding images and sound effects in a poem.",
+   "prompt": "What makes a poem different from a story?",
+   "lesson": [
+    {
+     "h": "Read the poem",
+     "say": "Listen to this poem about a storm.",
+     "html": "<div class=\"passage-text\"><p><b>Storm</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>The sky growls like a hungry lion,<br>the rain drums, drums, drums on the roof,<br>and lightning cracks the night in two.</p></div>"
+    },
+    {
+     "h": "Imagery",
+     "say": "Imagery helps us picture things. 'The sky growls like a hungry lion' is a simile: it compares the thunder to a lion.",
+     "html": "<p>Simile: compares using 'like' or 'as'.</p>"
+    },
+    {
+     "h": "Sound effects",
+     "say": "'Drums, drums, drums' repeats a word to copy the sound of rain. 'Cracks' sounds sharp, like lightning.",
+     "html": "<p>Repetition and sharp words create sound.</p>"
+    }
+   ],
+   "example": {
+    "q": "Why compare the sky to a hungry lion?",
+    "steps": [
+     "Lions roar loudly.",
+     "A hungry lion is fierce.",
+     "It makes the thunder sound loud and scary."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "'The sky growls like a hungry lion' is a…",
+     "options": [
+      "simile",
+      "fact",
+      "question",
+      "list"
+     ],
+     "answer": 0,
+     "hints": [
+      "It uses 'like'.",
+      "It compares two things.",
+      "Simile."
+     ],
+     "explain": "It compares using 'like', so it's a simile."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does the poet repeat 'drums'?",
+     "options": [
+      "To copy the sound of rain hitting the roof",
+      "Because the poet forgot",
+      "To make it shorter",
+      "To show it is sunny"
+     ],
+     "answer": 0,
+     "hints": [
+      "Listen to the repeated word.",
+      "Rain hits again and again.",
+      "It copies the sound."
+     ],
+     "explain": "Repeating 'drums' echoes the steady sound of rain."
+    },
+    {
+     "type": "mcq",
+     "q": "What mood does the poem create?",
+     "options": [
+      "Wild and dramatic",
+      "Calm and sleepy",
+      "Silly and funny",
+      "Sad and lonely"
+     ],
+     "answer": 0,
+     "hints": [
+      "Growling, drumming, cracking.",
+      "Strong, loud words.",
+      "Dramatic."
+     ],
+     "explain": "The loud, strong images create a wild, dramatic mood."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Spotting similes",
+     "Hearing sound effects",
+     "Thinking about mood",
+     "Not sure"
+    ]
+   },
+   "parent": "Read a poem aloud together and talk about the pictures it puts in your head.",
+   "teacher": "Shows identifying similes, repetition and sound effects and their effect on mood (Cambridge Primary English Stage 4: reading poetry).",
+   "done": "Look for images and sounds, and think about the mood they create."
+  },
+  {
+   "curriculum": "Cambridge",
+   "subject": "Science",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "camp4-skeleton",
+   "grade": 4,
+   "title": "Skeletons and muscles",
+   "topic": "Biology: skeleton and muscles",
+   "caps": "Cambridge Primary Science (0097), Stage 4: Biology: describe the functions of the human skeleton and how muscles work in pairs to move bones",
+   "intention": "Today I am explaining what the skeleton does and how muscles move us.",
+   "prompt": "What would you be like without bones?",
+   "lesson": [
+    {
+     "h": "The skeleton's jobs",
+     "say": "The skeleton supports the body, protects organs, and helps us move. The skull protects the brain, and the ribs protect the heart and lungs.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Support</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Protect</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Move</span></div>"
+    },
+    {
+     "h": "Muscles pull",
+     "say": "Muscles move bones by pulling. They can't push.",
+     "html": "<p>Muscles only pull.</p>"
+    },
+    {
+     "h": "Working in pairs",
+     "say": "Muscles work in pairs. To bend your arm, the biceps contracts. To straighten it, the triceps contracts.",
+     "html": "<p>Bend: biceps · Straighten: triceps</p>"
+    }
+   ],
+   "example": {
+    "q": "Which bones protect the heart?",
+    "steps": [
+     "The heart is in the chest.",
+     "The chest is protected by a cage of bones.",
+     "The ribs."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does the skull protect?",
+     "options": [
+      "The brain",
+      "The heart",
+      "The stomach",
+      "The lungs"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's in your head.",
+      "You think with it.",
+      "The brain."
+     ],
+     "explain": "The skull protects the brain."
+    },
+    {
+     "type": "mcq",
+     "q": "Muscles move bones by…",
+     "options": [
+      "pulling",
+      "pushing",
+      "spinning",
+      "melting"
+     ],
+     "answer": 0,
+     "hints": [
+      "They contract and get shorter.",
+      "They can't push.",
+      "Pulling."
+     ],
+     "explain": "Muscles can only pull."
+    },
+    {
+     "type": "mcq",
+     "q": "Which muscle contracts to bend your arm?",
+     "options": [
+      "Biceps",
+      "Triceps",
+      "Heart",
+      "Calf"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's at the front of the upper arm.",
+      "Flex your arm and feel it.",
+      "Biceps."
+     ],
+     "explain": "The biceps contracts to bend the arm."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The three jobs",
+     "Muscles in pairs",
+     "Feeling my own arm",
+     "Not sure"
+    ]
+   },
+   "parent": "Feel your biceps and triceps as you bend and straighten your arms together.",
+   "teacher": "Shows describing skeleton functions and antagonistic muscle pairs (Cambridge Primary Science Stage 4: biology).",
+   "done": "Bones support, protect and help us move; muscles pull in pairs."
+  },
+  {
    "subject": "Mathematics",
    "curriculum": "Cambridge",
    "domain": "Logical and Analytical Thinking",
@@ -2303,6 +2612,311 @@
    "parent": "Your child learned how warm and cool colours create mood. Make a picture together that feels calm, then one that feels exciting.",
    "teacher": "Shows mixing secondary colours and choosing warm or cool colours to communicate mood (CAPS Intermediate Phase Life Skills: Creative Arts, visual arts).",
    "done": "Warm colours feel lively; cool colours feel calm."
+  },
+  {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m4-3d-objects",
+   "grade": 4,
+   "title": "3-D objects",
+   "topic": "Space and shape: 3-D objects",
+   "category": "Pattern Thinking",
+   "caps": "CAPS Grade 4 Mathematics: Space and shape: 3-D objects (prisms, pyramids, cylinders, cones and spheres), their faces and surfaces",
+   "intention": "Today I am naming 3-D objects by their faces.",
+   "prompt": "What shape is a tin of beans?",
+   "lesson": [
+    {
+     "h": "Flat and curved",
+     "say": "3-D objects have faces. Some faces are flat, some surfaces are curved.",
+     "html": "<p>Box: flat faces · ball: curved surface</p>"
+    },
+    {
+     "h": "Prisms and pyramids",
+     "say": "A prism has the same shape at both ends, like a box. A pyramid has a base and triangles meeting at a point.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Prism: same ends</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Pyramid: point on top</span></div>"
+    },
+    {
+     "h": "Round objects",
+     "say": "A cylinder is like a tin. A cone is like an ice-cream cone. A sphere is like a ball.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🥫 🍦 ⚽</p>"
+    }
+   ],
+   "example": {
+    "q": "How many faces does a box (rectangular prism) have?",
+    "steps": [
+     "Top and bottom: 2.",
+     "Front and back: 2. Two sides: 2.",
+     "6 faces."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "A tin of beans is a…",
+     "options": [
+      "cylinder",
+      "cone",
+      "sphere",
+      "pyramid"
+     ],
+     "answer": 0,
+     "hints": [
+      "Flat circles at both ends.",
+      "A curved side.",
+      "Cylinder."
+     ],
+     "explain": "A tin is a cylinder."
+    },
+    {
+     "type": "num",
+     "q": "How many faces does a cube have?",
+     "answer": "6",
+     "options": [
+      "6",
+      "4",
+      "8",
+      "12"
+     ],
+     "hints": [
+      "Like a dice.",
+      "Count all the sides.",
+      "6."
+     ],
+     "explain": "A cube has 6 faces."
+    },
+    {
+     "type": "mcq",
+     "q": "Which object has only a curved surface?",
+     "options": [
+      "Sphere",
+      "Cube",
+      "Pyramid",
+      "Prism"
+     ],
+     "answer": 0,
+     "hints": [
+      "It rolls in every direction.",
+      "Like a ball.",
+      "Sphere."
+     ],
+     "explain": "A sphere has only a curved surface."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Flat vs curved",
+     "Prisms vs pyramids",
+     "Everyday objects",
+     "Not sure"
+    ]
+   },
+   "parent": "Find 3-D objects in your kitchen: tins, boxes, oranges and cones.",
+   "teacher": "Shows naming and describing 3-D objects by faces and surfaces (CAPS Grade 4 Mathematics: space and shape).",
+   "done": "Count flat faces and look for curved surfaces to name 3-D objects."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e4-pronouns",
+   "grade": 4,
+   "title": "Pronouns",
+   "topic": "Language structures: pronouns",
+   "category": "Flexible Thinking",
+   "caps": "CAPS Grade 4 English Home Language: Language structures: personal pronouns to avoid repetition",
+   "intention": "Today I am using pronouns so my writing doesn't repeat names.",
+   "prompt": "What's wrong with: 'Thabo said Thabo was hungry'?",
+   "lesson": [
+    {
+     "h": "What pronouns do",
+     "say": "Pronouns replace nouns so we don't repeat them: Thabo was hungry, so he ate.",
+     "html": "<p>Thabo → <b>he</b></p>"
+    },
+    {
+     "h": "Common pronouns",
+     "say": "I, you, he, she, it, we and they. Also me, him, her, us and them.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">I / me</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">he / him</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">she / her</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">we / us</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">they / them</span></div>"
+    },
+    {
+     "h": "Clear meaning",
+     "say": "Make sure the reader knows who the pronoun means.",
+     "html": "<p>Lindi and Ayanda played. <b>They</b> laughed.</p>"
+    }
+   ],
+   "example": {
+    "q": "Replace the repeated noun: 'The dog wagged the dog's tail.'",
+    "steps": [
+     "The dog is repeated.",
+     "Use its.",
+     "The dog wagged its tail."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Sipho and I went home. ___ were tired.",
+     "options": [
+      "We",
+      "They",
+      "He",
+      "Us"
+     ],
+     "answer": 0,
+     "hints": [
+      "Sipho and I.",
+      "Includes me.",
+      "We."
+     ],
+     "explain": "Sipho and I = we."
+    },
+    {
+     "type": "mcq",
+     "q": "Give the book to Lerato. Give it to ___.",
+     "options": [
+      "her",
+      "she",
+      "him",
+      "they"
+     ],
+     "answer": 0,
+     "hints": [
+      "Lerato is a girl.",
+      "After 'to', use her.",
+      "Her."
+     ],
+     "explain": "'Her' replaces Lerato after 'to'."
+    },
+    {
+     "type": "mcq",
+     "q": "Which word is a pronoun?",
+     "options": [
+      "they",
+      "table",
+      "quickly",
+      "green"
+     ],
+     "answer": 0,
+     "hints": [
+      "It replaces a noun.",
+      "It stands for people.",
+      "They."
+     ],
+     "explain": "'They' is a pronoun."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Replacing nouns",
+     "Choosing the right pronoun",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Point out pronouns in a story and ask who each one refers to.",
+   "teacher": "Shows using personal pronouns correctly to avoid repetition (CAPS Grade 4 English: language structures).",
+   "done": "Pronouns replace nouns: he, she, it, we, they."
+  },
+  {
+   "subject": "Life Skills",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "l4-exercise",
+   "grade": 4,
+   "title": "Why exercise matters",
+   "topic": "Physical education: fitness and health",
+   "caps": "CAPS Grade 4 Life Skills: Physical education: the benefits of physical activity, warming up and cooling down",
+   "intention": "Today I am explaining why exercise is good for me and how to do it safely.",
+   "prompt": "What is your favourite way to move?",
+   "lesson": [
+    {
+     "h": "Benefits",
+     "say": "Exercise makes your heart and muscles strong, helps you sleep and improves your mood.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Strong heart</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Strong muscles</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Better mood</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Better sleep</span></div>"
+    },
+    {
+     "h": "Warm up",
+     "say": "Before exercise, warm up with gentle movements, like jogging on the spot and arm circles, to prepare your muscles.",
+     "html": "<p>Warm up → exercise → cool down</p>"
+    },
+    {
+     "h": "Cool down",
+     "say": "After exercise, cool down with walking and stretching. Drink water.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🚶 🤸 💧</p>"
+    }
+   ],
+   "example": {
+    "q": "Why warm up before soccer?",
+    "steps": [
+     "Cold muscles can get hurt.",
+     "Warming up gets blood flowing.",
+     "It helps prevent injuries."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which is a benefit of exercise?",
+     "options": [
+      "A stronger heart",
+      "Worse sleep",
+      "Weaker muscles",
+      "Less energy"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's good for your body.",
+      "Your heart is a muscle.",
+      "A stronger heart."
+     ],
+     "explain": "Exercise makes your heart stronger."
+    },
+    {
+     "type": "order",
+     "q": "Put these in order.",
+     "items": [
+      "Warm up",
+      "Exercise",
+      "Cool down"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Prepare first.",
+      "Then play.",
+      "Then relax."
+     ],
+     "explain": "Warm up, exercise, cool down."
+    },
+    {
+     "type": "mcq",
+     "q": "Why should you drink water after exercise?",
+     "options": [
+      "To replace water lost through sweat",
+      "To get fizzy",
+      "To stop exercising",
+      "It doesn't matter"
+     ],
+     "answer": 0,
+     "hints": [
+      "You sweat when you exercise.",
+      "You lose water.",
+      "Replace it."
+     ],
+     "explain": "Water replaces what you lose by sweating."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The benefits",
+     "Warm up and cool down",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Go for a walk or play a game together, warming up first.",
+   "teacher": "Shows explaining the benefits of physical activity and safe warm-up and cool-down routines (CAPS Grade 4 Life Skills: PE).",
+   "done": "Warm up, move, cool down, and drink water."
   },
   {
    "subject": "English Home Language",
@@ -3142,6 +3756,194 @@
    "parent": "Your child explored how levers, ramps and wheels make work easier.",
    "teacher": "How the world works: shows identifying simple machines and explaining how they reduce effort (thinker).",
    "done": "Levers, ramps and wheels make work easier."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "category": "Communication",
+   "id": "sid4-details",
+   "grade": 4,
+   "title": "My details",
+   "topic": "Writing: personal details",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Language (functional writing: name, address and a trusted phone number)",
+   "intention": "Today I am learning my name, my address and who to phone.",
+   "prompt": "Who would you phone if you got lost?",
+   "lesson": [
+    {
+     "h": "Why it matters",
+     "say": "If you get lost, you can tell a safe person your name and where you live.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🧑 🏠 📞</p>"
+    },
+    {
+     "h": "My address",
+     "say": "Your address is where you live: your house number and street.",
+     "html": "<p>12 Protea Street</p>"
+    },
+    {
+     "h": "A safe number",
+     "say": "Learn one phone number of someone who cares for you, like your mom or gran.",
+     "html": "<p>📞 Gran: 072 …</p>"
+    }
+   ],
+   "example": {
+    "q": "A police officer asks, 'Where do you live?' What do you say?",
+    "steps": [
+     "Stay calm.",
+     "Say your house number and street.",
+     "Say who to phone."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is an address?",
+     "pics": [
+      "🏠",
+      "🍎",
+      "⚽"
+     ],
+     "options": [
+      "Where I live",
+      "My lunch",
+      "A game"
+     ],
+     "answer": 0,
+     "hints": [
+      "It is about your home.",
+      "Your street.",
+      "Where I live."
+     ],
+     "explain": "An address tells where you live."
+    },
+    {
+     "type": "mcq",
+     "q": "You are lost. Who can you ask for help?",
+     "pics": [
+      "👮",
+      "🐕",
+      "🚗"
+     ],
+     "options": [
+      "A police officer",
+      "A dog",
+      "A car"
+     ],
+     "answer": 0,
+     "hints": [
+      "Find a safe person.",
+      "They wear a uniform.",
+      "Police officer."
+     ],
+     "explain": "A police officer is a safe person to ask."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Practising my address",
+     "The safe person",
+     "The pictures",
+     "Not sure"
+    ]
+   },
+   "parent": "Practise your child's address and one trusted phone number together, often.",
+   "teacher": "Shows recalling and stating personal details for safety (CAPS for SID: functional language).",
+   "done": "Know your name, your address and one safe number."
+  },
+  {
+   "curriculum": "CAPS-SID",
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "id": "sid4-cups",
+   "grade": 4,
+   "title": "Measuring with cups",
+   "topic": "Measurement: cups and spoons",
+   "caps": "CAPS for Learners with Severe Intellectual Disability (draft): Mathematics (measurement: measure ingredients with cups and spoons)",
+   "intention": "Today I am measuring with cups and spoons.",
+   "prompt": "How do you make porridge?",
+   "lesson": [
+    {
+     "h": "A cup",
+     "say": "We use a cup to measure. Fill it to the top.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🥛</p>"
+    },
+    {
+     "h": "A spoon",
+     "say": "A spoon measures small amounts, like sugar or salt.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🥄</p>"
+    },
+    {
+     "h": "Count them",
+     "say": "Two cups of water means fill the cup two times.",
+     "html": "<p style=\"font-size:2rem;margin:0\">🥛 🥛</p>"
+    }
+   ],
+   "example": {
+    "q": "The recipe says 3 cups of water.",
+    "steps": [
+     "Fill the cup.",
+     "Pour it in. Count: 1.",
+     "Do it again: 2, 3."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "2 cups of water. Which picture?",
+     "pics": [
+      "🥛🥛",
+      "🥛",
+      "🥛🥛🥛"
+     ],
+     "options": [
+      "Two cups",
+      "One cup",
+      "Three cups"
+     ],
+     "answer": 0,
+     "hints": [
+      "Count the cups.",
+      "One, two.",
+      "Two cups."
+     ],
+     "explain": "🥛🥛 shows 2 cups."
+    },
+    {
+     "type": "mcq",
+     "q": "What do we use for a little bit of salt?",
+     "pics": [
+      "🥄",
+      "🪣",
+      "🥛"
+     ],
+     "options": [
+      "Spoon",
+      "Bucket",
+      "Cup"
+     ],
+     "answer": 0,
+     "hints": [
+      "A little bit.",
+      "It is small.",
+      "Spoon."
+     ],
+     "explain": "A spoon measures small amounts."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Counting cups",
+     "The pictures",
+     "Cooking",
+     "Not sure"
+    ]
+   },
+   "parent": "Let your child measure ingredients with cups and spoons when you cook.",
+   "teacher": "Shows measuring with non-standard and kitchen measures and counting repeated measures (CAPS for SID: measurement).",
+   "done": "Fill the cup to the top, and count each one."
   }
  ],
  "words": {
@@ -3412,6 +4214,63 @@
     ]
    ]
   },
+  "camp4-perimeter": {
+   "words": [
+    [
+     "🔲",
+     "Perimeter",
+     "the distance all the way around a shape"
+    ],
+    [
+     "📏",
+     "Length",
+     "how long something is"
+    ],
+    [
+     "↔️",
+     "Width",
+     "how wide something is"
+    ]
+   ]
+  },
+  "camp4-poetry": {
+   "words": [
+    [
+     "🦁",
+     "Simile",
+     "comparing two things using like or as"
+    ],
+    [
+     "🥁",
+     "Repetition",
+     "saying the same word again"
+    ],
+    [
+     "🌩️",
+     "Mood",
+     "the feeling a poem creates"
+    ]
+   ]
+  },
+  "camp4-skeleton": {
+   "words": [
+    [
+     "💀",
+     "Skeleton",
+     "all the bones in your body"
+    ],
+    [
+     "💪",
+     "Muscle",
+     "a body part that pulls bones to move them"
+    ],
+    [
+     "🫁",
+     "Ribs",
+     "bones that protect your heart and lungs"
+    ]
+   ]
+  },
   "camp4-arrays": {
    "words": [
     [
@@ -3490,6 +4349,63 @@
      "❄️",
      "Cool colour",
      "blue, green or purple"
+    ]
+   ]
+  },
+  "m4-3d-objects": {
+   "words": [
+    [
+     "🧊",
+     "3-D object",
+     "a solid shape you can hold"
+    ],
+    [
+     "⬛",
+     "Face",
+     "a flat surface of a 3-D object"
+    ],
+    [
+     "🔺",
+     "Pyramid",
+     "a 3-D shape with triangles meeting at a point"
+    ]
+   ]
+  },
+  "e4-pronouns": {
+   "words": [
+    [
+     "👤",
+     "Pronoun",
+     "a word that takes the place of a noun"
+    ],
+    [
+     "🏷️",
+     "Noun",
+     "a naming word"
+    ],
+    [
+     "🔁",
+     "Repeat",
+     "say again"
+    ]
+   ]
+  },
+  "l4-exercise": {
+   "words": [
+    [
+     "🏃",
+     "Exercise",
+     "moving your body to keep healthy"
+    ],
+    [
+     "🔥",
+     "Warm up",
+     "gentle movement before exercise"
+    ],
+    [
+     "🧘",
+     "Cool down",
+     "slow movement and stretching after exercise"
     ]
    ]
   },
@@ -3628,6 +4544,44 @@
      "📐",
      "Ramp",
      "a slope that makes lifting easier"
+    ]
+   ]
+  },
+  "sid4-details": {
+   "words": [
+    [
+     "🏠",
+     "Address",
+     "where I live"
+    ],
+    [
+     "📞",
+     "Phone number",
+     "the numbers to call someone"
+    ],
+    [
+     "👮",
+     "Safe person",
+     "someone who can help, like a police officer"
+    ]
+   ]
+  },
+  "sid4-cups": {
+   "words": [
+    [
+     "🥛",
+     "Cup",
+     "used to measure drinks and food"
+    ],
+    [
+     "🥄",
+     "Spoon",
+     "used to measure small amounts"
+    ],
+    [
+     "🔢",
+     "Count",
+     "say the numbers one by one"
     ]
    ]
   }

@@ -2611,6 +2611,321 @@
    "done": "Use voice, body and space, and stay in character."
   },
   {
+   "subject": "Mathematics",
+   "domain": "Logical and Analytical Thinking",
+   "id": "m7-probability",
+   "grade": 7,
+   "title": "Probability",
+   "topic": "Data handling: probability",
+   "category": "Flexible Thinking",
+   "caps": "CAPS Grade 7 Mathematics: Data handling: probability: list possible outcomes and calculate probability and relative frequency",
+   "intention": "Today I am calculating probability.",
+   "prompt": "What are your chances of rolling a 6?",
+   "lesson": [
+    {
+     "h": "Outcomes",
+     "say": "An outcome is a possible result. A dice has 6 outcomes: 1, 2, 3, 4, 5, 6.",
+     "html": "<p>Dice: 1, 2, 3, 4, 5, 6</p>"
+    },
+    {
+     "h": "Probability",
+     "say": "Probability equals the number of favourable outcomes divided by the total number of outcomes.",
+     "html": "<p>P = favourable ÷ total</p>"
+    },
+    {
+     "h": "Relative frequency",
+     "say": "In an experiment, relative frequency is how often something happened divided by the number of trials. With many trials, it gets close to the probability.",
+     "html": "<p>Relative frequency = times it happened ÷ trials</p>"
+    }
+   ],
+   "example": {
+    "q": "What is the probability of rolling an even number?",
+    "steps": [
+     "Even outcomes: 2, 4, 6 → 3.",
+     "Total outcomes: 6.",
+     "3/6 = 1/2."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is the probability of rolling a 6 on a dice?",
+     "options": [
+      "1/6",
+      "1/2",
+      "6",
+      "1/3"
+     ],
+     "answer": 0,
+     "hints": [
+      "One favourable outcome.",
+      "Six possible outcomes.",
+      "1/6."
+     ],
+     "explain": "1 favourable out of 6 outcomes: 1/6."
+    },
+    {
+     "type": "mcq",
+     "q": "A bag has 3 red and 7 blue beads. What is P(red)?",
+     "options": [
+      "3/10",
+      "3/7",
+      "7/10",
+      "1/3"
+     ],
+     "answer": 0,
+     "hints": [
+      "Total beads: 10.",
+      "Red: 3.",
+      "3/10."
+     ],
+     "explain": "3 red out of 10 beads: 3/10."
+    },
+    {
+     "type": "mcq",
+     "q": "A coin is flipped 20 times and lands heads 12 times. Relative frequency of heads?",
+     "options": [
+      "12/20",
+      "1/2",
+      "20/12",
+      "8/20"
+     ],
+     "answer": 0,
+     "hints": [
+      "Times it happened ÷ trials.",
+      "12 ÷ 20.",
+      "12/20."
+     ],
+     "explain": "12 heads out of 20 flips: 12/20."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Listing outcomes",
+     "The formula",
+     "Relative frequency",
+     "Not sure"
+    ]
+   },
+   "parent": "Flip a coin 20 times together and compare the result with 1/2.",
+   "teacher": "Shows listing outcomes and calculating probability and relative frequency (CAPS Grade 7 Mathematics: probability).",
+   "done": "P = favourable ÷ total."
+  },
+  {
+   "subject": "English Home Language",
+   "domain": "Communication and Expression",
+   "id": "e7-diary",
+   "grade": 7,
+   "title": "Writing a diary entry",
+   "topic": "Writing: diary entry",
+   "category": "Reflection",
+   "caps": "CAPS Grade 7 English Home Language: Writing: personal and creative texts, including a diary entry in the first person with reflection",
+   "intention": "Today I am writing a diary entry that shares feelings and reflection.",
+   "prompt": "Why do people keep diaries?",
+   "lesson": [
+    {
+     "h": "Features",
+     "say": "A diary entry has a date, is written in the first person, and uses a personal, informal tone.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Date</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">First person (I)</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Informal tone</span></div>"
+    },
+    {
+     "h": "Events and feelings",
+     "say": "Tell what happened, but also how you felt and what you think about it.",
+     "html": "<div class=\"passage-text\"><p><b>Diary extract</b> <span class=\"muted\">(a 2to.iQ text)</span></p><p>Tuesday, 4 March<br>Dear Diary,<br>Today I finally spoke in front of the class. My hands were shaking, but when everyone clapped, I felt ten feet tall. Maybe I'm braver than I think.</p></div>"
+    },
+    {
+     "h": "Reflection",
+     "say": "End by reflecting: what did you learn, or what will you do next?",
+     "html": "<p>“Maybe I'm braver than I think.”</p>"
+    }
+   ],
+   "example": {
+    "q": "Which sentence shows reflection?",
+    "steps": [
+     "Look for thinking about meaning.",
+     "'Maybe I'm braver than I think.'",
+     "That's reflection."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "A diary entry is usually written in the…",
+     "options": [
+      "first person",
+      "third person",
+      "second person",
+      "passive voice"
+     ],
+     "answer": 0,
+     "hints": [
+      "You write about yourself.",
+      "I, me, my.",
+      "First person."
+     ],
+     "explain": "Diaries use the first person: I."
+    },
+    {
+     "type": "mcq",
+     "q": "In the extract, how did the writer feel when everyone clapped?",
+     "options": [
+      "Proud and confident",
+      "Bored",
+      "Angry",
+      "Sleepy"
+     ],
+     "answer": 0,
+     "hints": [
+      "'I felt ten feet tall.'",
+      "That's a big, good feeling.",
+      "Proud."
+     ],
+     "explain": "'Ten feet tall' shows pride and confidence."
+    },
+    {
+     "type": "mcq",
+     "q": "What goes at the top of a diary entry?",
+     "options": [
+      "The date",
+      "A subject line",
+      "Yours faithfully",
+      "A bibliography"
+     ],
+     "answer": 0,
+     "hints": [
+      "Diaries track days.",
+      "When did it happen?",
+      "The date."
+     ],
+     "explain": "A diary entry starts with the date."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The features",
+     "Feelings and reflection",
+     "The extract",
+     "Not sure"
+    ]
+   },
+   "parent": "Encourage your child to keep a diary for a week.",
+   "teacher": "Shows writing a first-person diary entry with events, feelings and reflection (CAPS Grade 7 English: writing).",
+   "done": "Date, first person, feelings, and a reflection at the end."
+  },
+  {
+   "subject": "Life Orientation",
+   "domain": "Creativity and Metacognition",
+   "category": "Emotional Readiness",
+   "id": "lo7-friendships",
+   "grade": 7,
+   "title": "Healthy friendships",
+   "topic": "Development of the self in society: relationships",
+   "caps": "CAPS Grade 7 Life Orientation: Development of the self in society: healthy and unhealthy friendships and peer relationships",
+   "intention": "Today I am telling healthy friendships from unhealthy ones.",
+   "prompt": "What makes someone a good friend?",
+   "lesson": [
+    {
+     "h": "Healthy friendships",
+     "say": "In a healthy friendship, people respect each other, are honest, support each other and can disagree without being cruel.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Respect</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Honesty</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Support</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Fair disagreements</span></div>"
+    },
+    {
+     "h": "Warning signs",
+     "say": "Warning signs include pressure to do things you don't want to, put-downs, jealousy and controlling who you see.",
+     "html": "<p>Pressure · put-downs · control</p>"
+    },
+    {
+     "h": "What to do",
+     "say": "Talk honestly, set boundaries, and get help from a trusted adult if a friendship makes you feel unsafe.",
+     "html": "<p>Talk · set boundaries · get help</p>"
+    }
+   ],
+   "example": {
+    "q": "A friend says you can't sit with anyone else. Healthy?",
+    "steps": [
+     "They are controlling who you see.",
+     "That's a warning sign.",
+     "It's unhealthy: talk about it, and get help if needed."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Healthy or unhealthy?",
+     "items": [
+      "Listening to each other",
+      "Mocking you in front of others",
+      "Being honest",
+      "Pressuring you to skip school"
+     ],
+     "bins": [
+      "Healthy",
+      "Unhealthy"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which ones show respect?",
+      "Which ones hurt or pressure?",
+      "Listening and honesty are healthy."
+     ],
+     "explain": "Listening and honesty are healthy; mocking and pressure are unhealthy."
+    },
+    {
+     "type": "mcq",
+     "q": "What is a boundary?",
+     "options": [
+      "A limit about what you are okay with",
+      "A fence",
+      "A school rule",
+      "A kind of game"
+     ],
+     "answer": 0,
+     "hints": [
+      "It's about what you accept.",
+      "A personal limit.",
+      "A limit."
+     ],
+     "explain": "A boundary is a limit about what you are comfortable with."
+    },
+    {
+     "type": "mcq",
+     "q": "A friendship makes you feel unsafe. What should you do?",
+     "options": [
+      "Talk to a trusted adult",
+      "Keep it secret",
+      "Do what they say",
+      "Ignore your feelings"
+     ],
+     "answer": 0,
+     "hints": [
+      "You don't have to cope alone.",
+      "Get support.",
+      "Trusted adult."
+     ],
+     "explain": "A trusted adult can help you stay safe."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Signs of a healthy friendship",
+     "Warning signs",
+     "Setting boundaries",
+     "Not sure"
+    ]
+   },
+   "parent": "Talk with your child about what makes a good friend, and who they can go to for help.",
+   "teacher": "Shows distinguishing healthy and unhealthy relationships and strategies to respond (CAPS Grade 7 LO: development of the self in society).",
+   "done": "Good friends respect you; set boundaries and get help when needed."
+  },
+  {
    "subject": "English Home Language",
    "domain": "Communication and Expression",
    "id": "e7-formal-letter",
@@ -2829,6 +3144,237 @@
    "parent": "Your child calculated the area of triangles as half of base times height.",
    "teacher": "Shows deriving and applying A = ½bh, including identifying the perpendicular height and solving for a missing dimension (CAPS Grade 7 Mathematics).",
    "done": "Area of a triangle = ½ × base × perpendicular height."
+  },
+  {
+   "subject": "Technology",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Problem Solving",
+   "id": "tech7-structures",
+   "grade": 7,
+   "title": "Strong structures",
+   "topic": "Structures: frame and shell structures",
+   "caps": "CAPS Grade 7 Technology: Structures: frame, shell and solid structures, and strengthening with triangulation",
+   "intention": "Today I am explaining how structures are made strong and stable.",
+   "prompt": "Why do electricity pylons have so many triangles?",
+   "lesson": [
+    {
+     "h": "Three kinds of structure",
+     "say": "A frame structure has a skeleton of parts, like a pylon. A shell structure has a hard outer skin, like an egg or a cooldrink can. A solid structure is solid all through, like a brick wall.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Frame: pylon</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Shell: egg</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Solid: dam wall</span></div>"
+    },
+    {
+     "h": "Triangulation",
+     "say": "A square frame can be pushed out of shape. Adding a diagonal makes two triangles, and triangles don't change shape. This is called triangulation.",
+     "html": "<p>□ wobbles → ⊠ is rigid</p>"
+    },
+    {
+     "h": "Stability",
+     "say": "A structure is stable if it doesn't fall over. A wide base and a low centre of gravity make it more stable.",
+     "html": "<p>Wide base + low centre of gravity = stable</p>"
+    }
+   ],
+   "example": {
+    "q": "Why does a pylon use triangles?",
+    "steps": [
+     "A pylon is a frame structure.",
+     "Triangles can't be pushed out of shape.",
+     "So the pylon stays rigid in strong wind."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Sort these structures.",
+     "items": [
+      "Electricity pylon",
+      "Egg",
+      "Bicycle frame",
+      "Cooldrink can"
+     ],
+     "bins": [
+      "Frame",
+      "Shell"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Frames are skeletons of parts.",
+      "Shells have a hard outer skin.",
+      "The egg and can are shells."
+     ],
+     "explain": "Pylons and bicycle frames are frames; eggs and cans are shells."
+    },
+    {
+     "type": "mcq",
+     "q": "Why does adding a diagonal strengthen a square frame?",
+     "options": [
+      "It makes triangles, which keep their shape",
+      "It makes the frame heavier",
+      "It makes the frame taller",
+      "It uses less material"
+     ],
+     "answer": 0,
+     "hints": [
+      "Look at the shapes it makes.",
+      "Triangles are rigid.",
+      "Triangulation."
+     ],
+     "explain": "The diagonal makes two triangles, and triangles don't change shape."
+    },
+    {
+     "type": "mcq",
+     "q": "Which makes a structure more stable?",
+     "options": [
+      "A wide base",
+      "A narrow base",
+      "A high centre of gravity",
+      "Fewer supports"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think of a cone standing on its base.",
+      "Wide bases resist tipping.",
+      "A wide base."
+     ],
+     "explain": "A wide base and low centre of gravity make a structure more stable."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The three kinds",
+     "Triangulation",
+     "The pylon example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned how structures are made strong. Spot triangles in bridges, roofs and pylons.",
+   "teacher": "Shows classifying frame and shell structures and explaining triangulation and stability (CAPS Grade 7 Technology: structures).",
+   "done": "Triangles make frames rigid; a wide, low base makes structures stable."
+  },
+  {
+   "subject": "Economic and Management Sciences",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Planning and Organisation",
+   "id": "ems7-needs-wants",
+   "grade": 7,
+   "title": "Needs, wants and the economy",
+   "topic": "The economy: needs and wants, goods and services",
+   "caps": "CAPS Grade 7 Economic and Management Sciences: The economy: needs and wants, goods and services, and scarcity",
+   "intention": "Today I am telling needs from wants and explaining why we must choose.",
+   "prompt": "If you had R100, what would you buy first?",
+   "lesson": [
+    {
+     "h": "Needs and wants",
+     "say": "Needs are things we must have to survive, like food, water, shelter and clothing. Wants are things we would like but can live without.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Needs: food, water, shelter</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Wants: games, takeaways</span></div>"
+    },
+    {
+     "h": "Goods and services",
+     "say": "Goods are things you can touch, like bread. Services are things people do for you, like a haircut or a taxi ride.",
+     "html": "<p>Goods: bread, shoes · Services: haircut, taxi ride</p>"
+    },
+    {
+     "h": "Scarcity and choice",
+     "say": "Our money and resources are limited, but our wants are unlimited. This is scarcity, so we must choose what matters most.",
+     "html": "<p>Limited resources + unlimited wants = scarcity → choices</p>"
+    }
+   ],
+   "example": {
+    "q": "Lindiwe has R50. She needs bread and wants sweets. What should she buy first?",
+    "steps": [
+     "Bread is a need; sweets are a want.",
+     "Needs come first.",
+     "She buys bread, then sweets if money is left."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Sort these.",
+     "items": [
+      "Clean water",
+      "A new phone game",
+      "A warm jacket in winter",
+      "Concert tickets"
+     ],
+     "bins": [
+      "Need",
+      "Want"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Which can you not live without?",
+      "Water and warmth are essential.",
+      "Games and concerts are wants."
+     ],
+     "explain": "Water and a warm jacket are needs; a phone game and tickets are wants."
+    },
+    {
+     "type": "sort",
+     "q": "Goods or services?",
+     "items": [
+      "A loaf of bread",
+      "A haircut",
+      "School shoes",
+      "A taxi ride"
+     ],
+     "bins": [
+      "Goods",
+      "Services"
+     ],
+     "answer": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "hints": [
+      "Can you touch it?",
+      "Bread and shoes are things.",
+      "Haircuts and rides are done for you."
+     ],
+     "explain": "Bread and shoes are goods; haircuts and taxi rides are services."
+    },
+    {
+     "type": "mcq",
+     "q": "What is scarcity?",
+     "options": [
+      "Limited resources but unlimited wants",
+      "Having too much money",
+      "When shops are closed",
+      "When prices fall"
+     ],
+     "answer": 0,
+     "hints": [
+      "Think about limits.",
+      "We can't have everything.",
+      "Limited resources."
+     ],
+     "explain": "Scarcity means resources are limited while wants are unlimited."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Needs vs wants",
+     "Goods vs services",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned about needs, wants and scarcity. Plan a small shopping list together, needs first.",
+   "teacher": "Shows distinguishing needs from wants and goods from services, and explaining scarcity and choice (CAPS Grade 7 EMS: the economy).",
+   "done": "Needs before wants; scarcity means we must choose."
   },
   {
    "curriculum": "CAPS-SID",
@@ -4727,6 +5273,63 @@
     ]
    ]
   },
+  "m7-probability": {
+   "words": [
+    [
+     "🎲",
+     "Outcome",
+     "a possible result"
+    ],
+    [
+     "📈",
+     "Probability",
+     "how likely something is, from 0 to 1"
+    ],
+    [
+     "🔁",
+     "Trial",
+     "one go of an experiment"
+    ]
+   ]
+  },
+  "e7-diary": {
+   "words": [
+    [
+     "📔",
+     "Diary",
+     "a private book where you write about your days"
+    ],
+    [
+     "🙋",
+     "First person",
+     "writing with I, me and my"
+    ],
+    [
+     "🤔",
+     "Reflect",
+     "think about what something means"
+    ]
+   ]
+  },
+  "lo7-friendships": {
+   "words": [
+    [
+     "🤝",
+     "Respect",
+     "treating others as they matter"
+    ],
+    [
+     "🚧",
+     "Boundary",
+     "a limit about what you are okay with"
+    ],
+    [
+     "⚠️",
+     "Warning sign",
+     "a clue that something is wrong"
+    ]
+   ]
+  },
   "e7-formal-letter": {
    "words": [
     [
@@ -4762,6 +5365,44 @@
      "½",
      "Half",
      "one of two equal parts"
+    ]
+   ]
+  },
+  "tech7-structures": {
+   "words": [
+    [
+     "🗼",
+     "Frame structure",
+     "a structure built from a skeleton of parts"
+    ],
+    [
+     "🥚",
+     "Shell structure",
+     "a structure with a hard outer skin"
+    ],
+    [
+     "🔺",
+     "Triangulation",
+     "adding triangles to make a frame rigid"
+    ]
+   ]
+  },
+  "ems7-needs-wants": {
+   "words": [
+    [
+     "🍞",
+     "Need",
+     "something you must have to survive"
+    ],
+    [
+     "🎮",
+     "Want",
+     "something nice to have but not essential"
+    ],
+    [
+     "⚖️",
+     "Scarcity",
+     "not enough resources for everything we want"
     ]
    ]
   },

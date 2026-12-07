@@ -4494,6 +4494,423 @@
    "done": "Empathise, define, ideate, prototype, test."
   },
   {
+   "subject": "Geography",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "geo10-population",
+   "grade": 10,
+   "title": "Population pyramids",
+   "topic": "Population: structure and population pyramids",
+   "caps": "CAPS Grade 10 Geography: Population: population structure and interpreting population pyramids",
+   "intention": "Today I am reading population pyramids to describe a country's population.",
+   "prompt": "What could a country's age mix tell us about its future?",
+   "lesson": [
+    {
+     "h": "What a pyramid shows",
+     "say": "A population pyramid is a bar graph of age groups. Males are on one side, females on the other, and the youngest are at the bottom.",
+     "html": "<p>Age groups up the middle · males left · females right</p>"
+    },
+    {
+     "h": "Two shapes",
+     "say": "A wide base and narrow top shows many children and a short life expectancy: a developing country. Straighter sides show low birth rates and longer lives: a developed country.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Wide base: young, growing</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Straight sides: older, stable</span></div>"
+    },
+    {
+     "h": "Dependency",
+     "say": "Children under 15 and adults over 64 depend on the economically active group, aged 15 to 64.",
+     "html": "<p>Dependants: 0–14 and 65+</p>"
+    }
+   ],
+   "example": {
+    "q": "A pyramid has a very wide base. What does it suggest?",
+    "steps": [
+     "Many young children.",
+     "A high birth rate.",
+     "The population is growing and needs schools and clinics."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "A pyramid with a wide base shows…",
+     "options": [
+      "a high birth rate",
+      "a very old population",
+      "no children",
+      "a falling population"
+     ],
+     "answer": 0,
+     "hints": [
+      "The base is the youngest.",
+      "Wide means many children.",
+      "High birth rate."
+     ],
+     "explain": "A wide base means many young children, so a high birth rate."
+    },
+    {
+     "type": "mcq",
+     "q": "Which age group is economically active?",
+     "options": [
+      "15 to 64",
+      "0 to 14",
+      "65 and older",
+      "0 to 5"
+     ],
+     "answer": 0,
+     "hints": [
+      "Working age.",
+      "Not children or retirees.",
+      "15 to 64."
+     ],
+     "explain": "People aged 15 to 64 are the economically active group."
+    },
+    {
+     "type": "mcq",
+     "q": "A country with straight-sided pyramid is likely to need more…",
+     "options": [
+      "care for older people",
+      "primary schools",
+      "maternity clinics",
+      "baby food"
+     ],
+     "answer": 0,
+     "hints": [
+      "Straight sides mean people live longer.",
+      "More older people.",
+      "Elderly care."
+     ],
+     "explain": "Straight sides show an ageing population that needs more care for older people."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "Reading the shape",
+     "Dependants",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned to read population pyramids. Look up South Africa's pyramid online together.",
+   "teacher": "Shows interpreting population pyramids and linking structure to development and planning needs (CAPS Grade 10 Geography: population).",
+   "done": "Wide base: young and growing. Straight sides: older and stable."
+  },
+  {
+   "subject": "History",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Inquiry and Exploration",
+   "id": "his10-sa-war",
+   "grade": 10,
+   "title": "The South African War",
+   "topic": "The South African War and Union",
+   "caps": "CAPS Grade 10 History: The South African War (1899–1902) and Union: causes, the experience of black South Africans and women, and Union in 1910",
+   "intention": "Today I am explaining causes of the South African War and who it affected.",
+   "prompt": "Who suffers most in a war?",
+   "lesson": [
+    {
+     "h": "Causes",
+     "say": "The war was fought between Britain and the two Boer republics, the Transvaal and the Orange Free State. Gold on the Witwatersrand, British imperial ambitions and the rights of foreign miners, the uitlanders, were key causes.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Gold</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">British imperialism</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Uitlander rights</span></div>"
+    },
+    {
+     "h": "Not a 'white man's war'",
+     "say": "Black South Africans fought, scouted and worked on both sides. Over 100 000 were held in concentration camps, where many died, alongside Boer women and children.",
+     "html": "<p>Concentration camps: Boer and black civilians suffered greatly.</p>"
+    },
+    {
+     "h": "Union, 1910",
+     "say": "After the war, the Union of South Africa was formed in 1910. Most black South Africans were denied the vote, which led to the founding of the SANNC, later the ANC, in 1912.",
+     "html": "<p>1910 Union → 1912 SANNC</p>"
+    }
+   ],
+   "example": {
+    "q": "Why do historians reject the idea that it was a 'white man's war'?",
+    "steps": [
+     "Black South Africans fought and worked in the war.",
+     "Many were held in camps and died.",
+     "So the war deeply affected black South Africans too."
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Which discovery helped cause the war?",
+     "options": [
+      "Gold on the Witwatersrand",
+      "Oil in the Karoo",
+      "Coal in Cape Town",
+      "Copper in Durban"
+     ],
+     "answer": 0,
+     "hints": [
+      "It led to Johannesburg's growth.",
+      "Britain wanted control of it.",
+      "Gold."
+     ],
+     "explain": "Gold on the Witwatersrand made the Transvaal valuable to Britain."
+    },
+    {
+     "type": "mcq",
+     "q": "Who were held in concentration camps?",
+     "options": [
+      "Boer and black civilians",
+      "Only British soldiers",
+      "Only Boer soldiers",
+      "No one"
+     ],
+     "answer": 0,
+     "hints": [
+      "Civilians, not soldiers.",
+      "Both Boer and black families.",
+      "Boer and black civilians."
+     ],
+     "explain": "Both Boer and black civilians were held in camps, and many died."
+    },
+    {
+     "type": "order",
+     "q": "Put these events in order.",
+     "items": [
+      "Gold discovered on the Witwatersrand",
+      "The South African War begins",
+      "Union of South Africa",
+      "SANNC founded"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Gold came first (1886).",
+      "War 1899, Union 1910.",
+      "SANNC 1912."
+     ],
+     "explain": "1886, 1899, 1910, 1912."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The causes",
+     "Whose war?",
+     "The timeline",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned about the South African War and the formation of the Union.",
+   "teacher": "Shows explaining causes of the war, its impact on black South Africans and women, and the link to Union and the SANNC (CAPS Grade 10 History).",
+   "done": "Gold and empire caused the war; it affected all South Africans; Union excluded most."
+  },
+  {
+   "subject": "Accounting",
+   "domain": "Logical and Analytical Thinking",
+   "category": "Problem Solving",
+   "id": "acc10-equation",
+   "grade": 10,
+   "title": "The accounting equation",
+   "topic": "Accounting concepts: the accounting equation",
+   "caps": "CAPS Grade 10 Accounting: Accounting concepts: the accounting equation (assets = owner's equity + liabilities) and the effect of transactions",
+   "intention": "Today I am showing how transactions affect the accounting equation.",
+   "prompt": "If a business borrows money, is it richer?",
+   "lesson": [
+    {
+     "h": "The equation",
+     "say": "Assets are what a business owns. Owner's equity is what the owner has put in plus profits. Liabilities are what the business owes. Assets always equal owner's equity plus liabilities.",
+     "html": "<p>A = OE + L</p>"
+    },
+    {
+     "h": "Every transaction balances",
+     "say": "Each transaction changes at least two items, so the equation still balances.",
+     "html": "<p>Borrow R10 000: assets (bank) +10 000 · liabilities (loan) +10 000</p>"
+    },
+    {
+     "h": "Income and expenses",
+     "say": "Income increases owner's equity. Expenses decrease it.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Income ↑ OE</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Expenses ↓ OE</span></div>"
+    }
+   ],
+   "example": {
+    "q": "The business pays R2 000 rent in cash. Show the effect.",
+    "steps": [
+     "Assets (bank) decrease by R2 000.",
+     "Rent is an expense, so owner's equity decreases by R2 000.",
+     "Both sides fall by R2 000: it balances."
+    ]
+   },
+   "questions": [
+    {
+     "type": "num",
+     "q": "Assets R80 000, liabilities R30 000. What is owner's equity in rand?",
+     "answer": "50000",
+     "options": [
+      "50000",
+      "110000",
+      "30000",
+      "80000"
+     ],
+     "hints": [
+      "A = OE + L.",
+      "OE = A − L.",
+      "80 000 − 30 000."
+     ],
+     "explain": "OE = 80 000 − 30 000 = R50 000."
+    },
+    {
+     "type": "mcq",
+     "q": "The owner adds R5 000 capital. What happens?",
+     "options": [
+      "Assets +5 000 and owner's equity +5 000",
+      "Assets −5 000 and liabilities +5 000",
+      "Only liabilities change",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "hints": [
+      "Money comes into the bank.",
+      "It belongs to the owner.",
+      "Assets and OE both rise."
+     ],
+     "explain": "The bank (asset) and capital (owner's equity) both increase by R5 000."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a liability?",
+     "options": [
+      "A bank loan",
+      "Equipment",
+      "Cash in the bank",
+      "Stock for sale"
+     ],
+     "answer": 0,
+     "hints": [
+      "Something owed.",
+      "It must be paid back.",
+      "A loan."
+     ],
+     "explain": "A loan is owed, so it is a liability."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "A = OE + L",
+     "Two effects per transaction",
+     "The rent example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child learned the accounting equation. Ask them what happens when a business borrows money.",
+   "teacher": "Shows applying A = OE + L and analysing the effect of transactions (CAPS Grade 10 Accounting).",
+   "done": "Assets = owner's equity + liabilities, and every transaction keeps it balanced."
+  },
+  {
+   "subject": "Business Studies",
+   "domain": "Inquiry and Systems Thinking",
+   "category": "Planning and Organisation",
+   "id": "bus10-sectors",
+   "grade": 10,
+   "title": "Business sectors",
+   "topic": "Business environments: business sectors",
+   "caps": "CAPS Grade 10 Business Studies: Business environments: the primary, secondary and tertiary sectors and how they are linked",
+   "intention": "Today I am classifying businesses into sectors and showing how they link.",
+   "prompt": "How many businesses does it take to get bread onto your table?",
+   "lesson": [
+    {
+     "h": "Three sectors",
+     "say": "The primary sector takes natural resources from the earth, like farming and mining. The secondary sector makes goods, like bakeries and factories. The tertiary sector provides services, like shops, banks and transport.",
+     "html": "<div class=\"row\" style=\"gap:8px\"><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Primary: farm</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Secondary: mill and bakery</span><span aria-hidden=\"true\">&rarr;</span><span class=\"chip\" style=\"font-size:1rem;padding:0 10px\">Tertiary: shop</span></div>"
+    },
+    {
+     "h": "Linked together",
+     "say": "The sectors depend on each other. A wheat farmer sells to a mill, which sells flour to a bakery, which sells bread through shops.",
+     "html": "<p>Wheat → flour → bread → your table</p>"
+    },
+    {
+     "h": "South Africa",
+     "say": "Mining and agriculture remain important, but most South Africans now work in the tertiary sector.",
+     "html": "<p>Tertiary sector: the largest employer</p>"
+    }
+   ],
+   "example": {
+    "q": "Classify a coal mine, a steel factory and a truck company.",
+    "steps": [
+     "Coal mine: takes resources from the earth → primary.",
+     "Steel factory: makes goods → secondary.",
+     "Truck company: transport service → tertiary."
+    ]
+   },
+   "questions": [
+    {
+     "type": "sort",
+     "q": "Which sector?",
+     "items": [
+      "A maize farm",
+      "A clothing factory",
+      "A bank",
+      "A fishing company"
+     ],
+     "bins": [
+      "Primary",
+      "Secondary",
+      "Tertiary"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      0
+     ],
+     "hints": [
+      "Primary takes from nature.",
+      "Secondary makes things.",
+      "Tertiary provides services."
+     ],
+     "explain": "Farming and fishing are primary, factories are secondary and banks are tertiary."
+    },
+    {
+     "type": "order",
+     "q": "Put this chain in order.",
+     "items": [
+      "Cotton farm",
+      "Textile factory",
+      "Clothing shop"
+     ],
+     "orderLabel": "first to last",
+     "hints": [
+      "Start with the raw material.",
+      "Then make the product.",
+      "Then sell it."
+     ],
+     "explain": "Primary (farm), secondary (factory), tertiary (shop)."
+    },
+    {
+     "type": "mcq",
+     "q": "A tourism company belongs to which sector?",
+     "options": [
+      "Tertiary",
+      "Primary",
+      "Secondary"
+     ],
+     "answer": 0,
+     "fixed": true,
+     "hints": [
+      "Does it grow, make or serve?",
+      "It provides a service.",
+      "Tertiary."
+     ],
+     "explain": "Tourism is a service, so it's in the tertiary sector."
+    }
+   ],
+   "reflect": {
+    "q": "What helped you most?",
+    "options": [
+     "The three sectors",
+     "The supply chain",
+     "The example",
+     "Not sure"
+    ]
+   },
+   "parent": "Your child classified businesses into sectors. Trace an item at home from raw material to shop.",
+   "teacher": "Shows classifying businesses into primary, secondary and tertiary sectors and explaining their links (CAPS Grade 10 Business Studies).",
+   "done": "Primary takes, secondary makes, tertiary serves, and they all depend on each other."
+  },
+  {
    "subject": "Physical Sciences",
    "domain": "Inquiry and Systems Thinking",
    "category": "Inquiry and Exploration",
@@ -7649,6 +8066,82 @@
      "🛠️",
      "Prototype",
      "a quick model to test an idea"
+    ]
+   ]
+  },
+  "geo10-population": {
+   "words": [
+    [
+     "📊",
+     "Population pyramid",
+     "a graph of a population's ages and sexes"
+    ],
+    [
+     "👶",
+     "Birth rate",
+     "how many babies are born per 1 000 people"
+    ],
+    [
+     "👴",
+     "Dependant",
+     "someone who relies on others for support"
+    ]
+   ]
+  },
+  "his10-sa-war": {
+   "words": [
+    [
+     "⚔️",
+     "South African War",
+     "the 1899–1902 war between Britain and the Boer republics"
+    ],
+    [
+     "⛺",
+     "Concentration camp",
+     "a camp where civilians were held during the war"
+    ],
+    [
+     "🤝",
+     "Union",
+     "joining the colonies into one country in 1910"
+    ]
+   ]
+  },
+  "acc10-equation": {
+   "words": [
+    [
+     "🏦",
+     "Asset",
+     "something a business owns"
+    ],
+    [
+     "📜",
+     "Liability",
+     "something a business owes"
+    ],
+    [
+     "👤",
+     "Owner's equity",
+     "the owner's share of the business"
+    ]
+   ]
+  },
+  "bus10-sectors": {
+   "words": [
+    [
+     "🌾",
+     "Primary sector",
+     "businesses that take resources from nature"
+    ],
+    [
+     "🏭",
+     "Secondary sector",
+     "businesses that make goods"
+    ],
+    [
+     "🛍️",
+     "Tertiary sector",
+     "businesses that provide services"
     ]
    ]
   },

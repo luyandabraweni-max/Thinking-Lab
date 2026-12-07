@@ -41,9 +41,9 @@ export type Area = "maths" | "language" | "life" | "science" | "creative" | "inq
 export const AREAS: Record<Area, [string, string[]]> = {
   maths: ["Maths", ["Mathematics", "Mathematical Literacy", "Advanced Programme Mathematics", "Mathematics: Analysis and Approaches", "Mathematics: Applications and Interpretation", "Exploring Mathematics"]],
   language: ["Language", ["English Home Language", "English", "Language and Literature", "Language", "Language A: Language and Literature", "Communication"]],
-  life: ["Life skills", ["Life Skills", "Life Orientation", "Life and work skills", "Identity and Belonging", "Well-being", "Personal, Social and Physical Education", "Social Studies", "Social Sciences"]],
-  science: ["Science and technology", ["Natural Sciences and Technology", "Natural Sciences", "Life Sciences", "Combined Science", "Sciences", "Science", "Biology", "Chemistry", "Physics", "Knowledge and Understanding of the World", "Information and Communication Technology", "Physical Sciences"]],
-  creative: ["Creativity", ["Creativity", "Arts", "Creative Arts"]],
+  life: ["Life skills", ["Life Skills", "Life Orientation", "Life and work skills", "Identity and Belonging", "Well-being", "Personal, Social and Physical Education", "Social Studies", "Social Sciences", "History", "Geography", "Economic and Management Sciences", "Business Studies", "Accounting", "Economics"]],
+  science: ["Science and technology", ["Natural Sciences and Technology", "Natural Sciences", "Life Sciences", "Combined Science", "Sciences", "Science", "Biology", "Chemistry", "Physics", "Knowledge and Understanding of the World", "Information and Communication Technology", "Physical Sciences", "Technology"]],
+  creative: ["Creativity", ["Creativity", "Arts", "Creative Arts", "Visual Arts"]],
   inquiry: ["Thinking and inquiry", ["Theory of Knowledge", "Extended Essay"]]
 };
 export const areaOf = (subject: string): Area => (Object.keys(AREAS) as Area[]).find(a => AREAS[a][1].includes(subject)) ?? "life";
