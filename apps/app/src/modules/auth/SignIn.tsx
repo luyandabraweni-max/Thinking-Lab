@@ -12,11 +12,12 @@ const DOOR_TEXT: Record<Door, [string, string]> = {
   specialist: ["Specialists and teachers", "Follow your learners, set support goals, keep notes and talk with families."]
 };
 
-export function SignIn({ onAdult, onLearner, registering }: { onAdult: (a: Account) => void; onLearner: (l: DeviceLearner) => void; registering?: boolean }) {
+export function SignIn({ onAdult, onLearner, registering, onStep }: { onAdult: (a: Account) => void; onLearner: (l: DeviceLearner) => void; registering?: boolean; onStep?: (at: Step["at"]) => void }) {
   const { mode, store } = useServices();
   const [step, setStep] = useState<Step>(registering ? { at: "register", door: null } : { at: "doors" });
   const [learners, setLearners] = useState<DeviceLearner[]>([]);
   useEffect(() => { void deviceLearners(store.kv).then(setLearners); }, [store, step]);
+  useEffect(() => { onStep?.(step.at); }, [step.at, onStep]);
 
   if (step.at === "adult" || step.at === "code") return <AdultSignIn step={step} setStep={setStep} onAdult={onAdult} />;
   if (step.at === "register") return <Register door={step.door} onDone={onAdult} onBack={() => setStep({ at: "doors" })} />;

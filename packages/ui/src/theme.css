@@ -1,0 +1,58 @@
+/* The welcome look, carried into the whole app (December 2026): the welcome screens' sky, rounded Fredoka headings in deep
+   purple, and the glowing purple pill buttons with a white ring. Loaded after tokens.css and legacy.css.
+   Only the standard light look changes. Dark, high contrast and greyscale keep their tuned colours; calm drops the sky
+   and the glow. Body text stays Atkinson Hyperlegible for reading. */
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/fredoka-latin.woff2") format("woff2"); }
+
+:root {
+  --font-display: "Fredoka", "Lexend", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --heading: #3D1670;
+  --sky-top: #BFE3FB;
+  --sky-mid: #E6F3FC;
+  --btn-from: #A33BC2;
+  --btn-to: #5F1B8E;
+  --btn-ring: #FFFFFF;
+  --btn-glow: 0 6px 16px rgba(60, 10, 90, 0.28);
+  --radius: 24px;
+  --shadow: 0 1px 2px rgba(61, 22, 112, 0.06), 0 10px 28px rgba(61, 22, 112, 0.08);
+}
+/* Modes that keep their own colours: plain page, solid buttons, normal headings. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --heading: var(--ink); --sky-top: var(--bg); --sky-mid: var(--bg); --btn-from: var(--brand); --btn-to: var(--brand); --btn-ring: var(--brand); --btn-glow: none; }
+}
+:root[data-theme="dark"], :root[data-grey], :root[data-contrast="high"], :root[data-calm] {
+  --heading: var(--ink); --sky-top: var(--bg); --sky-mid: var(--bg); --btn-from: var(--brand); --btn-to: var(--brand); --btn-ring: var(--brand); --btn-glow: none;
+}
+:root[data-calm] { --shadow: 0 1px 2px rgba(45, 37, 49, 0.05); }
+
+/* The sky at the top of every page, fading into the warm page colour. */
+body { background: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 220px, var(--bg) 520px) no-repeat, var(--bg); }
+.tl-topbar { background: var(--sky-top); backdrop-filter: none; border-bottom-color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tl-topbar { background: var(--surface); border-bottom-color: var(--line); } }
+:root[data-theme="dark"] .tl-topbar, :root[data-grey] .tl-topbar, :root[data-contrast="high"] .tl-topbar, :root[data-calm] .tl-topbar { background: var(--surface); border-bottom-color: var(--line); }
+
+/* Headings: rounded and deep purple, like the welcome screens. */
+h1, h2, h3, .tl-brand { color: var(--heading); font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+
+/* Main buttons: the welcome's gradient pill with a white ring and soft glow. Hover lifts the colour, never the layout. */
+.btn.primary, .tl-btn--primary {
+  background: linear-gradient(90deg, var(--btn-from), var(--btn-to)); color: #FFFFFF;
+  border: 3px solid var(--btn-ring); box-shadow: var(--btn-glow); font-family: var(--font-display); font-weight: 600;
+}
+.btn.primary:hover, .tl-btn--primary:hover { filter: brightness(1.08); border-color: var(--btn-ring); }
+.btn.primary[disabled], .tl-btn--primary[disabled] { filter: none; box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary, :root:not([data-theme="light"]) .tl-btn--primary { color: var(--brand-ink); } }
+:root[data-theme="dark"] .btn.primary, :root[data-theme="dark"] .tl-btn--primary, :root[data-grey] .btn.primary, :root[data-grey] .tl-btn--primary { color: var(--brand-ink); }
+
+/* Other buttons and selected tabs use the rounded face too, so every control reads as one family. */
+.btn, .tl-btn { font-family: var(--font-display); }
+.tl-tabs [role="tab"][aria-selected="true"] { background: linear-gradient(90deg, var(--btn-from), var(--btn-to)); color: #FFFFFF; border-color: var(--btn-ring); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tl-tabs [role="tab"][aria-selected="true"] { color: var(--brand-ink); } }
+:root[data-theme="dark"] .tl-tabs [role="tab"][aria-selected="true"], :root[data-grey] .tl-tabs [role="tab"][aria-selected="true"] { color: var(--brand-ink); }
+/* Underlined inner tabs and the wide-screen side menu keep their quieter selected look in every mode (doubled :root so
+   these win over the dark-mode text colour above). */
+:root:root .tl-tabs.tl-tabs--underline [role="tab"][aria-selected="true"] { background: transparent; color: var(--brand); border-color: transparent; border-bottom-color: var(--brand); }
+@media (min-width: 900px) { :root:root .tl-tabs.tl-tabs--nav [role="tab"][aria-selected="true"] { background: var(--brand-soft); color: var(--brand); border-color: transparent; } }
+
+/* Someone who chose Lexend for reading keeps it for headings too. */
+:root[data-font="lexend"] { --font-display: "Lexend", system-ui, sans-serif; }
