@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./courtyard.css";
+import { CompanionMotion } from "./CompanionMotion";
 
 const greetings = [
   ["Come sit with us.", "There’s room for you under the tree."],
@@ -21,7 +22,7 @@ export function Courtyard({ enter, adults }: { enter: () => void; adults: () => 
   const lines = greetings[turn % greetings.length]!;
   return <section className="yard-welcome" data-play={motion || undefined} aria-labelledby="yard-title">
     <div className="yard-heading"><h1 id="yard-title">Come on in.</h1><p>Your way is a good way.</p></div>
-    <div className="yard-scene" role="img" aria-label="Green-gloved Pholo and Hlompho sit together beneath the courtyard tree."><i key={turn} /></div>
+    <div className="yard-scene" role="img" aria-label="Green-gloved Pholo and Hlompho sit together beneath the courtyard tree.">{motion && <CompanionMotion key={turn} />}<i key={`leaves-${turn}`} /></div>
     <div className="yard-chat">
       <div aria-live="polite"><div key={turn}>
               <p><b>Pholo</b> {lines[0]}</p>

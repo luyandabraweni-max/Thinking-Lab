@@ -11,3 +11,7 @@ Run `npm ci`, `npm run platform:check` and `npm run app:build`. Run `npm run pre
 ## State
 
 Use `git log --oneline c43956a..HEAD` for the local commit list. No push or merge. No new code bugs recorded. Paxton can review on physical devices. The next implementation slice is the signed-in welcome after check-in, carrying the age-specific settings into the learner’s first activity.
+
+## Companion movement
+
+Pholo and Hlompho now lean, blink independently and gesture with a hand during the optional greeting. Replay restarts it. The four compositions each use face and wrist anchors on the locally loaded illustration. Reduced motion, Calm and the default still state retain the captions. A browser without WebGL displays the still characters. Chrome returned twelve distinct character-frame samples in each composition during the production browser check. All 277 platform tests passed. Physical-device motion review remains open.

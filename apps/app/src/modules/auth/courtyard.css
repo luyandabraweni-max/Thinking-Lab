@@ -48,3 +48,11 @@
 :root[data-theme="dark"] .yard-welcome { --scene: var(--night); --paper: #242033; --ink: #fff1dd; --accent: #70466a; }
 @media (prefers-reduced-motion: reduce) { .yard-motion { display: none; } }
 :root:is([data-motion="reduce"],[data-calm]) .yard-motion { display: none; }
+
+.yard-companions { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]):not([data-calm]) .yard-welcome[data-play] .yard-companions {
+    animation: yard-greeting 3.4s linear;
+  }
+}
+@keyframes yard-greeting { from { opacity: 1; } to { opacity: 1; } }

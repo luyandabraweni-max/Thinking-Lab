@@ -62,7 +62,7 @@ flowchart TD
 | Learner home, Learn, Explore and Thinking Lab | Planned age treatment moves from a play garden at 3–6 to a field lab at 7–12, a print studio at 13–18 and a courtyard studio at 19–25. | Keep gesture and text equivalents, learner appearance choices and return paths. These screens currently retain their existing UI. |
 | Adult team, safeguarding and reports | Existing adult layouts keep records and actions prominent. | Preserve role permissions and focus order. |
 
-The new entrance uses four locally served WebP images and HTML for all copy and controls. The canopy uses a softly masked copy of the selected scene. The characters converse through captions. No sound is required.
+The new entrance uses four locally served WebP images and HTML for all copy and controls. The canopy uses a softly masked copy of the selected scene. Both characters lean, blink in turn and gesture with one hand during the opening exchange. A short WebGL deformation uses separate face and hand anchors for each artwork. It returns to the still after 3.2 seconds. Devices without WebGL keep the illustrated greeting and captions. No sound is required.
 
 ## Production image prompts
 
