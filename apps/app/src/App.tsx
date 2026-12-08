@@ -64,7 +64,7 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
               : view.at === "handover" ? <HandOver me={me} learner={view.learner} onStart={l => void signOut({ at: "space", learner: l })} onBack={() => setView({ at: "home" })} />
               : <TeamHome me={me} onOpen={id => setView({ at: "learner", id })} onHandOver={learner => setView({ at: "handover", learner })} />}
           </main>
-          {view.at !== "space" && !starting ? <Buddies place={!me ? SIGN_IN_PLACE[signInStep] ?? "front" : view.at === "learner" ? "learner-page" : view.at === "handover" ? "handover" : "parent-home"} /> : null}
+          {view.at !== "space" && !starting && (me || signInStep !== "doors") ? <Buddies place={!me ? SIGN_IN_PLACE[signInStep] ?? "front" : view.at === "learner" ? "learner-page" : view.at === "handover" ? "handover" : "parent-home"} /> : null}
         </WhoContext.Provider>
       </VoiceProvider>
     </ServicesProvider>

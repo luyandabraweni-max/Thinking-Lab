@@ -24,6 +24,7 @@ const signInDemo = async (user: ReturnType<typeof userEvent.setup>, who: string)
 describe("signing in", () => {
   it("lets an adult sign in with an email code, and asks a new adult who they are", async () => {
     const user = start();
+    await user.click(await screen.findByRole("button", { name: "Grown-ups: sign in" }));
     await user.click((await screen.findAllByRole("button", { name: "Sign in or register" }))[0]!);
     await user.type(screen.getByLabelText(/Email address/), "someone.new@example.org");
     await user.click(screen.getByRole("button", { name: "Email me a sign-in link" }));
@@ -44,6 +45,7 @@ describe("signing in", () => {
     expect(screen.queryByRole("heading", { name: "Set a password" })).toBeNull(); // made one already
     // Next time: email and password, no email needed
     await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await user.click(await screen.findByRole("button", { name: "Grown-ups: sign in" }));
     await user.click((await screen.findAllByRole("button", { name: "Sign in or register" }))[0]!);
     await user.type(screen.getByLabelText(/Email address/), "someone.new@example.org");
     await user.type(screen.getByLabelText(/^Password/), "wrong password");

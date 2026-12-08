@@ -1,11 +1,13 @@
 import { DEMO, type Account } from "@tl/data";
-import { Button, Card, Field, More, Notice, Wordmark } from "@tl/ui";
+import { Button, Card, Field, More, Notice } from "@tl/ui";
 import { useEffect, useState, type ReactNode } from "react";
 import { PrivacyNotice } from "../privacy";
 import { checkPassword, checkPictures, DEMO_CODE, deviceLearners, PASSWORD_RULE, PICTURES, useServices, type DeviceLearner } from "../../platform";
 
+import { Courtyard } from "./Courtyard";
+
 type Door = "guardian" | "specialist";
-type Step = { at: "doors" } | { at: "adult"; door: Door } | { at: "code"; door: Door; email: string } | { at: "register"; door: Door | null } | { at: "learners" } | { at: "pictures"; learner: DeviceLearner };
+type Step = { at: "doors" } | { at: "roles" } | { at: "adult"; door: Door } | { at: "code"; door: Door; email: string } | { at: "register"; door: Door | null } | { at: "learners" } | { at: "pictures"; learner: DeviceLearner };
 
 const DOOR_TEXT: Record<Door, [string, string]> = {
   guardian: ["Parents and guardians", "See how your child is doing, talk with their teachers and therapists, and keep track of medicines."],
@@ -38,18 +40,14 @@ export function SignIn({ onAdult, onLearner, registering, onStep }: { onAdult: (
     </Card>);
   return (
     <div className="tl-stack" style={{ gap: 24 }}>
-      <section className="tl-welcome tl-hero" style={{ alignItems: "flex-start" }}>
-        <div className="tl-stack" style={{ gap: 10, flex: 1, minWidth: 240 }}>
-          <Wordmark />
-          <h1>Welcome</h1>
-          <p className="tl-muted">Calm, accessible thinking activities for learners aged 3 to 25, with their families, teachers and therapists.</p>
-        </div>
-      </section>
+      {step.at === "doors" ? <Courtyard enter={() => setStep({ at: "learners" })} adults={() => setStep({ at: "roles" })} /> : <>
+      <h1>Grown-ups</h1>
       <div className="tl-cards">
         {door("👪", "tl-tile-icon--sun", DOOR_TEXT.guardian[0], DOOR_TEXT.guardian[1], <Button variant="primary" onClick={() => setStep({ at: "adult", door: "guardian" })}>Sign in or register</Button>)}
         {door("🧑‍🏫", "", DOOR_TEXT.specialist[0], DOOR_TEXT.specialist[1], <Button variant="primary" onClick={() => setStep({ at: "adult", door: "specialist" })}>Sign in or register</Button>)}
-        {door("🧒", "tl-tile-icon--coral", "Learners", "Go to your own learning space with your picture password.", <Button onClick={() => setStep({ at: "learners" })}>I'm a learner</Button>)}
       </div>
+      <Button onClick={() => setStep({ at: "doors" })}>Back to the courtyard</Button>
+      </>}
       {mode === "demo" ? <DemoAccounts onAdult={onAdult} /> : null}
       <div className="tl-muted"><More label="School and organisation admins">Your account is set up with us when your organisation joins.</More></div>
       <details className="privacy-box"><summary>Privacy: how we look after your information</summary><PrivacyNotice /></details>
