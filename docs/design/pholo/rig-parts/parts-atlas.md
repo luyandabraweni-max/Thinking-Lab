@@ -1,0 +1,7 @@
+# Pholo face and limb artwork
+
+Built-in ImageGen used the approved `../neutral-rest-green.png`. The atlas was cropped into individual lossless WebPs. Both arms, hands, legs and shoes have independent instances in `scene.rml`. The current Rive source plays the greeting on entry for offline review.
+
+## Final prompt
+
+Quality: highest, final production asset, crisp fine detail, no compression artefacts. Largest available square 3072 × 3072 target. Transparent game animation asset atlas for exactly the pictured Pholo clay character. Four columns by four rows, equal square cells, centered isolated parts occupying 75% of each cell, no labels, margins and transparent gaps, no shadows. Row 1: isolated white eyeball without pupil with warm dark outline (left), right white eyeball without pupil, round blue iris with black pupil and small white shine, golden closed eyelid matching head with curved eyelash. Row 2: left curved dark brown brow, right curved brow, closed curved dark smile line, wide happy open smile with cream upper teeth and tongue. Row 3: small surprised round o mouth, separate purple sleeve pointing down/right with open round cuff and no hand, separate ivory relaxed glove pointing down/right with cuff, separate ivory index pointing glove. Row 4: ivory thumbs up glove, single short upright purple trouser leg, single purple sneaker with cream laces + toe cap front view, subtle peach blush disc with soft transparent edges. Exact textures colors of reference. Real alpha across entire backdrop. Maintain 4×4 grid exactly.

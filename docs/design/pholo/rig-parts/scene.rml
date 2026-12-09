@@ -1,0 +1,117 @@
+<Rive version="1" kind="fragment">
+    <Artboard width="570" height="570" name="Pholo">
+        <Node name="Character" x="30" y="20">
+            <Node name="Head pivot" x="250" y="222" id="0:10">
+                <Image name="Smile open" assetId="0:100" x="0" y="-18" scaleX="0.27" scaleY="0.27" opacity="0" id="0:16"/>
+                <Image name="Smile at rest" assetId="0:101" x="0" y="-18" scaleX="0.29" scaleY="0.29" id="0:15"/>
+                <Image name="Pupil left" assetId="0:102" x="-43" y="-69" scaleX="0.2" scaleY="0.22" id="0:11"/>
+                <Image name="Eye left" assetId="0:103" x="-46" y="-71" scaleX="0.26" scaleY="0.29"/>
+                <Image name="Brow left" assetId="0:104" x="-48" y="-128" scaleX="0.21" scaleY="0.21"/>
+                <Image name="Pupil right" assetId="0:102" x="43" y="-69" scaleX="0.2" scaleY="0.22" id="0:12"/>
+                <Image name="Eye right" assetId="0:105" x="46" y="-71" scaleX="0.26" scaleY="0.29"/>
+                <Image name="Brow right" assetId="0:106" x="48" y="-128" scaleX="0.21" scaleY="0.21"/>
+                <Image name="Green-lined head" assetId="0:107" x="0" y="-100" scaleX="0.35" scaleY="0.35"/>
+            </Node>
+            <Image name="Hoodie" assetId="0:108" x="250" y="297" scaleX="0.266" scaleY="0.266" id="0:14"/>
+            <Node name="Right shoulder" x="365" y="264" id="0:13">
+                <Image name="Right glove" assetId="0:109" x="72" y="75" scaleX="0.32" scaleY="0.32" originX="0.39" originY="0.31"/>
+                <Image name="Right sleeve" assetId="0:110" x="43" y="47" scaleX="0.37" scaleY="0.37" originX="0.53" originY="0.55"/>
+            </Node>
+            <Image name="Right shoe" assetId="0:111" x="304" y="468" scaleX="0.41" scaleY="0.36"/>
+            <Image name="Right leg" assetId="0:112" x="299" y="398" scaleX="0.34" scaleY="0.32"/>
+            <Node name="Left shoulder" x="135" y="264" id="0:17">
+                <Image name="Left glove" assetId="0:109" x="-72" y="75" scaleX="-0.32" scaleY="0.32" originX="0.39" originY="0.31"/>
+                <Image name="Left sleeve" assetId="0:110" x="-43" y="47" scaleX="-0.37" scaleY="0.37" originX="0.53" originY="0.55"/>
+            </Node>
+            <Image name="Left shoe" assetId="0:111" x="196" y="468" scaleX="0.41" scaleY="0.36"/>
+            <Image name="Left leg" assetId="0:112" x="201" y="398" scaleX="0.34" scaleY="0.32"/>
+        </Node>
+        <StateMachine name="Pholo motion">
+            <StateMachineLayer>
+                <EntryState><StateTransition stateToId="0:22"/></EntryState>
+                <AnimationState animationId="0:20" id="0:22"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="150" name="Greeting" id="0:20">
+            <KeyedObject objectId="0:13">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="13" value="0.1" interpolationType="linear"/>
+                    <KeyFrameDouble frame="36" value="-1.38" interpolationType="linear"/>
+                    <KeyFrameDouble frame="49" value="-1.12" interpolationType="linear"/>
+                    <KeyFrameDouble frame="61" value="-1.36" interpolationType="linear"/>
+                    <KeyFrameDouble frame="72" value="-1.18" interpolationType="linear"/>
+                    <KeyFrameDouble frame="83" value="-1.31" interpolationType="linear"/>
+                    <KeyFrameDouble frame="97" value="-1.24" interpolationType="linear"/>
+                    <KeyFrameDouble frame="127" value="0.09" interpolationType="linear"/>
+                    <KeyFrameDouble frame="144" value="0" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:10">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="18" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="38" value="0.065" interpolationType="linear"/>
+                    <KeyFrameDouble frame="87" value="0.04" interpolationType="linear"/>
+                    <KeyFrameDouble frame="122" value="-0.017" interpolationType="linear"/>
+                    <KeyFrameDouble frame="143" value="0" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:11">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="-43" interpolationType="linear"/>
+                    <KeyFrameDouble frame="10" value="-36" interpolationType="linear"/>
+                    <KeyFrameDouble frame="99" value="-36" interpolationType="linear"/>
+                    <KeyFrameDouble frame="139" value="-43" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:12">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="43" interpolationType="linear"/>
+                    <KeyFrameDouble frame="10" value="50" interpolationType="linear"/>
+                    <KeyFrameDouble frame="99" value="50" interpolationType="linear"/>
+                    <KeyFrameDouble frame="139" value="43" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:14">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="0.266" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0.269" interpolationType="linear"/>
+                    <KeyFrameDouble frame="102" value="0.267" interpolationType="linear"/>
+                    <KeyFrameDouble frame="144" value="0.266" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:15">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="linear"/>
+                    <KeyFrameDouble frame="19" value="1" interpolationType="hold"/>
+                    <KeyFrameDouble frame="20" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="109" value="0" interpolationType="hold"/>
+                    <KeyFrameDouble frame="110" value="1" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="19" value="0" interpolationType="hold"/>
+                    <KeyFrameDouble frame="20" value="1" interpolationType="linear"/>
+                    <KeyFrameDouble frame="109" value="1" interpolationType="hold"/>
+                    <KeyFrameDouble frame="110" value="0" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ImageAsset file="mouth-open.webp" name="mouth-open" id="0:100"/>
+    <ImageAsset file="mouth-smile.webp" name="mouth-smile" id="0:101"/>
+    <ImageAsset file="pupil.webp" name="pupil" id="0:102"/>
+    <ImageAsset file="eye-left.webp" name="eye-left" id="0:103"/>
+    <ImageAsset file="brow-left.webp" name="brow-left" id="0:104"/>
+    <ImageAsset file="eye-right.webp" name="eye-right" id="0:105"/>
+    <ImageAsset file="brow-right.webp" name="brow-right" id="0:106"/>
+    <ImageAsset file="head-base.webp" name="head-base" id="0:107"/>
+    <ImageAsset file="hoodie.webp" name="hoodie" id="0:108"/>
+    <ImageAsset file="glove-open.webp" name="glove-open" id="0:109"/>
+    <ImageAsset file="sleeve.webp" name="sleeve" id="0:110"/>
+    <ImageAsset file="shoe.webp" name="shoe" id="0:111"/>
+    <ImageAsset file="leg.webp" name="leg" id="0:112"/>
+</Rive>
