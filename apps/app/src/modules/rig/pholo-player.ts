@@ -11,8 +11,12 @@ export type Timeline = keyof typeof timelines;
 
 export const pivots = [
   { name: "Head", x: 280, y: 242 },
-  { name: "Left shoulder", x: 165, y: 284 },
-  { name: "Right shoulder", x: 395, y: 284 },
+  { name: "Left shoulder", x: 152, y: 290 },
+  { name: "Left elbow", x: 134, y: 326 },
+  { name: "Left wrist", x: 120, y: 359 },
+  { name: "Right shoulder", x: 408, y: 290 },
+  { name: "Right elbow", x: 430, y: 323 },
+  { name: "Right wrist", x: 448, y: 355 },
 ];
 
 export async function loadPholo(canvas: HTMLCanvasElement, signal: AbortSignal) {

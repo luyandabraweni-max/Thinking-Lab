@@ -142,7 +142,7 @@ function RigLab() {
                   player.current?.setSpeed(next);
                 }} />
             </div>
-            <label className="rig-guides"><input type="checkbox" checked={guides} onChange={event => setGuides(event.currentTarget.checked)} /> Show pivots</label>
+            <label className="rig-guides"><input type="checkbox" checked={guides} onChange={event => setGuides(event.currentTarget.checked)} /> Show rest-pose pivots</label>
             {guides && <ul>{pivots.map(pivot => <li key={pivot.name}>{pivot.name} ({pivot.x}, {pivot.y})</li>)}</ul>}
           </details>
         </div>
