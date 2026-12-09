@@ -1,0 +1,11 @@
+# Pholo rig parts
+
+Paxton selected `../neutral-rest-green.png` on December 9. Both assets are internal derivatives of that project reference, generated with built-in ImageGen. The head uses the left half of a two-part atlas. The first hoodie misspelled the label and was discarded. Both retained parts are lossless WebP. A static composite confirmed that the head seats in the collar. Motion clearance remains untested.
+
+## head-base.webp
+
+Quality: highest, final production asset, crisp fine detail, no compression artefacts. 3072 x 2048 landscape transparent sprite atlas. Make exactly TWO isolated production parts for the referenced front-facing green-lined Pholo, side by side aligned in TWO equal-width columns with a clear empty gutter. LEFT: large blank golden rounded triangular head edged all around with sculpted forest green, NO eyes brows cheeks or mouth, same head profile and softly rounded broad curved base as reference. RIGHT: matching isolated sleeveless plum hoodie torso front view, both sleeve pieces removed to expose completed side fabric, no head, arms, legs, shoes or gloves. Empty hood neckline is a broad low oval with green inner lining and plum outer collar. Original pocket, two ivory strings and exact ivory label '2to.iQ' only (no TM). Preserve broad short proportions of reference torso, approximately 1.6 times wider than tall. Size each part to fully occupy its column width with comfortable margin, both front facing, identical studio light. No labels, text outside hoodie, ground or shadows. Parts never touch. True alpha.
+
+## hoodie.webp
+
+Quality: highest, final production asset, crisp fine detail, no compression artefacts. Square 2048 x 2048 target. Precision edit for layered animation. Keep ONLY the sleeveless purple hoodie torso from this supplied Pholo, front view, green-lined collar, two cream drawstrings, original purple pocket. Keep the original lettering EXACTLY '2to.iQ', with round lowercase o, dot, lowercase i, uppercase Q; remove the tiny TM. Remove head, neck, arms, sleeves, hands, legs, feet; complete fabric behind removed arms. Keep collar and pocket width and proportions exactly as reference. Wide shallow curved collar opening, torso flares gently towards hem. Float the single intact garment centered large on real transparent alpha, same frontal camera and lighting, no floor or ground shadow.
