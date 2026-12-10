@@ -1,7 +1,7 @@
 import initRive, { type LinearAnimationInstance } from "@rive-app/canvas-advanced";
 import wasm from "@rive-app/canvas-advanced/rive.wasm?url";
 
-// In source order in docs/design/pholo/rig-parts/scene.rml. Local exports can omit timeline names.
+// In source order in docs/design/pholo/triangle-rig/scene.rml. Local exports can omit timeline names.
 export const timelines = {
   greeting: [0, 150], idle: [1, 240], look: [2, 82], talk: [3, 120],
   celebrate: [4, 105], point: [5, 108], gentleWave: [6, 118], blink: [7, 18],
@@ -10,13 +10,13 @@ export const timelines = {
 export type Timeline = keyof typeof timelines;
 
 export const pivots = [
-  { name: "Head", x: 280, y: 242 },
-  { name: "Left shoulder", x: 152, y: 290 },
-  { name: "Left elbow", x: 134, y: 326 },
-  { name: "Left wrist", x: 120, y: 359 },
-  { name: "Right shoulder", x: 408, y: 290 },
-  { name: "Right elbow", x: 430, y: 323 },
-  { name: "Right wrist", x: 448, y: 355 },
+  { name: "Triangle", x: 280, y: 313 },
+  { name: "Left shoulder", x: 168, y: 281 },
+  { name: "Left elbow", x: 156, y: 305 },
+  { name: "Left wrist", x: 144, y: 327 },
+  { name: "Right shoulder", x: 402, y: 276 },
+  { name: "Right elbow", x: 413, y: 301 },
+  { name: "Right wrist", x: 424, y: 323 },
 ];
 
 export async function loadPholo(canvas: HTMLCanvasElement, signal: AbortSignal) {

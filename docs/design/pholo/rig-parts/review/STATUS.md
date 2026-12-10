@@ -1,5 +1,13 @@
 # Pholo phone review
 
+## December 10 triangle rig
+
+The approved [triangle concept](../../triangle-neutral-v1.png) now runs at `/lab/rig/`. The gold triangle is the whole body. The face, arms, gloves, legs and shoes are separate, and the eyes lead the lean and wrist-led greeting. The [current recordings](../../triangle-rig/review/) cover all three modes at 390 and 1024 CSS pixels. The material below records the earlier hoodie study.
+
+Rive verified the new source with zero warnings. The production build, all 277 platform tests, Chrome interaction checks and browser accessibility scans passed. One local 390 px sample transferred 2.95 MB before Pholo’s first tap at 320 ms, compared with 545 KB and 371 ms for the learner entrance click. The exported rig is 423,741 bytes. To rebuild it, use `rive docs/design/pholo/triangle-rig --publish=local --output-dir="$PWD/apps/app/public/rig"`. The interruption and 3G tests remain open.
+
+## Earlier hoodie rig
+
 Open `/lab/rig/` on the local app preview. The six recordings cover Still, Gentle and Lively at 390 and 1024 CSS pixels. The retained cream background comes from the approved courtyard palette. Impeccable’s rendered detector flagged that color choice. The browser accessibility scan reported zero WCAG A/AA findings at both widths.
 
 The revised rig uses separate upper sleeves, forearms and gloves. The raised sleeve stays attached to the hoodie underlay through the greeting. The wave begins with a small dip and glance, then lifts through the elbow and finishes with three decreasing wrist swings. `greeting.mp4` outside this folder is the earlier offline study.
