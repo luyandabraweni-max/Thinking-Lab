@@ -20,7 +20,8 @@ body { margin: 0; }
 .rig-layout { display: grid; gap: 1.4rem; align-items: start; }
 .rig-stage { background: #efe2d3; border-radius: 1rem; text-align: center; }
 .rig-character { box-sizing: border-box; display: block; position: relative; width: min(100%, 31rem); margin: auto; padding: 0; border: 0; background: transparent; border-radius: 1rem; cursor: pointer; }
-.rig-character canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; }
+.rig-character canvas, .rig-character svg { display: block; width: 100%; height: auto; aspect-ratio: 1; pointer-events: none; }
+.rig-character:disabled svg { visibility: hidden; }
 .rig-caption { min-height: 1.5em; margin: 0; padding: .65rem .8rem 1rem; }
 .rig-controls h2 { margin: 0 0 .65rem; font-size: 1.18rem; }
 .rig-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }

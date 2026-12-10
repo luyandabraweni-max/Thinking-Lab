@@ -3,7 +3,12 @@ import "./rig-lab.css";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { DEFAULT_PREFS, motionAllowed } from "@tl/ui";
-import { loadPholo, pivots, type Timeline } from "./pholo-player";
+import type { Timeline, loadPholo } from "./pholo-player";
+import { pivots as rivePivots } from "./rive-pivots";
+import { loadPaintedPholo, PaintedPholo, paintedPivots } from "./PaintedPholo";
+
+const useRive = new URLSearchParams(location.search).get("rig") === "rive";
+const pivots = useRive ? rivePivots : paintedPivots;
 
 const preferenceKey = "thinking-lab:rig-motion";
 const levels = ["Still", "Gentle", "Lively"] as const;
@@ -31,6 +36,7 @@ function savedLevel(): Level {
 }
 
 function RigLab() {
+  const stage = useRef<SVGSVGElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const player = useRef<Player>(null);
   const [choice, setChoice] = useState(savedLevel);
@@ -51,7 +57,10 @@ function RigLab() {
 
   useEffect(() => {
     const controller = new AbortController();
-    void loadPholo(canvas.current!, controller.signal).then(instance => {
+    const loading = useRive
+      ? import("./pholo-player").then(module => module.loadPholo(canvas.current!, controller.signal))
+      : loadPaintedPholo(stage.current!, controller.signal);
+    void loading.then(instance => {
       if (controller.signal.aborted) { instance.dispose(); return; }
       player.current = instance;
       setStatus("ready");
@@ -114,7 +123,7 @@ function RigLab() {
       <div className="rig-layout">
         <section className="rig-stage" aria-label="Pholo preview">
           <button type="button" className="rig-character" aria-label="Tap Pholo" disabled={status !== "ready"} onClick={tapPholo}>
-            <canvas ref={canvas} aria-hidden="true" />
+            {useRive ? <canvas ref={canvas} aria-hidden="true" /> : <PaintedPholo stage={stage} />}
             {guides && pivots.map(pivot => (
               <span key={pivot.name} aria-hidden="true" className="rig-pivot"
                 style={{ left: `${pivot.x / 5.7}%`, top: `${pivot.y / 5.7}%` }} />

@@ -1,5 +1,11 @@
 # Pholo phone review
 
+## December 10 painted study
+
+The lab now defaults to an intact painted body with live SVG features and one independently painted arm. The arm drawings share a fixed shoulder. The older Rive version is available at `/lab/rig/?rig=rive` for comparison. The [artwork prompts](../../painted-pholo-artwork.md) and [phone and tablet recordings](../../painted-review/) show the current study.
+
+Chrome verified the wave, interruption and still pose at 390 and 1024 CSS pixels. On one cold 390 px desktop Chrome run throttled to 400 kbps and 150 ms latency, the painted lab accepted a tap after 6.97 s and 295 KB. The older Rive lab took 60.29 s and 2.95 MB under the same profile. The 5-second welcome target remains open.
+
 ## December 10 triangle rig
 
 The approved [triangle concept](../../triangle-neutral-v1.png) now runs at `/lab/rig/`. The gold triangle is the whole body. The face, arms, gloves, legs and shoes are separate, and the eyes lead the lean and wrist-led greeting. The [current recordings](../../triangle-rig/review/) cover all three modes at 390 and 1024 CSS pixels. The material below records the earlier hoodie study.
