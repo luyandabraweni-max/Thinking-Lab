@@ -13,7 +13,7 @@ type Player = Awaited<ReturnType<typeof loadPholo>>;
 const clips = [
   { label: "Idle", lively: "idle", gentle: "blink", still: "thinkingPose", caption: "Taking a quiet moment." },
   { label: "Wave", lively: "greeting", gentle: "gentleWave", still: "wavePose", caption: "Hello, I’m Pholo!" },
-  { label: "Look", lively: "look", gentle: "thinkingPose", still: "thinkingPose", caption: "I see it." },
+  { label: "Look", lively: "look", gentle: "gentleLook", still: "thinkingPose", caption: "I see it." },
   { label: "Talk", lively: "talk", gentle: "talk", still: "thinkingPose", caption: "Your way is a good way." },
   { label: "Celebrate", lively: "celebrate", gentle: "thumbsPose", still: "thumbsPose", caption: "You did it!" },
   { label: "Point", lively: "point", gentle: "pointPose", still: "pointPose", caption: "Try over here." },

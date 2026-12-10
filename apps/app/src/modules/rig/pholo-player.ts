@@ -1,4 +1,4 @@
-import initRive, { type LinearAnimationInstance } from "@rive-app/canvas-advanced";
+import initRive, { type StateMachineInstance, type ViewModelInstance } from "@rive-app/canvas-advanced";
 import wasm from "@rive-app/canvas-advanced/rive.wasm?url";
 
 // In source order in docs/design/pholo/triangle-rig/scene.rml. Local exports can omit timeline names.
@@ -6,6 +6,7 @@ export const timelines = {
   greeting: [0, 150], idle: [1, 240], look: [2, 82], talk: [3, 120],
   celebrate: [4, 105], point: [5, 108], gentleWave: [6, 118], blink: [7, 18],
   wavePose: [8, 1], pointPose: [9, 1], thumbsPose: [10, 1], thinkingPose: [11, 1],
+  gentleLook: [13, 82],
 } as const;
 export type Timeline = keyof typeof timelines;
 
@@ -36,7 +37,10 @@ export async function loadPholo(canvas: HTMLCanvasElement, signal: AbortSignal) 
 
   const renderer = rive.makeRenderer(canvas);
   let artboard = file.artboardByName("Pholo");
-  let clip: LinearAnimationInstance | undefined;
+  let machine: StateMachineInstance | undefined;
+  let actions: ViewModelInstance | undefined;
+  let pending: Timeline | undefined;
+  let introRemaining = 0;
   let remaining = 0;
   let frame = 0;
   let previousTime: number | undefined;
@@ -69,49 +73,76 @@ export async function loadPholo(canvas: HTMLCanvasElement, signal: AbortSignal) 
 
   function tick(timestamp: number) {
     frame = 0;
-    if (!clip || !visible || document.hidden) return;
-    const delta = previousTime === undefined ? 0 : Math.min(0.05, (timestamp - previousTime) / 1000) * speed;
+    if (!machine || !visible || document.hidden) return;
+    const elapsed = previousTime === undefined ? 0 : Math.min(0.05, (timestamp - previousTime) / 1000);
     previousTime = timestamp;
-    const step = Math.min(delta, remaining);
-    clip.advance(step);
+    if (introRemaining > 0) {
+      introRemaining = Math.max(0, introRemaining - elapsed);
+      machine.advanceAndApply(elapsed);
+      draw();
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    if (pending) {
+      actions!.trigger(pending).trigger();
+      pending = undefined;
+    }
+    const step = Math.min(elapsed * speed, remaining);
     remaining -= step;
-    clip.apply(1);
-    artboard.advance(step);
+    machine.advanceAndApply(step);
     draw();
     if (remaining > 0) frame = requestAnimationFrame(tick);
     else {
-      clip.delete();
-      clip = undefined;
       previousTime = undefined;
     }
   }
 
   function resumeIfVisible() {
     stopFrame();
-    if (clip && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (remaining > 0 && visible && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+
+  function resetMachine() {
+    stopFrame();
+    pending = undefined;
+    introRemaining = 0;
+    remaining = 0;
+    machine?.delete();
+    machine = undefined;
+    actions?.unref();
+    actions = undefined;
   }
 
   function show(timeline?: Timeline, play = false) {
-    stopFrame();
-    clip?.delete();
-    clip = undefined;
+    if (play && timeline) {
+      if (!machine) {
+        actions = file.viewModelByName("Pholo actions").instance();
+        machine = new rive.StateMachineInstance(artboard.stateMachineByName("Pholo motion"), artboard);
+        machine.bindViewModelInstance(actions);
+        machine.advanceAndApply(0);
+        // This export carries Rive’s splash, visible for about 2.25 seconds.
+        // Queue the chosen action so it plays in full after the splash.
+        introRemaining = 2.3;
+      }
+      pending = timeline;
+      // Include the authored entry and exit blends and leave a frame for each transition.
+      remaining = timelines[timeline][1] / 60 + 0.35;
+      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
+      return;
+    }
+
+    resetMachine();
     artboard.delete();
     artboard = file.artboardByName("Pholo");
     if (timeline) {
-      const [index, frames] = timelines[timeline];
-      remaining = frames / 60;
-      const animation = artboard.animationByIndex(index);
-      clip = new rive.LinearAnimationInstance(animation, artboard);
-      clip.advance(0);
-      clip.apply(1);
+      const animation = artboard.animationByIndex(timelines[timeline][0]);
+      const pose = new rive.LinearAnimationInstance(animation, artboard);
+      pose.advance(0);
+      pose.apply(1);
+      pose.delete();
     }
     artboard.advance(0);
     draw();
-    if (play) resumeIfVisible();
-    else {
-      clip?.delete();
-      clip = undefined;
-    }
   }
 
   const observer = new IntersectionObserver(([entry]) => {
@@ -132,8 +163,7 @@ export async function loadPholo(canvas: HTMLCanvasElement, signal: AbortSignal) 
       observer.disconnect();
       resizeObserver.disconnect();
       document.removeEventListener("visibilitychange", resumeIfVisible);
-      stopFrame();
-      clip?.delete();
+      resetMachine();
       artboard.delete();
       renderer.delete();
       file.unref();

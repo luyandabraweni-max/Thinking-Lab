@@ -4,7 +4,9 @@
 
 The approved [triangle concept](../../triangle-neutral-v1.png) now runs at `/lab/rig/`. The gold triangle is the whole body. The face, arms, gloves, legs and shoes are separate, and the eyes lead the lean and wrist-led greeting. The [current recordings](../../triangle-rig/review/) cover all three modes at 390 and 1024 CSS pixels. The material below records the earlier hoodie study.
 
-Rive verified the new source with zero warnings. The production build, all 277 platform tests, Chrome interaction checks and browser accessibility scans passed. One local 390 px sample transferred 2.95 MB before Pholo’s first tap at 320 ms, compared with 545 KB and 371 ms for the learner entrance click. The exported rig is 423,741 bytes. To rebuild it, use `rive docs/design/pholo/triangle-rig --publish=local --output-dir="$PWD/apps/app/public/rig"`. The interruption and 3G tests remain open.
+Rive verified the new source with zero warnings. The production build, all 277 platform tests, Chrome interaction checks and browser accessibility scans passed. Before the interruption change, one local 390 px sample transferred 2.95 MB before Pholo’s first tap at 320 ms, compared with 545 KB and 371 ms for the learner entrance click. To rebuild the rig, use `rive docs/design/pholo/triangle-rig --publish=local --output-dir="$PWD/apps/app/public/rig"`. The 3G test remains open.
+
+Wave → Look now uses a persistent Rive state machine with a 155 ms blend. Gentle Look moves the pupils only. Still changes poses instantly. The current Rive export displays a roughly 2.3-second splash at the first animated action on a fresh artboard. The lab queues that action so it plays in full after the splash.
 
 ## Earlier hoodie rig
 
