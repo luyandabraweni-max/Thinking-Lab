@@ -1,5 +1,13 @@
 // Shared line drawings inherit the control's foreground in every display mode.
 const paths = {
+  yes: "M4 12l5 5L20 6",
+  no: "M5 5l14 14M19 5 5 19",
+  again: "M4 10a8 8 0 1 1 1 7M4 4v6h6",
+  unsure: "M7 8a5 5 0 1 1 7 4q-2 1-2 4m0 4h.1",
+  stop: "M6 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-12 5l-4-7q0-3 2-2l2 2",
+  toilet: "M3 4h5v9H3zM8 10h13q0 6-5 7l1 4H7l1-4q-3-1-3-4M8 13h12M5 7h.1",
+  heart: "M12 21C9 18 2 13 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 5-7 10-10 13Z",
+  help: "M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0M2 21v-2a6 6 0 0 1 6-6h3q4 0 4-4V5a2 2 0 0 1 4 0v6q0 5-5 6v4",
   family: "M3 11 12 3l9 8v9H3z M9 12a3 3 0 0 0 6 0M12 15v5",
   book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
   back: "M20 12H4m7-7-7 7 7 7",
