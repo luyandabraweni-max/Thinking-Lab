@@ -60,7 +60,7 @@ h1 { font-size:clamp(2rem,4vw,3.6rem); line-height:1.1; letter-spacing:-.025em; 
 @media(min-width:900px) {
   .home-intro:has(.buddies):has(.next-step) { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
 }
-.learner-view:is([data-page="lab"],[data-page="learn"]) .tile { border-radius:var(--radius); border:1px solid var(--line); border-inline-start:5px solid var(--ok); padding:1.25rem; }
+.learner-view:is([data-page="lab"],[data-page="learn"]) .tile { border-radius:var(--radius); border:1px solid var(--line); padding:1.25rem; }
 .learner-view:is([data-page="lab"],[data-page="learn"]) .tile:hover { border-color:var(--brand); }
 .learner-view[data-page="home"] .tl-btn { justify-content:center; }
 .tl-welcome { padding:1.25rem 0; border-bottom:1px solid var(--line); }
