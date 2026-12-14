@@ -62,7 +62,11 @@ function Round({ run, kind, label, step, last, onNext }: { run: LabRun; kind: "t
         : <div key={i} className={`di-blip${c === target ? " mine" : ""}`} role="img" aria-label={`${c === target ? "Your Blip: " : ""}${diName(c)}`}><Art svg={blip(c, 72)} />{c === target ? <span className="di-tag">Yours</span> : null}</div>)}
       </div>
       {kind === "tell" && !done ? <><h3>Your clues for Bolt</h3><div className="choices di-clues">{clues.map((c, i) =>
-        <button key={c.t} className="choice" aria-pressed={chosen.includes(i)} onClick={() => { setChosen(ch => ch.includes(i) ? ch.filter(x => x !== i) : [...ch, i]); setActed(true); }}><span className="lbl">It {c.t}</span></button>)}</div></> : null}
+        <button key={c.t} className="choice" aria-pressed={chosen.includes(i)} onClick={() => { setFb(""); setChosen(ch => ch.includes(i) ? ch.filter(x => x !== i) : [...ch, i]); setActed(true); }}><span className="lbl">It {c.t}</span></button>)}</div></> : null}
+      {kind === "tell" && !done && chosen.length > 0 && <div className="row">
+        <p aria-live="polite">{chosen.map(i => `It ${clues[i]!.t}.`).join(" ")}</p>
+        <button className="btn" onClick={() => { setChosen([]); setFb(""); }}>Clear clues</button>
+      </div>}
       <Think run={run} acted={acted} />
       {hints.box}
       {kind === "listen" ? <Feedback text={fb} done={done} /> : null}

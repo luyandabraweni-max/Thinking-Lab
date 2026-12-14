@@ -64,6 +64,9 @@ function Challenge({ run, ti, parts, setParts, power, setPower, onTested, onNext
           const p = [...parts]; p[sel] = id; setParts(p); setActed(true); revised();
           const nxt = p.findIndex(x => !x); if (nxt >= 0) setSel(nxt);
         }}><Art svg={iwIcon(id, 36)} /><span className="lbl"><b>{IW_PARTS[id].name}</b> · {IW_PARTS[id].cost} coin{IW_PARTS[id].cost > 1 ? "s" : ""}<br /><small>{IW_PARTS[id].does}</small></span></button>)}</div>
+        {parts[sel] && <button className="btn" onClick={() => {
+          const p = [...parts]; p[sel] = null; setParts(p); revised(); setActed(true);
+        }}>Remove part {sel + 1}</button>}
         {lv.power ? <><p className="eyebrow">Power</p><div className="iw-tray">{(Object.entries(IW_POWER) as [PowerId, { name: string; cost: number }][]).map(([id, p]) =>
           <button key={id} className="choice iw-card" aria-pressed={power === id} onClick={() => { setPower(id); revised(); }}><Art svg={iwIcon(id, 30)} /><span className="lbl"><b>{p.name}</b>{p.cost ? ` · ${p.cost} coins` : ""}</span></button>)}</div></> : null}
       </>}

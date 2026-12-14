@@ -17,7 +17,7 @@ function Puzzle({ run, id, step, last, onNext }: { run: LabRun; id: string; step
   const shown = conf !== null, right = picked === P.answer;
   const rate = (c: Conf) => {
     Object.assign(rec.current, { conf: c, checks: 1, firstMatched: right, latestMatched: right, illusion: !!P.illusion });
-    setConf(c); run.say((right ? "Right! " : "Not this time. ") + P.why);
+    setConf(c); run.say((right ? "Right! " : "Let's look closer. ") + P.why);
   };
   return (
     <section className="card">
@@ -32,7 +32,7 @@ function Puzzle({ run, id, step, last, onNext }: { run: LabRun; id: string; step
       </div>
       {picked !== null && !shown ? <><h3>How sure are you?</h3><div className="choices hs-conf">{HS_CONF.map(([c, e, l]) => <button key={c} className="choice" onClick={() => rate(c)}><Icon e={e} /><span className="lbl">{l}</span></button>)}</div></> : null}
       {shown ? <>
-        <Feedback done={right} text={`${right ? "Right!" : "Not this time."} You said: ${HS_CONF.find(c => c[0] === conf)![2].toLowerCase()}. ${P.why}`} />
+        <Feedback done={right} text={`${right ? "Right!" : "Let's look closer."} You said: ${HS_CONF.find(c => c[0] === conf)![2].toLowerCase()}. ${P.why}`} />
         <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{last ? "See my Sure-o-meter" : "Next puzzle"}</button></div>
       </> : <>
         <Think run={run} acted={picked !== null} />
@@ -48,9 +48,10 @@ function Meter({ run, items, onFinish }: { run: LabRun; items: GameItem[]; onFin
     <section className="card">
       <LabHead run={run} step="My Sure-o-meter" />
       <h2>My Sure-o-meter</h2>
+      <p>A tick means your answer matched. An empty circle marks a puzzle to think about again.</p>
       <div className="hs-meter">{rows.map(r => (
         <div key={r.id} className="hs-mrow"><span className="hs-mlbl"><Icon e={r.e} /> {r.l}</span>
-          <span className="hs-dots" aria-hidden="true">{rated.filter(i => i.conf === r.id).map((i, k) => <span key={k} className={`hs-dot${i.firstMatched ? " ok" : ""}`}>{i.firstMatched ? "✓" : "✗"}</span>)}{r.n ? null : <span className="muted">none</span>}</span>
+          <span className="hs-dots" aria-hidden="true">{rated.filter(i => i.conf === r.id).map((i, k) => <span key={k} className={`hs-dot${i.firstMatched ? " ok" : ""}`}>{i.firstMatched ? "✓" : ""}</span>)}{r.n ? null : <span className="muted">none</span>}</span>
           <span className="hs-mnum">{r.n ? `right ${r.right} of ${r.n}` : ""}</span></div>))}
       </div>
       {msg.map(m => <p key={m}>{m}</p>)}

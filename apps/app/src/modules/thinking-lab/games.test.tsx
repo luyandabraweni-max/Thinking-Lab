@@ -101,3 +101,39 @@ describe("game domains", () => {
     expect(GAME_LIST.find(g => g.id === "veld")!.domain).toBe("Inquiry and Systems Thinking");
   });
 });
+
+describe("Still companions", () => {
+  it.each(["early", "child", "teen", "adult"] as const)("casts the %s companions independently of difficulty", async companionAge => {
+    const user = userEvent.setup();
+    render(<Exercise setup={{ ...runOf("story", "younger"), companionAge }} onSave={vi.fn()} onBack={vi.fn()} />);
+    await user.click(btn("Begin"));
+    expect(btn("Pholo").querySelector("img")).toHaveAttribute("src", `/companions/pholo-${companionAge}.webp`);
+    await user.click(btn("Hlompho"));
+    await user.click(btn(/By the river/));
+    await user.click(btn(/Something is lost/));
+    expect(document.querySelector(".sw-scene .lab-actor img")).toHaveAttribute("src", `/companions/hlompho-${companionAge}-body.webp`);
+    await user.click(btn(/Another question/));
+    expect(btn(/First question/)).toHaveTextContent("What would your character say");
+  });
+  it("keeps the board while asking Pholo and counts only new hints across a replay", async () => {
+    const user = userEvent.setup(), save = vi.fn(async () => {});
+    render(<Exercise setup={{ ...runOf("light", "younger"), companionAge: "child" }} onSave={save} onBack={vi.fn()} />);
+    await user.click(btn("Begin"));
+    const square = screen.getAllByRole("button", { name: /: empty/ })[0]!;
+    await user.click(square);
+    await user.click(btn("How to play"));
+    expect(square).toHaveAccessibleName(/mirror, tilted/);
+    await user.click(btn("Undo mirror change"));
+    expect(square).toHaveAccessibleName(/: empty/);
+    await user.click(btn("Use a hint"));
+    await user.click(btn("Another hint"));
+    await user.click(btn("Hint 1"));
+    expect(screen.getByText("Hint 1 of 3.")).toBeInTheDocument();
+    await moveOnUntil(user, () => !!document.querySelector(".lab-reflect"));
+    await user.click(btn("The hints helped me"));
+    expect(save).toHaveBeenCalledWith([expect.objectContaining({ hints: 2 }), expect.objectContaining({ hints: 0 })]);
+    await user.click(btn("Play again"));
+    expect(btn("Begin")).toBeEnabled();
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+});

@@ -34,7 +34,10 @@ function Village({ run, pi, count, onNext }: { run: LabRun; pi: number; count: n
   const at = (list: [number, number][], r: number, c: number) => list.some(x => x[0] === r && x[1] === c);
   const ghosts = hints.hint >= 3 ? pz.fix : hints.hint === 2 ? [pz.fix[0]!] : [];
   const placed = Object.keys(mirrors).length;
-  const change = (m: Record<string, Mirror>) => { setMirrors(m); rec.current.changes = (rec.current.changes as number) + 1; setActed(true); setShown(null); setFb(""); };
+  const [history, setHistory] = useState<Record<string, Mirror>[]>([]);
+  const change = (m: Record<string, Mirror>, remember = true) => {
+    setHistory(h => remember ? [...h.slice(-29), mirrors] : h.slice(0, -1));
+    setMirrors(m); rec.current.changes = (rec.current.changes as number) + 1; setActed(true); setShown(null); setFb(""); };
 
   const shine = () => {
     const r = rec.current; r.shines = (r.shines as number) + 1; r.checks++; setActed(true);
@@ -87,7 +90,9 @@ function Village({ run, pi, count, onNext }: { run: LabRun; pi: number; count: n
       <Feedback text={fb} done={done} />
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{pi + 1 < count ? "Next village" : "Finish"}</button></div>
         : <LabRow main={{ id: "ltShine", label: <><Icon e="☀️" /><span>Shine the light</span></>, onClick: shine, disabled: busy }} hints={hints}
-            extra={placed ? <button className="btn" disabled={busy} onClick={() => change({})}>Take all the mirrors away</button> : null}
+            extra={<>
+              {history.length > 0 && <button className="btn" disabled={busy} onClick={() => change(history[history.length - 1]!, false)}>Undo mirror change</button>}
+              {placed ? <button className="btn" disabled={busy} onClick={() => change({})}>Take all the mirrors away</button> : null}</>}
             onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />}
     </section>
   );

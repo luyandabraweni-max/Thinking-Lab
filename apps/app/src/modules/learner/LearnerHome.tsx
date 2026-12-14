@@ -109,9 +109,9 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       // Wording follows the age band (presentation only). Difficulty follows the adults' setting for this game, else for
       // all games; with neither, the learner chooses at the start. Age never decides difficulty.
       const id = screen === "lab" ? "light" : (screen as GameId), gc = settings.gameChallenge ?? {};
-      const setup: LabSetup = { id, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
+      const setup: LabSetup = { id, companionAge: prefs.buddies === false || prefs.calm ? undefined : space.learner.cohort, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
       if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={setup.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
-      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a).then(r => { react("done"); return r; })} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
+      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a).then(r => { if (a.some(item => !item.flags?.s)) react("done"); return r; })} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
     }
     const startStep = () => {
       const k = plan?.steps[plan.at]?.key;

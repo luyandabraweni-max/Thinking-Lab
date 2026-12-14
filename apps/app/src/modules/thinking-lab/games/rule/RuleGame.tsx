@@ -51,7 +51,7 @@ function Machine({ run, rule, pool, ri, count, onNext }: { run: LabRun; rule: Ru
       // Evidence, not just "wrong": an object the machine has already judged differently from the guessed rule.
       const counter = log.find(e => g.f(e.o) !== e.yes) ?? RM_ALL.map(x => ({ o: x, yes: lights(x) })).find(e => g.f(e.o) !== e.yes)!;
       remember(counter); setPhase("test");
-      say(`Not quite. Look at the ${rmName(counter.o)}: ${counter.yes ? "it lights up" : "it stays dark"}, but that rule says it ${g.f(counter.o) ? "would light up" : "would stay dark"}. Test some more.`);
+      say(`Compare the result for the ${rmName(counter.o)}: ${counter.yes ? "it lights up" : "it stays dark"}, but that rule says it ${g.f(counter.o) ? "would light up" : "would stay dark"}. Test some more.`);
     }
   };
   const predict = (said: boolean) => {
@@ -73,6 +73,9 @@ function Machine({ run, rule, pool, ri, count, onNext }: { run: LabRun; rule: Ru
       <h2>{W("Find the secret rule", "Discover the hidden rule")}</h2>
       <div className="rm-top"><div className="rm-mach"><Art svg={rmMachine(inMachine, state)} /><p className="sr" role="status">{inMachine ? `The ${rmName(inMachine)} ${state === "yes" ? "made the machine light up." : state === "no" ? "did not make the machine light up." : "is in the machine."}` : ""}</p></div>
         <div className="rm-logs"><div><p className="eyebrow"><Icon e="💡" /> Lights up</p>{logList(true)}</div><div><p className="eyebrow"><Icon e="⚫" /> Stays dark</p>{logList(false)}</div></div></div>
+      <details className="lab-tests"><summary>Compare tests in words</summary>
+        <ol>{log.map((entry, i) => <li key={i}>{rmName(entry.o)}{entry.given ? " (example)" : ""} · {entry.yes ? "lights up" : "stays dark"}</li>)}</ol>
+      </details>
       <Think run={run} acted={acted} />
       {phase === "test" ? <>
         <div className="rm-build">

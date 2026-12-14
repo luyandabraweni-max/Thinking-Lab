@@ -36,7 +36,7 @@ function Job({ run, ti, count, onNext }: { run: LabRun; ti: number; count: numbe
       const wrong = result.events.findIndex(e => !e.ok);
       let msg: string;
       if (result.ok) { setDone(true); setMood("happy"); msg = r.runs === 1 ? W("Bolt did it! Your instructions were exact.", "It worked first time. Precise instructions.") : W("Bolt did it! You found the problem and fixed it.", "It works now. You debugged the program."); }
-      else if (wrong >= 0) { setMood("oops"); msg = `Step ${wrong + 1} went wrong. Bolt did exactly what it said. Can you fix the instructions?`; }
+      else if (wrong >= 0) { setMood("oops"); msg = `Check step ${wrong + 1}. Bolt followed it exactly. What needs to happen first?`; }
       else { setMood("oops"); msg = W("Bolt finished, but the job isn't done yet. Is a step missing?", "The program ran, but the job isn't finished. Something is missing."); }
       setPlaying(null); setFb(msg); run.say(msg);
     });
@@ -53,9 +53,10 @@ function Job({ run, ti, count, onNext }: { run: LabRun; ti: number; count: numbe
       <h3 className="lr-h">Bolt's instructions</h3>
       {plan.length ? <ol className="lr-plan">{plan.map((id, i) => {
         const c = cardOf(id), e = ev && i <= cur ? ev[i] : null, cls = e ? (e.ok ? (e.extra ? " extra" : " did") : " oops") : i === cur + 1 && playing ? " next" : "";
-        return <li key={id} className={`lr-step${cls}`}><span className="lr-pic" aria-hidden="true">{c.pic}</span><span className="lr-t">{c.t}{e && !e.ok ? <span className="sr"> (went wrong)</span> : null}</span>
+        return <li key={id} className={`lr-step${cls}`}><span className="lr-pic" aria-hidden="true">{c.pic}</span><span className="lr-t">{c.t}{e && !e.ok ? <span className="sr"> (check this step)</span> : null}</span>
           {playing || done ? null : <span className="lr-tools">
             <button className="btn small" aria-label={`Move step ${i + 1} up`} disabled={i === 0} onClick={() => { const p = [...plan]; [p[i - 1], p[i]] = [p[i]!, p[i - 1]!]; edit(p); }}>↑</button>
+            <button className="btn small" aria-label={`Move step ${i + 1} down`} disabled={i === plan.length - 1} onClick={() => { const p = [...plan]; [p[i], p[i + 1]] = [p[i + 1]!, p[i]!]; edit(p); }}>↓</button>
             <button className="btn small" aria-label={`Take out step ${i + 1}: ${c.t}`} onClick={() => edit(plan.filter((_, k) => k !== i))}>✕</button></span>}</li>;
       })}</ol> : <p className="muted">No instructions yet. Tap a card below.</p>}
       {playing || done ? null : <><h3 className="lr-h">Instruction cards</h3><div className="lr-tray">{tray.map(id =>
