@@ -42,6 +42,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const [domain, setDomain] = useState<DomainId | null>(null), [fromExplore, setFromExplore] = useState(false);
   const [settings, setSettings] = useState<LearnerSettings>(defaultSettings(learner.learnerId));
   const [lesson, setLesson] = useState<{ unit: Unit; words?: WordHelp; history: Row[] } | null>(null), [unsafe, setUnsafe] = useState(false);
+  const [ratings, setRatings] = useState<Record<string, string>>({});
   const [plan, setPlan] = useState<{ steps: PlanStep[]; by: string | null; at: number } | null>(null);
   // Check-ins and breaks: how the learner feels shapes this session only, and is never stored.
   const [check, setCheck] = useState<"feelings" | "battery" | "break" | "help" | null>("feelings");
@@ -123,20 +124,33 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       else if (k.startsWith("u:")) begin(() => void openLesson(k.slice(2)));
     };
     const reply = async (body: string) => { if (!space) return; await space.reply(body); setText(""); setInbox(await space.inbox()); setNote("Sent!"); };
+    const planner = <MyPlan plan={plan} onStart={startStep} onSave={steps => { setPlan({ steps, by: null, at: 0 }); say(`Your plan: ${steps.map(x => x.label).join(", ")}.`); }} />;
+    const active = !!plan?.steps[plan.at];
     return (
       <Card>
-        <div className="tl-row" style={{ alignItems: "center" }}>
-        {settings.avatar ? <AvatarStage look={settings.avatar} size={120} calm={prefs.calm} say={say} /> : null}
-        <h1>Hello, {learner.nickname}</h1>
-      </div>
-        <div className="home-intro">
+        <div className="home-heading">
+          {settings.avatar ? <AvatarStage look={settings.avatar} size={90} calm={prefs.calm} say={say} /> : null}
+          <h1>Hello, {learner.nickname}</h1>
           {companions}
-          {space && !plan?.steps[plan.at] && <Suspense fallback={null}>
-            <NextStep learner={space.learner} settings={settings} lesson={id => begin(() => void openLesson(id))} game={id => begin(() => setScreen(id))} />
-          </Suspense>}
         </div>
-        <div className="row home-links"><Button variant="primary" onClick={() => setScreen("learn")}>Learn</Button><Button variant="primary" onClick={() => setScreen("lab")}>Thinking Lab</Button><Button variant="primary" onClick={() => { setDomain(null); setScreen("explore"); }}>Explore</Button><Button onClick={() => setScreen("myway")}><span aria-hidden="true">🎛️</span>My way</Button><Button onClick={() => setScreen("avatar")}><span aria-hidden="true">🎨</span>{settings.avatar ? "Change my character" : "Make my character"}</Button><Button onClick={() => setCheck("break")}><span aria-hidden="true">🌿</span>Take a break</Button><Button onClick={() => setCheck("help")}><span aria-hidden="true">🙋</span>I need help</Button></div>
-        <MyPlan plan={plan} onStart={startStep} onSave={steps => { setPlan({ steps, by: null, at: 0 }); say(`Your plan: ${steps.map(x => x.label).join(", ")}.`); }} />
+        {space && <Suspense fallback={active ? planner : <Loading />}>
+          <NextStep learner={space.learner} settings={settings} space={space} look={band.look}
+            ratings={ratings} rate={(id, value) => setRatings(previous => ({ ...previous, [id]: value }))}
+            plan={active ? planner : undefined}
+            lesson={id => begin(() => void openLesson(id))} game={id => begin(() => setScreen(id))} />
+        </Suspense>}
+        <nav aria-label="Learning" className="home-links">
+          <Button onClick={() => setScreen("learn")}>Learn</Button>
+          <Button onClick={() => setScreen("lab")}>Thinking Lab</Button>
+          <Button onClick={() => { setDomain(null); setScreen("explore"); }}>Explore</Button>
+          <Button onClick={() => setScreen("myway")}>My way</Button>
+        </nav>
+        <div className="tl-row home-tools">
+          <Button onClick={() => setCheck("break")}>Take a break</Button>
+          <Button onClick={() => setCheck("help")}>I need help</Button>
+          <Button onClick={() => setScreen("avatar")}>{settings.avatar ? "Change my character" : "Make my character"}</Button>
+        </div>
+        {!active && planner}
         <h2>Messages for you</h2>
         {inbox.length ? <ol className="tl-stack" style={{ listStyle: "none", padding: 0, margin: 0 }}>{inbox.map(m => <li key={m.id}><Card as="article"><p className="tl-muted"><b>{m.fromRole === "learner" ? "You" : m.fromName}</b></p><p>{m.body}</p></Card></li>)}</ol>
           : <p className="tl-muted">No messages yet.</p>}
