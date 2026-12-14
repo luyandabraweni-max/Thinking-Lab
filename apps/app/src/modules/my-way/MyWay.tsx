@@ -1,5 +1,5 @@
 import type { Kv } from "@tl/data";
-import { applyPrefs, DEFAULT_PREFS, More, type Prefs } from "@tl/ui";
+import { applyPrefs, type ExploreLook, DEFAULT_PREFS, More, type Prefs } from "@tl/ui";
 import { speak, stopSpeaking } from "@tl/voice";
 import { useVoice } from "@tl/voice/react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -56,7 +56,7 @@ function Toggle({ k, label, prefs, change }: { k: keyof Prefs; label: string; pr
 }
 
 /** The My way screen. Every change shows straight away. */
-export function MyWay({ prefs, change, onDone }: { prefs: Prefs; change: (p: Partial<Prefs>) => void; onDone: () => void }) {
+export function MyWay({ looks, prefs, change, onDone }: { looks: readonly ExploreLook[]; prefs: Prefs; change: (p: Partial<Prefs>) => void; onDone: () => void }) {
   const t = { prefs, change };
   return (
     <section className="card">
@@ -75,7 +75,7 @@ export function MyWay({ prefs, change, onDone }: { prefs: Prefs; change: (p: Par
       <Group label="Text size" k="size" options={[["normal", "Usual"], ["large", "Bigger"], ["larger", "Biggest"]]} {...t} />
       <Group label="Letters" k="font" options={[["atkinson", "Easy-to-read letters"], ["lexend", "Rounder letters"]]} {...t} />
       <Toggle k="spacing" label="More space between letters and lines" {...t} />
-      <Group label="Explore look" k="look" options={[["auto", "Match my age group"], ["playful", "Playful"], ["adventure", "Adventure"], ["modern", "Modern"], ["mature", "Mature"]]} {...t} />
+      <Group label="Explore look" k="look" options={[["auto", "Match my age group"], ...looks.map(v => [v, v.charAt(0).toUpperCase() + v.slice(1)] as [ExploreLook, string])]} {...t} />
       <div className="note"><More label="About Explore look">How Explore looks. It doesn't change what you can do or how you take part.</More></div>
       <h2>Feeling calm</h2>
       <Toggle k="calm" label="Calm mode: fewer things on the screen" {...t} />

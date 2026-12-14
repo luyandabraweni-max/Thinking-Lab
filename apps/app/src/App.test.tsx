@@ -920,7 +920,7 @@ describe("Explore", () => {
     await user.click(screen.getByRole("button", { name: "Back to games" }));
     expect(await screen.findByRole("heading", { name: "Choose a game" })).toBeInTheDocument();
   });
-  it("uses the look the learner chose in My way, whatever their age group", async () => {
+  it("uses the look the learner chose in My way, within one band of their age group", async () => {
     const user = start();
     await signInDemo(user, "Demo parent");
     await user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
@@ -932,9 +932,10 @@ describe("Explore", () => {
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(await screen.findByRole("button", { name: "Skip" }));
     await user.click(screen.getByRole("button", { name: /My way/ }));
-    await user.click(screen.getByRole("button", { name: "Mature" }));
+    expect(screen.queryByRole("button", { name: "Mature" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Modern" }));
     await user.click(screen.getByRole("button", { name: "Done" }));
     await user.click(screen.getByRole("button", { name: "Explore" }));
-    expect(await screen.findByText("Choose an area to work in.")).toBeInTheDocument();
+    expect(await screen.findByText("Pick a way of thinking.")).toBeInTheDocument();
   });
 });

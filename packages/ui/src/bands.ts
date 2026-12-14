@@ -15,7 +15,7 @@ export function bandPresentation(age: AgeBand, saved?: ExploreLook) {
   const profile = profiles[age];
   const choices: readonly Look[] = profile.choices;
   // Ignore a stale or out-of-band preference without overwriting it on a shared device.
-  const selection = saved && saved !== "auto" && choices.includes(saved) ? saved : "auto";
+  const selection: ExploreLook = saved && saved !== "auto" && choices.includes(saved) ? saved : "auto";
   const look = selection === "auto" ? profile.look : selection;
   return { choices, selection, look, minTargetPx: age === "early" || look === "playful" ? 64 : 44 };
 }

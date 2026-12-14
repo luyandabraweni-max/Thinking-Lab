@@ -77,7 +77,7 @@ function AdultSignIn({ step, setStep, onAdult }: { step: Extract<Step, { at: "ad
   const [email, setEmail] = useState(step.at === "code" ? step.email : ""), [password, setPassword] = useState(""), [code, setCode] = useState(""), [error, setError] = useState(""), [busy, setBusy] = useState(false);
   const attempt = async (fn: () => Promise<void>) => { setBusy(true); setError(""); try { await fn(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } };
   return (
-    <Card>
+    <div className="sign-in-page"><Card>
       <h1>{DOOR_TEXT[step.door][0]}</h1>
       {auth.methods.google && step.at === "adult" ? <>
         <Button variant="primary" disabled={busy} onClick={() => void attempt(() => auth.signInWithGoogle())}>Continue with Google</Button>
@@ -106,7 +106,7 @@ function AdultSignIn({ step, setStep, onAdult }: { step: Extract<Step, { at: "ad
       </form>}
       {error ? <p className="tl-error" role="alert">{error}</p> : null}
       <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
-    </Card>
+    </Card></div>
   );
 }
 

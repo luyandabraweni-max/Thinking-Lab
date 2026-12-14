@@ -30,8 +30,8 @@ const Html = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __h
 const Ic = ({ e }: { e: string }) => <span className="em" aria-hidden="true">{e}</span>;
 
 function StepStrip({ active }: { active: number }) {
-  return <ol className="stepstrip" aria-label="Lesson steps">{STEPS.map((n, i) =>
-    <li key={n} className={i < active ? "done" : i === active ? "now" : ""} aria-current={i === active ? "step" : undefined}><span className="sr">{i < active ? "Done: " : i === active ? "Now: " : "Next: "}</span>{n}</li>)}</ol>;
+  return <><p className="lesson-progress">Step {active + 1} of {STEPS.length}</p><ol className="stepstrip" aria-label="Lesson steps">{STEPS.map((n, i) =>
+    <li key={n} className={i < active ? "done" : i === active ? "now" : ""} aria-current={i === active ? "step" : undefined}><span className="sr">{i < active ? "Done: " : i === active ? "Now: " : "Next: "}</span>{n}</li>)}</ol></>;
 }
 function WordHelpBox({ words }: { words?: WordHelp }) {
   if (!words) return null;
@@ -222,7 +222,7 @@ function QuestionView({ unit: u, words, history, say, adapt, voiceAnswers, q, qi
     else {
       wrongs.current++;
       if (wrongs.current >= (ad.sooner ? 1 : 2) && !offered.current) { offered.current = true; setFb(""); setOffer("This one is tricky. What would help?"); }
-      else setFb(hint >= 3 ? "Not quite yet. That's fine. You can try again, or move on without an answer." : "Not quite yet. Have another look, or use a hint.");
+      else setFb(hint >= q.hints.length ? "You can try again or move on." : "Take another look. A hint can help.");
     }
   };
 
