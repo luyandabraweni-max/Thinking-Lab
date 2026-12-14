@@ -111,3 +111,30 @@ describe("answering by speaking", () => {
     expect(screen.queryByRole("button", { name: "Say my answer" })).toBeNull();
   });
 });
+
+it("replays the worked example without saving a response", async () => {
+  const unit = await unitWhere(u => u.example.steps.length > 1);
+  const { user, onSave } = await start(unit);
+  await click(user, "Begin");
+  for (let i = 0; i < unit.lesson.length; i++) await click(user, i + 1 === unit.lesson.length ? "See a worked example" : "Next");
+  await click(user, "Show the next step");
+  expect(document.querySelectorAll(".steps li")).toHaveLength(2);
+  await click(user, "Replay example");
+  expect(document.querySelectorAll(".steps li")).toHaveLength(1);
+  expect(onSave).not.toHaveBeenCalled();
+});
+
+it("gives a strategy before revealing the explanation and locks a checked answer", async () => {
+  const unit = await MATHS5(), q = unit.questions[0]!;
+  if (q.type !== "mcq") throw new Error("Expected a multiple-choice question");
+  const { user, onSave } = await start(unit);
+  await toQuestions(user, unit);
+  await click(user, exact(q.options.find((_, i) => i !== q.answer)!));
+  await click(user, "Check my answer");
+  expect(screen.getByText(/Read each choice again/)).toBeVisible();
+  expect(document.querySelector(".feedback")).not.toHaveTextContent(q.explain);
+  await answer(user, q);
+  expect(document.querySelector(".feedback")).toHaveTextContent(q.explain);
+  expect(document.querySelector(".lesson-answer")).toHaveAttribute("inert");
+  expect(onSave).not.toHaveBeenCalled();
+});

@@ -4,7 +4,7 @@ import { VoiceField } from "@tl/voice/react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useServices, type DeviceLearner } from "../../platform";
 import type { Row } from "@tl/adaptation";
-import { domainById, type DomainId, type Unit, type WordHelp } from "@tl/content";
+import { domainById, type Area, type DomainId, type Unit, type WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
 import { Buddies, type BuddyEvent, type Place } from "../buddies";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
@@ -39,6 +39,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const [space, setSpace] = useState<LearnerSpace>(), [inbox, setInbox] = useState<Message[]>([]), [text, setText] = useState(""), [note, setNote] = useState<ReactNode>("");
   const [screen, setScreen] = useState<"home" | "lab" | "learn" | "explore" | "myway" | "avatar" | GameId>("home");
   // Explore: the open domain (none: the four domains), and whether a game was started from it, so the learner returns there.
+  const [subject, setSubject] = useState<Area>();
   const [domain, setDomain] = useState<DomainId | null>(null), [fromExplore, setFromExplore] = useState(false);
   const [settings, setSettings] = useState<LearnerSettings>(defaultSettings(learner.learnerId));
   const [lesson, setLesson] = useState<{ unit: Unit; words?: WordHelp; history: Row[] } | null>(null), [unsafe, setUnsafe] = useState(false);
@@ -94,7 +95,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
     if (space && screen === "avatar") return <AvatarBuilder initial={settings.avatar} older={older} calm={prefs.calm} say={say} onBack={() => setScreen("home")}
       onSave={look => { setSettings(st => ({ ...st, avatar: look })); void space.setAvatar(look); setScreen("home"); }} />;
     if (screen === "myway") return <MyWay looks={band.choices} prefs={{ ...prefs, look: band.selection }} change={p => { changePrefs(p); void space?.setPrefs({ ...prefs, ...p }); }} onDone={() => setScreen("home")} />;
-    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
+    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson cohort={space.learner.cohort} key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
     if (space && screen === "explore") {
       const choices = { levels: settings.levels, mathsSubject: settings.mathsSubject, curriculum: settings.curriculum };
       return <Suspense fallback={<Loading />}>{domain
@@ -103,7 +104,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
             onDomain={setDomain} onBack={() => setDomain(null)} />
         : <Explore chosen={band.look} cohort={space.learner.cohort} say={say} onOpen={setDomain} onHome={() => setScreen("home")} />}</Suspense>;
     }
-    if (space && screen === "learn") return <Suspense fallback={<Loading />}><LearnHome learner={space.learner} levels={settings.levels} mathsSubject={settings.mathsSubject} curriculum={settings.curriculum} onPick={id => begin(() => void openLesson(id))} onBack={() => setScreen("home")} /></Suspense>;
+    if (space && screen === "learn") return <Suspense fallback={<Loading />}><LearnHome initialArea={subject} onArea={setSubject} learner={space.learner} levels={settings.levels} mathsSubject={settings.mathsSubject} curriculum={settings.curriculum} onPick={id => begin(() => void openLesson(id))} onBack={() => setScreen("home")} /></Suspense>;
     if (space && screen !== "home") {
       // Wording follows the age band (presentation only). Difficulty follows the adults' setting for this game, else for
       // all games; with neither, the learner chooses at the start. Age never decides difficulty.

@@ -1,3 +1,4 @@
+import type { AgeBand } from "@tl/ui";
 import { ADAPT, adaptLive, toRow, type AdaptSettings, type Row } from "@tl/adaptation";
 import { BreakScreen } from "../wellbeing";
 import { areaOf, levelName, type Question, type Unit, type WordHelp } from "@tl/content";
@@ -11,6 +12,7 @@ import { check, passageParts, pickQuestions, shuffle, twoChoices, type Answer } 
 // A lesson, ported from js/learn/lesson.js: Learn, Example, Practice, Reflect. Nothing is timed. The adaptation rules
 // (docs/adaptation-rules.md) shape how questions start, and the learner can undo each change on the spot.
 export interface LessonProps {
+  cohort?: AgeBand;
   unit: Unit; words?: WordHelp; older: boolean; history: Row[]; country: "ZA" | "EU" | null;
   onSave: (attempts: ReturnType<typeof toAttempts>) => Promise<void>; onUnsafe: (where: string) => void; onBack: () => void;
   /** Reads aloud (and captions) when the learner wants it. */
@@ -75,8 +77,9 @@ export function Lesson(props: LessonProps) {
   if (step.at === "intro") return (
     <section className="card">
       <p className="eyebrow">{u.subject} · {levelName(u.grade)}</p>
-      <h1>{u.title}</h1>
+      <div className="lesson-intro"><img src={`/learning/${areaOf(u.subject)}.webp`} alt="" width="128" height="128" /><h1>{u.title}</h1></div>
       <p className="lead">{u.intention}</p>
+      <div className="row"><button className="btn primary" autoFocus onClick={() => setStep({ at: "learn", i: 0 })}>Begin</button><button className="btn quiet" onClick={onBack}>Back to {from}</button></div>
       <div className="preview"><p className="eyebrow">What will happen</p>
         <ol className="story">
           <li><Ic e="📖" /><span>First, you will read {u.lesson.length} short pages.</span></li>
@@ -88,7 +91,6 @@ export function Lesson(props: LessonProps) {
         <p className="muted">Nothing is timed. You can take a break or stop at any time.</p></div>
       {qs.length < u.questions.length ? <p className="heads-up"><Ic e="🪶" /> This lesson is shorter today: {qs.length} questions. <button className="btn small" onClick={() => { setSkipShort(true); setQs(u.questions); }}>Do all {u.questions.length} questions</button></p> : null}
       <p className="note">Curriculum: {u.caps}</p>
-      <div className="row"><button className="btn primary" autoFocus onClick={() => setStep({ at: "learn", i: 0 })}>Begin</button><button className="btn quiet" onClick={onBack}>Back to {from}</button></div>
     </section>);
 
   if (step.at === "learn") {
@@ -118,6 +120,7 @@ export function Lesson(props: LessonProps) {
         <div className="row">
           {more ? <button className="btn primary" autoFocus onClick={() => setStep({ at: "example", shown: step.shown + 1 })}>Show the next step</button>
             : <button className="btn primary" autoFocus onClick={() => setStep({ at: "question", qi: 0 })}>Now I'll try</button>}
+          {step.shown > 1 && <button className="btn" onClick={() => setStep({ at: "example", shown: 1 })}>Replay example</button>}
           {more ? <button className="btn quiet" onClick={() => setStep({ at: "question", qi: 0 })}>Skip to the questions</button> : null}
         </div>
       </section>);
@@ -147,7 +150,7 @@ export function Lesson(props: LessonProps) {
     </section>);
 }
 
-function QuestionView({ unit: u, words, history, say, adapt, voiceAnswers, q, qi, count, recs, skips, onDone }: LessonProps & { q: Question; qi: number; count: number; recs: GameItem[]; skips: Set<string>; onDone: (rec: GameItem) => void }) {
+function QuestionView({ unit: u, words, history, cohort, older, say, adapt, voiceAnswers, q, qi, count, recs, skips, onDone }: LessonProps & { q: Question; qi: number; count: number; recs: GameItem[]; skips: Set<string>; onDone: (rec: GameItem) => void }) {
   const area = areaOf(u.subject), fewerKey = `fewer:${area}`;
   const today = new Date().toISOString().slice(0, 10);
   const rows = (): Row[] => [...history, ...recs.map(r => toRow(r, u.id, "", today))];
@@ -208,21 +211,31 @@ function QuestionView({ unit: u, words, history, say, adapt, voiceAnswers, q, qi
     else if (q.type === "sort") setAns(a => { const sp = [...a.sortPlace]; let n = 0; q.items.forEach((_, i) => { if (n < 2 && sp[i] === null) { sp[i] = q.answer[i]!; n++; } }); return { ...a, sortPlace: sp }; });
   };
   const choose = (c: "break" | "easier" | "hint" | "keep") => { rec.current.adapt = c === "break" ? "break" : undefined; setOffer(null); if (c === "break") setOnBreak(true); if (c === "hint") takeHint(); if (c === "easier") makeEasier(); };
+  const band = cohort ?? (older ? "teen" : "child");
+  const success = { early: "You got it!", child: "Yes.", teen: "That works.", adult: "Correct." };
+  // A strategy prompt does not disclose the answer or count as using a lesson hint.
+  const strategy = {
+    mcq: "Read each choice again. Which one fits the question?",
+    num: "Check the numbers and try counting or calculating again.",
+    sort: "Look at one group at a time. Does each item belong there?",
+    order: "Check the first item. What comes next?",
+  };
   const checkIt = () => {
     const r = rec.current;
-    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb("Choose an answer first."); Object.assign(r, { open: true, checks: r.checks + 1 }); setFb(q.explain); return setDone(true); }
+    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb("Choose an answer first."); Object.assign(r, { open: true, checks: r.checks + 1 }); setOffer(null); setFb(q.explain); return setDone(true); }
     const res = check(q, ans, typing);
     if ("missing" in res) return setFb(res.missing);
     const ok = res.ok; r.checks++; if (r.firstMatched === null) r.firstMatched = ok; r.latestMatched = ok;
     const quick = !ok && Date.now() - shownAt.current < ADAPT.quickMs; shownAt.current = Date.now();
     if (quick) r.quick = (r.quick ?? 0) + 1; // a wrong answer within seconds of seeing the question
     const quickToday = rows().reduce((n, x) => n + (x[0] === today ? x[6]?.q ?? 0 : 0), 0) + (r.quick ?? 0);
-    if (ok) { setFb(`Yes. ${q.explain}`); setDone(true); }
+    if (ok) { setOffer(null); setFb(`${success[band]} ${q.explain}`); setDone(true); }
     else if (quick && !slowTold.current && quickToday >= ADAPT.quickMin) { wrongs.current++; slowTold.current = true; setFb("Take your time. Read the question again, then choose."); }
     else {
       wrongs.current++;
       if (wrongs.current >= (ad.sooner ? 1 : 2) && !offered.current) { offered.current = true; setFb(""); setOffer("This one is tricky. What would help?"); }
-      else setFb(hint >= q.hints.length ? "You can try again or move on." : "Take another look. A hint can help.");
+      else setFb(hint >= q.hints.length ? "You can try again or move on." :
+        band === "early" ? "Look again. Try a hint." : strategy[q.type]);
     }
   };
 
@@ -255,7 +268,7 @@ function QuestionView({ unit: u, words, history, say, adapt, voiceAnswers, q, qi
       <h2>{q.q}</h2>
       {q.html ? <Html html={q.html} /> : null}
       {easy.auto && !done ? <p className="note"><Ic e="🪶" /> Two choices to start. <button className="btn small quiet" onClick={() => { skips.add(fewerKey); setOpts(allOpts()); setEasy({ easier: false, auto: false }); setAns(a => ({ ...a, picked: null })); }}>Show all the choices</button></p> : null}
-      {body}
+      <div className="lesson-answer" inert={done}>{body}</div>
       <WordHelpBox words={words} />
       {offer ? <div className="checkin" role="group" aria-labelledby="ciTitle"><p id="ciTitle"><b>{offer}</b></p><div className="row">
         <button className="btn small" onClick={() => choose("break")}><Ic e="🌿" /><span>Take a break</span></button>
@@ -263,7 +276,7 @@ function QuestionView({ unit: u, words, history, say, adapt, voiceAnswers, q, qi
         <button className="btn small" disabled={hint >= q.hints.length} onClick={() => choose("hint")}><Ic e="💡" /><span>Show me a hint</span></button>
         <button className="btn small" onClick={() => choose("keep")}><Ic e="➡️" /><span>Keep going</span></button></div></div> : null}
       {hint ? <div className="hint"><b>Hint {hint} of {q.hints.length}.</b> {q.hints[hint - 1]}</div> : null}
-      {fb ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{fb}</div> : null}
+      {fb ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{done && band === "early" && <span aria-hidden="true">★ </span>}{fb}</div> : null}
       <div className="row">
         {done ? <button className="btn primary" autoFocus onClick={finish}>{qi + 1 < count ? "Next question" : "Finish"}</button> : <>
           {canSpeak ? <button className="btn" disabled={listening} onClick={() => void sayAnswer()}><Ic e="🎤" /><span>{listening ? "Listening…" : "Say my answer"}</span></button> : null}
