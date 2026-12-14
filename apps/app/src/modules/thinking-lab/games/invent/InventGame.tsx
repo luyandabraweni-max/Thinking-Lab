@@ -1,3 +1,4 @@
+import { Piece } from "../../GameArt";
 import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
 import { Art, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
@@ -49,7 +50,7 @@ function Challenge({ run, ti, parts, setParts, power, setPower, onTested, onNext
       <LabHead run={run} step={`${ti + 1} of ${lv.tasks.length}`} />
       <h2>{task.title}</h2>
       {task.say ? <p className="lead">{task.say}</p> : <p className="muted">Choose a part for each piece of ground, then test it.</p>}
-      <div className="iw-line"><span className="iw-end" aria-hidden="true">🏞️<small>River</small></span>{lv.segs.map((sg, i) => {
+      <div className="iw-line"><span className="iw-end" aria-hidden="true"><Piece name="river" /><small>River</small></span>{lv.segs.map((sg, i) => {
         const flows = result && (result.ok || result.at < 0 || i < result.at), stops = result && !result.ok && i === result.at; // at -1: works, but over budget
         const state = result && i <= wet ? (flows ? " wet" : "") + (stops ? " stop" : "") : "";
         const p = parts[i];
@@ -57,7 +58,7 @@ function Challenge({ run, ti, parts, setParts, power, setPower, onTested, onNext
           aria-label={`Part ${i + 1}, over ${IW_TERRAIN[sg]}: ${p ? IW_PARTS[p].name : "empty"}`}>
           <svg viewBox="0 0 80 60" aria-hidden="true"><path className="iw-ground" d={IW_GROUND[sg]} /><path className="iw-water" d={IW_GROUND[sg]} /></svg>
           <span className="iw-part">{p ? <Art svg={iwIcon(p, 34)} /> : <span className="iw-empty">?</span>}</span></button>;
-      })}<span className="iw-end" aria-hidden="true">🌻<small>Garden</small></span></div>
+      })}<span className="iw-end" aria-hidden="true"><Piece name="garden" /><small>Garden</small></span></div>
       <p className="sr">From the river to the garden: {lv.segs.map((sg, i) => { const p = parts[i]; return `${IW_TERRAIN[sg]} with ${p ? `a ${IW_PARTS[p].name.toLowerCase()}` : "nothing yet"}`; }).join(", then ")}.</p>
       {busy || done ? null : <>
         <p className="eyebrow">Parts for {IW_TERRAIN[lv.segs[sel]!]} (part {sel + 1})</p>

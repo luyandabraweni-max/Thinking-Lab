@@ -135,7 +135,6 @@ export function Think({ run, acted }: { run: LabRun; acted: boolean }) {
 export const Feedback = ({ text, done }: { text: string; done?: boolean }) =>
   text ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{text}</div> : null;
 
-export const Icon = ({ e }: { e: string }) => <span className="em" aria-hidden="true">{e}</span>;
 
 /**
  * Game art, kept as the same SVG markup the live site draws so the games look identical. Only for markup built by

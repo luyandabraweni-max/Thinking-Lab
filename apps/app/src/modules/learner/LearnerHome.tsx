@@ -174,13 +174,21 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   </>;
 }
 
+// Use the step key so plans made before the illustration update still show current artwork.
+function PlanPicture({ step }: { step: string }) {
+  if (step === "finish") return <SymbolIcon name="flag" />;
+  const game = /^x:([a-z]+)$/.exec(step)?.[1];
+  const art = game ?? (step === "avatar" ? "creative" : step === "lab" ? "rule" : "story");
+  return <img src={`/learning/${art}.webp`} width="48" height="48" alt="" />;
+}
+
 function MyPlan({ plan, onStart, onSave }: { plan: { steps: PlanStep[]; by: string | null; at: number } | null; onStart: () => void; onSave: (steps: PlanStep[]) => void }) {
   const [making, setMaking] = useState(false), [pick, setPick] = useState<PlanStep[]>([]);
   if (making) return (
     <section className="tl-stack" aria-labelledby="mpH"><h2 id="mpH">Make my plan</h2>
       <p className="tl-muted">Tap the things you want to do, in order. Up to {PLAN_MAX}.</p>
-      <div className="choices">{PLAN_KINDS.map(k => <button key={k.key} className="choice" disabled={pick.length >= PLAN_MAX} onClick={() => setPick([...pick, k])}><span className="em" aria-hidden="true">{k.pic}</span><span className="lbl">{k.label}</span></button>)}</div>
-      <ol className="plan-strip" aria-label="Your plan so far">{pick.length ? pick.map((k, i) => <li key={i}><span className="em" aria-hidden="true">{k.pic}</span><span>{k.label}</span></li>) : <li className="muted">Nothing yet</li>}</ol>
+      <div className="choices">{PLAN_KINDS.map(k => <button key={k.key} className="choice" disabled={pick.length >= PLAN_MAX} onClick={() => setPick([...pick, k])}><PlanPicture step={k.key} /><span className="lbl">{k.label}</span></button>)}</div>
+      <ol className="plan-strip" aria-label="Your plan so far">{pick.length ? pick.map((k, i) => <li key={i}><PlanPicture step={k.key} /><span>{k.label}</span></li>) : <li className="muted">Nothing yet</li>}</ol>
       <div className="tl-row"><Button variant="primary" disabled={!pick.length} onClick={() => { onSave(pick); setMaking(false); setPick([]); }}>Save my plan</Button>
         {pick.length ? <Button onClick={() => setPick(pick.slice(0, -1))}>Take the last one off</Button> : null}<Button variant="quiet" onClick={() => setMaking(false)}>Close</Button></div>
     </section>);
@@ -190,7 +198,7 @@ function MyPlan({ plan, onStart, onSave }: { plan: { steps: PlanStep[]; by: stri
     <section className="tl-stack" aria-labelledby="mpH"><h2 id="mpH">My plan today</h2>
       {plan.by ? <p className="note"><SymbolIcon name="school" /> {plan.by} made this plan for you.</p> : null}
       <ol className="plan-strip" aria-label="My plan today">{plan.steps.map((k, i) => <li key={i} className={i < plan.at ? "done" : i === plan.at ? "now" : ""} aria-current={i === plan.at ? "step" : undefined}>
-        <span className="em" aria-hidden="true">{k.pic}</span><span><span className="tl-visually-hidden">{i < plan.at ? "Done: " : i === plan.at ? "Now: " : "Later: "}</span>{k.label}</span></li>)}</ol>
+        <PlanPicture step={k.key} /><span><span className="tl-visually-hidden">{i < plan.at ? "Done: " : i === plan.at ? "Now: " : "Later: "}</span>{k.label}</span></li>)}</ol>
       <div className="tl-row">{next ? <Button variant="primary" onClick={onStart}>Start: {next.label}</Button> : <p>You finished your plan.</p>}<Button variant="quiet" onClick={() => setMaking(true)}>Change my plan</Button></div>
     </section>);
 }

@@ -1,7 +1,7 @@
 import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
 import { Art, Feedback, LabHead, LabRow, newRec, Think, useHints, type GameItem, type GameProps, type LabRun } from "../../kit";
-import { BOLT } from "../bolt";
+import { Bolt } from "../../GameArt";
 import { blip, diClues, diMake, diMinClues, diName, DI_NOT } from "./logic";
 
 // Records how precise the learner's descriptions are (clues used compared with the fewest needed, and clues that
@@ -56,7 +56,7 @@ function Round({ run, kind, label, step, last, onNext }: { run: LabRun; kind: "t
     <section className="card">
       <LabHead run={run} step={step} />
       <h2>{kind === "tell" ? W("Help Bolt find your Blip", "Describe your Blip so Bolt can find it") : W("Find the Blip Bolt is thinking of", "Follow Bolt's description")}</h2>
-      <div className="lr-stage"><div className="lr-robot"><Art svg={BOLT(done ? "happy" : "idle")} /></div>
+      <div className="lr-stage"><Bolt mood={done ? "happy" : "idle"} />
         <div className="lr-bubble" role="status">{kind === "listen" ? `It ${said.join(", and it ")}.` : fb || "I can't see your Blip! Tell me about it."}</div></div>
       <div className="di-grid">{set.map((c, i) => kind === "listen"
         ? <button key={i} className={`di-blip${picked === i ? (c === target ? " right" : " wrong") : ""}`} aria-label={diName(c)} disabled={done} onClick={() => choose(i)}><Art svg={blip(c, 72)} /></button>

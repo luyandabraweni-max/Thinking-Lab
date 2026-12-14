@@ -1,16 +1,17 @@
+import { Piece } from "../../GameArt";
 import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, Feedback, Icon, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Art, Feedback, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { VB_TREND, VELD_NAMES, VELD_QS, VELD_START, veldCharts, veldRun, veldScene, veldSummary, veldTrend, type Pop, type Rain, type Trend } from "./logic";
 
 // The learner predicts what one change will do, watches the seasons ripple through the system, then experiments
 // with their own veld. Records predictions, and in the open experiment, how many runs and whether they change one thing at a time.
 const SEASONS = 8;
 const chain = [
-  ["🌧️", "Rain", "Rain soaks into the soil. Grass roots take up the water."],
-  ["🌾", "Grass", "Grass feeds springbok. How much grass will grow if the rain stops?"],
-  ["🦌", "Springbok", "Springbok eat grass. Cheetahs hunt springbok."],
-  ["🐆", "Cheetahs", "Cheetahs need prey. What if there are fewer springbok?"]
+  ["rain", "Rain", "Rain soaks into the soil. Grass roots take up the water."],
+  ["grass", "Grass", "Grass feeds springbok. How much grass will grow if the rain stops?"],
+  ["buck", "Springbok", "Springbok eat grass. Cheetahs hunt springbok."],
+  ["cheetah", "Cheetahs", "Cheetahs need prey. What if there are fewer springbok?"]
 ] as const;
 export function VeldGame({ run, onFinish }: GameProps) {
   const { W } = run, qs = VELD_QS[run.band], items = useRef<GameItem[]>([]);
@@ -28,7 +29,7 @@ export function VeldGame({ run, onFinish }: GameProps) {
       <h2>Everything is connected</h2>
       <Art svg={veldScene(VELD_START, 1)} />
       <ol className="vb-chain" aria-label="Who needs what">{chain.map(([icon, label, fact], i) =>
-        <li key={label}><button className="btn" aria-pressed={link === i} onClick={() => { setLink(i); run.say(fact); }}><Icon e={icon} />{label}</button></li>) }</ol>
+        <li key={label}><button className="btn" aria-pressed={link === i} onClick={() => { setLink(i); run.say(fact); }}><Piece name={icon} />{label}</button></li>) }</ol>
       <p aria-live="polite">{link !== null ? chain[link]![2] : W("Rain makes grass grow. Springbok eat grass. Cheetahs eat springbok.", "Rain grows grass, springbok graze it, and cheetahs hunt springbok. Right now the veld is in balance.")}</p>
       <p className="sr">{veldSummary(VELD_START, 0)}</p>
       <div className="row"><button className="btn primary" autoFocus onClick={() => setStep(0)}>Let's see</button></div>
@@ -59,7 +60,7 @@ function Predict({ run, qi, count, onNext }: { run: LabRun; qi: number; count: n
       {guess ? null : <>
         <h3>{W("What will happen to the", "Predict: what happens to the")} {VELD_NAMES[q.ask]}?</h3>
         <div className="choices">{(Object.entries(VB_TREND) as [Trend, [string, string]][]).map(([k, [e, l]]) =>
-          <button key={k} className="choice" onClick={() => { Object.assign(rec.current, { prediction: k, checks: 1, firstMatched: k === answer, latestMatched: k === answer }); setGuess(k); watch(k); }}><Icon e={e} /><span className="lbl">{l}</span></button>)}</div>
+          <button key={k} className="choice" onClick={() => { Object.assign(rec.current, { prediction: k, checks: 1, firstMatched: k === answer, latestMatched: k === answer }); setGuess(k); watch(k); }}><svg className="game-mark" aria-hidden="true" viewBox="0 0 24 24"><path d={e} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg><span className="lbl">{l}</span></button>)}</div>
         <Think run={run} acted={false} />{hints.box}<LabRow hints={hints} onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />
       </>}
       {guess && !watching ? <>

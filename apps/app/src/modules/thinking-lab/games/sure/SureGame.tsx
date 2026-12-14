@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { Art, Feedback, Icon, LabHead, newRec, Think, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Gauge } from "../../GameArt";
+import { Art, Feedback, LabHead, newRec, Think, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { HS_CONF, HS_PUZZLES, HS_SETS, sureMeter, type Conf } from "./logic";
 
 // Records each answer with its confidence: how well confidence matches being right is a view of self-awareness.
@@ -30,7 +31,7 @@ function Puzzle({ run, id, step, last, onNext }: { run: LabRun; id: string; step
           {P.pics ? <span className="opt-pic"><Art svg={P.pics[i]!} /></span> : null}<span className="lbl">{t}{shown && i === P.answer ? " (the answer)" : ""}</span>
         </button>))}
       </div>
-      {picked !== null && !shown ? <><h3>How sure are you?</h3><div className="choices hs-conf">{HS_CONF.map(([c, e, l]) => <button key={c} className="choice" onClick={() => rate(c)}><Icon e={e} /><span className="lbl">{l}</span></button>)}</div></> : null}
+      {picked !== null && !shown ? <><h3>How sure are you?</h3><div className="choices hs-conf">{HS_CONF.map(([c, level, l]) => <button key={c} className="choice" onClick={() => rate(c)}><Gauge level={level} /><span className="lbl">{l}</span></button>)}</div></> : null}
       {shown ? <>
         <Feedback done={right} text={`${right ? "Right!" : "Let's look closer."} You said: ${HS_CONF.find(c => c[0] === conf)![2].toLowerCase()}. ${P.why}`} />
         <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{last ? "See my Sure-o-meter" : "Next puzzle"}</button></div>
@@ -50,7 +51,7 @@ function Meter({ run, items, onFinish }: { run: LabRun; items: GameItem[]; onFin
       <h2>My Sure-o-meter</h2>
       <p>A tick means your answer matched. An empty circle marks a puzzle to think about again.</p>
       <div className="hs-meter">{rows.map(r => (
-        <div key={r.id} className="hs-mrow"><span className="hs-mlbl"><Icon e={r.e} /> {r.l}</span>
+        <div key={r.id} className="hs-mrow"><span className="hs-mlbl"><Gauge level={r.level} /> {r.l}</span>
           <span className="hs-dots" aria-hidden="true">{rated.filter(i => i.conf === r.id).map((i, k) => <span key={k} className={`hs-dot${i.firstMatched ? " ok" : ""}`}>{i.firstMatched ? "✓" : ""}</span>)}{r.n ? null : <span className="muted">none</span>}</span>
           <span className="hs-mnum">{r.n ? `right ${r.right} of ${r.n}` : ""}</span></div>))}
       </div>

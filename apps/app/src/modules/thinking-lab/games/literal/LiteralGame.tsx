@@ -1,7 +1,7 @@
+import { Bolt, Piece } from "../../GameArt";
 import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, LabHead, LabRow, newRec, shuffle, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
-import { BOLT } from "../bolt";
+import { LabHead, LabRow, newRec, shuffle, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { LITERAL_TASKS, literalRun, type RunEvent } from "./logic";
 
 // The learner puts instruction cards in order and Bolt does exactly what they say, even when it's silly.
@@ -49,19 +49,19 @@ function Job({ run, ti, count, onNext }: { run: LabRun; ti: number; count: numbe
     <section className="card">
       <LabHead run={run} step={`${ti + 1} of ${count}`} />
       <h2>{task.title}</h2>
-      <div className="lr-stage"><div className="lr-robot"><Art svg={BOLT(mood)} /></div>
-        <div className="lr-bubble" role="status">{said || W("Tell me what to do, one step at a time. I'll do EXACTLY what you say!", "Give me instructions. I follow them exactly, word for word.")}</div></div>
+      <div className="lr-stage"><Bolt mood={mood} />
+        <div className="lr-bubble" role="status">{said || W("Choose my steps. I’ll follow them in order.", "Give me instructions. I follow them exactly, word for word.")}</div></div>
       <h3 className="lr-h">Bolt's instructions</h3>
       {plan.length ? <ol className="lr-plan">{plan.map((id, i) => {
         const c = cardOf(id), e = ev && i <= cur ? ev[i] : null, cls = e ? (e.ok ? (e.extra ? " extra" : " did") : " oops") : i === cur + 1 && playing ? " next" : "";
-        return <li key={id} className={`lr-step${cls}`}><span className="lr-pic" aria-hidden="true">{c.pic}</span><span className="lr-t">{c.t}{e && !e.ok ? <span className="sr"> (check this step)</span> : null}</span>
+        return <li key={id} className={`lr-step${cls}`}><span className="lr-pic" aria-hidden="true"><Piece name={c.id} /></span><span className="lr-t">{c.t}{e && !e.ok ? <span className="sr"> (check this step)</span> : null}</span>
           {playing || done ? null : <span className="lr-tools">
             <button className="btn small" aria-label={`Move step ${i + 1} up`} disabled={i === 0} onClick={() => { const p = [...plan]; [p[i - 1], p[i]] = [p[i]!, p[i - 1]!]; edit(p); }}>↑</button>
             <button className="btn small" aria-label={`Move step ${i + 1} down`} disabled={i === plan.length - 1} onClick={() => { const p = [...plan]; [p[i], p[i + 1]] = [p[i + 1]!, p[i]!]; edit(p); }}>↓</button>
             <button className="btn small" aria-label={`Take out step ${i + 1}: ${c.t}`} onClick={() => edit(plan.filter((_, k) => k !== i))}>✕</button></span>}</li>;
       })}</ol> : <p className="muted">No instructions yet. Tap a card below.</p>}
       {playing || done ? null : <><h3 className="lr-h">Instruction cards</h3><div className="lr-tray">{tray.map(id =>
-        <button key={id} className="choice lr-card" disabled={plan.includes(id)} onClick={() => edit([...plan, id])}><span className="opt-pic" aria-hidden="true">{cardOf(id).pic}</span><span className="lbl">{cardOf(id).t}</span></button>)}</div></>}
+        <button key={id} className="choice lr-card" disabled={plan.includes(id)} onClick={() => edit([...plan, id])}><span className="opt-pic" aria-hidden="true"><Piece name={id} /></span><span className="lbl">{cardOf(id).t}</span></button>)}</div></>}
       <Think run={run} acted={acted} />
       {hints.box}
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => { rec.current.extras = plan.filter(id => cardOf(id).extra).length; onNext(rec.current); }}>{ti + 1 < count ? "Next job" : "Finish"}</button></div>

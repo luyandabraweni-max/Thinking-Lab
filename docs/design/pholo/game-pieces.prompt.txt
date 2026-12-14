@@ -1,0 +1,27 @@
+OpenAI image_gen · Style reference docs/design/pholo/lab-objects.png from this project.
+Original generated illustrations for Thinking Lab. Rights not independently verified.
+Transparent WebP exports in apps/app/public/learning/pieces/ listed by row, left to right.
+
+instructions.png
+bread open spread close dance coat door walk umbrella boots soil hole bean cover water sun dark fill boil bag pour out milk kettlebag
+Quality: highest, final production asset, crisp fine detail, no compression artefacts. Largest landscape 3072x2048. Transparent PNG sprite sheet. Use reference for handmade clay miniature material and colour palette ONLY. New layout is EXACTLY SIX COLUMNS by FOUR ROWS of 24 little tactile illustrated objects on a mathematically even grid. Each occupies 70% of one square cell and is isolated, with transparent breathing room on all sides. Front three-quarter views, tactile handmade details, warm lighting, bold readable silhouettes, rich mustard gold, teal, warm brown and plum. No borders or printed grid, text, labels, floor, cast shadows or background. Render in this exact order left to right:
+Row 1: two separate slices bread; open peanut butter jar lid beside; bread with wooden spreader spreading peanut butter; assembled peanut butter sandwich; dancing little teal tin robot with musical notes; yellow raincoat
+Row 2: open wood front door; pair walking shoes mid-stride; unfurled plum umbrella; green gumboots; terracotta pot filled with soil; finger poking a hole in soil in pot
+Row 3: brown bean above soil hole; little trowel covering a seed with soil; watering can pouring water; pot on sunny windowsill; dark wooden cupboard; tap filling teal kettle
+Row 4: steaming teal electric kettle; tea bag in cup; teal kettle pouring into cup; teabag lifted above cup; milk jug; teabag going in open kettle
+
+story.png
+gogo tortoise me friend search key hat tracks crumbs climb map basket goat gift storm clouds wind rooster box rope lamp rainbow house splash
+Quality: highest, final production asset, crisp fine detail, no compression artefacts. Largest landscape 3072x2048. Transparent PNG sprite sheet. Use reference for handmade clay miniature material and colour palette ONLY. New layout is EXACTLY SIX COLUMNS by FOUR ROWS of 24 little tactile illustrated objects on a mathematically even grid. Each occupies 70% of one square cell and is isolated, with transparent breathing room on all sides. Front three-quarter views, tactile handmade details, warm lighting, bold readable silhouettes, rich mustard gold, teal, warm brown and plum. No borders or printed grid, text, labels, floor, cast shadows or background. Render in this exact order left to right:
+Row 1: smiling Black grandmother gold headwrap; Tumi a small friendly tortoise; young Black child with curly hair waving; second child with braids in plum shirt; magnifying glass; old gold key
+Row 2: top hat; muddy footprints; trail of bread crumbs; ladder leaning on rock; folded treasure map; woven basket
+Row 3: small white goat; wrapped gift; storm cloud lightning; grey rain clouds; wind curl with leaves; rooster
+Row 4: cardboard box; coil of rope; glowing camping lantern; rainbow; brick house; splashing boots in puddle
+
+world.png
+heart chair tear ball ear apple puppet friends letter wrench tap bike radio neighbour bulb sparkle gears tools rain grass buck cheetah river garden
+Quality: highest, final production asset, crisp fine detail, no compression artefacts. Largest landscape 3072x2048. Transparent PNG sprite sheet. Use reference for handmade clay miniature material and colour palette ONLY. New layout is EXACTLY SIX COLUMNS by FOUR ROWS of 24 little tactile illustrated objects on a mathematically even grid. Each occupies 70% of one square cell and is isolated, with transparent breathing room on all sides. Front three-quarter views, tactile handmade details, warm lighting, bold readable silhouettes, rich mustard gold, teal, warm brown and plum. No borders or printed grid, text, labels, floor, cast shadows or background. Render in this exact order left to right:
+Row 1: golden heart; wooden chair; blue tear drop; football; human ear; red apple
+Row 2: silly sock puppet; pair of friends holding hands; thank you envelope with heart; spanner; dripping tap; bicycle
+Row 3: vintage radio; Black mechanic in overalls; lightbulb; three gold sparkles; interlocking brass gears; toolbox
+Row 4: rain cloud with drops; tuft of green grass; South African springbok antelope; spotted cheetah; river between rocks; sunflower

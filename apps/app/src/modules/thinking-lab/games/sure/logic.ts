@@ -4,7 +4,7 @@
 export type Conf = "guess" | "fair" | "very";
 export interface Puzzle { q: string; opts: string[]; answer: number; why: string; illusion?: boolean; art?: () => string; sr?: string; pics?: string[] }
 
-export const HS_CONF: [Conf, string, string][] = [["guess", "🤷", "Just guessing"], ["fair", "🙂", "Fairly sure"], ["very", "💪", "Very sure"]];
+export const HS_CONF: [Conf, number, string][] = [["guess", 15, "Just guessing"], ["fair", 50, "Fairly sure"], ["very", 85, "Very sure"]];
 export const hsStar = (cx: number, cy: number, r: number, n: number) => `<path d="${Array.from({ length: n * 2 }, (_, i) => { const a = Math.PI * i / n - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; return `${i ? "L" : "M"}${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`; }).join(" ")} Z"/>`;
 export const HS_PUZZLES: Record<string, Puzzle> = {
   lines: { q: "Which line is longer?", opts: ["The top line", "The bottom line", "They are the same"], answer: 2, illusion: true,
@@ -45,7 +45,7 @@ export interface Rated { conf?: Conf; firstMatched?: boolean | null; illusion?: 
 /** The learner's own Sure-o-meter: for each level of sureness, how often they were right, and what that says. */
 export function sureMeter(items: Rated[]) {
   const rated = items.filter(i => i.conf);
-  const rows = HS_CONF.map(([id, e, l]) => { const g = rated.filter(i => i.conf === id); return { id, e, l, n: g.length, right: g.filter(i => i.firstMatched).length }; });
+  const rows = HS_CONF.map(([id, level, l]) => { const g = rated.filter(i => i.conf === id); return { id, level, l, n: g.length, right: g.filter(i => i.firstMatched).length }; });
   const very = rows[2]!, tricked = rated.filter(i => i.illusion && i.conf === "very" && !i.firstMatched).length, lucky = rows[0]!.right;
   const msg = [very.n && very.right / very.n >= 0.75 ? "When you felt very sure, you were usually right. You know when you know!" : "",
     tricked ? `Your eyes played tricks on you ${tricked} time${tricked > 1 ? "s" : ""}, even when you felt very sure. That happens to everyone. Checking is a superpower.` : "",

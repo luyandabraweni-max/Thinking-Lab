@@ -89,3 +89,39 @@
 @media (prefers-color-scheme:dark) {
   :root:not([data-theme="light"]) .lab-play .sw-landscape { filter:brightness(.76); }
 }
+
+/* Game objects are still, with the same artwork in the tray and on the board. */
+.lab-play .game-piece { display:block; object-fit:contain; width:4.8rem; height:4.8rem; max-width:100%; margin:auto; }
+.lab-play .game-mark { display:inline-block; width:3rem; height:3rem; vertical-align:middle; flex:none; }
+.lab-play .lr-pic .game-piece { width:2.7rem; height:2.7rem; }
+.lab-play .lr-card .game-piece { width:4rem; height:4rem; }
+.lab-play .story-actor .game-piece { width:34cqw; height:34cqw; }
+.lab-play .story-actor { line-height:0; }
+.lab-play .sw-event { padding:0; background:none; }
+.lab-play .sw-event .game-piece { width:23cqw; height:23cqw; }
+.lab-play .sw-feel { border:none; background:none; padding:0; display:flex; }
+.lab-play .sw-feel .game-mark { width:13cqw; height:13cqw; }
+.story-place { display:block; width:100%; max-width:11rem; aspect-ratio:16/9; position:relative; border-radius:.65rem; overflow:hidden; background:var(--sky); }
+.lab-play .opt-pic:has(.story-place) { width:100%; display:grid; justify-items:center; }
+.lab-play .vb-chain .game-piece { width:3rem; height:3rem; margin:0; }
+.lab-play .vb-chain button { flex-wrap:wrap; justify-content:center; }
+.lab-play .hs-mlbl .game-mark { width:2rem; height:2rem; }
+.lab-play .iw-end .game-piece { width:clamp(2rem,6vw,4.5rem); height:auto; }
+@media(max-width:540px) {
+  .lab-play .lr-tray { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lab-play .lr-card { padding:.65rem; overflow-wrap:anywhere; }
+  .lab-play .vb-chain { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lab-play .vb-chain button { flex-direction:column; height:100%; padding:.55rem; overflow-wrap:anywhere; }
+}
+.lab-play .lr-robot { position:relative; width:clamp(4.6rem,10vw,7rem); }
+.lab-play .lr-robot .game-piece { width:100%; height:auto; }
+.bolt-question { position:absolute; top:0; right:0; background:var(--brand); color:var(--brand-ink); border-radius:50%; width:1.75rem; text-align:center; font-weight:700; }
+.lab-play .sw-feels { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.lab-play .sw-feels .choice { padding:.55rem .2rem; overflow-wrap:anywhere; }
+.lab-play .sw-feels .lbl { font-size:1rem; }
+@media(min-width:960px) {
+  .lab-play .sw-feels { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@media(max-width:400px) {
+  .lab-play .sw-feels { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
