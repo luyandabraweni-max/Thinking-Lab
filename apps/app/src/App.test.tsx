@@ -158,13 +158,19 @@ describe("learners on a shared device", () => {
     await user.click(screen.getByRole("button", { name: "Sign out" }));
     await user.click(await screen.findByRole("button", { name: "I'm a learner" }));
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
+    await user.click(screen.getByRole("button", { name: "tree" }));
+    await user.click(screen.getByRole("button", { name: "Start again" }));
+    expect(screen.queryByText("1 of 3 chosen.")).toBeNull();
     for (const p of ["lion", "moon", "star"]) await user.click(screen.getByRole("button", { name: p }));
     expect(await screen.findByText(/Not quite/)).toBeInTheDocument();
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     await user.click(await screen.findByRole("button", { name: "Skip" })); // "How are you feeling?"
     expect(await screen.findByText("Well done for fixing Bolt's instructions all by yourself!")).toBeInTheDocument();
     expect(screen.queryByText(/Lots of laughing/)).toBeNull(); // team-only messages stay with the team
+    const draft = screen.getByRole("textbox", { name: /Or say something yourself/ });
+    await user.type(draft, "I have a question");
     await user.click(screen.getByRole("button", { name: "Thank you!" }));
+    expect(draft).toHaveValue("I have a question");
     expect(await screen.findByText("Sent!")).toBeInTheDocument();
   });
 });
@@ -327,6 +333,9 @@ describe("My way", () => {
     };
     await enter();
     await user.click(await screen.findByRole("button", { name: /My way/ }));
+    expect(screen.getByRole("heading", { name: "How I like it" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Seeing" }));
+    expect(screen.getByRole("heading", { name: "Seeing" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Dark" }));
     await user.click(screen.getByRole("checkbox", { name: "Grey only (no colours)" }));
     await user.click(screen.getByRole("checkbox", { name: "Show the words when it talks" }));

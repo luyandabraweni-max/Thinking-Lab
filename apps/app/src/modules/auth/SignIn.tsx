@@ -1,8 +1,9 @@
+import { PictureGrid } from "../../components/PictureGrid";
 import { DEMO, type Account } from "@tl/data";
 import { Button, Card, Field, More, Notice, SymbolIcon } from "@tl/ui";
 import { useEffect, useState, useRef } from "react";
 import { PrivacyNotice } from "../privacy";
-import { checkPassword, checkPictures, DEMO_CODE, deviceLearners, PASSWORD_RULE, PICTURES, useServices, type DeviceLearner } from "../../platform";
+import { checkPassword, checkPictures, DEMO_CODE, deviceLearners, PASSWORD_RULE, useServices, type DeviceLearner } from "../../platform";
 
 import { Courtyard } from "./Courtyard";
 
@@ -28,7 +29,7 @@ export function SignIn({ onAdult, onLearner, registering, onStep }: { onAdult: (
   if (step.at === "learners") return (
     <Card>
       <h1>Who is learning?</h1>
-      {learners.length ? <div className="tl-row">{learners.map(l => <Button key={l.learnerId} onClick={() => setStep({ at: "pictures", learner: l })}>{l.nickname}</Button>)}</div>
+      {learners.length ? <div className="door-list">{learners.map(l => <Button key={l.learnerId} onClick={() => setStep({ at: "pictures", learner: l })}><SymbolIcon name="key"/>{l.nickname}<SymbolIcon name="arrow"/></Button>)}</div>
         : <p>No learners use this device yet. Grown-ups: sign in, then press <b>Hand over</b> next to the learner's name.</p>}
       <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
     </Card>);
@@ -121,7 +122,7 @@ function Register({ door: given, onDone, onBack }: { door: Door | null; onDone: 
   if (!door) return (
     <Card>
       <h1>Welcome! Who are you?</h1>
-      <div className="tl-row">{(Object.keys(DOOR_TEXT) as Door[]).map(d => <Button key={d} variant="primary" onClick={() => setDoor(d)}>{DOOR_TEXT[d][0]}</Button>)}</div>
+      <div className="door-list">{(Object.keys(DOOR_TEXT) as Door[]).map(d => <Button key={d} onClick={() => setDoor(d)}><SymbolIcon name={d === "guardian" ? "family" : "school"}/>{DOOR_TEXT[d][0]}<SymbolIcon name="arrow"/></Button>)}</div>
     </Card>);
   return <RegisterAs door={door} onDone={onDone} onBack={onBack} />;
 }
@@ -135,17 +136,17 @@ function RegisterAs({ door, onDone, onBack }: { door: Door; onDone: (a: Account)
     return me;
   };
   return (
-    <Card>
+    <div className="sign-in-page"><Card>
       <h1>Welcome! Tell us who you are</h1>
       <form className="tl-stack" onSubmit={e => { e.preventDefault(); save().then(onDone, (err: Error) => setError(err.message)); }}>
         <Field label="Your name" value={name} onChange={setName} autoComplete="name" required />
         {door === "specialist" ? <div className="tl-field"><label htmlFor="prof">Your work</label>
           <select id="prof" value={profession} onChange={e => setProfession(e.target.value)}>{PROFESSIONS.map(p => <option key={p}>{p}</option>)}</select></div> : null}
-        {auth.methods.password ? <Field label="Create a password" type="password" value={password} onChange={setPassword} autoComplete="new-password" hint={`${PASSWORD_RULE} Next time, sign in with your email and this password: no email needed.`} /> : null}
+        {auth.methods.password ? <Field label="Create a password" type="password" value={password} onChange={setPassword} autoComplete="new-password" hint={`${PASSWORD_RULE} Next time, sign in with your email and this password.`} /> : null}
         <div className="tl-row"><Button type="submit" variant="primary" disabled={!name.trim() || (auth.methods.password && !password)}>Continue</Button><Button variant="quiet" onClick={onBack}>Back</Button></div>
       </form>
       {error ? <p className="tl-error" role="alert">{error}</p> : null}
-    </Card>
+    </Card></div>
   );
 }
 
@@ -165,9 +166,8 @@ function PicturePassword({ learner, onOk, onBack }: { learner: DeviceLearner; on
       <h1>Hello, {learner.nickname}</h1>
       <p>Choose your three pictures, in order.</p>
       <p role="status" aria-live="polite">{picked.length ? `${picked.length} of 3 chosen.` : msg}</p>
-      <div className="tl-row" role="group" aria-label="Pictures">
-        {PICTURES.map(([em, name], i) => <Button key={name} aria-label={name} onClick={() => void choose(i)}><span aria-hidden="true" style={{ fontSize: "2rem" }}>{em}</span></Button>)}
-      </div>
+      <PictureGrid pick={choose} />
+      {picked.length > 0 && <Button variant="quiet" onClick={() => { setPicked([]); setMsg(""); }}>Start again</Button>}
       <div className="tl-row"><Button variant="quiet" onClick={onBack}>Back</Button></div>
     </Card>
   );

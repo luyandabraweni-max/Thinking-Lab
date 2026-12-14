@@ -1,3 +1,4 @@
+import "./mail.css";
 import { SymbolIcon, bandPresentation, Button, Card, motionAllowed, type Prefs } from "@tl/ui";
 import { loadClips } from "@tl/voice";
 import { VoiceField } from "@tl/voice/react";
@@ -24,7 +25,7 @@ const Explore = lazy(() => import("../explore").then(m => ({ default: m.Explore 
 const DomainPage = lazy(() => import("../explore").then(m => ({ default: m.DomainPage })));
 const Loading = () => <section className="card"><p role="status">Getting it ready…</p></section>;
 
-const STICKERS = ["Thank you!", "That made me happy", "I'm proud", "Can you help me?"];
+const STICKERS = [["Thank you!", "heart"], ["That made me happy", "sun"], ["I'm proud", "flag"], ["Can you help me?", "help"]] as const;
 
 /** The learner's own space: lessons, the Thinking Lab, and messages from their team. */
 
@@ -36,6 +37,7 @@ export function LearnerHome(props: { learner: DeviceLearner; onDone: () => void 
 }
 function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner: DeviceLearner; onDone: () => void; prefs: Prefs; changePrefs: (p: Partial<Prefs>) => void; say: (t: string) => void }) {
   const { store } = useServices();
+  const [sending, setSending] = useState(false);
   const [space, setSpace] = useState<LearnerSpace>(), [inbox, setInbox] = useState<Message[]>([]), [text, setText] = useState(""), [note, setNote] = useState<ReactNode>("");
   const [screen, setScreen] = useState<"home" | "lab" | "learn" | "explore" | "myway" | "avatar" | GameId>("home");
   // Explore: the open domain (none: the four domains), and whether a game was started from it, so the learner returns there.
@@ -125,7 +127,21 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       else if (k.startsWith("x:")) begin(() => setScreen(k.slice(2) as GameId));
       else if (k.startsWith("u:")) begin(() => void openLesson(k.slice(2)));
     };
-    const reply = async (body: string) => { if (!space) return; await space.reply(body); setText(""); setInbox(await space.inbox()); setNote("Sent!"); };
+    const reply = async (body: string, draft = false) => {
+      if (sending || !body.trim()) return;
+      setSending(true);
+      setNote("");
+      try {
+        const message = await space.reply(body);
+        setInbox(previous => [...previous, message]);
+        if (draft) setText(current => current === body ? "" : current);
+        setNote("Sent!");
+      } catch {
+        setNote("I couldn’t send that. Please try again.");
+      } finally {
+        setSending(false);
+      }
+    };
     const planner = <MyPlan plan={plan} onStart={startStep} onSave={steps => { setPlan({ steps, by: null, at: 0 }); say(`Your plan: ${steps.map(x => x.label).join(", ")}.`); }} />;
     const active = !!plan?.steps[plan.at];
     return (
@@ -153,15 +169,18 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
           <Button onClick={() => setScreen("avatar")}>{settings.avatar ? "Change my character" : "Make my character"}</Button>
         </div>
         {!active && planner}
-        <h2>Messages for you</h2>
-        {inbox.length ? <ol className="tl-stack" style={{ listStyle: "none", padding: 0, margin: 0 }}>{inbox.map(m => <li key={m.id}><Card as="article"><p className="tl-muted"><b>{m.fromRole === "learner" ? "You" : m.fromName}</b></p><p>{m.body}</p></Card></li>)}</ol>
+        <section className="learner-mail tl-stack" aria-labelledby="mail-title">
+        <h2 id="mail-title"><SymbolIcon name="message" /> Messages for you</h2>
+        {inbox.length ? <ol className="tl-stack">{inbox.map(m => <li key={m.id} data-own={m.fromRole === "learner"}><p className="tl-muted"><b>{m.fromRole === "learner" ? "You" : m.fromName}</b></p><p>{m.body}</p></li>)}</ol>
           : <p className="tl-muted">No messages yet.</p>}
-        <div className="tl-row">{STICKERS.map(s => <Button key={s} onClick={() => void reply(s)}>{s}</Button>)}</div>
-        <form className="tl-stack" onSubmit={e => { e.preventDefault(); void reply(text); }}>
+        <p>Tap a reply to send it to your team.</p>
+        <div className="mail-replies">{STICKERS.map(([s, icon]) => <Button key={s} disabled={sending} onClick={() => void reply(s)}><SymbolIcon name={icon}/>{s}</Button>)}</div>
+        <form className="tl-stack" onSubmit={e => { e.preventDefault(); void reply(text, true); }}>
           <VoiceField label="Or say something yourself" value={text} onChange={setText} kind="long" />
-          <div className="tl-row"><Button type="submit" variant="primary" disabled={!text.trim()}>Send</Button></div>
+          <div className="tl-row"><Button type="submit" variant="primary" disabled={sending || !text.trim()}>Send</Button></div>
         </form>
         <p role="status">{note}</p>
+        </section>
         <div className="tl-row"><Button onClick={onDone}>I'm done</Button><Button onClick={() => raiseConcern("home")}><SymbolIcon name="shield" />{UNSAFE}</Button></div>
       </Card>
     );
