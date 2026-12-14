@@ -1,5 +1,6 @@
+import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, Feedback, Icon, LabHead, LabRow, newRec, Think, useHints, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Art, Feedback, LabHead, LabRow, newRec, Think, useHints, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { BOLT } from "../bolt";
 import { blip, diClues, diMake, diMinClues, diName, DI_NOT } from "./logic";
 
@@ -71,7 +72,7 @@ function Round({ run, kind, label, step, last, onNext }: { run: LabRun; kind: "t
       {hints.box}
       {kind === "listen" ? <Feedback text={fb} done={done} /> : null}
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{last ? "Finish" : "Next one"}</button></div>
-        : <LabRow main={kind === "tell" ? { id: "diTell", label: <><Icon e="💬" /><span>Tell Bolt</span></>, onClick: tell, disabled: !chosen.length } : undefined} hints={hints}
+        : <LabRow main={kind === "tell" ? { id: "diTell", label: <><SymbolIcon name="message" /><span>Tell Bolt</span></>, onClick: tell, disabled: !chosen.length } : undefined} hints={hints}
             onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />}
     </section>
   );

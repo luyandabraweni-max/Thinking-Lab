@@ -1,4 +1,4 @@
-import { bandPresentation, Button, Card, motionAllowed, type Prefs } from "@tl/ui";
+import { SymbolIcon, bandPresentation, Button, Card, motionAllowed, type Prefs } from "@tl/ui";
 import { loadClips } from "@tl/voice";
 import { VoiceField } from "@tl/voice/react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -88,7 +88,8 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const companions = space && !unsafe && !talk && prefs.buddies !== false ? <Buddies place={place} cohort={space.learner.cohort} calm={prefs.calm} say={say} onHelp={() => setCheck("help")} onBreak={() => setCheck("break")} event={happened} /> : null;
   const view = ((): ReactNode => {
     if (unsafe) return <UnsafeDialog older={older} country={null} onClose={() => setUnsafe(false)} />;
-    if (space && check === "feelings") return <Feelings older={older} say={say} onDone={n => { setCheck(n === "start" ? null : n); if (n === "start") react("ready"); }} />;
+    if (!space) return note ? <section className="card"><p role="alert">{note}</p><Button onClick={onDone}>Back</Button></section> : <Loading />;
+    if (check === "feelings") return <Feelings older={older} say={say} onDone={n => { setCheck(n === "start" ? null : n); if (n === "start") react("ready"); }} />;
     if (check === "battery") return <BatteryCheck say={say} onDone={c => { setAsked(started); if (c === "break") setCheck("break"); else { if (c === "short") setShort(true); resume(); } }} />;
     if (check === "break") return <BreakScreen say={say} onReady={() => { resume(); react("back"); }} />;
     if (check === "help") return <HelpCard say={say} onDone={() => setCheck(null)} />;
@@ -161,12 +162,12 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
           <div className="tl-row"><Button type="submit" variant="primary" disabled={!text.trim()}>Send</Button></div>
         </form>
         <p role="status">{note}</p>
-        <div className="tl-row"><Button onClick={onDone}>I'm done</Button><Button onClick={() => raiseConcern("home")}><span aria-hidden="true">🛟</span>{UNSAFE}</Button></div>
+        <div className="tl-row"><Button onClick={onDone}>I'm done</Button><Button onClick={() => raiseConcern("home")}><SymbolIcon name="shield" />{UNSAFE}</Button></div>
       </Card>
     );
   })();
   return <>
-    {unsafe ? null : <div className="talk-fab"><button ref={talkBtn} className="btn" onClick={() => setTalk(true)}><span className="em" aria-hidden="true">💬</span><span>Talk board</span></button></div>}
+    {unsafe ? null : <div className="talk-fab"><button ref={talkBtn} className="btn" onClick={() => setTalk(true)}><SymbolIcon name="message" /><span>Talk board</span></button></div>}
     <div className="learner-view" data-look={band.look} data-page={place} style={{ "--target": band.minTargetPx + "px" } as React.CSSProperties}>{view}</div>
     {place !== "home" && companions}
     {talk ? <TalkBoard say={say} onClose={closeTalk} onUnsafe={() => { setTalk(false); raiseConcern("talk board"); }} /> : null}
@@ -183,11 +184,11 @@ function MyPlan({ plan, onStart, onSave }: { plan: { steps: PlanStep[]; by: stri
       <div className="tl-row"><Button variant="primary" disabled={!pick.length} onClick={() => { onSave(pick); setMaking(false); setPick([]); }}>Save my plan</Button>
         {pick.length ? <Button onClick={() => setPick(pick.slice(0, -1))}>Take the last one off</Button> : null}<Button variant="quiet" onClick={() => setMaking(false)}>Close</Button></div>
     </section>);
-  if (!plan) return <div className="tl-row"><Button onClick={() => setMaking(true)}><span aria-hidden="true">🗺️</span>Make my plan</Button></div>;
+  if (!plan) return <div className="tl-row"><Button onClick={() => setMaking(true)}><SymbolIcon name="calendar" />Make my plan</Button></div>;
   const next = plan.steps[plan.at];
   return (
     <section className="tl-stack" aria-labelledby="mpH"><h2 id="mpH">My plan today</h2>
-      {plan.by ? <p className="note"><span aria-hidden="true">🧑‍🏫</span> {plan.by} made this plan for you.</p> : null}
+      {plan.by ? <p className="note"><SymbolIcon name="school" /> {plan.by} made this plan for you.</p> : null}
       <ol className="plan-strip" aria-label="My plan today">{plan.steps.map((k, i) => <li key={i} className={i < plan.at ? "done" : i === plan.at ? "now" : ""} aria-current={i === plan.at ? "step" : undefined}>
         <span className="em" aria-hidden="true">{k.pic}</span><span><span className="tl-visually-hidden">{i < plan.at ? "Done: " : i === plan.at ? "Now: " : "Later: "}</span>{k.label}</span></li>)}</ol>
       <div className="tl-row">{next ? <Button variant="primary" onClick={onStart}>Start: {next.label}</Button> : <p>You finished your plan.</p>}<Button variant="quiet" onClick={() => setMaking(true)}>Change my plan</Button></div>

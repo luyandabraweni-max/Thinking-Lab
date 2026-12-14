@@ -1,5 +1,6 @@
+import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, Icon, LabHead, LabRow, newRec, pick, shuffle, Think, useHints, useLater, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Art, LabHead, LabRow, newRec, pick, shuffle, Think, useHints, useLater, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { RM_ALL, RM_FILLS, RM_RULES, RM_SHAPES, RM_SIZES, rmDiff, rmMachine, rmName, rmSame, rmToken, type MachineState, type Obj, type Rule } from "./logic";
 
 // Records how the learner investigates: how many tests, whether they change one thing at a time (a fair test), and
@@ -72,7 +73,7 @@ function Machine({ run, rule, pool, ri, count, onNext }: { run: LabRun; rule: Ru
       <LabHead run={run} step={`Machine ${ri + 1} of ${count}`} />
       <h2>{W("Find the secret rule", "Discover the hidden rule")}</h2>
       <div className="rm-top"><div className="rm-mach"><Art svg={rmMachine(inMachine, state)} /><p className="sr" role="status">{inMachine ? `The ${rmName(inMachine)} ${state === "yes" ? "made the machine light up." : state === "no" ? "did not make the machine light up." : "is in the machine."}` : ""}</p></div>
-        <div className="rm-logs"><div><p className="eyebrow"><Icon e="💡" /> Lights up</p>{logList(true)}</div><div><p className="eyebrow"><Icon e="⚫" /> Stays dark</p>{logList(false)}</div></div></div>
+        <div className="rm-logs"><div><p className="eyebrow"><SymbolIcon name="hint" /> Lights up</p>{logList(true)}</div><div><p className="eyebrow"><SymbolIcon name="circle" /> Stays dark</p>{logList(false)}</div></div></div>
       <details className="lab-tests"><summary>Compare tests in words</summary>
         <ol>{log.map((entry, i) => <li key={i}>{rmName(entry.o)}{entry.given ? " (example)" : ""} · {entry.yes ? "lights up" : "stays dark"}</li>)}</ol>
       </details>
@@ -84,8 +85,8 @@ function Machine({ run, rule, pool, ri, count, onNext }: { run: LabRun; rule: Ru
         </div>
         {hints.box}
         {fb ? <div className="feedback gentle" role="status">{fb}</div> : null}
-        <LabRow main={{ id: "rmTest", label: <><Icon e="⚙️" /><span>Put it in the machine</span></>, onClick: test, disabled: state === "think" }} hints={hints}
-          extra={<button className="btn" disabled={state === "think"} onClick={() => { setGuessOpts(shuffle([rule, ...shuffle(pool.filter(r => r !== rule)).slice(0, 3)])); setPhase("guess"); setFb(""); }}><Icon e="💡" /><span>I know the rule</span></button>}
+        <LabRow main={{ id: "rmTest", label: <><SymbolIcon name="adapt" /><span>Put it in the machine</span></>, onClick: test, disabled: state === "think" }} hints={hints}
+          extra={<button className="btn" disabled={state === "think"} onClick={() => { setGuessOpts(shuffle([rule, ...shuffle(pool.filter(r => r !== rule)).slice(0, 3)])); setPhase("guess"); setFb(""); }}><SymbolIcon name="hint" /><span>I know the rule</span></button>}
           onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />
       </> : phase === "guess" ? <>
         <h3>What is the secret rule? The machine lights up when...</h3>
@@ -95,7 +96,7 @@ function Machine({ run, rule, pool, ri, count, onNext }: { run: LabRun; rule: Ru
         <h3>Prove it! Will the machine light up for this one?</h3>
         <div className="rm-proof"><Art svg={rmToken(p, 96, rmName(p))} /></div>
         {fb ? <div className="feedback gentle" role="status">{fb}</div> : null}
-        <div className="row"><button className="btn primary" onClick={() => predict(true)}><Icon e="💡" /><span>It lights up</span></button><button className="btn primary" onClick={() => predict(false)}><Icon e="⚫" /><span>It stays dark</span></button></div>
+        <div className="row"><button className="btn primary" onClick={() => predict(true)}><SymbolIcon name="hint" /><span>It lights up</span></button><button className="btn primary" onClick={() => predict(false)}><SymbolIcon name="circle" /><span>It stays dark</span></button></div>
       </> : <>
         {fb ? <div className="feedback" role="status">{fb}</div> : null}
         <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{ri + 1 < count ? "Next machine" : "Finish"}</button></div>

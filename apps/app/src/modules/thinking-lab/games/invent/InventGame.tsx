@@ -1,5 +1,6 @@
+import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, Icon, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Art, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { IW_GROUND, IW_LEVELS, IW_PARTS, IW_POWER, IW_TERRAIN, iwIcon, iwTest, type PartId, type PowerId, type TestResult } from "./logic";
 
 // Records how many tests, whether the learner revises after a failure, how many different designs they try, and how
@@ -70,11 +71,11 @@ function Challenge({ run, ti, parts, setParts, power, setPower, onTested, onNext
         {lv.power ? <><p className="eyebrow">Power</p><div className="iw-tray">{(Object.entries(IW_POWER) as [PowerId, { name: string; cost: number }][]).map(([id, p]) =>
           <button key={id} className="choice iw-card" aria-pressed={power === id} onClick={() => { setPower(id); revised(); }}><Art svg={iwIcon(id, 30)} /><span className="lbl"><b>{p.name}</b>{p.cost ? ` · ${p.cost} coins` : ""}</span></button>)}</div></> : null}
       </>}
-      <p className="iw-cost"><Icon e="🪙" /> Cost: <b>{cost}</b> coins{task.rules.budget ? ` (budget ${task.rules.budget})` : ""}</p>
+      <p className="iw-cost"><SymbolIcon name="circle" /> Cost: <b>{cost}</b> coins{task.rules.budget ? ` (budget ${task.rules.budget})` : ""}</p>
       <Think run={run} acted={acted} />{hints.box}
       {fb ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{fb}</div> : null}
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{ti + 1 < lv.tasks.length ? "Next challenge" : "Name my invention"}</button></div>
-        : <LabRow main={{ id: "iwTest", label: <><Icon e="💧" /><span>Test it</span></>, onClick: test, disabled: busy }} hints={hints} onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />}
+        : <LabRow main={{ id: "iwTest", label: <><SymbolIcon name="water" /><span>Test it</span></>, onClick: test, disabled: busy }} hints={hints} onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />}
     </section>
   );
 }

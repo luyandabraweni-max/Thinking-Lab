@@ -1,5 +1,6 @@
+import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Feedback, Icon, LabHead, LabRow, newRec, Think, useHints, useLater, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Feedback, LabHead, LabRow, newRec, Think, useHints, useLater, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { LIGHT_PUZZLES, lightTrace, nextMirror, where, type Mirror, type Trace } from "./logic";
 
 // Light the Village (Logical and Analytical Thinking: planning). Records whether the learner plans the mirrors
@@ -89,7 +90,7 @@ function Village({ run, pi, count, onNext }: { run: LabRun; pi: number; count: n
       {hints.box}
       <Feedback text={fb} done={done} />
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{pi + 1 < count ? "Next village" : "Finish"}</button></div>
-        : <LabRow main={{ id: "ltShine", label: <><Icon e="☀️" /><span>Shine the light</span></>, onClick: shine, disabled: busy }} hints={hints}
+        : <LabRow main={{ id: "ltShine", label: <><SymbolIcon name="sun" /><span>Shine the light</span></>, onClick: shine, disabled: busy }} hints={hints}
             extra={<>
               {history.length > 0 && <button className="btn" disabled={busy} onClick={() => change(history[history.length - 1]!, false)}>Undo mirror change</button>}
               {placed ? <button className="btn" disabled={busy} onClick={() => change({})}>Take all the mirrors away</button> : null}</>}

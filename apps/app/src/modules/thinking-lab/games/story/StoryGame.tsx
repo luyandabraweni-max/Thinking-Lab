@@ -1,3 +1,4 @@
+import { SymbolIcon } from "@tl/ui";
 import { Backdrop } from "./Backdrop";
 import { useVoice, VoiceConsent } from "@tl/voice/react";
 import { useRef, useState, type ReactNode } from "react";
@@ -55,7 +56,7 @@ export function StoryGame({ run, onFinish }: GameProps) {
         <p className="muted">Page {i + 1} of 3</p>
       </div>
       <div className="row">
-        <button className="btn" onClick={() => run.say([...(i === 0 ? [`${st.title}.`] : []), ...lines].join(" "))}><Icon e="🔊" /><span>Read this page</span></button>
+        <button className="btn" onClick={() => run.say([...(i === 0 ? [`${st.title}.`] : []), ...lines].join(" "))}><SymbolIcon name="audio" /><span>Read this page</span></button>
         {i > 0 ? <button className="btn" onClick={() => setStep(`book${i - 1}` as Step)}>Previous page</button> : null}
         {i < 2 ? <button className="btn primary" autoFocus onClick={() => setStep(`book${i + 1}` as Step)}>Next page</button>
           : <button className="btn primary" autoFocus onClick={() => { rec.current.latestMatched = true; rec.current.feelings = st.pages.map(p => p.feeling).filter((f): f is string => !!f); finish(st); }}>I love my story</button>}
@@ -109,9 +110,9 @@ function StoryPage({ run, st, i, acted, onSet, used, onAct, onDraw, onPrev, onNe
       {typing ? <><label htmlFor="swType" className="sw-type">Your words<textarea id="swType" rows={3} maxLength={300} value={draft} onChange={e => setDraft(e.target.value)} autoFocus /></label>
         <div className="row"><button className="btn" onClick={() => { if (draft.trim()) { onSet({ words: draft.trim() }); used("typed"); } setTyping(false); }}>Keep my words</button></div></> : null}
       <div className="row">
-        <button className="btn" onClick={() => setTyping(true)}><Icon e="⌨️" /><span>Type</span></button>
-        <button className="btn" onClick={onDraw}><Icon e="🎨" /><span>Draw</span></button>
-        {voice.engine ? <button className="btn" aria-pressed={listening} onClick={() => (voice.consent ? void listen() : setAsking(true))}><Icon e="🎤" /><span>{listening ? "Listening…" : "Say it"}</span></button> : null}
+        <button className="btn" onClick={() => setTyping(true)}><SymbolIcon name="keyboard" /><span>Type</span></button>
+        <button className="btn" onClick={onDraw}><SymbolIcon name="notes" /><span>Draw</span></button>
+        {voice.engine ? <button className="btn" aria-pressed={listening} onClick={() => (voice.consent ? void listen() : setAsking(true))}><SymbolIcon name="mic" /><span>{listening ? "Listening…" : "Say it"}</span></button> : null}
       </div>
       {asking ? <VoiceConsent onAgree={() => { voice.agree(); setAsking(false); void listen(); }} onCancel={() => setAsking(false)} /> : null}
       <Think run={run} acted={acted} />

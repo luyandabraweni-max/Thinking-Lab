@@ -1,3 +1,4 @@
+import { SymbolIcon } from "@tl/ui";
 import type { AgeBand } from "@tl/ui";
 import { ADAPT, adaptLive, toRow, type AdaptSettings, type Row } from "@tl/adaptation";
 import { BreakScreen } from "../wellbeing";
@@ -29,7 +30,7 @@ export interface LessonProps {
 const noSay = () => {};
 const STEPS = ["Learn", "Example", "Practice", "Reflect"];
 const Html = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __html: html }} />; // reviewed lesson content from this repo only
-const Ic = ({ e }: { e: string }) => <span className="em" aria-hidden="true">{e}</span>;
+
 
 function StepStrip({ active }: { active: number }) {
   return <><p className="lesson-progress">Step {active + 1} of {STEPS.length}</p><ol className="stepstrip" aria-label="Lesson steps">{STEPS.map((n, i) =>
@@ -82,14 +83,14 @@ export function Lesson(props: LessonProps) {
       <div className="row"><button className="btn primary" autoFocus onClick={() => setStep({ at: "learn", i: 0 })}>Begin</button><button className="btn quiet" onClick={onBack}>Back to {from}</button></div>
       <div className="preview"><p className="eyebrow">What will happen</p>
         <ol className="story">
-          <li><Ic e="📖" /><span>First, you will read {u.lesson.length} short pages.</span></li>
-          <li><Ic e="👀" /><span>Then you will see a worked example, one step at a time.</span></li>
-          <li><Ic e="✏️" /><span>Then you will try {qs.length} questions. You can use hints, or move on.</span></li>
-          <li><Ic e="💬" /><span>Then you will say how it went.</span></li>
-          <li><Ic e="🏁" /><span>Then you can choose what to do next.</span></li>
+          <li><SymbolIcon name="book" /><span>First, you will read {u.lesson.length} short pages.</span></li>
+          <li><SymbolIcon name="eye" /><span>Then you will see a worked example, one step at a time.</span></li>
+          <li><SymbolIcon name="notes" /><span>Then you will try {qs.length} questions. You can use hints, or move on.</span></li>
+          <li><SymbolIcon name="message" /><span>Then you will say how it went.</span></li>
+          <li><SymbolIcon name="flag" /><span>Then you can choose what to do next.</span></li>
         </ol>
         <p className="muted">Nothing is timed. You can take a break or stop at any time.</p></div>
-      {qs.length < u.questions.length ? <p className="heads-up"><Ic e="🪶" /> This lesson is shorter today: {qs.length} questions. <button className="btn small" onClick={() => { setSkipShort(true); setQs(u.questions); }}>Do all {u.questions.length} questions</button></p> : null}
+      {qs.length < u.questions.length ? <p className="heads-up"><SymbolIcon name="leaf" /> This lesson is shorter today: {qs.length} questions. <button className="btn small" onClick={() => { setSkipShort(true); setQs(u.questions); }}>Do all {u.questions.length} questions</button></p> : null}
       <p className="note">Curriculum: {u.caps}</p>
     </section>);
 
@@ -133,7 +134,7 @@ export function Lesson(props: LessonProps) {
       <StepStrip active={3} />
       <h2>{u.reflect.q}</h2>
       <div className="choices">{u.reflect.options.map((o, i) => <button key={o} className="choice" autoFocus={i === 0} onClick={() => finish(o)}><span className="lbl">{o}</span></button>)}</div>
-      <div className="row"><button className="btn" onClick={() => setStep({ at: "draw" })}><Ic e="🎨" /><span>Draw how it went instead</span></button></div>
+      <div className="row"><button className="btn" onClick={() => setStep({ at: "draw" })}><SymbolIcon name="notes" /><span>Draw how it went instead</span></button></div>
     </section>);
   if (step.at === "draw") return <DrawPad title="Draw how it went" note="Draw anything you like. There is no right answer." onDone={n => finish(n ? "Drew a picture" : "Chose to draw, left it blank")} />;
   const [fbText, achieve] = matchedFeedback(recs);
@@ -263,23 +264,23 @@ function QuestionView({ unit: u, words, history, cohort, older, say, adapt, voic
     <section className="card">
       <p className="eyebrow">{u.title} · Question {qi + 1} of {count}</p>
       <StepStrip active={2} />
-      {left === 2 ? <p className="heads-up" role="status"><Ic e="⏭️" /> 2 more questions, then this lesson is finished.</p> : left === 1 && count > 1 ? <p className="heads-up" role="status"><Ic e="🏁" /> This is the last question.</p> : null}
+      {left === 2 ? <p className="heads-up" role="status"><SymbolIcon name="arrow" /> 2 more questions, then this lesson is finished.</p> : left === 1 && count > 1 ? <p className="heads-up" role="status"><SymbolIcon name="flag" /> This is the last question.</p> : null}
       {u.passage ? <details className="passage"><summary>Show the text again</summary><Passage html={u.passage} start={99} /></details> : null}
       <h2>{q.q}</h2>
       {q.html ? <Html html={q.html} /> : null}
-      {easy.auto && !done ? <p className="note"><Ic e="🪶" /> Two choices to start. <button className="btn small quiet" onClick={() => { skips.add(fewerKey); setOpts(allOpts()); setEasy({ easier: false, auto: false }); setAns(a => ({ ...a, picked: null })); }}>Show all the choices</button></p> : null}
+      {easy.auto && !done ? <p className="note"><SymbolIcon name="leaf" /> Two choices to start. <button className="btn small quiet" onClick={() => { skips.add(fewerKey); setOpts(allOpts()); setEasy({ easier: false, auto: false }); setAns(a => ({ ...a, picked: null })); }}>Show all the choices</button></p> : null}
       <div className="lesson-answer" inert={done}>{body}</div>
       <WordHelpBox words={words} />
       {offer ? <div className="checkin" role="group" aria-labelledby="ciTitle"><p id="ciTitle"><b>{offer}</b></p><div className="row">
-        <button className="btn small" onClick={() => choose("break")}><Ic e="🌿" /><span>Take a break</span></button>
-        <button className="btn small" onClick={() => choose("easier")}><Ic e="🪶" /><span>Make it easier</span></button>
-        <button className="btn small" disabled={hint >= q.hints.length} onClick={() => choose("hint")}><Ic e="💡" /><span>Show me a hint</span></button>
-        <button className="btn small" onClick={() => choose("keep")}><Ic e="➡️" /><span>Keep going</span></button></div></div> : null}
+        <button className="btn small" onClick={() => choose("break")}><SymbolIcon name="leaf" /><span>Take a break</span></button>
+        <button className="btn small" onClick={() => choose("easier")}><SymbolIcon name="leaf" /><span>Make it easier</span></button>
+        <button className="btn small" disabled={hint >= q.hints.length} onClick={() => choose("hint")}><SymbolIcon name="hint" /><span>Show me a hint</span></button>
+        <button className="btn small" onClick={() => choose("keep")}><SymbolIcon name="arrow" /><span>Keep going</span></button></div></div> : null}
       {hint ? <div className="hint"><b>Hint {hint} of {q.hints.length}.</b> {q.hints[hint - 1]}</div> : null}
       {fb ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{done && band === "early" && <span aria-hidden="true">★ </span>}{fb}</div> : null}
       <div className="row">
         {done ? <button className="btn primary" autoFocus onClick={finish}>{qi + 1 < count ? "Next question" : "Finish"}</button> : <>
-          {canSpeak ? <button className="btn" disabled={listening} onClick={() => void sayAnswer()}><Ic e="🎤" /><span>{listening ? "Listening…" : "Say my answer"}</span></button> : null}
+          {canSpeak ? <button className="btn" disabled={listening} onClick={() => void sayAnswer()}><SymbolIcon name="mic" /><span>{listening ? "Listening…" : "Say my answer"}</span></button> : null}
           <button className="btn primary" onClick={checkIt}>Check my answer</button>
           <button className="btn" disabled={hint >= q.hints.length} onClick={takeHint}>{hint ? "Another hint" : "Use a hint"}</button>
           <button className="btn quiet" onClick={() => { rec.current.movedOn = true; finish(); }}>Move on without an answer</button>

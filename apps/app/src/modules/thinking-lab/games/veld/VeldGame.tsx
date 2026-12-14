@@ -1,3 +1,4 @@
+import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
 import { Art, Feedback, Icon, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { VB_TREND, VELD_NAMES, VELD_QS, VELD_START, veldCharts, veldRun, veldScene, veldSummary, veldTrend, type Pop, type Rain, type Trend } from "./logic";
@@ -97,7 +98,7 @@ function Sandbox({ run, onDone }: { run: LabRun; onDone: (rec: GameItem) => void
       {group("rain", "Rain")}{group("cheetah", "Cheetahs")}{group("buck", "Springbok")}
       <Think run={run} acted={acted} />
       <div className="row">
-        <button className="btn primary" disabled={busy} onClick={go}><Icon e="▶️" /><span>Watch {SEASONS} seasons</span></button>
+        <button className="btn primary" disabled={busy} onClick={go}><SymbolIcon name="play" /><span>Watch {SEASONS} seasons</span></button>
         <button className="btn" disabled={busy} onClick={() => { const r = rec.current; r.latestMatched = (r.runs as number) > 0; if (!r.runs) r.movedOn = true; onDone(r); }}>I've finished exploring</button>
       </div>
     </section>

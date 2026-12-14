@@ -1,3 +1,4 @@
+import { SymbolIcon } from "@tl/ui";
 import { speak } from "@tl/voice";
 import { useEffect, useRef, useState } from "react";
 import { BUDDY, CHAT, GUIDE, POINT, REACT, type BuddyEvent, type Cohort, type Place, type Target } from "./lines";
@@ -97,7 +98,7 @@ export function Buddies({ place, cohort, calm, say, onHelp, onBreak, event }: {
       </div>
       <p className="buddy-says" aria-live="polite">{text}</p>
       <div className="buddy-replies">
-        <button className="buddy-chip" onClick={() => read(text)}><span aria-hidden="true">🔊</span>Read it to me</button>
+        <button className="buddy-chip" onClick={() => read(text)}><SymbolIcon name="audio" />Read it to me</button>
         {open.who === "pholo" ? <>
           {!open.more ? <button className="buddy-chip" onClick={() => show({ who: "pholo", more: true })}>Tell me more</button> : null}
           {buddy ? <button className="buddy-chip" onClick={() => show({ who: "hlompho", said: buddy.hi[cohort!] })}>Talk to Hlompho</button> : null}
@@ -105,8 +106,8 @@ export function Buddies({ place, cohort, calm, say, onHelp, onBreak, event }: {
           <button className="buddy-chip" onClick={() => show({ who: "hlompho", said: buddy?.tip[cohort!] ?? CHAT.bored.answer[cohort!] })}>What should I try?</button>
           <button className="buddy-chip" onClick={() => show({ who: "hlompho", said: CHAT.stuck.answer[cohort!], offer: "stuck" })}>{CHAT.stuck.ask}</button>
           <button className="buddy-chip" onClick={() => { show({ who: "hlompho", said: CHAT.proud.answer[cohort!] }); }}>{CHAT.proud.ask}</button>
-          {open.offer === "stuck" && onBreak ? <button className="buddy-chip go" onClick={() => { setOpen(null); onBreak(); }}><span aria-hidden="true">🌿</span>Take a break</button> : null}
-          {open.offer === "stuck" && onHelp ? <button className="buddy-chip go" onClick={() => { setOpen(null); onHelp(); }}><span aria-hidden="true">🙋</span>I need help</button> : null}
+          {open.offer === "stuck" && onBreak ? <button className="buddy-chip go" onClick={() => { setOpen(null); onBreak(); }}><SymbolIcon name="leaf" />Take a break</button> : null}
+          {open.offer === "stuck" && onHelp ? <button className="buddy-chip go" onClick={() => { setOpen(null); onHelp(); }}><SymbolIcon name="team" />I need help</button> : null}
           <button className="buddy-chip" onClick={() => show({ who: "pholo", more: false })}>Ask Pholo</button>
         </>}
       </div>

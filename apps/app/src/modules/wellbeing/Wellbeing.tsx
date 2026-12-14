@@ -1,3 +1,4 @@
+import { SymbolIcon } from "@tl/ui";
 import { useEffect, useState } from "react";
 
 // Check-ins and breaks (ported from js/screens/check-in.js and js/support/wellbeing.js). How a learner feels and how
@@ -97,9 +98,9 @@ export function BatteryCheck({ say, onDone }: { say: (t: string) => void; onDone
     <section className="card">
       <h1 className="as-h2">Thanks for telling me.</h1><p>Low energy is okay. Would you like a break first?</p>
       <div className="choices">
-        <button className="choice" autoFocus onClick={() => onDone("break")}><span className="em" aria-hidden="true">🌿</span><span className="lbl">Take a break first</span></button>
-        <button className="choice" onClick={() => onDone("short")}><span className="em" aria-hidden="true">🪶</span><span className="lbl">Do a short lesson</span></button>
-        <button className="choice" onClick={() => onDone("go")}><span className="em" aria-hidden="true">➡️</span><span className="lbl">Keep going</span></button>
+        <button className="choice" autoFocus onClick={() => onDone("break")}><SymbolIcon name="leaf" /><span className="lbl">Take a break first</span></button>
+        <button className="choice" onClick={() => onDone("short")}><SymbolIcon name="book" /><span className="lbl">Do a short lesson</span></button>
+        <button className="choice" onClick={() => onDone("go")}><SymbolIcon name="arrow" /><span className="lbl">Keep going</span></button>
       </div>
     </section>);
   return (

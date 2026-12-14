@@ -681,7 +681,7 @@ describe("talk board", () => {
     await user.click(await screen.findByRole("button", { name: "Brave Meerkat" }));
     for (const p of ["lion", "star", "moon"]) await user.click(screen.getByRole("button", { name: p }));
     expect(await screen.findByRole("button", { name: "Talk board" })).toBeInTheDocument(); // even on "How are you feeling?"
-    await user.click(screen.getByRole("button", { name: "Skip" }));
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
     await user.click(screen.getByRole("button", { name: "Thinking Lab" }));
     await user.click(await screen.findByRole("button", { name: /^Light the Village\./ }));
     await user.click(screen.getByRole("button", { name: "Talk board" })); // mid-game

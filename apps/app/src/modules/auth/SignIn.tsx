@@ -1,6 +1,6 @@
 import { DEMO, type Account } from "@tl/data";
-import { Button, Card, Field, More, Notice } from "@tl/ui";
-import { useEffect, useState, type ReactNode } from "react";
+import { Button, Card, Field, More, Notice, SymbolIcon } from "@tl/ui";
+import { useEffect, useState, useRef } from "react";
 import { PrivacyNotice } from "../privacy";
 import { checkPassword, checkPictures, DEMO_CODE, deviceLearners, PASSWORD_RULE, PICTURES, useServices, type DeviceLearner } from "../../platform";
 
@@ -10,13 +10,15 @@ type Door = "guardian" | "specialist";
 type Step = { at: "doors" } | { at: "roles" } | { at: "adult"; door: Door } | { at: "code"; door: Door; email: string } | { at: "register"; door: Door | null } | { at: "learners" } | { at: "pictures"; learner: DeviceLearner };
 
 const DOOR_TEXT: Record<Door, [string, string]> = {
-  guardian: ["Parents and guardians", "See how your child is doing, talk with their teachers and therapists, and keep track of medicines."],
-  specialist: ["Specialists and teachers", "Follow your learners, set support goals, keep notes and talk with families."]
+  guardian: ["Parents and guardians", "Follow your child’s progress, message their team and manage medicines."],
+  specialist: ["Specialists and teachers", "Plan support, record observations and stay in touch with families."]
 };
 
 export function SignIn({ onAdult, onLearner, registering, onStep }: { onAdult: (a: Account) => void; onLearner: (l: DeviceLearner) => void; registering?: boolean; onStep?: (at: Step["at"]) => void }) {
   const { mode, store } = useServices();
   const [step, setStep] = useState<Step>(registering ? { at: "register", door: null } : { at: "doors" });
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (step.at === "roles") title.current?.focus(); }, [step.at]);
   const [learners, setLearners] = useState<DeviceLearner[]>([]);
   useEffect(() => { void deviceLearners(store.kv).then(setLearners); }, [store, step]);
   useEffect(() => { onStep?.(step.at); }, [step.at, onStep]);
@@ -32,22 +34,27 @@ export function SignIn({ onAdult, onLearner, registering, onStep }: { onAdult: (
     </Card>);
   if (step.at === "pictures") return <PicturePassword learner={step.learner} onOk={() => onLearner(step.learner)} onBack={() => setStep({ at: "learners" })} />;
 
-  const door = (icon: string, tone: string, title: string, text: string, action: ReactNode) => (
-    <Card as="div">
-      <span className={`tl-tile-icon ${tone}`} aria-hidden="true">{icon}</span>
-      <h2>{title}</h2><p className="tl-muted">{text}</p>
-      <div className="tl-row" style={{ marginTop: "auto" }}>{action}</div>
-    </Card>);
   return (
-    <div className="tl-stack" style={{ gap: 24 }}>
-      {step.at === "doors" ? <Courtyard enter={() => setStep({ at: "learners" })} adults={() => setStep({ at: "roles" })} /> : <>
-      <h1>Grown-ups</h1>
-      <div className="tl-cards">
-        {door("👪", "tl-tile-icon--sun", DOOR_TEXT.guardian[0], DOOR_TEXT.guardian[1], <Button variant="primary" onClick={() => setStep({ at: "adult", door: "guardian" })}>Sign in or register</Button>)}
-        {door("🧑‍🏫", "", DOOR_TEXT.specialist[0], DOOR_TEXT.specialist[1], <Button variant="primary" onClick={() => setStep({ at: "adult", door: "specialist" })}>Sign in or register</Button>)}
-      </div>
-      <Button onClick={() => setStep({ at: "doors" })}>Back to the courtyard</Button>
-      </>}
+    <div className="tl-stack access-page">
+      {step.at === "doors" ? <Courtyard enter={() => setStep({ at: "learners" })} adults={() => setStep({ at: "roles" })} /> :
+        <section className="role-entry" aria-labelledby="role-title">
+          <div className="role-copy">
+            <Button variant="quiet" onClick={() => setStep({ at: "doors" })}><SymbolIcon name="back" />Back to the courtyard</Button>
+            <h1 id="role-title" tabIndex={-1} ref={title}>Grown-ups</h1>
+            {(["guardian", "specialist"] as const).map(door => (
+              <section key={door} className="role-option" aria-labelledby={door}>
+                <SymbolIcon name={door === "guardian" ? "family" : "book"} />
+                <div>
+                  <h2 id={door}>{DOOR_TEXT[door][0]}</h2>
+                  <p className="tl-muted">{DOOR_TEXT[door][1]}</p>
+                  <button type="button" aria-describedby={door} onClick={() => setStep({ at: "adult", door })}>
+                    Sign in or register <SymbolIcon name="arrow" />
+                  </button>
+                </div>
+              </section>
+            ))}
+          </div>
+        </section>}
       {mode === "demo" ? <DemoAccounts onAdult={onAdult} /> : null}
       <div className="tl-muted"><More label="School and organisation admins">Your account is set up with us when your organisation joins.</More></div>
       <details className="privacy-box"><summary>Privacy: how we look after your information</summary><PrivacyNotice /></details>
@@ -59,17 +66,15 @@ function DemoAccounts({ onAdult }: { onAdult: (a: Account) => void }) {
   const { auth } = useServices();
   const demo = (id: string) => void auth.signInDemo(id).then(onAdult);
   return (
-    <Notice>
-      <div className="tl-stack">
-        <p><b>Demo mode.</b> The app isn't connected to its server yet, so everything is made up and stays on this device.</p>
+    <aside className="demo-access" aria-label="Demo accounts">
+        <p><b>Demo mode</b> · Sample data stays on this device. No server is connected.</p>
         <div className="tl-row">
           <Button small onClick={() => demo(DEMO.parent)}>Demo parent</Button>
           <Button small onClick={() => demo(DEMO.specialist)}>Demo specialist</Button>
           <Button small onClick={() => demo(DEMO.therapist)}>Demo therapist</Button>
           <Button small onClick={() => demo(DEMO.admin)}>Demo school admin</Button>
         </div>
-      </div>
-    </Notice>);
+    </aside>);
 }
 
 function AdultSignIn({ step, setStep, onAdult }: { step: Extract<Step, { at: "adult" | "code" }>; setStep: (s: Step) => void; onAdult: (a: Account) => void }) {
@@ -105,7 +110,7 @@ function AdultSignIn({ step, setStep, onAdult }: { step: Extract<Step, { at: "ad
         <div className="tl-row"><Button type="submit" variant="primary" disabled={busy || !code.trim()}>Sign in</Button></div>
       </form>}
       {error ? <p className="tl-error" role="alert">{error}</p> : null}
-      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
+      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "roles" })}>Back</Button></div>
     </Card></div>
   );
 }

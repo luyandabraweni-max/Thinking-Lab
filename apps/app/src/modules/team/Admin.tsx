@@ -1,5 +1,5 @@
 import type { Account, OrgAdmin, StaffInvite } from "@tl/data";
-import { Button, Card, Field, More } from "@tl/ui";
+import { SymbolIcon, Button, Card, Field, More } from "@tl/ui";
 import { useState } from "react";
 import { useServices } from "../../platform";
 import { useLoad } from "./use-load";
@@ -19,7 +19,7 @@ export function AdminHome({ me }: { me: Account }) {
     <section className="card">
       <p className="eyebrow">School admin</p>
       <h1>{o.name}</h1>
-      {leads.length ? null : <div className="safety-alert" role="alert"><h2><span aria-hidden="true">🛟</span> No safeguarding lead</h2><p>Choose at least one designated safeguarding lead below. Until you do, nobody receives a learner's "I feel unsafe" concern.</p></div>}
+      {leads.length ? null : <div className="safety-alert" role="alert"><h2><SymbolIcon name="shield" /> No safeguarding lead</h2><p>Choose at least one designated safeguarding lead below. Until you do, nobody receives a learner's "I feel unsafe" concern.</p></div>}
       <div className="stats">
         <div className="stat"><b>{o.staff.length}</b><span>staff</span></div>
         <div className="stat"><b>{o.learners}</b><span>learners</span></div>

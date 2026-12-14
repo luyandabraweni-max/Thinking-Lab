@@ -1,5 +1,6 @@
+import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, Icon, LabHead, LabRow, newRec, shuffle, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Art, LabHead, LabRow, newRec, shuffle, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { BOLT } from "../bolt";
 import { LITERAL_TASKS, literalRun, type RunEvent } from "./logic";
 
@@ -64,7 +65,7 @@ function Job({ run, ti, count, onNext }: { run: LabRun; ti: number; count: numbe
       <Think run={run} acted={acted} />
       {hints.box}
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => { rec.current.extras = plan.filter(id => cardOf(id).extra).length; onNext(rec.current); }}>{ti + 1 < count ? "Next job" : "Finish"}</button></div>
-        : playing ? null : <LabRow main={{ id: "lrRun", label: <><Icon e="▶️" /><span>Run the instructions</span></>, onClick: runIt, disabled: !plan.length }} hints={hints}
+        : playing ? null : <LabRow main={{ id: "lrRun", label: <><SymbolIcon name="play" /><span>Run the instructions</span></>, onClick: runIt, disabled: !plan.length }} hints={hints}
             extra={plan.length ? <button className="btn" onClick={() => { setPlan([]); rec.current.restarts = (rec.current.restarts as number) + 1; setFb(""); setMood("idle"); }}>Start again</button> : null}
             onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />}
     </section>
