@@ -98,7 +98,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
     if (space && screen === "avatar") return <AvatarBuilder initial={settings.avatar} older={older} calm={prefs.calm} say={say} onBack={() => setScreen("home")}
       onSave={look => { setSettings(st => ({ ...st, avatar: look })); void space.setAvatar(look); setScreen("home"); }} />;
     if (screen === "myway") return <MyWay looks={band.choices} prefs={{ ...prefs, look: band.selection }} change={p => { changePrefs(p); void space?.setPrefs({ ...prefs, ...p }); }} onDone={() => setScreen("home")} />;
-    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson cohort={space.learner.cohort} key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
+    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson reduceMotion={!motionAllowed(prefs)} cohort={space.learner.cohort} key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
     if (space && screen === "explore") {
       const choices = { levels: settings.levels, mathsSubject: settings.mathsSubject, curriculum: settings.curriculum };
       return <Suspense fallback={<Loading />}>{domain
@@ -112,7 +112,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       // Wording follows the age band (presentation only). Difficulty follows the adults' setting for this game, else for
       // all games; with neither, the learner chooses at the start. Age never decides difficulty.
       const id = screen === "lab" ? "light" : (screen as GameId), gc = settings.gameChallenge ?? {};
-      const setup: LabSetup = { id, companionAge: prefs.buddies === false || prefs.calm ? undefined : space.learner.cohort, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
+      const setup: LabSetup = { id, cohort: space.learner.cohort, companionAge: prefs.buddies === false || prefs.calm ? undefined : space.learner.cohort, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
       if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={setup.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
       return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a).then(r => { if (a.some(item => !item.flags?.s)) react("done"); return r; })} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
     }

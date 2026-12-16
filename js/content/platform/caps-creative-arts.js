@@ -21,8 +21,8 @@
     example: { q: "Clap 'Ma-ma, Ba-ba, Nkuku!' What is the rhythm?", steps: ["Say it slowly.", "Each syllable is a clap.", "Ma-ma (2), Ba-ba (2), Nku-ku (2): six claps."] },
     questions: [
       { type: "mcq", q: "What is the beat?", options: ["A steady pulse that stays the same speed", "A loud noise", "A song's words", "A drum"], answer: 0, hints: ["Like a heartbeat.", "It doesn't speed up or slow down.", "Steady pulse."], explain: "The beat is a steady pulse, like a heartbeat." },
-      { type: "num", q: "How many claps for 'ba-na-na'?", answer: "3", options: ["3", "2", "1", "6"], hints: ["Clap each part.", "ba · na · na.", "3."], explain: "Ba-na-na has 3 syllables: 3 claps." },
-      { type: "mcq", q: "Echoing a rhythm means…", options: ["clapping it back exactly", "clapping something different", "being quiet", "singing loudly"], answer: 0, hints: ["Think of an echo in a cave.", "It repeats what it hears.", "Clap it back."], explain: "An echo copies the rhythm exactly." }
+      { type: "order", q: "Clap the words. Start with the fewest claps.", items: ["Drum", "Music", "Banana"], orderLabel: "first to last", hints: ["Say one part for each clap."], explain: "Drum has one clap, music two and banana three." },
+      { type: "order", q: "Echo this rhythm. Tap, clap, tap.", items: ["Tap", "Clap", "Tap"], orderLabel: "first to last", hints: ["Listen for the sound in the middle."], explain: "An echo copies the rhythm exactly." }
     ],
     reflect: R("Tapping the beat", "Clapping syllables", "Echoing"),
     parent: "Your child kept a steady beat and copied rhythms. Clap the syllables in family members' names together.",
@@ -39,7 +39,7 @@
     ],
     example: { q: "You want a picture to feel exciting. Which colours?", steps: ["Exciting means energetic.", "Warm colours feel energetic.", "Use reds, oranges and yellows."] },
     questions: [
-      { type: "mcq", q: "Which two primary colours make green?", options: ["Yellow and blue", "Red and blue", "Red and yellow", "Green and white"], answer: 0, hints: ["Think of grass and sky.", "One is the sun's colour.", "Yellow and blue."], explain: "Yellow and blue make green." },
+      { type: "sort", q: "Match each pair of paints to the colour it makes.", items: ["Red and yellow", "Blue and yellow", "Red and blue"], bins: ["Green", "Purple", "Orange"], answer: [2, 0, 1], hints: ["Think about mixing yellow into blue paint."], explain: "Red and yellow make orange, blue and yellow make green, and red and blue make purple." },
       { type: "sort", q: "Sort these colours.", items: ["Red", "Blue", "Orange", "Green"], bins: ["Warm", "Cool"], answer: [0, 1, 0, 1], hints: ["Warm colours remind you of fire.", "Cool colours remind you of water.", "Red and orange are warm."], explain: "Red and orange are warm; blue and green are cool." },
       { type: "mcq", q: "Which colours would best show a calm, peaceful scene?", options: ["Cool blues and greens", "Bright reds and oranges", "Black only", "Neon pink"], answer: 0, hints: ["Calm colours are cool.", "Think of water.", "Blues and greens."], explain: "Cool colours like blue and green feel calm." }
     ],
@@ -58,7 +58,7 @@
     ],
     example: { q: "How could you show a confident leader?", steps: ["Voice: steady, clear and fairly loud.", "Body: upright posture, open gestures, eye contact.", "Space: centre stage, comfortable near others."] },
     questions: [
-      { type: "mcq", q: "Which is a choice about voice?", options: ["Speaking slowly and softly", "Standing at the back", "Crossing your arms", "Wearing a hat"], answer: 0, hints: ["Voice is about how you speak.", "Pace and volume.", "Slowly and softly."], explain: "Pace and volume are voice choices." },
+      { type: "sort", q: "Sort the actor’s choices.", items: ["Whisper", "Stand tall", "Speak slowly", "Fold arms"], bins: ["Body", "Voice"], answer: [1, 0, 1, 0], hints: ["Could you hear it with your eyes closed?"], explain: "Pace and volume shape the voice. Posture and gesture use the body." },
       { type: "sort", q: "Sort these choices for a frightened character.", items: ["Trembling hands", "A shaky, high voice", "Backing away from others", "Hunched shoulders"], bins: ["Body", "Voice", "Space"], answer: [0, 1, 2, 0], hints: ["Hands and shoulders are body.", "Shaky voice is voice.", "Backing away is about space."], explain: "Trembling hands and hunched shoulders are body; the shaky voice is voice; backing away uses space." },
       { type: "mcq", q: "Why should an actor stay in character when not speaking?", options: ["The audience still sees and believes the character", "To rest", "It doesn't matter", "To remember lines"], answer: 0, hints: ["The audience is always watching.", "Reactions show character.", "Believability."], explain: "The audience still watches, so reactions keep the character believable." }
     ],

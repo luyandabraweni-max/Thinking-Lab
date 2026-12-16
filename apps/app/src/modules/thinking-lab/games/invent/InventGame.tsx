@@ -1,7 +1,7 @@
 import { Piece } from "../../GameArt";
 import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Art, Feedback, LabHead, LabRow, newRec, Think, useHints, usePlayFrames, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { IW_GROUND, IW_LEVELS, IW_PARTS, IW_POWER, IW_TERRAIN, iwIcon, iwTest, type PartId, type PowerId, type TestResult } from "./logic";
 
 // Records how many tests, whether the learner revises after a failure, how many different designs they try, and how
@@ -42,7 +42,7 @@ function Challenge({ run, ti, parts, setParts, power, setPower, onTested, onNext
       let msg: string;
       if (r.ok) { setDone(true); msg = `Water reached the garden! It cost ${r.cost} coins${r.speed <= 1 ? ", but it's slow" : r.speed >= 3 ? ", and it flows fast" : ""}.${x.tests === 1 ? " It worked first time." : " You tested, found the problem and fixed it."}`; }
       else { failedLast.current = true; msg = r.at >= 0 ? `The water stopped at part ${r.at + 1}. ${r.why}` : r.why; }
-      setFb(msg); run.say(msg);
+      setFb(msg); run.feedback(msg);
     });
   };
   return (
@@ -74,7 +74,7 @@ function Challenge({ run, ti, parts, setParts, power, setPower, onTested, onNext
       </>}
       <p className="iw-cost"><SymbolIcon name="circle" /> Cost: <b>{cost}</b> coins{task.rules.budget ? ` (budget ${task.rules.budget})` : ""}</p>
       <Think run={run} acted={acted} />{hints.box}
-      {fb ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{fb}</div> : null}
+      <Feedback run={run} text={fb} done={done} />
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{ti + 1 < lv.tasks.length ? "Next challenge" : "Name my invention"}</button></div>
         : <LabRow main={{ id: "iwTest", label: <><SymbolIcon name="water" /><span>Test it</span></>, onClick: test, disabled: busy }} hints={hints} onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />}
     </section>

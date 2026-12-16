@@ -1,3 +1,4 @@
+import { SymbolIcon } from "@tl/ui";
 import { toRow, type ItemRecord } from "@tl/adaptation";
 import type { Attempt, GameChallenge } from "@tl/data";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -17,6 +18,8 @@ export type Band = "younger" | "older";
 export const BAND_OF: Record<GameChallenge, Band> = { gentler: "younger", challenging: "older" };
 export interface LabRun {
   id: GameId;
+  cohort?: Cohort | undefined;
+  feedback: (text: string) => void;
   companionAge?: Cohort | undefined;
   band: Band;
   /** The learner's nickname, for Story Weaver's "Me". */
@@ -28,7 +31,7 @@ export interface LabRun {
   say: (text: string) => void;
 }
 /** Starting a game: everything but the version, plus the adult's challenge setting (null: the learner chooses). */
-export type LabSetup = Omit<LabRun, "band"> & { challenge: GameChallenge | null };
+export type LabSetup = Omit<LabRun, "band" | "feedback"> & { challenge: GameChallenge | null };
 export type GameItem = ItemRecord & { title: string; checks: number; [extra: string]: unknown };
 export const newRec = (title: string, extra: Partial<GameItem> = {}): GameItem =>
   ({ title, checks: 0, hints: 0, firstMatched: null, latestMatched: false, movedOn: false, mode: "choose", exampleOpened: false, ...extra });
@@ -77,13 +80,13 @@ export function useHints(hints: string[], run: LabRun, onUse: (n: number) => voi
   const [hint, setHint] = useState(0), [page, setPage] = useState(0);
   return {
     hint, total: hints.length,
-    use() { const n = Math.min(hints.length, hint + 1); setHint(n); setPage(n); onUse(n); run.say(hints[n - 1]!); },
+    use() { const n = Math.min(hints.length, hint + 1); setHint(n); setPage(n); onUse(n); run.feedback(hints[n - 1]!); },
     reset() { setHint(0); setPage(0); },
     box: hint ? <div className="hint">
       <p aria-live="polite"><b>Hint {page} of {hints.length}.</b> {hints[page - 1]}</p>
       {hint > 1 && <div className="row">
         {hints.slice(0, hint).map((text, i) => <button key={i} className="btn" aria-pressed={page === i + 1}
-          onClick={() => { setPage(i + 1); run.say(text); }}>Hint {i + 1}</button>)}
+          onClick={() => { setPage(i + 1); run.feedback(text); }}>Hint {i + 1}</button>)}
       </div>}
     </div> : null
   };
@@ -132,8 +135,11 @@ export function Think({ run, acted }: { run: LabRun; acted: boolean }) {
   </button>;
 }
 
-export const Feedback = ({ text, done }: { text: string; done?: boolean }) =>
-  text ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{text}</div> : null;
+export const FeedbackMark = ({ run, done }: { run: LabRun; done?: boolean | undefined }) =>
+  run.cohort === "early" ? <span aria-hidden="true">{done ? "★ " : <SymbolIcon name="hint" />}</span> : null;
+
+export const Feedback = ({ run, text, done }: { run: LabRun; text: string; done?: boolean }) =>
+  text ? <div className={`feedback${done ? "" : " gentle"}`} role="status"><FeedbackMark run={run} done={done} />{text}</div> : null;
 
 
 /**

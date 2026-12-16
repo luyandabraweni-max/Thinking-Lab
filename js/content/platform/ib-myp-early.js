@@ -25,8 +25,8 @@
     ],
     example: { q: "Share 40 bags of maize in the ratio 3 : 2.", steps: ["3 + 2 = 5 parts.", "40 ÷ 5 = 8 bags per part.", "3 × 8 = 24 and 2 × 8 = 16."] },
     questions: [
-      { type: "num", q: "Share R60 in the ratio 1 : 2. How much is the larger share, in rand?", answer: "40", options: ["40", "20", "30", "120"], hints: ["1 + 2 = 3 parts.", "60 ÷ 3 = 20.", "2 × 20."], explain: "One part is R20, so the larger share is R40." },
-      { type: "mcq", q: "Simplify the ratio 12 : 8.", options: ["3 : 2", "6 : 4", "12 : 8", "2 : 3"], answer: 0, hints: ["Divide both by the same number.", "Both divide by 4.", "3 : 2."], explain: "12 : 8 divided by 4 is 3 : 2." },
+      { type: "order", q: "Share R60 in the ratio 1 to 2. Order the steps to find the larger share.", items: ["Add 1 + 2 to get 3 parts", "Divide R60 by 3 to get R20", "Double R20 to get R40"], orderLabel: "first to last", hints: ["Find the value of one part first."], explain: "The larger share has two of the three parts." },
+      { type: "sort", q: "Match each ratio to its simplest form.", items: ["12 : 8", "8 : 12", "12 : 4"], bins: ["3 : 1", "3 : 2", "2 : 3"], answer: [1, 2, 0], hints: ["Divide both sides by four."], explain: "Keep the two numbers in the same order as you divide." },
       { type: "num", q: "A recipe uses 2 cups of rice for 6 people. How many cups for 15 people?", answer: "5", options: ["5", "6", "4", "7.5"], hints: ["Find cups per person, or scale up.", "6 people → 2 cups, so 3 people → 1 cup.", "15 ÷ 3."], explain: "1 cup feeds 3 people, so 15 people need 5 cups." },
       { type: "mcq", q: "Two families share land in the ratio of their family sizes, 6 : 4. Why might this be fairer than sharing equally?", options: ["The larger family needs more food", "Ratios are always fair", "Equal shares are never allowed", "Smaller families don't need land"], answer: 0, hints: ["Think about needs.", "More people need more.", "Fairness and need."], explain: "Sharing by family size matches the land to each family's needs." }
     ],
@@ -45,9 +45,9 @@
     ],
     example: { q: "What does 'looked away' suggest about Zola?", steps: ["She doesn't want attention for being kind.", "She may be modest, or hiding that she was hungry.", "So she is generous and modest."] },
     questions: [
-      { type: "mcq", q: "Zola gives away her last biscuit. What does this action show?", options: ["She is generous", "She is greedy", "She is angry", "She is lazy"], answer: 0, hints: ["It was her last one.", "She gave it to someone else.", "Generous."], explain: "Giving away her last biscuit shows generosity." },
+      { type: "sort", q: "Match each action to the trait it suggests.", items: ["Shares her last biscuit", "Waits calmly in a long queue", "Returns a lost wallet untouched"], bins: ["Patience", "Honesty", "Generosity"], answer: [2, 0, 1], hints: ["What does each choice tell us about the person?"], explain: "Sharing suggests generosity, waiting suggests patience and returning the wallet suggests honesty." },
       { type: "mcq", q: "She says 'I wasn't hungry anyway.' What might this suggest?", options: ["She is playing down her kindness", "She hates biscuits", "She is lying to be mean", "She is very hungry and angry"], answer: 0, hints: ["Why would she say it?", "She doesn't want the girl to feel bad.", "Playing it down."], explain: "She plays down her kindness so the new girl doesn't feel guilty." },
-      { type: "mcq", q: "Which is an example of 'showing' rather than 'telling'?", options: ["His hands shook as he opened the letter.", "He was nervous.", "He felt scared.", "He was a nervous person."], answer: 0, hints: ["Which one describes an action?", "We work out the feeling ourselves.", "Shaking hands."], explain: "Shaking hands show nervousness without naming it." }
+      { type: "sort", q: "Sort the lines by how they describe feelings.", items: ["His hands shook.", "He was nervous.", "She was delighted.", "She grinned from ear to ear."], bins: ["Tells", "Shows"], answer: [1, 0, 0, 1], hints: ["Which lines name a feeling directly?"], explain: "Actions show feelings. Naming the emotion tells the reader." }
     ],
     reflect: R("The four methods", "Close reading", "The example"),
     parent: "Your child analysed how a writer shows character through actions and speech.",
@@ -64,7 +64,7 @@
     ],
     example: { q: "Investigation: Does water temperature affect how fast sugar dissolves? Name the variables.", steps: ["Independent: water temperature.", "Dependent: time for sugar to dissolve.", "Control: amount of sugar, amount of water, stirring."] },
     questions: [
-      { type: "mcq", q: "In the bean plant investigation, what is the dependent variable?", options: ["Plant height", "Amount of sunlight", "Type of soil", "Size of pot"], answer: 0, hints: ["What do you measure?", "You measure growth.", "Height."], explain: "You measure plant height, so it is the dependent variable." },
+      { type: "sort", q: "A class varies light and measures plant height with equal water. Match the variables.", items: ["Hours of light", "Plant height", "Amount of water"], bins: ["Measured", "Kept the same", "Changed on purpose"], answer: [2, 0, 1], hints: ["Find what the class measures at the end."], explain: "The class changes the light, measures height and keeps water constant." },
       { type: "mcq", q: "Why do scientists keep control variables the same?", options: ["So only one thing changes and the test is fair", "To save money", "Because they forgot to change them", "To make the experiment longer"], answer: 0, hints: ["Think about fairness.", "If many things change, you can't tell the cause.", "One change only."], explain: "Keeping other things the same makes sure only the independent variable could cause the result." },
       { type: "sort", q: "Sugar investigation: sort the variables.", items: ["Water temperature", "Time to dissolve", "Amount of sugar"], bins: ["Independent", "Dependent", "Control"], answer: [0, 1, 2], hints: ["What do you change?", "What do you measure?", "What do you keep the same?"], explain: "Temperature is changed, time is measured, and the amount of sugar is kept the same." }
     ],

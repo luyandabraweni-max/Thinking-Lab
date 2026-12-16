@@ -16,9 +16,18 @@ function Puzzle({ run, id, step, last, onNext }: { run: LabRun; id: string; step
   const P = HS_PUZZLES[id]!, rec = useRef(newRec(P.q, { mode: "answered then rated" }));
   const [picked, setPicked] = useState<number | null>(null), [conf, setConf] = useState<Conf | null>(null);
   const shown = conf !== null, right = picked === P.answer;
+  const [retry, setRetry] = useState(false);
+  const result = right ? (retry ? "You checked again and found it!" : "Your choice fits!") : "Let's compare.";
   const rate = (c: Conf) => {
-    Object.assign(rec.current, { conf: c, checks: 1, firstMatched: right, latestMatched: right, illusion: !!P.illusion });
-    setConf(c); run.say((right ? "Right! " : "Let's look closer. ") + P.why);
+    const r = rec.current;
+    if (!r.checks) Object.assign(r, { conf: c, firstMatched: right, illusion: !!P.illusion });
+    r.checks++;
+    r.latestMatched = right;
+    if (!right && !retry) {
+      setRetry(true); setPicked(null); run.feedback(P.hint);
+      return;
+    }
+    setConf(c); run.feedback(result + " " + P.why);
   };
   return (
     <section className="card">
@@ -27,13 +36,14 @@ function Puzzle({ run, id, step, last, onNext }: { run: LabRun; id: string; step
       {P.art ? <><div className={`hs-stage${shown ? " revealed" : ""}${run.reduceMotion ? " still" : ""}`}><Art svg={P.art()} /></div><p className="sr">{P.sr}</p></> : null}
       <div className="choices">{P.opts.map((t, i) => (
         <button key={t} className={`choice${shown && i === P.answer ? " hs-right" : ""}`} aria-pressed={picked === i} disabled={shown}
-          onClick={() => { setPicked(i); run.say("How sure are you? Just guessing, fairly sure, or very sure?"); }}>
+          onClick={() => { setPicked(i); run.feedback("How sure are you? Just guessing, fairly sure, or very sure?"); }}>
           {P.pics ? <span className="opt-pic"><Art svg={P.pics[i]!} /></span> : null}<span className="lbl">{t}{shown && i === P.answer ? " (the answer)" : ""}</span>
         </button>))}
       </div>
+      {retry && !shown && <Feedback run={run} text={P.hint} />}
       {picked !== null && !shown ? <><h3>How sure are you?</h3><div className="choices hs-conf">{HS_CONF.map(([c, level, l]) => <button key={c} className="choice" onClick={() => rate(c)}><Gauge level={level} /><span className="lbl">{l}</span></button>)}</div></> : null}
       {shown ? <>
-        <Feedback done={right} text={`${right ? "Right!" : "Let's look closer."} You said: ${HS_CONF.find(c => c[0] === conf)![2].toLowerCase()}. ${P.why}`} />
+        <Feedback run={run} done={right} text={`${result} You said: ${HS_CONF.find(c => c[0] === conf)![2].toLowerCase()}. ${P.why}`} />
         <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{last ? "See my Sure-o-meter" : "Next puzzle"}</button></div>
       </> : <>
         <Think run={run} acted={picked !== null} />

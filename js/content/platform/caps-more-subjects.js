@@ -28,7 +28,7 @@
     example: { q: "Why does a pylon use triangles?", steps: ["A pylon is a frame structure.", "Triangles can't be pushed out of shape.", "So the pylon stays rigid in strong wind."] },
     questions: [
       { type: "sort", q: "Sort these structures.", items: ["Electricity pylon", "Egg", "Bicycle frame", "Cooldrink can"], bins: ["Frame", "Shell"], answer: [0, 1, 0, 1], hints: ["Frames are skeletons of parts.", "Shells have a hard outer skin.", "The egg and can are shells."], explain: "Pylons and bicycle frames are frames; eggs and cans are shells." },
-      { type: "mcq", q: "Why does adding a diagonal strengthen a square frame?", options: ["It makes triangles, which keep their shape", "It makes the frame heavier", "It makes the frame taller", "It uses less material"], answer: 0, hints: ["Look at the shapes it makes.", "Triangles are rigid.", "Triangulation."], explain: "The diagonal makes two triangles, and triangles don't change shape." },
+      { type: "order", q: "Order the changes when a square frame gains a diagonal brace.", items: ["Start with a square frame", "Join two opposite corners", "Count the two triangles formed"], orderLabel: "first to last", hints: ["A diagonal crosses the frame."], explain: "The brace makes two triangles that resist a change of shape." },
       { type: "mcq", q: "Which makes a structure more stable?", options: ["A wide base", "A narrow base", "A high centre of gravity", "Fewer supports"], answer: 0, hints: ["Think of a cone standing on its base.", "Wide bases resist tipping.", "A wide base."], explain: "A wide base and low centre of gravity make a structure more stable." }
     ],
     reflect: R("The three kinds", "Triangulation", "The pylon example"),

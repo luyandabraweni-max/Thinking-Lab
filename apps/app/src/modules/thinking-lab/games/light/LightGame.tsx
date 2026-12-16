@@ -52,7 +52,7 @@ function Village({ run, pi, count, onNext }: { run: LabRun; pi: number; count: n
       const msg = t.all
         ? (pz.lamps.length > 1 ? "Every hut has light!" : "The hut has light!") + (r.shines === 1 ? W(" You got it on your first try.", " First try.") : W(" You kept going until it worked.", " You tested and adjusted until it worked."))
         : `The light reached ${t.lit.size} of ${pz.lamps.length} hut${pz.lamps.length > 1 ? "s" : ""}. ${t.stop === "rock" ? "It hit a rock" : "It left the village"} at ${where(end[0], end[1])}. ${W("Move a mirror and try again.", "Adjust a mirror and shine again.")}`;
-      setDone(t.all); setFb(msg); run.say(msg);
+      setDone(t.all); setFb(msg); run.feedback(msg);
     });
   };
 
@@ -88,7 +88,7 @@ function Village({ run, pi, count, onNext }: { run: LabRun; pi: number; count: n
         {pz.rocks.length ? ` Rocks are at ${pz.rocks.map(l => where(l[0], l[1])).join("; ")}.` : ""} {placed} mirror{placed === 1 ? "" : "s"} placed.</p>
       <Think run={run} acted={acted} />
       {hints.box}
-      <Feedback text={fb} done={done} />
+      <Feedback run={run} text={fb} done={done} />
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{pi + 1 < count ? "Next village" : "Finish"}</button></div>
         : <LabRow main={{ id: "ltShine", label: <><SymbolIcon name="sun" /><span>Shine the light</span></>, onClick: shine, disabled: busy }} hints={hints}
             extra={<>

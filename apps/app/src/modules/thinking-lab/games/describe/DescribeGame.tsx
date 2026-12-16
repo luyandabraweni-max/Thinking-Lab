@@ -1,6 +1,6 @@
 import { SymbolIcon } from "@tl/ui";
 import { useRef, useState } from "react";
-import { Art, Feedback, LabHead, LabRow, newRec, Think, useHints, type GameItem, type GameProps, type LabRun } from "../../kit";
+import { Art, Feedback, FeedbackMark, LabHead, LabRow, newRec, Think, useHints, type GameItem, type GameProps, type LabRun } from "../../kit";
 import { Bolt } from "../../GameArt";
 import { blip, diClues, diMake, diMinClues, diName, DI_NOT } from "./logic";
 
@@ -42,14 +42,14 @@ function Round({ run, kind, label, step, last, onNext }: { run: LabRun; kind: "t
     const msg = ok ? `Found it! ${cs.length <= need.length ? W("Your clues were just right.", "Exactly enough clues: precise.") : `You used ${cs.length} clues. ${need.length} would have been enough: "${need.map(c => c.t).join('" and "')}".`}`
       : wrong.length ? `Hmm. Look at your Blip again. Is it true that it ${wrong[0]!.t}? Check that clue.`
       : !matches.length ? "I can't find any Blip that matches all of those!" : `I can see ${matches.length} Blips that match. Which one? Tell me something more.`;
-    setDone(ok); setFb(msg); run.say(msg);
+    setDone(ok); setFb(msg); run.feedback(msg);
   };
   const choose = (i: number) => {
     const r = rec.current, ok = set[i] === target; r.checks++; setActed(true); setPicked(i);
     if (r.firstMatched === null) r.firstMatched = ok; r.latestMatched = ok;
     const miss = need.find(c => !c.f(set[i]!));
-    const msg = ok ? "That's the one! You followed every clue." : miss ? `Not that one: Bolt's Blip ${miss.t}, and that one doesn't. Try again.` : "Not that one. Check each clue again.";
-    setDone(ok); setFb(msg); run.say(msg);
+    const msg = ok ? "That's the one! You followed every clue." : miss ? `Look for a Blip that ${miss.t}. Try again.` : "Check each clue again.";
+    setDone(ok); setFb(msg); run.feedback(msg);
   };
 
   return (
@@ -57,7 +57,7 @@ function Round({ run, kind, label, step, last, onNext }: { run: LabRun; kind: "t
       <LabHead run={run} step={step} />
       <h2>{kind === "tell" ? W("Help Bolt find your Blip", "Describe your Blip so Bolt can find it") : W("Find the Blip Bolt is thinking of", "Follow Bolt's description")}</h2>
       <div className="lr-stage"><Bolt mood={done ? "happy" : "idle"} />
-        <div className="lr-bubble" role="status">{kind === "listen" ? `It ${said.join(", and it ")}.` : fb || "I can't see your Blip! Tell me about it."}</div></div>
+        <div className="lr-bubble" role="status">{kind !== "listen" && fb && <FeedbackMark run={run} done={done} />}{kind === "listen" ? `It ${said.join(", and it ")}.` : fb || "I can't see your Blip! Tell me about it."}</div></div>
       <div className="di-grid">{set.map((c, i) => kind === "listen"
         ? <button key={i} className={`di-blip${picked === i ? (c === target ? " right" : " wrong") : ""}`} aria-label={diName(c)} disabled={done} onClick={() => choose(i)}><Art svg={blip(c, 72)} /></button>
         : <div key={i} className={`di-blip${c === target ? " mine" : ""}`} role="img" aria-label={`${c === target ? "Your Blip: " : ""}${diName(c)}`}><Art svg={blip(c, 72)} />{c === target ? <span className="di-tag">Yours</span> : null}</div>)}
@@ -70,7 +70,7 @@ function Round({ run, kind, label, step, last, onNext }: { run: LabRun; kind: "t
       </div>}
       <Think run={run} acted={acted} />
       {hints.box}
-      {kind === "listen" ? <Feedback text={fb} done={done} /> : null}
+      {kind === "listen" ? <Feedback run={run} text={fb} done={done} /> : null}
       {done ? <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{last ? "Finish" : "Next one"}</button></div>
         : <LabRow main={kind === "tell" ? { id: "diTell", label: <><SymbolIcon name="message" /><span>Tell Bolt</span></>, onClick: tell, disabled: !chosen.length } : undefined} hints={hints}
             onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />}

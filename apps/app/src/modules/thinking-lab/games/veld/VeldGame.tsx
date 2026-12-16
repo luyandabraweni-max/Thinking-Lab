@@ -46,8 +46,21 @@ function Predict({ run, qi, count, onNext }: { run: LabRun; qi: number; count: n
   const [guess, setGuess] = useState<Trend | null>(null), [shown, setShown] = useState(0), [watching, setWatching] = useState(false);
   const play = usePlayFrames(run);
   const watch = (g: Trend) => {
-    run.say("Watch the seasons go by."); setWatching(true);
-    play(SEASONS + 1, 900, i => setShown(i), () => { setShown(SEASONS); setWatching(false); run.say((g === answer ? "Your prediction was right! " : "") + q.why); });
+    run.feedback("Watch the seasons go by."); setWatching(true);
+    play(SEASONS + 1, 900, i => setShown(i), () => { setShown(SEASONS); setWatching(false); run.feedback((g === answer ? "Your prediction was right! " : "") + q.why); });
+  };
+  const [retry, setRetry] = useState(false);
+  const cue = W("Start with what changed. Who needs it for food?", "Trace the change through the food chain, one link at a time.");
+  const predict = (k: Trend) => {
+    const r = rec.current;
+    if (!r.checks) Object.assign(r, { prediction: k, firstMatched: k === answer });
+    r.checks++;
+    r.latestMatched = k === answer;
+    if (!r.latestMatched && !retry) {
+      setRetry(true); run.feedback(cue);
+      return;
+    }
+    setGuess(k); watch(k);
   };
   const part = series.slice(0, shown + 1), now = part[part.length - 1]!;
   return (
@@ -60,11 +73,11 @@ function Predict({ run, qi, count, onNext }: { run: LabRun; qi: number; count: n
       {guess ? null : <>
         <h3>{W("What will happen to the", "Predict: what happens to the")} {VELD_NAMES[q.ask]}?</h3>
         <div className="choices">{(Object.entries(VB_TREND) as [Trend, [string, string]][]).map(([k, [e, l]]) =>
-          <button key={k} className="choice" onClick={() => { Object.assign(rec.current, { prediction: k, checks: 1, firstMatched: k === answer, latestMatched: k === answer }); setGuess(k); watch(k); }}><svg className="game-mark" aria-hidden="true" viewBox="0 0 24 24"><path d={e} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg><span className="lbl">{l}</span></button>)}</div>
-        <Think run={run} acted={false} />{hints.box}<LabRow hints={hints} onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />
+          <button key={k} className="choice" onClick={() => predict(k)}><svg className="game-mark" aria-hidden="true" viewBox="0 0 24 24"><path d={e} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg><span className="lbl">{l}</span></button>)}</div>
+        {retry && <Feedback run={run} text={cue} />}<Think run={run} acted={retry} />{hints.box}<LabRow hints={hints} onSkip={() => { rec.current.movedOn = true; onNext(rec.current); }} />
       </>}
       {guess && !watching ? <>
-        <Feedback done={guess === answer} text={`${guess === answer ? "Your prediction was right!" : `It turned out ${VB_TREND[answer][1].toLowerCase()}, not ${VB_TREND[guess][1].toLowerCase()}.`} ${q.why}`} />
+        <Feedback run={run} done={guess === answer} text={`${guess === answer ? "Your prediction was right!" : `It turned out ${VB_TREND[answer][1].toLowerCase()}, not ${VB_TREND[guess][1].toLowerCase()}.`} ${q.why}`} />
         <div className="row"><button className="btn primary" autoFocus onClick={() => onNext(rec.current)}>{qi + 1 < count ? "Next question" : "Make your own veld"}</button><button className="btn" onClick={() => watch(guess)}>Watch it again</button></div>
       </> : null}
     </section>
@@ -84,7 +97,7 @@ function Sandbox({ run, onDone }: { run: LabRun; onDone: (rec: GameItem) => void
     last.current = { ...set };
     const s = veldRun({ grass: VELD_START.grass, buck: set.buck, cheetah: set.cheetah }, set.rain as Rain, SEASONS);
     setSeries(s); setBusy(true);
-    play(SEASONS + 1, 700, i => setShown(i), () => { setBusy(false); run.say(veldSummary(s[SEASONS]!, SEASONS)); });
+    play(SEASONS + 1, 700, i => setShown(i), () => { setBusy(false); run.feedback(veldSummary(s[SEASONS]!, SEASONS)); });
   };
   const now = series ? series[shown]! : { grass: VELD_START.grass, buck: set.buck, cheetah: set.cheetah };
   const group = (k: Setting, label: string) => <><p className="eyebrow">{label}</p><div className="rm-pick" role="group" aria-label={label}>{OPTS[k].map(([v, l]) =>

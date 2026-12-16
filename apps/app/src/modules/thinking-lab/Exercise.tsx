@@ -28,7 +28,7 @@ export function Exercise({ setup, onSave, onBack, backTo }: { setup: LabSetup; o
   const [saving, setSaving] = useState(false);
   const art = <img className="lab-object" width="240" height="240" src={`/learning/${info.id}.webp`} alt="" />;
   if (challenge === null) return <ChallengeChoice gameId={info.id} gameName={info.name} W={W} say={setup.say} onChoose={setChallenge} onBack={onBack} backLabel={back} />;
-  const run: LabRun = { companionAge: setup.companionAge, id: setup.id, learnerName: setup.learnerName, W, reduceMotion: setup.reduceMotion, say: setup.say, band: BAND_OF[challenge] };
+  const run: LabRun = { ...setup, band: BAND_OF[challenge], feedback: text => { if (!setup.reduceMotion) setup.say(text); } };
   const finish = (r: GameResult, reflection: string) => {
     setStep({ at: "done", items: r.items });
     setSaving(true);

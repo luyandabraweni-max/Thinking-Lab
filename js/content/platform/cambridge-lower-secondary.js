@@ -32,9 +32,9 @@
     ],
     example: { q: "The temperature is −4 °C and rises by 9 degrees. What is the new temperature?", steps: ["Start at −4.", "Rise by 9: −4 + 9.", "= 5 °C."] },
     questions: [
-      { type: "num", q: "Work out −6 + 10.", answer: "4", options: ["4", "−16", "16", "−4"], hints: ["Start at −6.", "Move 10 to the right.", "4."], explain: "−6 + 10 = 4." },
-      { type: "num", q: "Work out 5 − (−2).", answer: "7", options: ["7", "3", "−7", "−3"], hints: ["Subtracting a negative is adding.", "5 + 2.", "7."], explain: "5 − (−2) = 5 + 2 = 7." },
-      { type: "num", q: "Work out −3 × −4.", answer: "12", options: ["12", "−12", "−7", "7"], hints: ["Same signs give positive.", "3 × 4 = 12.", "Positive 12."], explain: "Two negatives multiply to a positive: 12." },
+      { type: "sort", q: "Match each sum to its value.", items: ["−6 + 10", "−6 + 3", "−6 + 5"], bins: ["−3", "−1", "4"], answer: [2, 0, 1], hints: ["Move right from −6."], explain: "Adding 10 passes zero. Adding 3 or 5 leaves a negative value." },
+      { type: "order", q: "Put the calculation in order.", items: ["5 − (−2)", "5 + 2", "7"], orderLabel: "first to last", hints: ["Subtracting a negative means adding."], explain: "Moving two steps right from 5 gives 7." },
+      { type: "sort", q: "Sort products by their sign.", items: ["−3 × −4", "3 × −4", "−3 × 4", "3 × 4"], bins: ["Negative", "Positive"], answer: [1, 0, 0, 1], hints: ["Compare the signs of the factors."], explain: "Equal signs give a positive product. Different signs give a negative product." },
       { type: "num", q: "Work out −20 ÷ 5.", answer: "−4", options: ["−4", "4", "−15", "−100"], hints: ["Different signs give negative.", "20 ÷ 5 = 4.", "−4."], explain: "Different signs give a negative: −4." },
       { type: "mcq", q: "Which is the coldest temperature?", options: ["−8 °C", "−3 °C", "0 °C", "2 °C"], answer: 0, hints: ["Coldest is lowest.", "Furthest left on the number line.", "−8."], explain: "−8 is the lowest temperature." }
     ],
@@ -53,10 +53,10 @@
     ],
     example: { q: "Simplify 5x + 3 + 2x − 1, then find its value when x = 2.", steps: ["Collect x terms: 5x + 2x = 7x. Numbers: 3 − 1 = 2.", "7x + 2.", "When x = 2: 7 × 2 + 2 = 16."] },
     questions: [
-      { type: "mcq", q: "Which expression means 'five less than y'?", options: ["y − 5", "5 − y", "5y", "y + 5"], answer: 0, hints: ["Start with y.", "Take 5 away.", "y − 5."], explain: "Five less than y is y − 5." },
-      { type: "mcq", q: "Simplify 4a + 3a.", options: ["7a", "12a", "7a²", "4a3a"], answer: 0, hints: ["Like terms.", "4 + 3.", "7a."], explain: "4a + 3a = 7a." },
+      { type: "sort", q: "Match the words to the expression.", items: ["Five less than y", "Five times y", "Five more than y"], bins: ["5y", "y + 5", "y − 5"], answer: [2, 0, 1], hints: ["Less than means subtract here."], explain: "Start with y, then subtract, multiply or add as directed." },
+      { type: "sort", q: "Match like terms to their sum.", items: ["4a + 3a", "4a + a", "4a + 2a"], bins: ["5a", "7a", "6a"], answer: [1, 0, 2], hints: ["Add the numbers in front of a."], explain: "Four plus three gives seven lots of a. A single a counts as one." },
       { type: "mcq", q: "Simplify 2x + 5y + 3x.", options: ["5x + 5y", "10xy", "5x + 8y", "10x"], answer: 0, hints: ["Collect the x terms.", "2x + 3x = 5x.", "Keep 5y."], explain: "5x + 5y." },
-      { type: "num", q: "Find 3n − 2 when n = 5.", answer: "13", options: ["13", "15", "17", "11"], hints: ["Replace n with 5.", "3 × 5 − 2.", "13."], explain: "15 − 2 = 13." },
+      { type: "order", q: "Find 3n − 2 when n = 5. Put the steps in order.", items: ["3 × 5 − 2", "15 − 2", "13"], orderLabel: "first to last", hints: ["Replace n first."], explain: "Multiply before subtracting." },
       { type: "num", q: "Find a + b when a = 7 and b = −3.", answer: "4", options: ["4", "10", "−4", "−10"], hints: ["7 + (−3).", "7 − 3.", "4."], explain: "7 + (−3) = 4." }
     ],
     reflect: R("Writing words as algebra", "Collecting like terms", "Substituting carefully"),
@@ -75,11 +75,11 @@
     ],
     example: { q: "What does 'every day it had been locked' tell us about Ayanda?", steps: ["She noticed the gate every single day.", "That suggests she has wondered about it for a long time.", "She is curious about what is behind it."] },
     questions: [
-      { type: "mcq", q: "Why does Ayanda check the street behind her?", options: ["She doesn't want to be seen", "She is lost", "She is waiting for a taxi", "She hears music"], answer: 0, hints: ["The street is empty.", "Why would that matter?", "She doesn't want to be seen."], explain: "Checking for watchers suggests she feels it might not be allowed." },
+      { type: "sort", q: "Match each clue to the idea it supports.", items: ["Checks behind her", "Padlock like a loose tooth", "Acts before deciding"], bins: ["Unsteady lock", "Curiosity takes over", "Worries about being seen"], answer: [2, 0, 1], hints: ["Link a movement or comparison to its likely meaning."], explain: "Looking back suggests caution. A loose tooth wobbles. Acting quickly suggests curiosity." },
       { type: "mcq", q: "What does the simile 'like a loose tooth' suggest about the padlock?", options: ["It is about to come off", "It is new and strong", "It is made of teeth", "It is painful"], answer: 0, hints: ["What happens to a loose tooth?", "It falls out soon.", "About to come off."], explain: "A loose tooth will soon fall out, like the padlock." },
       { type: "mcq", q: "What does 'before she had decided anything at all' suggest?", options: ["Her curiosity acts before her caution", "She is very careful", "She doesn't want to go in", "She is asleep"], answer: 0, hints: ["Her hand moves first.", "Thinking comes later.", "Curiosity wins."], explain: "She acts on curiosity before thinking it through." },
-      { type: "mcq", q: "Which is an inference rather than a fact from the text?", options: ["Ayanda is curious about the gate", "The gate was open", "The padlock hung from the chain", "The street was empty"], answer: 0, hints: ["Three are stated.", "One is worked out from clues.", "Her curiosity."], explain: "Her curiosity is inferred; the others are stated." },
-      { type: "mcq", q: "What is the best way to support an inference?", options: ["Quote the words that led to it", "Say 'I just know'", "Retell the whole story", "Use a dictionary"], answer: 0, hints: ["Use evidence.", "From the text.", "Quote it."], explain: "Quoting the clue shows how you reached your inference." }
+      { type: "sort", q: "Sort details from the story and ideas a reader adds.", items: ["Ayanda checks the street", "Ayanda is curious", "She wants to avoid being seen"], bins: ["Inference", "Stated action"], answer: [1, 0, 0], hints: ["Which detail could a camera record directly?"], explain: "Checking the street is visible. Her feelings and motives are inferred." },
+      { type: "order", q: "Build a sentence that supports an inference.", items: ["I think the lock is loose", "because the writer compares it", "to a loose tooth."], orderLabel: "first to last", hints: ["Give the idea before the reason."], explain: "A detail from the text supports the interpretation." }
     ],
     reflect: R("Finding clues", "Quoting the words", "Explaining what they suggest"),
     parent: "Your child worked out what a story suggests about a character, using clues.",
@@ -97,9 +97,9 @@
     example: { q: "Write a topic sentence for a paragraph about why exercise helps learning.", steps: ["Decide the main idea: exercise helps learning.", "Make it a clear, general sentence.", "'Regular exercise can help learners concentrate in class.'"] },
     questions: [
       { type: "mcq", q: "When should you start a new paragraph?", options: ["When you move to a new idea", "After every sentence", "Only at the end", "When the page is full"], answer: 0, hints: ["Paragraphs group ideas.", "A new idea needs…", "…a new paragraph."], explain: "A new idea, time, place or speaker starts a new paragraph." },
-      { type: "mcq", q: "What does a topic sentence do?", options: ["Tells the reader what the paragraph is about", "Ends the story", "Asks a question", "Lists every detail"], answer: 0, hints: ["It introduces.", "The main idea.", "Usually first."], explain: "It states the paragraph's main idea." },
-      { type: "mcq", q: "Which connective shows contrast?", options: ["However", "Firstly", "As a result", "Next"], answer: 0, hints: ["Contrast means a difference.", "Not order or cause.", "However."], explain: "'However' introduces a contrasting idea." },
-      { type: "mcq", q: "Which connective shows cause and effect?", options: ["As a result", "However", "Firstly", "Meanwhile"], answer: 0, hints: ["Something happens because of something else.", "Result.", "As a result."], explain: "'As a result' links a cause to its effect." },
+      { type: "order", q: "Arrange this paragraph from its main idea to its conclusion.", items: ["Litter can harm wildlife.", "For example, birds may swallow plastic.", "That is why we collect litter."], orderLabel: "first to last", hints: ["Start with the broad claim."], explain: "The example supports the topic sentence and leads to the closing line." },
+      { type: "sort", q: "Sort the linking words by their purpose.", items: ["However", "Therefore", "In contrast", "As a result"], bins: ["Result", "Contrast"], answer: [1, 0, 1, 0], hints: ["Does the next idea differ or follow from the first?"], explain: "However and in contrast signal a difference. Therefore and as a result introduce effects." },
+      { type: "order", q: "Put the cause before its result.", items: ["It rained all night.", "As a result, the river rose.", "By noon it had flooded the path."], orderLabel: "first to last", hints: ["Follow the time clues."], explain: "Overnight rain raises the river before it reaches the path." },
       { type: "mcq", q: "Which is the best topic sentence for a paragraph about the dangers of litter?", options: ["Litter harms animals, rivers and our health.", "I saw a packet.", "Litter.", "Have you ever wondered?"], answer: 0, hints: ["Clear and general.", "Sets up the paragraph.", "The first."], explain: "It clearly states the paragraph's main idea." }
     ],
     reflect: R("One idea per paragraph", "Writing the topic sentence first", "Choosing connectives"),
@@ -117,11 +117,11 @@
     ],
     example: { q: "Explain how a root hair cell is adapted to its job.", steps: ["Its job is to absorb water from the soil.", "It has a long, thin extension.", "This gives a large surface area for absorbing water."] },
     questions: [
-      { type: "mcq", q: "What is the job of a red blood cell?", options: ["Carrying oxygen", "Absorbing water", "Carrying messages", "Making food"], answer: 0, hints: ["It is in the blood.", "It contains haemoglobin.", "Oxygen."], explain: "Red blood cells carry oxygen." },
-      { type: "mcq", q: "Why are nerve cells long?", options: ["To carry messages over long distances in the body", "To store fat", "To absorb water", "To make the body taller"], answer: 0, hints: ["They connect parts of the body.", "Messages travel along them.", "Long distances."], explain: "Their length lets them carry signals across the body." },
+      { type: "sort", q: "Match each cell to its job.", items: ["Red blood cell", "Root hair cell", "Nerve cell"], bins: ["Carries messages", "Carries oxygen", "Absorbs water"], answer: [1, 2, 0], hints: ["Think about where the cell lives."], explain: "Blood transports oxygen, roots take up water and nerves carry signals." },
+      { type: "sort", q: "Match each feature to what it helps a cell do.", items: ["Long nerve fibre", "Large root hair surface", "Haemoglobin in red cells"], bins: ["Bind oxygen", "Send signals far", "Take up more water"], answer: [1, 2, 0], hints: ["Compare length, surface area and the oxygen carrier."], explain: "Long fibres carry signals over distance. More surface helps absorption. Haemoglobin carries oxygen." },
       { type: "mcq", q: "What is formed when similar cells work together?", options: ["A tissue", "An organ system", "An organism", "A nucleus"], answer: 0, hints: ["The next level up from cells.", "Before organs.", "A tissue."], explain: "Groups of similar cells form tissues." },
       { type: "mcq", q: "Why does a root hair cell have a large surface area?", options: ["To absorb more water", "To look nice", "To make it heavier", "To photosynthesise"], answer: 0, hints: ["More surface…", "…more contact with the soil.", "More water absorbed."], explain: "A larger surface absorbs more water." },
-      { type: "mcq", q: "Which is the correct order, from smallest?", options: ["Cell, tissue, organ, organ system", "Organ, cell, tissue, system", "Tissue, cell, organ, system", "System, organ, tissue, cell"], answer: 0, hints: ["Start with the smallest unit.", "Cells form tissues.", "Then organs, then systems."], explain: "Cell → tissue → organ → organ system." }
+      { type: "order", q: "Order the levels of organisation from smallest to largest.", items: ["Cell", "Tissue", "Organ", "Organ system"], orderLabel: "first to last", hints: ["Similar cells work together."], explain: "Tissues form organs, which work together in systems." }
     ],
     reflect: R("Linking shape to job", "The examples", "The levels of organisation"),
     parent: "Your child learnt how cells are specially shaped for their jobs.",
@@ -138,11 +138,11 @@
     ],
     example: { q: "10 g of salt dissolves in 100 g of water. What is the mass of the solution?", steps: ["Mass is conserved when dissolving.", "10 g + 100 g.", "110 g."] },
     questions: [
-      { type: "mcq", q: "In salty water, what is the solvent?", options: ["Water", "Salt", "Salty water", "Air"], answer: 0, hints: ["The solvent does the dissolving.", "The liquid.", "Water."], explain: "Water is the solvent." },
-      { type: "num", q: "5 g of sugar dissolves in 200 g of water. What is the mass of the solution, in grams?", answer: "205", options: ["205", "200", "195", "5"], hints: ["Mass is conserved.", "5 + 200.", "205."], explain: "5 + 200 = 205 g." },
+      { type: "sort", q: "Match each part of salty water to its role.", items: ["Water", "Salt", "Salty water"], bins: ["Solute", "Solution", "Solvent"], answer: [2, 0, 1], hints: ["Which part does the dissolving?"], explain: "Salt is the solute. Water is the solvent. Together they form the solution." },
+      { type: "sort", q: "Match each mass of sugar added to 200 g of water to the total mass.", items: ["5 g", "10 g", "2 g"], bins: ["210 g", "202 g", "205 g"], answer: [2, 0, 1], hints: ["Add each mass to 200 g separately."], explain: "Dissolving keeps the mass of both ingredients." },
       { type: "mcq", q: "Where does sugar go when it dissolves?", options: ["Its particles spread between the water particles", "It disappears completely", "It turns into water", "It sinks and hides"], answer: 0, hints: ["It is still there.", "Too small to see.", "Spread out."], explain: "The particles spread out among the water particles." },
       { type: "mcq", q: "Which makes sugar dissolve faster?", options: ["Stirring", "Using cold water", "Using bigger lumps", "Waiting without stirring"], answer: 0, hints: ["Movement helps.", "It mixes the particles.", "Stirring."], explain: "Stirring helps the particles spread out faster." },
-      { type: "mcq", q: "A substance that does not dissolve is…", options: ["insoluble", "a solvent", "a solution", "soluble"], answer: 0, hints: ["Soluble means it dissolves.", "The opposite…", "…insoluble."], explain: "Insoluble substances don't dissolve." }
+      { type: "sort", q: "Sort the solids by whether they dissolve in water.", items: ["Sugar", "Sand", "Salt", "Small stones"], bins: ["Insoluble", "Soluble"], answer: [1, 0, 1, 0], hints: ["Which solids would leave grains behind?"], explain: "Sugar and salt dissolve. Sand and stones remain separate." }
     ],
     reflect: R("Picturing the particles", "Solute, solvent, solution", "Mass is conserved"),
     parent: "Your child explained dissolving using particles.",
