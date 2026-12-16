@@ -3,8 +3,8 @@ import { Button, Card, Notice } from "@tl/ui";
 import { VoiceField, VoiceFormGuide, type VoiceFormField } from "@tl/voice/react";
 import { useState } from "react";
 import { useServices } from "../../platform";
-import { Diary } from "./Diary";
-import { diary } from "../../locales/en";
+import { BehaviourNote, Diary } from "./Diary";
+import { daily, diary } from "../../locales/en";
 import { useLoad } from "./use-load";
 
 const FIELDS: (VoiceFormField & { hint?: string })[] = [
@@ -20,7 +20,7 @@ export function Health({ me, learner }: { me: Account; learner: Learner }) {
   const { store, syncNow } = useServices();
   const s = store.as(me), edit = canEditHealth(me, learner);
   const [data, reload, error] = useLoad(async () => canSeeHealth(me, learner)
-    ? { meds: await s.medications(learner.id), doses: await s.doses(learner.id), log: await s.healthLog(learner.id) } : null, [store, me, learner]);
+    ? { meds: await s.medications(learner.id), doses: await s.doses(learner.id), log: await s.healthLog(learner.id), behaviour: await s.behaviour(learner.id) } : null, [store, me, learner]);
   const [form, setForm] = useState(EMPTY), [formError, setFormError] = useState(""), [saved, setSaved] = useState("");
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
   const after = (msg: string) => { setSaved(msg); reload(); void syncNow().catch(() => {}); };
@@ -32,17 +32,24 @@ export function Health({ me, learner }: { me: Account; learner: Learner }) {
     catch (e) { setFormError((e as Error).message); }
   };
   const meds = data?.meds ?? [], current = meds.filter(m => !m.stoppedOn);
-  const history = [...(data?.log ?? []), ...(data?.doses ?? []).map(d => ({
+  const history = [...(data?.log ?? []), ...(data?.behaviour ?? []).map(b => ({
+    id: b.id, at: b.at, by: b.by,
+    text: [b.before && diary.before + " " + b.before, diary.happened + " " + b.happened, b.helped && diary.helped + " " + b.helped].filter(Boolean).join("\n")
+  })), ...(data?.doses ?? []).map(d => ({
     id: d.id, at: d.givenAt, by: d.givenBy,
     text: [`Given ${meds.find(m => m.id === d.medicationId)?.name ?? "medicine"}`, d.note].filter(Boolean).join(" — ")
   }))].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
   return (
     <div className="tl-stack">
-      <p className="tl-muted">{edit ? "Only you and the people you allow on the Sharing tab can see this. It's never included in reports." : "Shared by the family. You can read it, but only the family can change it."}</p>
+      <p className="tl-muted">{edit ? "Only you and the people you allow on the Sharing tab can see this. It's never included in reports." : "Shared by the family. Only the family can change medicines or the daily diary."}</p>
       <p role="status" className="tl-muted">{saved}</p>
       {edit && <Diary hasMedicine={current.length > 0} save={async entry => {
         await s.addDiaryEntry(learner.id, entry);
         after(diary.saved);
+      }} />}
+      {(edit || me.role === "teacher") && <BehaviourNote save={async entry => {
+        await s.addBehaviour(learner.id, entry);
+        after(daily.observed);
       }} />}
       <h2>Medicines now</h2>
       {current.length ? current.map(m => (

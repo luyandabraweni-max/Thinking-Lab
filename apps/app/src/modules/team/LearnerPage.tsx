@@ -3,6 +3,8 @@ import type { Account } from "@tl/data";
 import { SymbolIcon, Button, Card, TabPanel, Tabs, type Tab } from "@tl/ui";
 import { lazy, Suspense, useState } from "react";
 import { useServices } from "../../platform";
+import { Attendance } from "./Attendance";
+import { daily } from "../../locales/en";
 import { Health } from "./Health";
 import { Messages } from "./Messages";
 import { curriculumOf, School } from "./School";
@@ -33,6 +35,7 @@ export function LearnerPage({ me, learnerId, onBack }: { me: Account; learnerId:
     { id: "messages", label: "Messages", icon: <SymbolIcon name="message" /> }, { id: "goals", label: "Goals", icon: <SymbolIcon name="goal" /> },
     ...(team ? [{ id: "notes", label: "Notes", icon: <SymbolIcon name="notes" /> }, { id: "profile", label: "School profile", icon: <SymbolIcon name="school" /> }] : []),
     { id: "intake", label: "Intake", icon: <SymbolIcon name="intake" /> }, { id: "progress", label: "Progress", icon: <SymbolIcon name="chart" /> }, { id: "next", label: "Next session", icon: <SymbolIcon name="calendar" /> }, { id: "levels", label: "Levels", icon: <SymbolIcon name="levels" /> },
+    { id: "attendance", label: daily.attendance, icon: <SymbolIcon name="calendar" /> },
     { id: "adapting", label: "Adapting", icon: <SymbolIcon name="adapt" /> }, { id: "report", label: "Report", icon: <SymbolIcon name="report" /> }, { id: "health", label: "Health", icon: <SymbolIcon name="health" /> },
     { id: "sharing", label: team ? "Team" : "Sharing", icon: <SymbolIcon name="team" /> }];
   return (
@@ -54,7 +57,7 @@ export function LearnerPage({ me, learnerId, onBack }: { me: Account; learnerId:
       <div className="tl-layout">
       <Tabs label={`${learner.nickname}'s sections`} tabs={tabs} current={tab} onChange={setTab} variant="nav" />
       <Card><TabPanel id={tab}>
-        {tab === "messages" ? <Messages me={me} learner={learner} /> : tab === "goals" ? <Goals me={me} learner={learner} /> : tab === "notes" ? <Notes me={me} learner={learner} /> : tab === "profile" ? <Suspense fallback={<p>Loading…</p>}><SchoolProfileView me={me} learner={learner} /></Suspense> : tab === "progress" ? <Suspense fallback={<p>Loading…</p>}><Progress me={me} learner={learner} /></Suspense> : tab === "next" ? <Suspense fallback={<p>Loading…</p>}><NextSession me={me} learner={learner} /></Suspense> : tab === "levels" ? <Suspense fallback={<p>Loading…</p>}><Levels me={me} learner={learner} /></Suspense> : tab === "adapting" ? <Suspense fallback={<p>Loading…</p>}><Adapting me={me} learner={learner} /></Suspense> : tab === "report" ? <Suspense fallback={<p>Loading…</p>}><Report me={me} learner={learner} /></Suspense> : tab === "health" ? <Health key={learner.id} me={me} learner={learner} /> : tab === "intake" ? <Suspense fallback={<p>Loading…</p>}><IntakeView me={me} learner={learner} /></Suspense> : <Sharing me={me} learner={learner} onChanged={reload} onDeleted={onBack} />}
+        {tab === "attendance" ? <Attendance key={learner.id} me={me} learner={learner} /> : tab === "messages" ? <Messages me={me} learner={learner} /> : tab === "goals" ? <Goals me={me} learner={learner} /> : tab === "notes" ? <Notes me={me} learner={learner} /> : tab === "profile" ? <Suspense fallback={<p>Loading…</p>}><SchoolProfileView me={me} learner={learner} /></Suspense> : tab === "progress" ? <Suspense fallback={<p>Loading…</p>}><Progress me={me} learner={learner} /></Suspense> : tab === "next" ? <Suspense fallback={<p>Loading…</p>}><NextSession me={me} learner={learner} /></Suspense> : tab === "levels" ? <Suspense fallback={<p>Loading…</p>}><Levels me={me} learner={learner} /></Suspense> : tab === "adapting" ? <Suspense fallback={<p>Loading…</p>}><Adapting me={me} learner={learner} /></Suspense> : tab === "report" ? <Suspense fallback={<p>Loading…</p>}><Report me={me} learner={learner} /></Suspense> : tab === "health" ? <Health key={learner.id} me={me} learner={learner} /> : tab === "intake" ? <Suspense fallback={<p>Loading…</p>}><IntakeView me={me} learner={learner} /></Suspense> : <Sharing me={me} learner={learner} onChanged={reload} onDeleted={onBack} />}
       </TabPanel></Card>
       </div>
     </div>

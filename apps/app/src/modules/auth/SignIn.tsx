@@ -71,6 +71,7 @@ function DemoAccounts({ onAdult }: { onAdult: (a: Account) => void }) {
         <p><b>Demo mode</b> · Sample data stays on this device. No server is connected.</p>
         <div className="tl-row">
           <Button small onClick={() => demo(DEMO.parent)}>Demo parent</Button>
+          <Button small onClick={() => demo(DEMO.teacher)}>Demo teacher</Button>
           <Button small onClick={() => demo(DEMO.specialist)}>Demo specialist</Button>
           <Button small onClick={() => demo(DEMO.therapist)}>Demo therapist</Button>
           <Button small onClick={() => demo(DEMO.admin)}>Demo school admin</Button>

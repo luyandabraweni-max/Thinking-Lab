@@ -1,8 +1,8 @@
 import { Button, Card, Field } from "@tl/ui";
 import { useState } from "react";
-import { diary as words } from "../../locales/en";
+import { daily, diary as words } from "../../locales/en";
 
-const empty = { sleep: "", eating: "", mood: "", feelings: "", before: "", happened: "", helped: "", hard: "" };
+const empty = { sleep: "", eating: "", mood: "", feelings: "", helped: "", hard: "" };
 
 export function Diary({ hasMedicine, save }: { hasMedicine: boolean; save: (entry: typeof empty) => Promise<void> }) {
   const [entry, setEntry] = useState(empty);
@@ -35,7 +35,7 @@ export function Diary({ hasMedicine, save }: { hasMedicine: boolean; save: (entr
             {words.change.map(option => <option key={option}>{option}</option>)}
           </select>
         </label>)}
-        {(["mood", "feelings", "before", "happened", "helped", "hard"] as const).map(key =>
+        {(["mood", "feelings", "helped", "hard"] as const).map(key =>
           <Field key={key} label={words[key]} value={entry[key]} onChange={v => update(key, v)} />)}
         {hasMedicine && <p className="tl-muted">{words.medicines}</p>}
         {error && <p role="alert" className="tl-error">{error}</p>}
@@ -45,4 +45,31 @@ export function Diary({ hasMedicine, save }: { hasMedicine: boolean; save: (entr
       </fieldset>
     </form>
   </Card>;
+}
+
+export function BehaviourNote({ save }: { save: (entry: { before: string; happened: string; helped: string }) => Promise<void> }) {
+  const [before, setBefore] = useState(""), [happened, setHappened] = useState(""), [helped, setHelped] = useState("");
+  const [busy, setBusy] = useState(false), [error, setError] = useState("");
+  async function submit() {
+    setBusy(true);
+    setError("");
+    try {
+      await save({ before, happened, helped });
+      setBefore(""); setHappened(""); setHelped("");
+    } catch (e) { setError((e as Error).message); }
+    finally { setBusy(false); }
+  }
+  return <details>
+    <summary>{daily.note}</summary>
+    <p>{daily.prompt} {daily.sharing}</p>
+    <form onSubmit={e => { e.preventDefault(); void submit(); }} autoComplete="off">
+      <fieldset className="tl-stack" disabled={busy} style={{ border: 0, padding: 0, minWidth: 0 }}>
+        <Field label={words.before} value={before} onChange={setBefore} />
+        <Field label={words.happened} value={happened} onChange={setHappened} required />
+        <Field label={daily.helped} value={helped} onChange={setHelped} />
+        {error && <p role="alert">{error}</p>}
+        <Button type="submit" variant="primary" disabled={busy || !happened.trim()}>{daily.save}</Button>
+      </fieldset>
+    </form>
+  </details>;
 }

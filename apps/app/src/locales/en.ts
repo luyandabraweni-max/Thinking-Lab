@@ -19,3 +19,20 @@ export const diary = {
   sharing: "Your diary follows the health permissions on the Sharing tab.",
   failed: "Could not save the entry. Your notes are still here."
 };
+
+export const daily = {
+  attendance: "Attendance",
+  date: "School day",
+  present: "Present",
+  absent: "Absent",
+  late: "Late",
+  saved: "Attendance saved.",
+  export: "Download attendance CSV",
+  empty: "No attendance recorded yet.",
+  note: "Record an observation",
+  helped: "What helped in that moment?",
+  prompt: "Describe what you noticed and how the learner responded. Include any strengths or support that helped.",
+  save: "Save observation",
+  observed: "Observation saved.",
+  sharing: "The family and people with health access can see these observations."
+};

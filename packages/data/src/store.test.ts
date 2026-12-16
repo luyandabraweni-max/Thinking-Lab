@@ -129,3 +129,30 @@ describe("levels and game challenge", () => {
     for (const m of ["changeLevels", "changeGameChallenge", "changeSettings"]) expect(m in space, m).toBe(false);
   });
 });
+
+describe("daily records", () => {
+  it("keeps one mark per school day and checks teacher access offline", async () => {
+    const teacher = await who(DEMO.teacher), parent = await who(DEMO.parent);
+    await teacher.markAttendance(DEMO.kid, "2026-10-09", "late");
+    await teacher.markAttendance(DEMO.kid, "2026-10-09", "present");
+    expect(await parent.attendance(DEMO.kid)).toEqual([expect.objectContaining({ mark: "present", by: DEMO.teacher })]);
+    await expect(teacher.markAttendance(DEMO.kid, "2026-02-30", "late")).rejects.toThrow("school day");
+    await expect(parent.markAttendance(DEMO.kid, "2026-10-09", "late")).rejects.toBeInstanceOf(AccessDenied);
+    await parent.setConsent(DEMO.kid, { share: false });
+    await expect(teacher.attendance(DEMO.kid)).rejects.toBeInstanceOf(AccessDenied);
+  });
+  it("allows family and authorised teacher observations while keeping specialists read-only", async () => {
+    const teacher = await who(DEMO.teacher), parent = await who(DEMO.parent), clinician = await who(DEMO.specialist);
+    const note = { before: "Bell", happened: "Asked for quiet", helped: "Walk" };
+    await parent.addBehaviour(DEMO.kid, note);
+    await expect(teacher.addBehaviour(DEMO.kid, note)).rejects.toBeInstanceOf(AccessDenied);
+    await expect(clinician.addBehaviour(DEMO.kid, note)).rejects.toBeInstanceOf(AccessDenied);
+    await parent.setHealthAccess(DEMO.kid, DEMO.teacher, true);
+    await teacher.addBehaviour(DEMO.kid, note);
+    expect(await clinician.behaviour(DEMO.kid)).toHaveLength(2);
+    await parent.setConsent(DEMO.kid, { health: false });
+    await expect(clinician.behaviour(DEMO.kid)).rejects.toBeInstanceOf(AccessDenied);
+    await expect(teacher.addBehaviour(DEMO.kid, note)).rejects.toBeInstanceOf(AccessDenied);
+    expect(await parent.behaviour(DEMO.kid)).toHaveLength(2);
+  });
+});

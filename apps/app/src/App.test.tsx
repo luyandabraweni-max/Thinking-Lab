@@ -114,6 +114,23 @@ describe("the team around a learner", () => {
     expect(await screen.findByText(/Sleep: As usual What helped: Quiet play/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Save diary entry" })).toBeNull();
   });
+  it("lets a teacher correct a day and export only the current attendance mark", async () => {
+    const user = start();
+    await signInDemo(user, "Demo teacher");
+    await user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
+    await user.click(screen.getByRole("tab", { name: "Attendance" }));
+    await screen.findByText("No attendance recorded yet.");
+    await user.click(screen.getByRole("button", { name: "Absent" }));
+    await screen.findByText(/Attendance saved.*Absent/);
+    await user.click(screen.getByRole("button", { name: "Late" }));
+    await screen.findByText(/Attendance saved.*Late/);
+    const link = screen.getByRole("link", { name: "Download attendance CSV" });
+    const day = (screen.getByLabelText("School day") as HTMLInputElement).value;
+    await waitFor(() => expect(decodeURIComponent(link.getAttribute("href")!.split(",")[1]!)).toBe(
+      "learner_id,school_day,attendance\r\n" + DEMO.kid + "," + day + ",late\r\n"));
+    await user.click(screen.getByRole("tab", { name: "Health" }));
+    expect(await screen.findByText(/hasn't shared health records/)).toBeInTheDocument();
+  });
   it("shows health records only to the family and the team members they chose", async () => {
     const user = start();
     await signInDemo(user, "Demo therapist");
