@@ -1,0 +1,21 @@
+export const diary = {
+  title: "Daily diary",
+  prompt: "Add what you noticed today. Skip anything you prefer to leave out.",
+  sleep: "Sleep",
+  eating: "Eating",
+  change: ["Less than usual", "As usual", "More than usual"],
+  mood: "Mood",
+  feelings: "Big feelings",
+  before: "What happened just before?",
+  happened: "What happened?",
+  helped: "What helped?",
+  hard: "What was hard?",
+  medicines: "Record medicines with “Given now” below. Each dose appears in the history.",
+  save: "Save diary entry",
+  saved: "Diary entry saved.",
+  busy: "Saving…",
+  skip: "Skip",
+  timeline: "Health history",
+  sharing: "Your diary follows the health permissions on the Sharing tab.",
+  failed: "Could not save the entry. Your notes are still here."
+};

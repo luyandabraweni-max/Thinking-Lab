@@ -22,6 +22,29 @@ describe("access", () => {
   });
 });
 
+describe("family diary", () => {
+  it("shares only with authorised team members and checks consent again on each read", async () => {
+    const parent = await who(DEMO.parent), clinician = await who(DEMO.specialist);
+    await parent.addDiaryEntry(DEMO.kid, { mood: " Calm ", helped: "A quiet corner" });
+    expect((await clinician.healthLog(DEMO.kid))[0]?.text).toBe("Daily diary\nMood: Calm\nWhat helped: A quiet corner");
+    expect((await store.kv.outbox()).map(e => e.table)).toEqual(["health_log"]);
+    await expect(clinician.addDiaryEntry(DEMO.kid, { sleep: "Less" })).rejects.toBeInstanceOf(AccessDenied);
+    await expect((await who(DEMO.therapist)).healthLog(DEMO.kid)).rejects.toBeInstanceOf(AccessDenied);
+    await parent.setHealthAccess(DEMO.kid, DEMO.specialist, false);
+    await expect(clinician.healthLog(DEMO.kid)).rejects.toBeInstanceOf(AccessDenied);
+    await parent.setHealthAccess(DEMO.kid, DEMO.specialist, true);
+    await parent.setConsent(DEMO.kid, { health: false });
+    await expect(clinician.healthLog(DEMO.kid)).rejects.toBeInstanceOf(AccessDenied);
+    expect((await parent.healthLog(DEMO.kid))[0]?.text).toContain("Calm");
+  });
+  it("rejects empty or oversized entries before queueing", async () => {
+    const parent = await who(DEMO.parent);
+    await expect(parent.addDiaryEntry(DEMO.kid, { hard: " " })).rejects.toThrow("Add one detail");
+    await expect(parent.addDiaryEntry(DEMO.kid, { hard: "a".repeat(1000) })).rejects.toThrow("Shorten");
+    expect(await store.kv.outbox()).toEqual([]);
+  });
+});
+
 describe("support plan", () => {
   it("is written by the team, and the family sees goals and shared notes only", async () => {
     const parent = await who(DEMO.parent), specialist = await who(DEMO.specialist);

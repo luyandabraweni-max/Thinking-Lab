@@ -8,7 +8,7 @@ import { useLoad } from "./use-load";
 const CONSENTS: [keyof Pick<Learner["consent"], "share" | "support" | "health">, string][] = [
   ["share", "Share with the teachers and specialists on the team"],
   ["support", "Record support needs"],
-  ["health", "Share medicines and health records with the people I choose below"]
+  ["health", "Share medicines, daily diary and health records with the people I choose below"]
 ];
 
 /** Consent and who sees what: the family decides. Team members see who else is on the team. */
@@ -29,7 +29,7 @@ export function Sharing({ me, learner, onChanged, onDeleted }: { me: Account; le
         <Card key={t.userId} as="article">
           <p><b>{a?.name ?? "Team member"}</b>{a?.profession ? `, ${a.profession}` : ""}</p>
           {family ? <label className="tl-row"><input type="checkbox" checked={t.healthAccess} disabled={!learner.consent.health}
-            onChange={e => void s.setHealthAccess(learner.id, t.userId, e.target.checked).then(done)} /> Can see medicines and health records</label>
+            onChange={e => void s.setHealthAccess(learner.id, t.userId, e.target.checked).then(done)} /> Can see medicines, daily diary and health records</label>
             : <p className="tl-muted">{t.healthAccess && learner.consent.health ? "Can see health records" : "Doesn't see health records"}</p>}
           {family ? <RemoveMember me={me} learner={learner} userId={t.userId} name={a?.name ?? "this person"} onDone={done} /> : null}
         </Card>))}

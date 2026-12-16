@@ -3,6 +3,8 @@ import { Button, Card, Notice } from "@tl/ui";
 import { VoiceField, VoiceFormGuide, type VoiceFormField } from "@tl/voice/react";
 import { useState } from "react";
 import { useServices } from "../../platform";
+import { Diary } from "./Diary";
+import { diary } from "../../locales/en";
 import { useLoad } from "./use-load";
 
 const FIELDS: (VoiceFormField & { hint?: string })[] = [
@@ -30,10 +32,18 @@ export function Health({ me, learner }: { me: Account; learner: Learner }) {
     catch (e) { setFormError((e as Error).message); }
   };
   const meds = data?.meds ?? [], current = meds.filter(m => !m.stoppedOn);
+  const history = [...(data?.log ?? []), ...(data?.doses ?? []).map(d => ({
+    id: d.id, at: d.givenAt, by: d.givenBy,
+    text: [`Given ${meds.find(m => m.id === d.medicationId)?.name ?? "medicine"}`, d.note].filter(Boolean).join(" — ")
+  }))].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
   return (
     <div className="tl-stack">
       <p className="tl-muted">{edit ? "Only you and the people you allow on the Sharing tab can see this. It's never included in reports." : "Shared by the family. You can read it, but only the family can change it."}</p>
       <p role="status" className="tl-muted">{saved}</p>
+      {edit && <Diary hasMedicine={current.length > 0} save={async entry => {
+        await s.addDiaryEntry(learner.id, entry);
+        after(diary.saved);
+      }} />}
       <h2>Medicines now</h2>
       {current.length ? current.map(m => (
         <Card key={m.id} as="article">
@@ -55,8 +65,11 @@ export function Health({ me, learner }: { me: Account; learner: Learner }) {
           <div className="tl-row"><Button type="submit" variant="primary">Save medicine</Button></div>
         </form>
       </Card> : null}
-      <h2>History</h2>
-      {data?.log.length ? <ul>{data.log.map(e => <li key={e.id}>{e.at.slice(0, 10)}: {e.text} ({e.by})</li>)}</ul> : <p className="tl-muted">Nothing yet.</p>}
+      <h2>{diary.timeline}</h2>
+      {history.length ? <ul>{history.map(e => <li key={e.id} style={{ overflowWrap: "anywhere" }}>
+        <time dateTime={e.at}>{new Date(e.at).toLocaleString()}</time> · {e.by}
+        <p style={{ whiteSpace: "pre-line" }}>{e.text}</p>
+      </li>)}</ul> : <p className="tl-muted">Nothing yet.</p>}
     </div>
   );
 }

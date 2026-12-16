@@ -94,6 +94,26 @@ describe("the team around a learner", () => {
     await signInDemo(user, "Demo specialist");
     expect(await screen.findByRole("button", { name: "Open Brave Meerkat (1 new message)" })).toBeInTheDocument();
   });
+  it("records a partial diary without inventing a dose and shows it read-only to the chosen specialist", async () => {
+    const user = start();
+    await signInDemo(user, "Demo parent");
+    await user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
+    await user.click(screen.getByRole("tab", { name: "Health" }));
+    const save = await screen.findByRole("button", { name: "Save diary entry" });
+    expect(save).toBeDisabled();
+    await user.selectOptions(screen.getByRole("combobox", { name: "Sleep" }), "As usual");
+    await user.type(screen.getByLabelText("What helped?"), "Quiet play");
+    await user.click(save);
+    expect(await screen.findByText("Diary entry saved.")).toBeInTheDocument();
+    expect(save).toBeDisabled();
+    expect((await store.kv.outbox()).some(e => e.table === "doses")).toBe(false);
+    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await signInDemo(user, "Demo specialist");
+    await user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
+    await user.click(screen.getByRole("tab", { name: "Health" }));
+    expect(await screen.findByText(/Sleep: As usual What helped: Quiet play/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Save diary entry" })).toBeNull();
+  });
   it("shows health records only to the family and the team members they chose", async () => {
     const user = start();
     await signInDemo(user, "Demo therapist");

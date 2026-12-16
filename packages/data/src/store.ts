@@ -137,6 +137,20 @@ export class Session {
   async doses(learnerId: string) { await this.healthRead(learnerId); return (await this.kv.all("doses")).filter(d => d.learnerId === learnerId).sort((a, b) => b.givenAt.localeCompare(a.givenAt)); }
   async healthLog(learnerId: string) { await this.healthRead(learnerId); return (await this.kv.all("health_log")).filter(e => e.learnerId === learnerId).sort((a, b) => b.at.localeCompare(a.at)); }
 
+  /** Diary entries use the same consent, offline queue and deletion rules as the health history. */
+  async addDiaryEntry(learnerId: string, entry: Partial<Record<"sleep" | "eating" | "mood" | "feelings" | "before" | "happened" | "helped" | "hard", string>>) {
+    await this.healthWrite(learnerId);
+    const labels = { sleep: "Sleep", eating: "Eating", mood: "Mood", feelings: "Big feelings", before: "Just before", happened: "What happened", helped: "What helped", hard: "What was hard" };
+    const lines = (Object.keys(labels) as (keyof typeof labels)[]).flatMap(key => {
+      const value = entry[key]?.trim().replace(/\s+/g, " ");
+      return value ? [labels[key] + ": " + value] : [];
+    });
+    if (!lines.length) throw new Error("Add one detail before saving.");
+    const text = ["Daily diary", ...lines].join("\n");
+    if (text.length > 1000) throw new Error(`Shorten this entry by ${text.length - 1000} characters before saving.`);
+    await this.log(learnerId, text);
+  }
+
   async addMedication(learnerId: string, input: NewMedication) {
     await this.healthWrite(learnerId);
     const name = input.name.trim(), dose = input.dose.trim();
