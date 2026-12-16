@@ -1,3 +1,4 @@
+import { success, strategy, skill, early, STEPS, feedback } from "../../locales/en";
 import { SortBoard } from "./SortBoard";
 import { SymbolIcon } from "@tl/ui";
 import type { AgeBand } from "@tl/ui";
@@ -30,7 +31,6 @@ export interface LessonProps {
   from?: string;
 }
 const noSay = () => {};
-const STEPS = ["Learn", "Example", "Practice", "Reflect"];
 const Html = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __html: html }} />; // reviewed lesson content from this repo only
 
 
@@ -242,25 +242,16 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
   };
   const choose = (c: "break" | "easier" | "hint" | "keep") => { if (c === "break") rec.current.adapt = "break"; setOffer(null); if (c === "break") setOnBreak(true); if (c === "hint") takeHint(); if (c === "easier") makeEasier(); };
   const band = cohort ?? (older ? "teen" : "child");
-  const success = { early: "You got it!", child: "Yes.", teen: "That works.", adult: "Correct." };
-  // A strategy prompt does not disclose the answer or count as using a lesson hint.
-  const strategy = {
-    mcq: "Read each choice again. Which one fits the question?",
-    num: "Check the numbers and try counting or calculating again.",
-    sort: "Look at one group at a time. Does each item belong there?",
-    order: "Check the first item. What comes next?",
-  };
   const checkIt = () => {
     const r = rec.current;
-    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb("Choose an answer first."); Object.assign(r, { open: true, checks: r.checks + 1 }); setOffer(null); setFb(`You shared your choice. ${q.explain}`); return setDone(true); }
+    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb(feedback.pick); Object.assign(r, { open: true, checks: r.checks + 1 }); setOffer(null); setFb(feedback.shared(q.explain)); return setDone(true); }
     const res = check(q, ans, typing);
     if ("missing" in res) return setFb(res.missing);
     const ok = res.ok; r.checks++; if (r.firstMatched === null) r.firstMatched = ok; r.latestMatched = ok;
     const quick = !ok && Date.now() - shownAt.current < ADAPT.quickMs; shownAt.current = Date.now();
     if (quick) r.quick = (r.quick ?? 0) + 1; // a wrong answer within seconds of seeing the question
     if (ok) {
-      const skill = { mcq: "You found the matching choice.", num: "You found the number.", order: "You put the steps in order.", sort: "You grouped the items." };
-      const praise = r.checks > 1 ? "You tried again and found it." : skill[q.type];
+      const praise = r.checks > 1 ? feedback.retry : skill[q.type];
       setOffer(null); setFb(`${success[band]} ${praise} ${q.explain}`); setDone(true);
       return;
     }
@@ -268,10 +259,9 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
     const quickCount = recs.reduce((n, item) => n + (item.quick ?? 0), r.quick ?? 0);
     const slow = quick && !slowTold.current && quickCount >= ADAPT.quickMin;
     if (slow) slowTold.current = true;
-    const early = { mcq: "Look at each choice. Which one fits?", num: "Count again, one at a time.", order: "What comes first?", sort: "Look at one group. What goes there?" };
-    setFb((slow ? "Take your time. " : "") + (band === "early" ? early[q.type] : strategy[q.type]));
+    setFb((slow ? feedback.slow : "") + (band === "early" ? early[q.type] : strategy[q.type]));
     if (wrongs.current >= (ad.sooner ? 1 : 2) && !offered.current) {
-      offered.current = true; setOffer("This one is tricky. What would help?");
+      offered.current = true; setOffer(feedback.offer);
     }
   };
 

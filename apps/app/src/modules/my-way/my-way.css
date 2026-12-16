@@ -14,3 +14,6 @@
 .my-options .btn {flex:1 1 auto;font-size:1rem;border-radius:.9rem}
 .my-options .btn[aria-pressed="true"] {background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .my-options .btn[aria-pressed="true"] .lbl {text-decoration:underline;text-underline-offset:.22em}
+.captions.signed-caption {pointer-events:auto;flex-wrap:wrap;max-height:55dvh;overflow:auto}
+.signed-caption [role=status] {flex:1 1 12rem;overflow-wrap:anywhere}
+.signed-caption video {width:min(100%,20rem);max-height:32dvh;object-fit:contain}

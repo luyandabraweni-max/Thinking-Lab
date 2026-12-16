@@ -1,4 +1,6 @@
 import "./my-way.css";
+import { signs } from "../../locales/en";
+import { signedLines, signFor } from "../../locales/sasl";
 import type { Kv } from "@tl/data";
 import { applyPrefs, type ExploreLook, DEFAULT_PREFS, SymbolIcon, More, type Prefs } from "@tl/ui";
 import { speak, stopSpeaking } from "@tl/voice";
@@ -33,15 +35,31 @@ export function usePrefs(kv: Kv, learnerId: string) {
 /** Reads text aloud when the learner wants it, and shows it as a caption when they want captions. */
 export function useSay(prefs: Prefs) {
   const [caption, setCaption] = useState("");
-  useEffect(() => () => stopSpeaking(), []);
+  const generation = useRef(0);
+  useEffect(() => () => { generation.current++; stopSpeaking(); }, []);
   const say = useCallback((text: string) => {
-    if (prefs.captions) setCaption(text);
-    if (prefs.speak) void speak(text, "en-ZA", prefs.rate === "slow" ? 0.8 : 0.95).then(() => setCaption(c => (c === text ? "" : c)));
-  }, [prefs.captions, prefs.speak, prefs.rate]);
-  return { say, caption: prefs.captions ? caption : "" };
+    const id = ++generation.current;
+    const signed = prefs.sign && signFor(text);
+    setCaption(prefs.captions || signed ? text : "");
+    if (prefs.speak) void speak(text, "en-ZA", prefs.rate === "slow" ? 0.8 : 0.95).then(() => {
+      if (id === generation.current && !signed) setCaption("");
+    });
+  }, [prefs.captions, prefs.sign, prefs.speak, prefs.rate]);
+  const video = prefs.sign ? signFor(caption) : undefined;
+  return { say, caption: prefs.captions || video ? caption : "", video, dismiss: () => setCaption("") };
 }
-/** Captions for what is read aloud, along the bottom of the screen. */
-export const CaptionBar = ({ text }: { text: string }) => (text ? <div className="captions" role="status" aria-live="polite">{text}</div> : null);
+
+export function CaptionBar({ text, video, dismiss }: { text: string; video?: string; dismiss?: () => void }) {
+  const [failed, setFailed] = useState("");
+  if (!text) return null;
+  if (!video) return <div className="captions" role="status" aria-live="polite">{text}</div>;
+  return <div className="captions signed-caption">
+    <span role="status">{text}</span>
+    {failed === video ? <span>{signs.unavailable}</span> :
+      <video key={video} aria-label={signs.video} src={video} controls muted playsInline preload="none" onError={() => setFailed(video)} />}
+    <button className="btn" onClick={dismiss}>{signs.dismiss}</button>
+  </div>;
+}
 
 type Choice<K extends keyof Prefs> = [Prefs[K], string];
 function Group<K extends keyof Prefs>({ label, k, prefs, change, options }: { label: string; k: K; prefs: Prefs; change: (p: Partial<Prefs>) => void; options: Choice<K>[] }) {
@@ -82,6 +100,7 @@ export function MyWay({ looks, prefs, change, onDone }: { looks: readonly Explor
         }}><SymbolIcon name={icon}/>{label}</button>)}</nav>
       <section className="tl-stack">{section(0)}
       <Toggle k="speak" label="Read things aloud to me" {...t} />
+      {signedLines.size > 0 && <Toggle k="sign" label={signs.choice} {...t} />}
       <Toggle k="captions" label="Show the words when it talks" {...t} />
       <Group label="Voice speed" k="rate" options={[["normal", "Usual speed"], ["slow", "Slower"]]} {...t} />
       <div className="tl-row"><button className="btn" onClick={() => void speak("This is how I sound.", "en-ZA", prefs.rate === "slow" ? 0.8 : 0.95)}>Try the voice</button></div>

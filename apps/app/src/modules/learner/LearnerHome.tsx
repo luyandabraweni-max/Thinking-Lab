@@ -31,9 +31,9 @@ const STICKERS = [["Thank you!", "heart"], ["That made me happy", "sun"], ["I'm 
 
 export function LearnerHome(props: { learner: DeviceLearner; onDone: () => void }) {
   const { store } = useServices();
-  const [prefs, changePrefs] = usePrefs(store.kv, props.learner.learnerId), { say, caption } = useSay(prefs);
+  const [prefs, changePrefs] = usePrefs(store.kv, props.learner.learnerId), { say, caption, video, dismiss } = useSay(prefs);
   useEffect(() => { if (prefs.speak) void loadClips("common"); }, [prefs.speak]); // recorded voice for everyday lines
-  return <><LearnerScreens {...props} prefs={prefs} changePrefs={changePrefs} say={say} /><CaptionBar text={caption} /></>;
+  return <><LearnerScreens {...props} prefs={prefs} changePrefs={changePrefs} say={say} /><CaptionBar text={caption} video={video} dismiss={dismiss} /></>;
 }
 function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner: DeviceLearner; onDone: () => void; prefs: Prefs; changePrefs: (p: Partial<Prefs>) => void; say: (t: string) => void }) {
   const { store } = useServices();

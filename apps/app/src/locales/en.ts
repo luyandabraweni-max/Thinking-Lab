@@ -57,3 +57,69 @@ export const together = {
   done: "You can return to today’s card whenever you like.",
   again: "Return to today’s card"
 };
+
+export const signs = {
+  choice: "Show South African Sign Language videos with captions",
+  video: "South African Sign Language",
+  dismiss: "Close signed caption",
+  unavailable: "This video is unavailable. You can still read the words."
+};
+
+export const practice = {
+  close: "Close",
+  recent: "Recent practice",
+  tried: "I tried",
+  loading: "Loading…",
+  unavailable: "Practice history is unavailable. You can still choose an activity.",
+  plan: "Finish an activity in your plan to see it here.",
+  start: (name: string) => `Start with ${name}`,
+  reflection: "How did it feel? Your choices stay here until you leave this session.",
+  replay: "Play again",
+  feeling: (title: string) => `How I feel about ${title}`,
+  more: "Show more practice",
+  finding: "Finding your next step…",
+  next: "My next step",
+  learn: "1 · Learn",
+  lab: "2 · Thinking Lab",
+  game: "Try a game",
+  choose: "Choose something else"
+};
+
+export const paths = {
+  playful: ["My garden", "See what I tried"],
+  adventure: ["My discovery garden", "Follow my trail"],
+  modern: ["My unit map", "Review my practice"],
+  mature: ["My skills portfolio", "Review my work"],
+};
+
+export const reflections = ["Not yet", "With help", "On my own", "I can teach it"];
+
+export const invitation = {
+    playful: "Let’s plant a seed. Pick a game to start.",
+    adventure: "Your first stop is a game. Finish it to add it to your trail.",
+    modern: "Complete an activity to add it to your unit map.",
+    mature: "Your portfolio will show activities by skill as you practise.",
+  };
+
+export const success = { early: "You got it!", child: "Yes.", teen: "That works.", adult: "Correct." };
+
+export const strategy = {
+    mcq: "Read each choice again. Which one fits the question?",
+    num: "Check the numbers and try counting or calculating again.",
+    sort: "Look at one group at a time. Does each item belong there?",
+    order: "Check the first item. What comes next?",
+  };
+
+export const skill = { mcq: "You found the matching choice.", num: "You found the number.", order: "You put the steps in order.", sort: "You grouped the items." };
+
+export const early = { mcq: "Look at each choice. Which one fits?", num: "Count again, one at a time.", order: "What comes first?", sort: "Look at one group. What goes there?" };
+
+export const STEPS = ["Learn", "Example", "Practice", "Reflect"];
+
+export const feedback = {
+  retry: "You tried again and found it.",
+  slow: "Take your time. ",
+  offer: "This one is tricky. What would help?",
+  pick: "Choose an answer first.",
+  shared: (why: string) => `You shared your choice. ${why}`
+};
