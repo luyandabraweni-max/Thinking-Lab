@@ -84,8 +84,8 @@
     ],
     example: { q: "Solve 10 + 5k = 45.", steps: ["Subtract 10: 5k = 35.", "Divide by 5: k = 7.", "The trip was 7 km."] },
     questions: [
-      { type: "num", q: "Solve 3x − 4 = 11. What is x?", answer: "5", options: ["5", "3", "7", "15"], hints: ["Add 4 to both sides.", "3x = 15.", "Divide by 3."], explain: "3x = 15, so x = 5." },
-      { type: "num", q: "Solve 2(x + 1) = 14. What is x?", answer: "6", options: ["6", "7", "13", "5"], hints: ["Divide both sides by 2.", "x + 1 = 7.", "Subtract 1."], explain: "x + 1 = 7, so x = 6." },
+      { type: "sort", q: "Match each equation to n.", items: ["3n = 15", "2n − 1 = 9", "n + 2 = 8"], bins: ["5", "6"], answer: [0, 0, 1], hints: ["Substitute the proposed value."], explain: "5 → 3n = 15, 2n − 1 = 9. 6 → n + 2 = 8." },
+      { type: "order", q: "Solve 2(n + 1) = 14 by dividing first.", items: ["Divide both sides by 2", "Subtract 1 from 7", "Check 2 × (6 + 1)"], orderLabel: "first to last", hints: ["Undo the outside operation first."], explain: "Divide both sides by 2 → Subtract 1 from 7 → Check 2 × (6 + 1)." },
       { type: "mcq", q: "A number doubled, plus 6, is 20. Which equation matches?", options: ["2n + 6 = 20", "n + 6 = 20", "2(n + 6) = 20", "6n + 2 = 20"], answer: 0, hints: ["Doubled means 2n.", "Then add 6.", "2n + 6."], explain: "Double the number (2n), then add 6: 2n + 6 = 20." },
       { type: "num", q: "Solve 2n + 6 = 20. What is n?", answer: "7", options: ["7", "13", "14", "10"], hints: ["Subtract 6.", "2n = 14.", "Divide by 2."], explain: "2n = 14, so n = 7." }
     ],
@@ -104,8 +104,8 @@
     ],
     example: { q: "Name two techniques in the river speech.", steps: ["'We can … We can … We will…' is repetition and the rule of three.", "'Who else will, if not us?' is a rhetorical question.", "'We' makes the audience feel included."] },
     questions: [
-      { type: "mcq", q: "'Who else will, if not us?' is an example of…", options: ["a rhetorical question", "a statistic", "a simile", "an expert opinion"], answer: 0, hints: ["Does it expect an answer?", "It makes the audience think.", "Rhetorical question."], explain: "It is a question asked for effect, not for an answer." },
-      { type: "mcq", q: "Which appeal uses facts and evidence?", options: ["Logos", "Pathos", "Ethos", "Rhyme"], answer: 0, hints: ["Logic.", "It starts with the same letters.", "Logos."], explain: "Logos appeals to logic and evidence." },
+      { type: "sort", q: "Sort the speech devices.", items: ["Who wants polluted water?", "We can act together.", "Why wait any longer?"], bins: ["Rhetorical question", "Inclusive language"], answer: [0, 1, 0], hints: ["Look for questions intended to persuade."], explain: "Rhetorical question → Who wants polluted water?, Why wait any longer?. Inclusive language → We can act together.." },
+      { type: "sort", q: "Match each appeal.", items: ["Personal story of loss", "Survey figures", "Cost calculation"], bins: ["Logos", "Pathos"], answer: [1, 0, 0], hints: ["Separate reasoning from emotion."], explain: "Logos → Survey figures, Cost calculation. Pathos → Personal story of loss." },
       { type: "mcq", q: "Why do speakers say 'we' instead of 'you'?", options: ["It makes the audience feel part of the cause", "It is shorter", "It sounds more formal", "It avoids responsibility"], answer: 0, hints: ["Think about belonging.", "We includes the speaker and audience.", "Inclusion."], explain: "'We' makes listeners feel included and responsible together." },
       { type: "mcq", q: "'Over 2 000 tonnes of plastic enter our rivers each year.' This appeals mainly to…", options: ["logos", "pathos", "ethos", "humour"], answer: 0, hints: ["It is a number.", "Numbers are evidence.", "Logos."], explain: "A statistic is evidence, so it appeals to logos." }
     ],
@@ -125,7 +125,7 @@
     example: { q: "Is rusting a physical or chemical change?", steps: ["Iron turns into reddish-brown rust.", "Rust is a new substance, iron oxide.", "So it is a chemical change."] },
     questions: [
       { type: "sort", q: "Sort these changes.", items: ["Melting ice", "Burning wood", "Dissolving salt", "Baking a cake"], bins: ["Physical", "Chemical"], answer: [0, 1, 0, 1], hints: ["Does a new substance form?", "Burning and baking make new substances.", "Melting and dissolving don't."], explain: "Melting and dissolving are physical; burning and baking are chemical." },
-      { type: "mcq", q: "Which is evidence of a chemical change?", options: ["Bubbles of a new gas form", "The substance changes shape", "Water evaporates", "Sugar dissolves"], answer: 0, hints: ["Look for a new substance.", "A new gas is new.", "Gas bubbles."], explain: "Producing a new gas is evidence of a chemical change." },
+      { type: "sort", q: "Classify each change.", items: ["Iron rusting", "Ice melting", "Paper tearing"], bins: ["Physical", "Chemical"], answer: [1, 0, 0], hints: ["Look for a new substance."], explain: "Physical → Ice melting, Paper tearing. Chemical → Iron rusting." },
       { type: "mcq", q: "Why can't you 'un-bake' a cake?", options: ["New substances formed in a chemical change", "It is too hot", "The cake is too big", "Baking is a physical change"], answer: 0, hints: ["What happened to the ingredients?", "They reacted.", "New substances."], explain: "Baking is a chemical change: new substances formed and it can't easily be reversed." }
     ],
     reflect: R("Looking for evidence", "Sorting the changes", "The rust example"),

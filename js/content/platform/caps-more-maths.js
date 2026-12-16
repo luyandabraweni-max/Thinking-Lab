@@ -179,8 +179,8 @@
     ],
     example: { q: "Test marks: 4, 7, 7, 8, 9. Find the mean, median, mode and range.", steps: ["Mean: 35 ÷ 5 = 7.", "Median: the middle value is 7. Mode: 7 appears twice.", "Range: 9 − 4 = 5."] },
     questions: [
-      { type: "num", q: "Find the mean of 2, 4, 6, 8.", answer: "5", options: ["5", "4", "20", "6"], hints: ["Add them: 20.", "There are 4 values.", "20 ÷ 4."], explain: "20 ÷ 4 = 5." },
-      { type: "num", q: "Find the median of 3, 9, 5, 1, 7.", answer: "5", options: ["5", "9", "3", "7"], hints: ["Put them in order: 1, 3, 5, 7, 9.", "Find the middle.", "5."], explain: "In order, 1, 3, 5, 7, 9: the middle value is 5." },
+      { type: "order", q: "Find the mean of 3, 5 and 7.", items: ["Add the values", "Divide 15 by the number of values", "Record 5"], orderLabel: "first to last", hints: ["The mean shares the total equally."], explain: "Add the values → Divide 15 by the number of values → Record 5." },
+      { type: "order", q: "Put the values in ascending order to find the median.", items: ["2", "4", "5", "8", "12"], orderLabel: "first to last", hints: ["Find the middle after sorting."], explain: "The median is 5." },
       { type: "num", q: "Find the mode of 2, 3, 3, 4, 3, 5.", answer: "3", options: ["3", "4", "2", "5"], hints: ["Which value appears most?", "3 appears three times.", "3."], explain: "3 appears most often, so the mode is 3." },
       { type: "num", q: "Find the range of 12, 5, 20, 8.", answer: "15", options: ["15", "20", "5", "45"], hints: ["Highest is 20.", "Lowest is 5.", "20 − 5."], explain: "20 − 5 = 15." }
     ],
@@ -199,8 +199,8 @@
     ],
     example: { q: "A box is 5 cm long, 4 cm wide and 3 cm high. Find its volume.", steps: ["V = l × b × h.", "5 × 4 × 3.", "60 cm³."] },
     questions: [
-      { type: "num", q: "A cube has sides of 3 cm. What is its volume in cm³?", answer: "27", options: ["27", "9", "18", "54"], hints: ["V = 3 × 3 × 3.", "3 × 3 = 9.", "9 × 3."], explain: "3 × 3 × 3 = 27 cm³." },
-      { type: "num", q: "A rectangular prism is 10 cm × 2 cm × 4 cm. What is its volume in cm³?", answer: "80", options: ["80", "16", "112", "40"], hints: ["Multiply all three.", "10 × 2 = 20.", "20 × 4."], explain: "10 × 2 × 4 = 80 cm³." },
+      { type: "order", q: "Order cubes by volume, smallest first.", items: ["Side 2 cm", "Side 3 cm", "Side 5 cm"], orderLabel: "first to last", hints: ["Cube each edge length."], explain: "Volumes are 8, 27 and 125 cm³." },
+      { type: "sort", q: "Match dimensions in cm to volume.", items: ["2 × 3 × 4", "4 × 5 × 4", "2 × 4 × 10"], bins: ["80 cm³", "24 cm³"], answer: [1, 0, 0], hints: ["Multiply all three lengths."], explain: "80 cm³ → 2 × 4 × 10, 4 × 5 × 4. 24 cm³ → 2 × 3 × 4." },
       { type: "num", q: "What is the surface area of a cube with sides of 2 cm, in cm²?", answer: "24", options: ["24", "8", "12", "16"], hints: ["A cube has 6 faces.", "Each face is 2 × 2 = 4 cm².", "6 × 4."], explain: "6 faces × 4 cm² = 24 cm²." },
       { type: "mcq", q: "You want to know how much water a tank holds. Do you need the volume or the surface area?", options: ["Volume", "Surface area"], answer: 0, fixed: true, hints: ["Water fills the space inside.", "Space inside is volume.", "Volume."], explain: "The space inside is the volume." }
     ],

@@ -46,8 +46,8 @@
     ],
     example: { q: "A wheelbarrow lifts 600 N with an effort of 200 N. Find the mechanical advantage.", steps: ["MA = load ÷ effort.", "600 ÷ 200.", "MA = 3."] },
     questions: [
-      { type: "mcq", q: "What class of lever is a see-saw?", options: ["First class", "Second class", "Third class"], answer: 0, fixed: true, hints: ["Where is the fulcrum?", "In the middle.", "First class."], explain: "The fulcrum is in the middle, so it is a first-class lever." },
-      { type: "mcq", q: "In a wheelbarrow, what is in the middle?", options: ["The load", "The fulcrum", "The effort"], answer: 0, fixed: true, hints: ["The wheel is the fulcrum, at one end.", "You lift at the other end.", "The load is in the middle."], explain: "The load is between the wheel (fulcrum) and your hands (effort)." },
+      { type: "sort", q: "Group levers by the middle part.", items: ["Scissors", "Wheelbarrow", "Seesaw"], bins: ["Pivot", "Load"], answer: [0, 1, 0], hints: ["Look for the point that turns."], explain: "Pivot → Scissors, Seesaw. Load → Wheelbarrow." },
+      { type: "sort", q: "Match the parts of a loaded wheelbarrow.", items: ["Wheel axle", "Cargo", "Lift at handles"], bins: ["Pivot", "Load", "Effort"], answer: [0, 1, 2], hints: ["Identify what is being moved."], explain: "Pivot → Wheel axle. Load → Cargo. Effort → Lift at handles." },
       { type: "num", q: "A crowbar lifts a 900 N rock with 300 N of effort. What is the mechanical advantage?", answer: "3", options: ["3", "1200", "600", "0.3"], hints: ["MA = load ÷ effort.", "900 ÷ 300.", "3."], explain: "900 ÷ 300 = 3." }
     ],
     reflect: R("FLE: 1, 2, 3", "Mechanical advantage", "The wheelbarrow example"),
@@ -65,8 +65,8 @@
     ],
     example: { q: "A bank vault opens only if two managers turn their keys. Which gate?", steps: ["Both keys are needed.", "Both inputs must be 1.", "An AND gate."] },
     questions: [
-      { type: "mcq", q: "An OR gate has inputs 1 and 0. What is the output?", options: ["1", "0"], answer: 0, fixed: true, hints: ["OR needs at least one input on.", "One input is 1.", "1."], explain: "OR gives 1 if either input is 1." },
-      { type: "mcq", q: "A doorbell rings if the front OR back button is pressed. Which gate?", options: ["OR", "AND", "NOT"], answer: 0, fixed: true, hints: ["Either button works.", "Either means OR.", "OR."], explain: "Either input turns it on, so it's an OR gate." },
+      { type: "sort", q: "Match AND inputs to output.", items: ["0 and 1", "1 and 1", "1 and 0"], bins: ["1", "0"], answer: [1, 0, 1], hints: ["Both inputs must be on."], explain: "1 → 1 and 1. 0 → 0 and 1, 1 and 0." },
+      { type: "sort", q: "Match OR inputs to output.", items: ["0 and 1", "1 and 0", "0 and 0"], bins: ["0", "1"], answer: [1, 1, 0], hints: ["One on input is enough."], explain: "0 → 0 and 0. 1 → 1 and 0, 0 and 1." },
       { type: "mcq", q: "What does a NOT gate do?", options: ["Gives the opposite of its input", "Needs two inputs", "Always gives 1", "Always gives 0"], answer: 0, hints: ["It has one input.", "It flips it.", "The opposite."], explain: "A NOT gate inverts its input: 1 becomes 0, and 0 becomes 1." },
       { type: "mcq", q: "Two switches in series behave like which gate?", options: ["AND", "OR", "NOT"], answer: 0, fixed: true, hints: ["In series, current must pass both.", "Both must be closed.", "AND."], explain: "Switches in series both have to be closed, like an AND gate." }
     ],
@@ -105,7 +105,7 @@
     ],
     example: { q: "Pocket money R300; transport R120, airtime R80, snacks R60. Surplus or deficit?", steps: ["Expenses: 120 + 80 + 60 = R260.", "300 − 260 = R40.", "A surplus of R40, which can be saved."] },
     questions: [
-      { type: "num", q: "Income R500; expenses R350. What is the surplus in rand?", answer: "150", options: ["150", "850", "350", "50"], hints: ["Income − expenses.", "500 − 350.", "150."], explain: "R500 − R350 = R150 surplus." },
+      { type: "sort", q: "Match each budget to its balance.", items: ["R500 in, R350 out", "R400 in, R550 out", "R300 in, R150 out"], bins: ["Surplus", "Deficit"], answer: [0, 1, 0], hints: ["Subtract spending from income."], explain: "Surplus → R500 in, R350 out, R300 in, R150 out. Deficit → R400 in, R550 out." },
       { type: "sort", q: "Fixed or variable expense?", items: ["Monthly rent", "Groceries", "School fees", "Airtime"], bins: ["Fixed", "Variable"], answer: [0, 1, 0, 1], hints: ["Which stay the same every month?", "Rent and fees are set.", "Food and airtime change."], explain: "Rent and school fees are fixed; groceries and airtime vary." },
       { type: "mcq", q: "Expenses are bigger than income. This is called a…", options: ["deficit", "surplus", "profit", "saving"], answer: 0, hints: ["You spend more than you earn.", "It is negative.", "Deficit."], explain: "Spending more than you earn is a deficit." }
     ],
@@ -124,8 +124,8 @@
     ],
     example: { q: "Thandi bakes cakes alone from home. Which form of ownership?", steps: ["One owner.", "She runs it herself.", "A sole trader."] },
     questions: [
-      { type: "mcq", q: "Who carries all the risk in a sole trader business?", options: ["The single owner", "The government", "The customers", "The bank"], answer: 0, hints: ["Sole means one.", "One owner, all risk.", "The owner."], explain: "The sole trader carries all the risk alone." },
-      { type: "mcq", q: "What does 'limited liability' mean?", options: ["Owners can only lose what they invested", "The business can't make a profit", "Only one owner is allowed", "The business pays no tax"], answer: 0, hints: ["It protects owners' personal belongings.", "Losses are limited.", "Only what they put in."], explain: "With limited liability, owners can lose only the money they invested." },
+      { type: "sort", q: "Match the business to its owners.", items: ["Partnership", "Sole trader", "Company"], bins: ["One individual", "Partners", "Shareholders"], answer: [1, 0, 2], hints: ["Think of who holds ownership."], explain: "One individual → Sole trader. Partners → Partnership. Shareholders → Company." },
+      { type: "sort", q: "Group the ownership features.", items: ["One person takes all profits", "One sole proprietor", "Shared partnership profits"], bins: ["Sole trader", "Partnership"], answer: [0, 0, 1], hints: ["Are there partners?"], explain: "Sole trader → One sole proprietor, One person takes all profits. Partnership → Shared partnership profits." },
       { type: "mcq", q: "Three friends start a car wash together and share profits. What is it?", options: ["A partnership", "A sole trader", "A public company", "A franchise"], answer: 0, hints: ["Several owners.", "They share.", "A partnership."], explain: "Two or more owners sharing a business form a partnership." }
     ],
     reflect: R("Comparing the three", "Liability", "The example"),
