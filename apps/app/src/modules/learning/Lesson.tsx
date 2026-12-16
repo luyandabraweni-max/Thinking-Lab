@@ -1,3 +1,4 @@
+import { SortBoard } from "./SortBoard";
 import { SymbolIcon } from "@tl/ui";
 import type { AgeBand } from "@tl/ui";
 import { ADAPT, adaptLive, toRow, type AdaptSettings, type Row } from "@tl/adaptation";
@@ -287,12 +288,16 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
     <div className="plan" aria-label="Your order">{ans.order.length ? ans.order.map((i, k) => <span key={k} className="chip" style={{ fontSize: "1rem", padding: "0 10px" }}>{k + 1}. {q.items[i]}</span>) : <span className="muted">Your order will show here.</span>}</div>
     {ans.order.length ? <button className="btn small" onClick={() => { setAns(a => ({ ...a, order: a.order.slice(0, -1) })); setFb(""); }}>Take the last one back</button> : null}
   </>;
-  else if (q.type === "sort") body = <>
-    <p className="muted">Tap an item, then tap the box it belongs in.</p>
-    <div className="tray">{q.items.some((_, i) => ans.sortPlace[i] === null) ? q.items.map((t, i) => ans.sortPlace[i] === null ? <button key={i} className="choice" aria-label={itemName(t)} aria-pressed={sortPick === i} onClick={() => setSortPick(i)}><span className="lbl">{t}</span></button> : null) : <span className="muted">All sorted.</span>}</div>
-    <div className="bins">{q.bins.map((b, bi) => <div key={b} className="bin"><button className="btn bin-head" disabled={sortPick === null} onClick={() => { if (sortPick === null) return; setAns(a => { const sp = [...a.sortPlace]; sp[sortPick] = bi; return { ...a, sortPlace: sp }; }); setSortPick(null); setFb(""); }}>{b}</button>
-      <div className="bin-items">{q.items.map((t, i) => ans.sortPlace[i] === bi ? <button key={i} className="chip" style={{ fontSize: "0.95rem", padding: "0 10px" }} aria-label={`${itemName(t)}, in ${b}. Tap to take it out`} onClick={() => { setFb(""); setSortPick(null); setAns(a => { const sp = [...a.sortPlace]; sp[i] = null; return { ...a, sortPlace: sp }; }); }}>{t}</button> : null)}</div></div>)}</div>
-  </>;
+  else if (q.type === "sort") body = <SortBoard question={q} places={ans.sortPlace} selected={sortPick}
+    select={setSortPick} itemName={itemName} place={(index, bin) => {
+      setAns(a => {
+        const sortPlace = [...a.sortPlace];
+        sortPlace[index] = bin;
+        return { ...a, sortPlace };
+      });
+      setSortPick(null);
+      setFb("");
+    }} />;
   const left = count - qi;
   return (
     <section className="card">

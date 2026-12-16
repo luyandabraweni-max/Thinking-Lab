@@ -36,3 +36,9 @@ export const daily = {
   observed: "Observation saved.",
   sharing: "The family and people with health access can see these observations."
 };
+
+export const sorting = {
+  instructions: "Tap an item, then its group. You can also drag it there.",
+  complete: "All sorted.",
+  undo: (item: string, group: string) => `${item}, in ${group}. Tap to take it out`
+};

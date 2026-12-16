@@ -294,3 +294,27 @@ it("keeps the Grade 3 bar graph available through ordering, matching and calcula
     await click(user, i === unit.questions.length - 1 ? "Finish" : "Next question");
   }
 });
+
+it("drops a piece into a group, supports undo and cancels a drag outside the board", async () => {
+  const { unit } = await loadUnit("ey-wash");
+  const { user } = await start(unit);
+  await toQuestions(user, unit);
+  const soap = () => screen.getByRole("button", { name: "Soap" });
+  const group = screen.getByRole("button", { name: "Washing" });
+  const original = document.elementFromPoint;
+  const drop = async (target: HTMLElement) => {
+    document.elementFromPoint = () => target;
+    await user.pointer([
+      { keys: "[MouseLeft>]", target: soap(), coords: { x: 10, y: 10 } },
+      { target: soap(), coords: { x: 50, y: 60 } },
+      { keys: "[/MouseLeft]", target: soap() }
+    ]);
+  };
+  try {
+    await drop(document.body);
+    expect(soap()).toHaveAttribute("aria-pressed", "false");
+    await drop(group);
+    await click(user, /Soap, in Washing/);
+    expect(soap()).toHaveAttribute("aria-pressed", "false");
+  } finally { document.elementFromPoint = original; }
+});
