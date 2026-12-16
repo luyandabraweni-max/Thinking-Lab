@@ -1,3 +1,4 @@
+import { offlineBuild } from "./offline-build";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Connect } from "vite";
 
@@ -10,7 +11,7 @@ const redirectRig: Connect.NextHandleFunction = (request, response, next) => {
 
 // The platform app: one build for the web, iOS and Android (Capacitor wraps dist/).
 export default defineConfig({
-  plugins: [react(), {
+  plugins: [react(), offlineBuild(), {
     name: "rig-directory-url",
     configureServer(server) { server.middlewares.use(redirectRig); },
     configurePreviewServer(server) { server.middlewares.use(redirectRig); },
