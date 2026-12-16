@@ -84,7 +84,7 @@
     ],
     example: { q: "Solve 10 + 5k = 45.", steps: ["Subtract 10: 5k = 35.", "Divide by 5: k = 7.", "The trip was 7 km."] },
     questions: [
-      { type: "sort", q: "Match each equation to n.", items: ["3n = 15", "2n − 1 = 9", "n + 2 = 8"], bins: ["5", "6"], answer: [0, 0, 1], hints: ["Substitute the proposed value."], explain: "5 → 3n = 15, 2n − 1 = 9. 6 → n + 2 = 8." },
+      { type: "sort", q: "Match each equation to n.", items: ["3n = 15", "2n − 1 = 9", "n + 2 = 8"], bins: ["5", "6"], answer: [0, 0, 1], hints: ["Substitute the proposed value."], explain: "3n = 15 → 5. 2n − 1 = 9 → 5. n + 2 = 8 → 6." },
       { type: "order", q: "Solve 2(n + 1) = 14 by dividing first.", items: ["Divide both sides by 2", "Subtract 1 from 7", "Check 2 × (6 + 1)"], orderLabel: "first to last", hints: ["Undo the outside operation first."], explain: "Divide both sides by 2 → Subtract 1 from 7 → Check 2 × (6 + 1)." },
       { type: "mcq", q: "A number doubled, plus 6, is 20. Which equation matches?", options: ["2n + 6 = 20", "n + 6 = 20", "2(n + 6) = 20", "6n + 2 = 20"], answer: 0, hints: ["Doubled means 2n.", "Then add 6.", "2n + 6."], explain: "Double the number (2n), then add 6: 2n + 6 = 20." },
       { type: "num", q: "Solve 2n + 6 = 20. What is n?", answer: "7", options: ["7", "13", "14", "10"], hints: ["Subtract 6.", "2n = 14.", "Divide by 2."], explain: "2n = 14, so n = 7." }
@@ -104,8 +104,8 @@
     ],
     example: { q: "Name two techniques in the river speech.", steps: ["'We can … We can … We will…' is repetition and the rule of three.", "'Who else will, if not us?' is a rhetorical question.", "'We' makes the audience feel included."] },
     questions: [
-      { type: "sort", q: "Sort the speech devices.", items: ["Who wants polluted water?", "We can act together.", "Why wait any longer?"], bins: ["Rhetorical question", "Inclusive language"], answer: [0, 1, 0], hints: ["Look for questions intended to persuade."], explain: "Rhetorical question → Who wants polluted water?, Why wait any longer?. Inclusive language → We can act together.." },
-      { type: "sort", q: "Match each appeal.", items: ["Personal story of loss", "Survey figures", "Cost calculation"], bins: ["Logos", "Pathos"], answer: [1, 0, 0], hints: ["Separate reasoning from emotion."], explain: "Logos → Survey figures, Cost calculation. Pathos → Personal story of loss." },
+      { type: "sort", q: "Sort the speech devices.", items: ["Who wants polluted water?", "We can act together.", "Why wait any longer?"], bins: ["Rhetorical question", "Inclusive language"], answer: [0, 1, 0], hints: ["Look for questions intended to persuade."], explain: "Who wants polluted water? → Rhetorical question. We can act together. → Inclusive language. Why wait any longer? → Rhetorical question." },
+      { type: "sort", q: "Match each appeal.", items: ["Personal story of loss", "Survey figures", "Cost calculation"], bins: ["Logos", "Pathos"], answer: [1, 0, 0], hints: ["Separate reasoning from emotion."], explain: "Personal story of loss → Pathos. Survey figures → Logos. Cost calculation → Logos." },
       { type: "mcq", q: "Why do speakers say 'we' instead of 'you'?", options: ["It makes the audience feel part of the cause", "It is shorter", "It sounds more formal", "It avoids responsibility"], answer: 0, hints: ["Think about belonging.", "We includes the speaker and audience.", "Inclusion."], explain: "'We' makes listeners feel included and responsible together." },
       { type: "mcq", q: "'Over 2 000 tonnes of plastic enter our rivers each year.' This appeals mainly to…", options: ["logos", "pathos", "ethos", "humour"], answer: 0, hints: ["It is a number.", "Numbers are evidence.", "Logos."], explain: "A statistic is evidence, so it appeals to logos." }
     ],
@@ -125,7 +125,7 @@
     example: { q: "Is rusting a physical or chemical change?", steps: ["Iron turns into reddish-brown rust.", "Rust is a new substance, iron oxide.", "So it is a chemical change."] },
     questions: [
       { type: "sort", q: "Sort these changes.", items: ["Melting ice", "Burning wood", "Dissolving salt", "Baking a cake"], bins: ["Physical", "Chemical"], answer: [0, 1, 0, 1], hints: ["Does a new substance form?", "Burning and baking make new substances.", "Melting and dissolving don't."], explain: "Melting and dissolving are physical; burning and baking are chemical." },
-      { type: "sort", q: "Classify each change.", items: ["Iron rusting", "Ice melting", "Paper tearing"], bins: ["Physical", "Chemical"], answer: [1, 0, 0], hints: ["Look for a new substance."], explain: "Physical → Ice melting, Paper tearing. Chemical → Iron rusting." },
+      { type: "sort", q: "Classify each change.", items: ["Iron rusting", "Ice melting", "Paper tearing"], bins: ["Physical", "Chemical"], answer: [1, 0, 0], hints: ["Look for a new substance."], explain: "Iron rusting → Chemical. Ice melting → Physical. Paper tearing → Physical." },
       { type: "mcq", q: "Why can't you 'un-bake' a cake?", options: ["New substances formed in a chemical change", "It is too hot", "The cake is too big", "Baking is a physical change"], answer: 0, hints: ["What happened to the ingredients?", "They reacted.", "New substances."], explain: "Baking is a chemical change: new substances formed and it can't easily be reversed." }
     ],
     reflect: R("Looking for evidence", "Sorting the changes", "The rust example"),

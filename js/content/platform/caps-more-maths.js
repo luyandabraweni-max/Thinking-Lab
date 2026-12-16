@@ -200,7 +200,7 @@
     example: { q: "A box is 5 cm long, 4 cm wide and 3 cm high. Find its volume.", steps: ["V = l × b × h.", "5 × 4 × 3.", "60 cm³."] },
     questions: [
       { type: "order", q: "Order cubes by volume, smallest first.", items: ["Side 2 cm", "Side 3 cm", "Side 5 cm"], orderLabel: "first to last", hints: ["Cube each edge length."], explain: "Volumes are 8, 27 and 125 cm³." },
-      { type: "sort", q: "Match dimensions in cm to volume.", items: ["2 × 3 × 4", "4 × 5 × 4", "2 × 4 × 10"], bins: ["80 cm³", "24 cm³"], answer: [1, 0, 0], hints: ["Multiply all three lengths."], explain: "80 cm³ → 2 × 4 × 10, 4 × 5 × 4. 24 cm³ → 2 × 3 × 4." },
+      { type: "sort", q: "Match dimensions in cm to volume.", items: ["2 × 3 × 4", "4 × 5 × 4", "2 × 4 × 10"], bins: ["80 cm³", "24 cm³"], answer: [1, 0, 0], hints: ["Multiply all three lengths."], explain: "2 × 3 × 4 → 24 cm³. 4 × 5 × 4 → 80 cm³. 2 × 4 × 10 → 80 cm³." },
       { type: "num", q: "What is the surface area of a cube with sides of 2 cm, in cm²?", answer: "24", options: ["24", "8", "12", "16"], hints: ["A cube has 6 faces.", "Each face is 2 × 2 = 4 cm².", "6 × 4."], explain: "6 faces × 4 cm² = 24 cm²." },
       { type: "mcq", q: "You want to know how much water a tank holds. Do you need the volume or the surface area?", options: ["Volume", "Surface area"], answer: 0, fixed: true, hints: ["Water fills the space inside.", "Space inside is volume.", "Volume."], explain: "The space inside is the volume." }
     ],

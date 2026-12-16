@@ -60,7 +60,7 @@
      "hints": [
       "Match the variable, regardless of its coefficient."
      ],
-     "explain": "y → 7y, −2y. x → 7x, 3x."
+     "explain": "7y → y. −2y → y. 7x → x. 3x → x."
     },
     {
      "type": "sort",
@@ -84,7 +84,7 @@
      "hints": [
       "Combine the coefficients of like terms."
      ],
-     "explain": "2m → 6m − 4m, m + m. 2n → 6n − 4n, 3n − n."
+     "explain": "3n − n → 2n. 6n − 4n → 2n. 6m − 4m → 2m. m + m → 2m."
     },
     {
      "type": "sort",
@@ -106,7 +106,7 @@
      "hints": [
       "Multiply both terms by the outside factor."
      ],
-     "explain": "10a − 15 → 5(2a − 3), −5(3 − 2a). 10a + 15 → 5(2a + 3)."
+     "explain": "−5(3 − 2a) → 10a − 15. 5(2a − 3) → 10a − 15. 5(2a + 3) → 10a + 15."
     },
     {
      "type": "mcq",
@@ -248,7 +248,7 @@
      "hints": [
       "Square the two shorter sides and add."
      ],
-     "explain": "Right triangle → 6, 8, 10, 5, 12, 13. Other triangle → 3, 4, 6."
+     "explain": "6, 8, 10 → Right triangle. 5, 12, 13 → Right triangle. 3, 4, 6 → Other triangle."
     },
     {
      "type": "order",
@@ -285,7 +285,7 @@
      "hints": [
       "Find the square root of the sum of squares."
      ],
-     "explain": "5 → 3 and 4. 15 → 9 and 12. 13 → 5 and 12."
+     "explain": "5 and 12 → 13. 3 and 4 → 5. 9 and 12 → 15."
     }
    ],
    "reflect": {
@@ -404,7 +404,7 @@
      "hints": [
       "Multiply before comparing totals."
      ],
-     "explain": "Costs more → 24 × R250, 20 × R220. Same total → 10 × R400."
+     "explain": "10 × R400 → Same total. 20 × R220 → Costs more. 24 × R250 → Costs more."
     },
     {
      "type": "num",
@@ -496,7 +496,7 @@
      "hints": [
       "Imagine noticing each detail."
      ],
-     "explain": "Hearing → taxis hoot. Sight → blue and grey and green. Smell → the smell runs."
+     "explain": "blue and grey and green → Sight. the smell runs → Smell. taxis hoot → Hearing."
     },
     {
      "type": "mcq",
@@ -552,7 +552,7 @@
      "hints": [
       "Listen for the final sound."
      ],
-     "explain": "goodbyes → eyes, rise. hard → yard."
+     "explain": "yard → hard. eyes → goodbyes. rise → goodbyes."
     },
     {
      "type": "order",
@@ -639,7 +639,7 @@
      "hints": [
       "Does the subject perform the action?"
      ],
-     "explain": "Active → The ball broke the window., We swept up.. Passive → The glass was broken.."
+     "explain": "We swept up. → Active. The ball broke the window. → Active. The glass was broken. → Passive."
     },
     {
      "type": "order",
@@ -774,7 +774,7 @@
      "hints": [
       "Look for pressure to follow a crowd."
      ],
-     "explain": "Bandwagon → Everyone has one!, Join millions today!. Question → Why wait?."
+     "explain": "Why wait? → Question. Everyone has one! → Bandwagon. Join millions today! → Bandwagon."
     },
     {
      "type": "sort",
@@ -796,7 +796,7 @@
      "hints": [
       "Could records settle the claim?"
      ],
-     "explain": "Checkable → It seats 94 000., It opened in May.. Opinion → It looks amazing.."
+     "explain": "It seats 94 000. → Checkable. It looks amazing. → Opinion. It opened in May. → Checkable."
     },
     {
      "type": "mcq",
@@ -931,7 +931,7 @@
      "hints": [
       "Plants use light to make sugar."
      ],
-     "explain": "Input → Water, Carbon dioxide. Product → Oxygen, Glucose."
+     "explain": "Glucose → Product. Carbon dioxide → Input. Oxygen → Product. Water → Input."
     },
     {
      "type": "order",
@@ -1078,7 +1078,7 @@
      "hints": [
       "Which particles make up the dense centre?"
      ],
-     "explain": "Nucleus → Proton, Neutron. Outside nucleus → Electron."
+     "explain": "Electron → Outside nucleus. Neutron → Nucleus. Proton → Nucleus."
     },
     {
      "type": "sort",
@@ -1102,7 +1102,7 @@
      "hints": [
       "Count different kinds of atoms."
      ],
-     "explain": "Element → Iron, Oxygen. Compound → Water, Salt (NaCl)."
+     "explain": "Iron → Element. Water → Compound. Salt (NaCl) → Compound. Oxygen → Element."
     },
     {
      "type": "mcq",
@@ -1235,7 +1235,7 @@
      "hints": [
       "Current needs a complete path."
      ],
-     "explain": "Off → Gap in the path, Open switch. On → Closed switch."
+     "explain": "Gap in the path → Off. Open switch → Off. Closed switch → On."
     },
     {
      "type": "sort",
@@ -1259,7 +1259,7 @@
      "hints": [
       "Which materials are metals?"
      ],
-     "explain": "Conductor → Copper, Aluminium. Insulator → Rubber, Plastic."
+     "explain": "Plastic → Insulator. Aluminium → Conductor. Rubber → Insulator. Copper → Conductor."
     },
     {
      "type": "mcq",
@@ -1380,7 +1380,7 @@
      "hints": [
       "Think about the main service provided."
      ],
-     "explain": "Health → Nurse, Physiotherapist. Finance → Accountant."
+     "explain": "Physiotherapist → Health. Accountant → Finance. Nurse → Health."
     },
     {
      "type": "sort",
@@ -1402,7 +1402,7 @@
      "hints": [
       "Picture the daily work."
      ],
-     "explain": "Analyse data → Organising numbers, Comparing trends. Plumbing → Repairing pipes."
+     "explain": "Organising numbers → Analyse data. Repairing pipes → Plumbing. Comparing trends → Analyse data."
     },
     {
      "type": "mcq",
@@ -1552,7 +1552,7 @@
      "hints": [
       "Look for actions that involve trusted support."
      ],
-     "explain": "Get help → Tell a trusted adult, Ask a caregiver for support. Risky → Go alone, Share my address."
+     "explain": "Tell a trusted adult → Get help. Go alone → Risky. Share my address → Risky. Ask a caregiver for support → Get help."
     },
     {
      "type": "mcq",
@@ -1694,7 +1694,7 @@
      "hints": [
       "Look for sweeping claims."
      ],
-     "explain": "Stereotype → All older people dislike phones., All teens love sport.. Individual → My aunt likes calls.."
+     "explain": "My aunt likes calls. → Individual. All older people dislike phones. → Stereotype. All teens love sport. → Stereotype."
     },
     {
      "type": "sort",
@@ -1716,7 +1716,7 @@
      "hints": [
       "Who has a chance to join?"
      ],
-     "explain": "Include → Offer captions, Invite each person to speak. Exclude → Exclude a child for their accent."
+     "explain": "Offer captions → Include. Invite each person to speak → Include. Exclude a child for their accent → Exclude."
     },
     {
      "type": "mcq",
@@ -1833,7 +1833,7 @@
      "hints": [
       "Undo addition before dividing."
      ],
-     "explain": "6 → 2x + 4 = 16, x − 2 = 4. 4 → 3x = 12."
+     "explain": "3x = 12 → 4. x − 2 = 4 → 6. 2x + 4 = 16 → 6."
     },
     {
      "type": "order",
@@ -1984,7 +1984,7 @@
      "hints": [
       "Start at 1 for the original amount."
      ],
-     "explain": "1.05 → 5% rise. 0.95 → 5% fall. 1.5 → 50% rise."
+     "explain": "5% rise → 1.05. 5% fall → 0.95. 50% rise → 1.5."
     },
     {
      "type": "order",
@@ -2107,7 +2107,7 @@
      "hints": [
       "Notice whether the tension is growing or easing."
      ],
-     "explain": "Worry → Checks again and again, Scans for a missing boat. Relief → Shoulders relax."
+     "explain": "Scans for a missing boat → Worry. Shoulders relax → Relief. Checks again and again → Worry."
     },
     {
      "type": "sort",
@@ -2129,7 +2129,7 @@
      "hints": [
       "Could a camera show this directly?"
      ],
-     "explain": "Action → He counts the boats., He looks towards the water.. Inference → He treasures the boats.."
+     "explain": "He looks towards the water. → Action. He counts the boats. → Action. He treasures the boats. → Inference."
     },
     {
      "type": "mcq",
@@ -2252,7 +2252,7 @@
      "hints": [
       "Look for money or waste."
      ],
-     "explain": "Environment → Litter collected, Plastic waste. Expense → Cost per bag."
+     "explain": "Litter collected → Environment. Plastic waste → Environment. Cost per bag → Expense."
     },
     {
      "type": "sort",
@@ -2274,7 +2274,7 @@
      "hints": [
       "Consider the effect on shoppers and streets."
      ],
-     "explain": "Drawback → Higher shop costs, Tear when wet. Benefit → Less plastic litter."
+     "explain": "Higher shop costs → Drawback. Tear when wet → Drawback. Less plastic litter → Benefit."
     },
     {
      "type": "sort",
@@ -2298,7 +2298,7 @@
      "hints": [
       "Does the argument change direction?"
      ],
-     "explain": "Contrast → However, Yet. Addition → Also, Furthermore."
+     "explain": "Furthermore → Addition. However → Contrast. Also → Addition. Yet → Contrast."
     },
     {
      "type": "mcq",
@@ -2422,7 +2422,7 @@
      "hints": [
       "Villi increase surface area."
      ],
-     "explain": "Absorption → Villi. Breakdown → Teeth, Digestive enzymes."
+     "explain": "Digestive enzymes → Breakdown. Villi → Absorption. Teeth → Breakdown."
     },
     {
      "type": "mcq",
@@ -2545,7 +2545,7 @@
      "hints": [
       "Measure both angles from the normal."
      ],
-     "explain": "20° out → 20° in. 50° out → 50° in. 70° out → 70° in."
+     "explain": "70° in → 70° out. 20° in → 20° out. 50° in → 50° out."
     },
     {
      "type": "order",
@@ -2581,7 +2581,7 @@
      "hints": [
       "Does light bounce back or bend as it enters another material?"
      ],
-     "explain": "Reflection → Mirror image, Light bouncing off a wall. Refraction → Bent-looking straw in water."
+     "explain": "Light bouncing off a wall → Reflection. Bent-looking straw in water → Refraction. Mirror image → Reflection."
     },
     {
      "type": "mcq",
@@ -2688,7 +2688,7 @@
      "hints": [
       "Add exponents with equal bases."
      ],
-     "explain": "2⁸ → 2³ × 2⁵, 2⁷ × 2. 2⁴ → 2² × 2²."
+     "explain": "2² × 2² → 2⁴. 2⁷ × 2 → 2⁸. 2³ × 2⁵ → 2⁸."
     },
     {
      "type": "sort",
@@ -2710,7 +2710,7 @@
      "hints": [
       "Subtract the lower exponent from the upper one."
      ],
-     "explain": "y³ → y⁵ ÷ y², y⁶ ÷ y³. y² → y⁴ ÷ y²."
+     "explain": "y⁵ ÷ y² → y³. y⁶ ÷ y³ → y³. y⁴ ÷ y² → y²."
     },
     {
      "type": "num",
@@ -2832,7 +2832,7 @@
      "hints": [
       "Find the time and place first."
      ],
-     "explain": "What closed? → Five schools. When? → Monday. Where? → Durban."
+     "explain": "Five schools → What closed?. Durban → Where?. Monday → When?."
     },
     {
      "type": "mcq",
@@ -2948,7 +2948,7 @@
      "hints": [
       "Which signs are physical?"
      ],
-     "explain": "Body → Fast heartbeat, Tense shoulders. Thoughts → Racing thoughts."
+     "explain": "Fast heartbeat → Body. Racing thoughts → Thoughts. Tense shoulders → Body."
     },
     {
      "type": "mcq",
@@ -3052,7 +3052,7 @@
      "hints": [
       "Check the helping verb."
      ],
-     "explain": "Past → was cooked, were cooked. Present → is cooked."
+     "explain": "is cooked → Present. were cooked → Past. was cooked → Past."
     },
     {
      "type": "mcq",
@@ -3274,7 +3274,7 @@
      "hints": [
       "Look for the point that turns."
      ],
-     "explain": "Pivot → Scissors, Seesaw. Load → Wheelbarrow."
+     "explain": "Scissors → Pivot. Wheelbarrow → Load. Seesaw → Pivot."
     },
     {
      "type": "sort",
@@ -3297,7 +3297,7 @@
      "hints": [
       "Identify what is being moved."
      ],
-     "explain": "Pivot → Wheel axle. Load → Cargo. Effort → Lift at handles."
+     "explain": "Wheel axle → Pivot. Cargo → Load. Lift at handles → Effort."
     },
     {
      "type": "num",
@@ -3387,7 +3387,7 @@
      "hints": [
       "Subtract spending from income."
      ],
-     "explain": "Surplus → R500 in, R350 out, R300 in, R150 out. Deficit → R400 in, R550 out."
+     "explain": "R500 in, R350 out → Surplus. R400 in, R550 out → Deficit. R300 in, R150 out → Surplus."
     },
     {
      "type": "sort",
@@ -3503,7 +3503,7 @@
      "hints": [
       "Think of the discovery on the Rand."
      ],
-     "explain": "Diamonds → Kimberley. Gold → Witwatersrand, Johannesburg."
+     "explain": "Johannesburg → Gold. Witwatersrand → Gold. Kimberley → Diamonds."
     },
     {
      "type": "mcq",
@@ -3651,7 +3651,7 @@
      "hints": [
       "Add two hours."
      ],
-     "explain": "12:00 → 10:00 UTC. 13:00 → 11:00 UTC. 11:00 → 09:00 UTC."
+     "explain": "11:00 UTC → 13:00. 09:00 UTC → 11:00. 10:00 UTC → 12:00."
     },
     {
      "type": "mcq",
@@ -3759,7 +3759,7 @@
      "hints": [
       "Substitute the proposed value."
      ],
-     "explain": "5 → 3n = 15, 2n − 1 = 9. 6 → n + 2 = 8."
+     "explain": "3n = 15 → 5. 2n − 1 = 9 → 5. n + 2 = 8 → 6."
     },
     {
      "type": "order",
@@ -3881,7 +3881,7 @@
      "hints": [
       "Look for questions intended to persuade."
      ],
-     "explain": "Rhetorical question → Who wants polluted water?, Why wait any longer?. Inclusive language → We can act together.."
+     "explain": "Who wants polluted water? → Rhetorical question. We can act together. → Inclusive language. Why wait any longer? → Rhetorical question."
     },
     {
      "type": "sort",
@@ -3903,7 +3903,7 @@
      "hints": [
       "Separate reasoning from emotion."
      ],
-     "explain": "Logos → Survey figures, Cost calculation. Pathos → Personal story of loss."
+     "explain": "Personal story of loss → Pathos. Survey figures → Logos. Cost calculation → Logos."
     },
     {
      "type": "mcq",
@@ -4037,7 +4037,7 @@
      "hints": [
       "Look for a new substance."
      ],
-     "explain": "Physical → Ice melting, Paper tearing. Chemical → Iron rusting."
+     "explain": "Iron rusting → Chemical. Ice melting → Physical. Paper tearing → Physical."
     },
     {
      "type": "mcq",

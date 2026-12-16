@@ -59,9 +59,9 @@ describe("adaptation in a lesson", () => {
     click(`[data-o="${wrongIndex()}"]`); click("#qCheck");
     expect(app.main()).toContain("Take your time. Read the question again, then choose.");
   });
-  it("keeps shortened lessons balanced through Grade 9 and in adult learning", () => {
+  it("keeps shortened lessons balanced across all levels", () => {
     app.run('S.lessonLen = "short"');
-    expect(app.run(`UNITS.filter(u => u.grade <= 9 || u.grade === 13).filter(u => {
+    expect(app.run(`UNITS.filter(u => {
       const qs = pickQuestions(u);
       return qs.length !== Math.min(3, u.questions.length) ||
         qs.filter(q => q.type === "mcq" || (q.type === "num" && q.options)).length * 2 > qs.length;

@@ -27,7 +27,7 @@ describe("lesson rules", () => {
     const mcq: Question = { type: "mcq", q: "?", options: ["a", "b", "c", "d"], answer: 2, hints: [], explain: "" };
     for (let k = 0; k < 20; k++) { const two = twoChoices(mcq, [0, 1, 2, 3]); expect(two).toHaveLength(2); expect(two).toContain(2); }
   });
-  it.each(["early", "grade-0", "grade-1", "grade-2", "grade-3", "grade-4", "grade-5", "grade-6", "grade-7", "grade-8", "grade-9", "adult"])("balances shortened %s lessons in their original order", async pack => {
+  it.each([...new Set(CATALOGUE.map(u => u.pack))])("balances shortened %s lessons in their original order", async pack => {
     const { units } = await loadPack(pack);
     for (const { id, questions } of units) {
       const short = pickQuestions(questions, true);
@@ -38,7 +38,7 @@ describe("lesson rules", () => {
       expect(pickQuestions(questions, false)).toBe(questions);
     }
   });
-  it.each(["grade-4", "grade-5", "grade-6", "grade-7", "grade-8", "grade-9", "adult"])("checks complete, incomplete and incorrect %s tasks", async pack => {
+  it.each([...new Set(CATALOGUE.map(u => u.pack))])("checks complete, incomplete and incorrect %s tasks", async pack => {
     const { units } = await loadPack(pack);
     for (const { id, questions } of units) {
       for (const q of questions) {

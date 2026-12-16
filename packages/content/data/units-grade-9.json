@@ -58,7 +58,7 @@
      "hints": [
       "Expand to check both terms."
      ],
-     "explain": "6(x + 2) → 6x + 12. 6(2x + 1) → 12x + 6, 6 + 12x."
+     "explain": "12x + 6 → 6(2x + 1). 6 + 12x → 6(2x + 1). 6x + 12 → 6(x + 2)."
     },
     {
      "type": "sort",
@@ -81,7 +81,7 @@
      "hints": [
       "Take the square root of each constant."
      ],
-     "explain": "(y − 5)(y + 5) → y² − 25. (y − 3)(y + 3) → y² − 9. (y − 2)(y + 2) → y² − 4."
+     "explain": "y² − 25 → (y − 5)(y + 5). y² − 4 → (y − 2)(y + 2). y² − 9 → (y − 3)(y + 3)."
     },
     {
      "type": "order",
@@ -202,7 +202,7 @@
      "hints": [
       "Find the coefficient of x."
      ],
-     "explain": "3 → y = 3x + 1, y = 3x − 2. 1 → y = x + 3."
+     "explain": "y = x + 3 → 1. y = 3x + 1 → 3. y = 3x − 2 → 3."
     },
     {
      "type": "sort",
@@ -224,7 +224,7 @@
      "hints": [
       "Set x to zero."
      ],
-     "explain": "7 → y = x + 7, y = 7 − x. 0 → y = 7x."
+     "explain": "y = x + 7 → 7. y = 7 − x → 7. y = 7x → 0."
     },
     {
      "type": "order",
@@ -345,7 +345,7 @@
      "hints": [
       "Count favourable faces."
      ],
-     "explain": "½ → Even number, Odd number. ⅙ → Exactly 3."
+     "explain": "Exactly 3 → ⅙. Even number → ½. Odd number → ½."
     },
     {
      "type": "order",
@@ -381,7 +381,7 @@
      "hints": [
       "Check the smallest and largest faces."
      ],
-     "explain": "Impossible → Roll 7, Roll 0. Certain → Roll below 7."
+     "explain": "Roll 0 → Impossible. Roll 7 → Impossible. Roll below 7 → Certain."
     },
     {
      "type": "mcq",
@@ -489,7 +489,7 @@
      "hints": [
       "Is the writer pushing one view?"
      ],
-     "explain": "Discuss → Weigh both sides, Explore pros and cons. Persuade → Defend a position."
+     "explain": "Explore pros and cons → Discuss. Defend a position → Persuade. Weigh both sides → Discuss."
     },
     {
      "type": "sort",
@@ -511,7 +511,7 @@
      "hints": [
       "Look for benefits and drawbacks."
      ],
-     "explain": "For → Dictionary access, Calculator access. Against → Messages distract."
+     "explain": "Dictionary access → For. Messages distract → Against. Calculator access → For."
     },
     {
      "type": "sort",
@@ -533,7 +533,7 @@
      "hints": [
       "Look for a change of direction."
      ],
-     "explain": "Contrast → However, On the other hand. Addition → Also."
+     "explain": "On the other hand → Contrast. However → Contrast. Also → Addition."
     },
     {
      "type": "mcq",
@@ -675,7 +675,7 @@
      "hints": [
       "Which ideas cover several details?"
      ],
-     "explain": "Main point → Phones support learning, Phones distract learners. Example → Dictionary app, Calculator app."
+     "explain": "Phones support learning → Main point. Dictionary app → Example. Calculator app → Example. Phones distract learners → Main point."
     },
     {
      "type": "mcq",
@@ -782,7 +782,7 @@
      "hints": [
       "Find the main noun."
      ],
-     "explain": "are → The runners, Both players. is → The team captain."
+     "explain": "The runners → are. The team captain → is. Both players → are."
     },
     {
      "type": "sort",
@@ -804,7 +804,7 @@
      "hints": [
       "Each takes a singular verb."
      ],
-     "explain": "has → Each child, One of the fans. have → Several children."
+     "explain": "Each child → has. Several children → have. One of the fans → has."
     },
     {
      "type": "sort",
@@ -826,7 +826,7 @@
      "hints": [
       "Count the things doing the action."
      ],
-     "explain": "is → The bus, The driver. are → The wheels."
+     "explain": "The driver → is. The wheels → are. The bus → is."
     },
     {
      "type": "mcq",
@@ -934,7 +934,7 @@
      "hints": [
       "Think of genetic instructions."
      ],
-     "explain": "Contains DNA → Nucleus. Controls entry → Cell membrane. Makes protein → Ribosome."
+     "explain": "Cell membrane → Controls entry. Nucleus → Contains DNA. Ribosome → Makes protein."
     },
     {
      "type": "sort",
@@ -958,7 +958,7 @@
      "hints": [
       "Which structures help a leaf support itself and make food?"
      ],
-     "explain": "Leaf only → Cell wall, Chloroplast. Both → Cell membrane, Nucleus."
+     "explain": "Cell wall → Leaf only. Chloroplast → Leaf only. Cell membrane → Both. Nucleus → Both."
     },
     {
      "type": "order",
@@ -1098,7 +1098,7 @@
      "hints": [
       "Compare with pH 7."
      ],
-     "explain": "Acidic → pH 3, pH 6. Alkaline → pH 9, pH 12."
+     "explain": "pH 9 → Alkaline. pH 6 → Acidic. pH 12 → Alkaline. pH 3 → Acidic."
     },
     {
      "type": "mcq",
@@ -1245,7 +1245,7 @@
      "hints": [
       "Look for rocks changed by heat and pressure."
      ],
-     "explain": "Metamorphic → Marble, Slate. Igneous → Granite."
+     "explain": "Marble → Metamorphic. Slate → Metamorphic. Granite → Igneous."
     },
     {
      "type": "sort",
@@ -1267,7 +1267,7 @@
      "hints": [
       "Is material transported?"
      ],
-     "explain": "Weathering → Cracking in place. Erosion → River carries sand, Wind carries dust."
+     "explain": "River carries sand → Erosion. Cracking in place → Weathering. Wind carries dust → Erosion."
     },
     {
      "type": "mcq",
@@ -1391,7 +1391,7 @@
      "hints": [
       "Which subject does everyone take?"
      ],
-     "explain": "Compulsory → Life Orientation. Elective → Geography, History."
+     "explain": "Life Orientation → Compulsory. History → Elective. Geography → Elective."
     },
     {
      "type": "sort",
@@ -1413,7 +1413,7 @@
      "hints": [
       "Think of the topics studied."
      ],
-     "explain": "Physical Sciences → Studying forces, Exploring circuits. English → Analysing novels."
+     "explain": "Studying forces → Physical Sciences. Analysing novels → English. Exploring circuits → Physical Sciences."
     },
     {
      "type": "mcq",
@@ -1518,7 +1518,7 @@
      "hints": [
       "Look for quantities and deadlines."
      ],
-     "explain": "Measurable → Two books, Ten pages. Time-bound → By Friday."
+     "explain": "Two books → Measurable. Ten pages → Measurable. By Friday → Time-bound."
     },
     {
      "type": "order",
@@ -1571,7 +1571,7 @@
      "hints": [
       "Consider resources and time limits."
      ],
-     "explain": "Achievable → Can I fit it in?, Do I have the materials?. Time-bound → When is it due?."
+     "explain": "When is it due? → Time-bound. Can I fit it in? → Achievable. Do I have the materials? → Achievable."
     },
     {
      "type": "mcq",
@@ -1693,7 +1693,7 @@
      "hints": [
       "Look for countable evidence."
      ],
-     "explain": "Measurement → 35 bags collected, 12 volunteers present. Opinion → A wonderful day."
+     "explain": "A wonderful day → Opinion. 12 volunteers present → Measurement. 35 bags collected → Measurement."
     },
     {
      "type": "mcq",
@@ -1802,7 +1802,7 @@
      "hints": [
       "Add the squared legs."
      ],
-     "explain": "10 → 6 and 8. 5 → 3 and 4. 17 → 8 and 15."
+     "explain": "8 and 15 → 17. 6 and 8 → 10. 3 and 4 → 5."
     },
     {
      "type": "order",
@@ -1838,7 +1838,7 @@
      "hints": [
       "Find the square corner."
      ],
-     "explain": "Hypotenuse → Opposite the right angle, Longest side. Leg → Forms the right angle."
+     "explain": "Forms the right angle → Leg. Opposite the right angle → Hypotenuse. Longest side → Hypotenuse."
     },
     {
      "type": "mcq",
@@ -1947,7 +1947,7 @@
      "hints": [
       "Multiply by 100."
      ],
-     "explain": "40 → Probability 0.4. 20 → Probability 0.2. 60 → Probability 0.6."
+     "explain": "Probability 0.4 → 40. Probability 0.6 → 60. Probability 0.2 → 20."
     },
     {
      "type": "order",
@@ -1983,7 +1983,7 @@
      "hints": [
       "Divide successes by trials."
      ],
-     "explain": "0.6 → 6 in 10, 30 in 50. 0.4 → 4 in 10."
+     "explain": "4 in 10 → 0.4. 6 in 10 → 0.6. 30 in 50 → 0.6."
     },
     {
      "type": "mcq",
@@ -2092,7 +2092,7 @@
      "hints": [
       "Look at punctuation."
      ],
-     "explain": "Question → Can a city sleep?, Who turned off the lights?. Surprise → The city went dark at noon.."
+     "explain": "Who turned off the lights? → Question. Can a city sleep? → Question. The city went dark at noon. → Surprise."
     },
     {
      "type": "sort",
@@ -2114,7 +2114,7 @@
      "hints": [
       "Does the event help or hinder?"
      ],
-     "explain": "Complication → The bridge collapses., The river rises again.. Solution → Rescue boats arrive.."
+     "explain": "Rescue boats arrive. → Solution. The bridge collapses. → Complication. The river rises again. → Complication."
     },
     {
      "type": "mcq",
@@ -2236,7 +2236,7 @@
      "hints": [
       "Who is being spoken to?"
      ],
-     "explain": "Direct → You can help, Your voice counts. Indirect → They can help."
+     "explain": "You can help → Direct. Your voice counts → Direct. They can help → Indirect."
     },
     {
      "type": "order",
@@ -2272,7 +2272,7 @@
      "hints": [
       "Look for instructions."
      ],
-     "explain": "Question → Do we want more litter?. Command → Bring a bottle., Act today.."
+     "explain": "Act today. → Command. Bring a bottle. → Command. Do we want more litter? → Question."
     },
     {
      "type": "mcq",
@@ -2412,7 +2412,7 @@
      "hints": [
       "A more reactive metal can displace a less reactive one."
      ],
-     "explain": "Yes → Iron, Zinc. No → Silver."
+     "explain": "Iron → Yes. Silver → No. Zinc → Yes."
     },
     {
      "type": "sort",
@@ -2434,7 +2434,7 @@
      "hints": [
       "Compare their tendency to lose electrons."
      ],
-     "explain": "Below → Gold, Copper. Above → Magnesium."
+     "explain": "Copper → Below. Gold → Below. Magnesium → Above."
     },
     {
      "type": "mcq",
@@ -2525,7 +2525,7 @@
      "hints": [
       "Which process builds sugars using carbon dioxide?"
      ],
-     "explain": "Removes → Photosynthesis. Releases → Respiration, Combustion."
+     "explain": "Respiration → Releases. Photosynthesis → Removes. Combustion → Releases."
     },
     {
      "type": "order",
@@ -2561,7 +2561,7 @@
      "hints": [
       "Which gases absorb outgoing infrared radiation strongly?"
      ],
-     "explain": "Greenhouse gas → Carbon dioxide, Methane. Other → Nitrogen."
+     "explain": "Methane → Greenhouse gas. Nitrogen → Other. Carbon dioxide → Greenhouse gas."
     },
     {
      "type": "mcq",
@@ -2764,7 +2764,7 @@
      "hints": [
       "Look at the pronoun."
      ],
-     "explain": "First person → I ran., We ran.. Third person → She ran.."
+     "explain": "She ran. → Third person. I ran. → First person. We ran. → First person."
     },
     {
      "type": "sort",
@@ -2786,7 +2786,7 @@
      "hints": [
       "Can the narrator enter every mind?"
      ],
-     "explain": "Limited → Only my thoughts, Only her thoughts. Omniscient → Everyone’s thoughts."
+     "explain": "Only her thoughts → Limited. Only my thoughts → Limited. Everyone’s thoughts → Omniscient."
     },
     {
      "type": "mcq",
@@ -2975,7 +2975,7 @@
      "hints": [
       "Which detail can another viewer check?"
      ],
-     "explain": "Judgement → The middle drags., The ending is brilliant.. Evidence → Three scenes repeat the same dialogue.."
+     "explain": "Three scenes repeat the same dialogue. → Evidence. The middle drags. → Judgement. The ending is brilliant. → Judgement."
     },
     {
      "type": "mcq",
@@ -3113,7 +3113,7 @@
      "hints": [
       "Multiply all three lengths."
      ],
-     "explain": "80 cm³ → 2 × 4 × 10, 4 × 5 × 4. 24 cm³ → 2 × 3 × 4."
+     "explain": "2 × 3 × 4 → 24 cm³. 4 × 5 × 4 → 80 cm³. 2 × 4 × 10 → 80 cm³."
     },
     {
      "type": "num",
@@ -3219,7 +3219,7 @@
      "hints": [
       "Both inputs must be on."
      ],
-     "explain": "1 → 1 and 1. 0 → 0 and 1, 1 and 0."
+     "explain": "0 and 1 → 0. 1 and 1 → 1. 1 and 0 → 0."
     },
     {
      "type": "sort",
@@ -3241,7 +3241,7 @@
      "hints": [
       "One on input is enough."
      ],
-     "explain": "0 → 0 and 0. 1 → 1 and 0, 0 and 1."
+     "explain": "0 and 1 → 1. 1 and 0 → 1. 0 and 0 → 0."
     },
     {
      "type": "mcq",
@@ -3349,7 +3349,7 @@
      "hints": [
       "Think of who holds ownership."
      ],
-     "explain": "One individual → Sole trader. Partners → Partnership. Shareholders → Company."
+     "explain": "Partnership → Partners. Sole trader → One individual. Company → Shareholders."
     },
     {
      "type": "sort",
@@ -3371,7 +3371,7 @@
      "hints": [
       "Are there partners?"
      ],
-     "explain": "Sole trader → One sole proprietor, One person takes all profits. Partnership → Shared partnership profits."
+     "explain": "One person takes all profits → Sole trader. One sole proprietor → Sole trader. Shared partnership profits → Partnership."
     },
     {
      "type": "mcq",
@@ -3509,7 +3509,7 @@
      "hints": [
       "Was it created at the time?"
      ],
-     "explain": "Primary → Diary written that day, Original news photograph. Secondary → Recent history textbook."
+     "explain": "Diary written that day → Primary. Recent history textbook → Secondary. Original news photograph → Primary."
     }
    ],
    "reflect": {
@@ -3610,7 +3610,7 @@
      "hints": [
       "Which sources replenish quickly?"
      ],
-     "explain": "Non-renewable → Coal, Oil. Renewable → Sunlight, Wind."
+     "explain": "Coal → Non-renewable. Wind → Renewable. Sunlight → Renewable. Oil → Non-renewable."
     },
     {
      "type": "mcq",
@@ -3732,7 +3732,7 @@
      "hints": [
       "Set m to zero."
      ],
-     "explain": "20 → C = 5m + 20, C = 8m + 20. 5 → C = 20m + 5."
+     "explain": "C = 5m + 20 → 20. C = 20m + 5 → 5. C = 8m + 20 → 20."
     },
     {
      "type": "sort",
@@ -3754,7 +3754,7 @@
      "hints": [
       "Look for the multiplier of m."
      ],
-     "explain": "12 → C = 12m + 4, C = 12m + 8. 4 → C = 4m + 12."
+     "explain": "C = 12m + 8 → 12. C = 12m + 4 → 12. C = 4m + 12 → 4."
     },
     {
      "type": "mcq",
@@ -3846,9 +3846,9 @@
      "type": "sort",
      "q": "Match lengths after scaling by 3.",
      "items": [
-      "6 cm",
-      "4 cm",
-      "2 cm"
+      "Original 6 cm",
+      "Original 4 cm",
+      "Original 2 cm"
      ],
      "bins": [
       "18 cm",
@@ -3863,7 +3863,7 @@
      "hints": [
       "Multiply each original length by 3."
      ],
-     "explain": "18 cm → 6 cm. 12 cm → 4 cm. 6 cm → 2 cm."
+     "explain": "Original 6 cm → 18 cm. Original 4 cm → 12 cm. Original 2 cm → 6 cm."
     },
     {
      "type": "sort",
@@ -3885,7 +3885,7 @@
      "hints": [
       "Divide the new length by the old."
      ],
-     "explain": "3 → 2 to 6, 5 to 15. 2 → 4 to 8."
+     "explain": "2 to 6 → 3. 4 to 8 → 2. 5 to 15 → 3."
     },
     {
      "type": "sort",
@@ -3907,7 +3907,7 @@
      "hints": [
       "Similarity keeps the same shape."
      ],
-     "explain": "Unchanged → Angles. Double → Side lengths, Perimeter."
+     "explain": "Side lengths → Double. Perimeter → Double. Angles → Unchanged."
     },
     {
      "type": "num",
@@ -4021,7 +4021,7 @@
      "hints": [
       "Listen for the narrator’s voice."
      ],
-     "explain": "First person → I sell fruit., I duck away.. Third person → She sells fruit.."
+     "explain": "I sell fruit. → First person. I duck away. → First person. She sells fruit. → Third person."
     },
     {
      "type": "sort",
@@ -4043,7 +4043,7 @@
      "hints": [
       "What could a passer-by see?"
      ],
-     "explain": "Thought → I wish I could leave.. Action → She hides behind tomatoes., She lowers her head.."
+     "explain": "She hides behind tomatoes. → Action. She lowers her head. → Action. I wish I could leave. → Thought."
     },
     {
      "type": "mcq",
@@ -4101,7 +4101,7 @@
      "hints": [
       "Does the pronoun include the speaker?"
      ],
-     "explain": "Third → She, They. First → We, I."
+     "explain": "They → Third. She → Third. We → First. I → First."
     }
    ],
    "reflect": {
@@ -4181,7 +4181,7 @@
      "hints": [
       "Which promise is being made?"
      ],
-     "explain": "Health → Feel fit, Stay active. Success → Be a winner."
+     "explain": "Be a winner → Success. Stay active → Health. Feel fit → Health."
     },
     {
      "type": "sort",
@@ -4203,7 +4203,7 @@
      "hints": [
       "Look at how the reader is addressed."
      ],
-     "explain": "Question → Why settle?. Command → Choose today., Be extraordinary.."
+     "explain": "Be extraordinary. → Command. Why settle? → Question. Choose today. → Command."
     },
     {
      "type": "sort",
@@ -4225,7 +4225,7 @@
      "hints": [
       "Look for exceptions in the small print."
      ],
-     "explain": "Whole bottle → Every part recycled. Limited → Cap excluded, Label only."
+     "explain": "Cap excluded → Limited. Every part recycled → Whole bottle. Label only → Limited."
     },
     {
      "type": "mcq",
@@ -4339,7 +4339,7 @@
      "hints": [
       "Change one thing and record its effect."
      ],
-     "explain": "Changed → Ramp height. Measured → Car speed. Controlled → Same toy car."
+     "explain": "Car speed → Measured. Same toy car → Controlled. Ramp height → Changed."
     },
     {
      "type": "order",
@@ -4375,7 +4375,7 @@
      "hints": [
       "Keep other conditions the same."
      ],
-     "explain": "Planned change → Raise the ramp. Extra variable → Swap cars, Change the surface."
+     "explain": "Swap cars → Extra variable. Raise the ramp → Planned change. Change the surface → Extra variable."
     },
     {
      "type": "mcq",
@@ -4486,9 +4486,9 @@
      "type": "sort",
      "q": "Match energy transferred at 10% efficiency.",
      "items": [
-      "20 J",
-      "200 J",
-      "2 000 J"
+      "Input 20 J",
+      "Input 200 J",
+      "Input 2 000 J"
      ],
      "bins": [
       "200 J",
@@ -4503,7 +4503,7 @@
      "hints": [
       "Divide each amount by ten."
      ],
-     "explain": "200 J → 2 000 J. 20 J → 200 J. 2 J → 20 J."
+     "explain": "Input 20 J → 2 J. Input 200 J → 20 J. Input 2 000 J → 200 J."
     },
     {
      "type": "sort",
@@ -4525,7 +4525,7 @@
      "hints": [
       "Who makes food by photosynthesis?"
      ],
-     "explain": "Producer → Grass. Consumer → Springbok, Lion."
+     "explain": "Lion → Consumer. Springbok → Consumer. Grass → Producer."
     },
     {
      "type": "mcq",

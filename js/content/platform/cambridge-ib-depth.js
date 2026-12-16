@@ -447,8 +447,8 @@
     ],
     example: { q: "Price rises 10%; quantity demanded falls 5%. Find PED and comment.", steps: ["PED = −5% ÷ 10% = −0.5.", "|PED| = 0.5 < 1, so demand is inelastic.", "Raising the price increases revenue."] },
     questions: [
-      { type: "mcq", q: "Price rises 20%; quantity demanded falls 40%. What is PED?", options: ["−2", "−0.5", "2.5", "−20"], answer: 0, hints: ["%ΔQd ÷ %ΔP.", "−40 ÷ 20.", "−2."], explain: "−40% ÷ 20% = −2: elastic demand." },
-      { type: "mcq", q: "Which good is likely to have inelastic demand?", options: ["Insulin", "A particular brand of crisps", "Cinema tickets", "Designer sneakers"], answer: 0, hints: ["Think necessity and few substitutes.", "People need it to live.", "Insulin."], explain: "Insulin is a necessity with no close substitutes, so demand is inelastic." },
+      { type: "sort", q: "Match percentage changes in quantity and price to signed elasticity.", items: ["−10% and +5%", "−5% and +10%", "−20% and +10%"], bins: ["−2", "−0.5"], answer: [0, 1, 0], hints: ["Divide the first change by the second."], explain: "−10% and +5% → −2. −5% and +10% → −0.5. −20% and +10% → −2." },
+      { type: "sort", q: "Group demand by absolute elasticity.", items: ["0.3", "2.0", "0.8"], bins: ["Inelastic", "Elastic"], answer: [0, 1, 0], hints: ["Compare with one."], explain: "0.3 → Inelastic. 2.0 → Elastic. 0.8 → Inelastic." },
       { type: "mcq", q: "Demand is elastic. A firm raises its price. Total revenue will…", options: ["fall", "rise", "stay the same", "double"], answer: 0, hints: ["Elastic: quantity falls a lot.", "The fall in quantity outweighs the higher price.", "Fall."], explain: "With elastic demand, quantity falls proportionally more, so revenue falls." }
     ],
     reflect: R("The formula", "Elastic vs inelastic", "Revenue effects"),
@@ -467,7 +467,7 @@
     ],
     example: { q: "Give one limitation of Source A.", steps: ["Origin: the government, the day after.", "Purpose: to justify the police and calm the public.", "Limitation: it is likely to omit or distort evidence that the crowd was largely peaceful."] },
     questions: [
-      { type: "mcq", q: "What is the purpose of Source A most likely to be?", options: ["To justify the police's actions", "To criticise the police", "To record weather", "To entertain readers"], answer: 0, hints: ["Who wrote it?", "The government.", "Justify."], explain: "As a government statement, its purpose is to justify the police's actions." },
+      { type: "sort", q: "Match source evaluation questions.", items: ["What is missing?", "Who created it?", "Why publish it?"], bins: ["Origin", "Purpose", "Limitation"], answer: [2, 0, 1], hints: ["Consider author, motive and omissions."], explain: "What is missing? → Limitation. Who created it? → Origin. Why publish it? → Purpose." },
       { type: "mcq", q: "What is a value of Source A to a historian?", options: ["It shows the official government position at the time", "It proves exactly what happened", "It is neutral", "It gives victims' views"], answer: 0, hints: ["What can we learn from who wrote it?", "The government's view.", "Official position."], explain: "It is valuable as evidence of how the government presented events." },
       { type: "sort", q: "Origin/purpose or value/limitation?", items: ["Written by the government on 22 March 1960", "Likely one-sided", "Intended to restore public confidence", "Shows the official response"], bins: ["Origin or purpose", "Value or limitation"], answer: [0, 1, 0, 1], hints: ["Origin and purpose describe the source.", "Value and limitation evaluate it.", "Dates and intentions are O/P."], explain: "Who, when and intention are origin and purpose; one-sidedness and showing the official view are limitation and value." }
     ],
@@ -487,8 +487,8 @@
     ],
     example: { q: "Analyse the use of colour.", steps: ["Bold reds and yellows are warm and energetic.", "They create a joyful, hopeful mood.", "This suits a celebration of a new beginning."] },
     questions: [
-      { type: "mcq", q: "Which is a formal quality?", options: ["Colour", "The artist's salary", "The wall's owner", "The weather that day"], answer: 0, hints: ["Formal qualities are visual.", "Colour, line, shape.", "Colour."], explain: "Colour is a formal, visual quality." },
-      { type: "mcq", q: "What does the dove most likely symbolise?", options: ["Peace", "War", "Wealth", "Winter"], answer: 0, hints: ["A common symbol.", "Often with an olive branch.", "Peace."], explain: "A white dove commonly symbolises peace." },
+      { type: "sort", q: "Classify visual elements.", items: ["Curved outline", "Blue", "Ochre"], bins: ["Colour", "Line"], answer: [1, 0, 0], hints: ["Separate hue from contour."], explain: "Curved outline → Line. Blue → Colour. Ochre → Colour." },
+      { type: "sort", q: "Separate description from interpretation.", items: ["Peace", "A white dove", "An olive branch"], bins: ["Image", "Meaning"], answer: [1, 0, 0], hints: ["What is directly visible?"], explain: "Peace → Meaning. A white dove → Image. An olive branch → Image." },
       { type: "mcq", q: "Why does the date, 1994, matter to the analysis?", options: ["It links the mural to South Africa's first democratic election", "It shows the paint was cheap", "It means the artist was young", "It doesn't matter"], answer: 0, hints: ["What happened in South Africa in 1994?", "A historic election.", "Cultural context."], explain: "1994 connects the mural's themes to South Africa's transition to democracy." }
     ],
     reflect: R("The three lenses", "Linking form to meaning", "Context"),
