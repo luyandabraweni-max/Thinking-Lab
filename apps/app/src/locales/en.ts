@@ -42,3 +42,18 @@ export const sorting = {
   complete: "All sorted.",
   undo: (item: string, group: string) => `${item}, in ${group}. Tap to take it out`
 };
+
+export const together = {
+  title: "Together",
+  review: "Demo for review. These pairings are awaiting clinician approval.",
+  choose: "What would you like to practise today?",
+  concerns: { transitions: "Changing activities", focus: "Focus", feelings: "Big feelings", screens: "Screen-off time" },
+  move: "A movement break",
+  activity: "An activity away from the screen",
+  choice: "Do as much as feels comfortable. You can skip the movement or stop at any time.",
+  flip: "Show the home activity",
+  back: "Show the movement",
+  finish: "Finish for now",
+  done: "You can return to today’s card whenever you like.",
+  again: "Return to today’s card"
+};

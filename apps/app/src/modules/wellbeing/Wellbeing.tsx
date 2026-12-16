@@ -38,7 +38,7 @@ export function Feelings({ older, say, onDone }: { older: boolean; say: (t: stri
     </section>);
 }
 
-const MOVES: [string, string, string][] = [
+export const MOVES: [string, string, string][] = [
   ["stretch", "Stretch up high", "Reach your arms up high, as tall as you can. Hold, then let them float down."],
   ["shake", "Shake your hands", "Shake your hands loosely for a count of ten, then let them rest."],
   ["push", "Push the wall", "Put your hands flat on a wall and push hard for five seconds. Then relax."],
