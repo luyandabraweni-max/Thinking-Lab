@@ -1,8 +1,8 @@
-import { fromAttempt, type Row } from "@tl/adaptation";
+import type { Row } from "@tl/adaptation";
 import { CATALOGUE } from "@tl/content";
 import { canSeeHealth, type Account, type Learner } from "@tl/data";
 import { SymbolIcon, More } from "@tl/ui";
-import { CHART_KINDS, domainMonths, DOMAINS, monthName, shortDate, timeline, weeklyCounts, weekTotal, type Week } from "@tl/reports";
+import { CHART_KINDS, domainMonths, DOMAINS, evidenceRows, monthName, shortDate, timeline, weeklyCounts, weekTotal, type Week } from "@tl/reports";
 import type { CSSProperties } from "react";
 import { useServices } from "../../platform";
 import { GAMES, type GameId } from "../thinking-lab";
@@ -15,7 +15,7 @@ const domainOf = (id: string) => GAMES[id as GameId]?.domain ?? CATALOGUE.find(u
 export function Progress({ me, learner }: { me: Account; learner: Learner }) {
   const { store } = useServices(), s = store.as(me), health = canSeeHealth(me, learner);
   const [data] = useLoad(async () => ({
-    rows: (await s.attempts(learner.id)).map(fromAttempt).filter(r => domainOf(r[1])),
+    rows: evidenceRows(await s.evidence(learner.id)).filter(r => domainOf(r[1])),
     goals: await s.goals(learner.id), obs: await s.observations(learner.id), notes: await s.notes(learner.id),
     settings: await s.settings(learner.id), health: health ? await s.healthLog(learner.id) : []
   }), [store, me, learner.id, health]);

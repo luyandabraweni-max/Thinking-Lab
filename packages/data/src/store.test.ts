@@ -156,3 +156,17 @@ describe("daily records", () => {
     expect(await parent.behaviour(DEMO.kid)).toHaveLength(2);
   });
 });
+
+describe("the evidence record", () => {
+  it("holds the learner's work and the team's observations, for people who may see the learner", async () => {
+    const parent = (await store.account(DEMO.parent))!, space = await store.learnerSpace(parent, DEMO.kid);
+    await space.record([{ activityId: "light", status: "support", mode: "placed mirrors", hints: 1, flags: { a: 1 }, reflection: "", occurredAt: "2026-12-21T09:00:00.000Z", itemId: "r1", score: 1, maxScore: 1 }],
+      { support: { readAloud: true }, accommodations: { speak: true } });
+    const mine = await store.as(parent).evidence(DEMO.kid), theirs = await (await who(DEMO.specialist)).evidence(DEMO.kid);
+    expect(mine.at(-1)).toMatchObject({ kind: "item", itemId: "r1", score: 1, observedBy: DEMO.parent, day: "2026-12-21", accommodations: { speak: true },
+      support: { hints: 1, easier: false, fewerChoices: true, readAloud: true, scribe: null, adultPrompt: null } });
+    expect(theirs).toEqual(mine);
+    expect(mine.filter(e => e.kind === "observation").length).toBeGreaterThan(0);
+    await expect((await who(DEMO.admin)).evidence(DEMO.kid)).rejects.toBeInstanceOf(AccessDenied);
+  });
+});

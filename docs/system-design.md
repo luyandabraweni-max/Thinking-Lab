@@ -190,6 +190,20 @@ The prototype's observation model becomes the standard for all learners:
 | Wellbeing check-in | Feelings, needs, battery level (self-reported only) | Adjusting the session; never stored by default |
 | Badge | Skill projects finished | Motivation; visible only to the learner and their adults |
 
+**The evidence record.** Marking, reports and the clinician view all read one record, so a score or the support used is the same everywhere. In the database it is the view `public.evidence`; on the device it is `Session.evidence()`. Both are read from the attempts and goal observations already kept, not from a second store.
+
+| It holds | Notes |
+| --- | --- |
+| Learner, activity, item, curriculum link, domain | The item is the question or round. The link and domain are kept as they were on the day |
+| Response, score, level | The score is 0 or 1 and follows the level. Ideas and unanswered items have no score |
+| Support used | Hints, made easier, fewer choices, read-aloud, scribe, extra time, adult prompt. Empty means **not recorded**, never "not used" |
+| Accommodations | The My way choices that were on at the time |
+| Observed by, when, local day | The adult whose session it was, or who made the observation. The day matches the attendance record |
+
+- **Not captured yet:** scribe, extra time and adult prompts have a place in the record, but no screen asks about them.
+- **Health** records are never in it. Join them separately, only where the family shares them.
+- **New readers** use the evidence record, not the attempts table. The adaptation rules are the exception: they read attempts as before.
+
 **Mastery** of an outcome is reached after it is shown without support in two separate sessions. This is a starting rule for specialists to confirm.
 
 ### Individual Support Plans

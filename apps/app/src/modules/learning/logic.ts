@@ -51,6 +51,14 @@ export function check(q: Question, a: Answer, typing: boolean): { missing: strin
   return { ok: a.sortPlace.every((v, i) => v === q.answer[i]) };
 }
 
+/** The answer in words, for the evidence record: the choice, what was typed, the order, or each item with its group. */
+export function givenAnswer(q: Question, a: Answer, typing: boolean): string | string[] {
+  if (q.type === "order") return a.order.map(i => q.items[i]!);
+  if (q.type === "sort") return q.items.map((item, i) => `${item} → ${q.bins[a.sortPlace[i] ?? -1] ?? "not sorted"}`);
+  if (q.type === "num" && typing) return a.typed.trim().slice(0, 60);
+  return q.options?.[a.picked ?? -1] ?? "";
+}
+
 /** Long texts are shown in short parts. Lesson html comes only from this repo's reviewed content. */
 export function passageParts(html: string): { html: string; text: string }[] {
   const t = document.createElement("template"); t.innerHTML = html.trim();

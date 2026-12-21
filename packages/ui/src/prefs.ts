@@ -27,6 +27,11 @@ export interface Prefs {
 }
 export type ExploreLook = "auto" | "playful" | "adventure" | "modern" | "mature";
 export const DEFAULT_PREFS: Prefs = { theme: "system", contrast: false, grey: false, palette: "standard", font: "atkinson", size: "normal", spacing: false, calm: false, motion: false, plain: false, pictures: false, speak: false, sign: false, captions: false, rate: "normal", scan: false, scanSpeed: "medium", dwell: false, dwellSpeed: "medium", voiceIn: false, buddies: true, look: "auto" };
+// The choices that change how a learner reads, hears or answers. Theme, look and the companions are taste, not support.
+const ACCOMMODATIONS = ["contrast", "grey", "palette", "font", "size", "spacing", "calm", "motion", "plain", "pictures", "speak", "sign", "captions", "rate", "scan", "dwell", "voiceIn"] as const satisfies readonly (keyof Prefs)[];
+/** The accommodations that are on: only what differs from the usual settings, so {} means none. */
+export const accommodationsOf = (p: Prefs): Partial<Prefs> => Object.fromEntries(ACCOMMODATIONS.filter(k => p[k] !== undefined && p[k] !== DEFAULT_PREFS[k]).map(k => [k, p[k]]));
+
 /** Text size scales the whole page (every rem), not only body text, so headings, buttons and choices grow too. */
 const SIZES = { normal: "100%", large: "112.5%", larger: "130%" };
 

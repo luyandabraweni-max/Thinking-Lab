@@ -1,5 +1,5 @@
 import "./mail.css";
-import { SymbolIcon, bandPresentation, Button, Card, motionAllowed, type Prefs } from "@tl/ui";
+import { accommodationsOf, SymbolIcon, bandPresentation, Button, Card, motionAllowed, type Prefs } from "@tl/ui";
 import { loadClips } from "@tl/voice";
 import { VoiceField } from "@tl/voice/react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -100,6 +100,8 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
   const where: ConcernPlace = gate === "ask" ? "assent" : gate === "paused" ? "paused" : check === "feelings" || check === "battery" ? "check-in" : check === "break" ? "break" : check === "help" ? "help"
     : lesson ? "lesson" : screen === "home" ? "home" : screen === "learn" ? "learn" : screen === "lab" ? "thinking lab" : screen === "explore" ? "explore" : screen === "myway" ? "my way" : screen === "avatar" ? "character" : "game";
   const companions = space && gate === "open" && !unsafe && !talk && prefs.buddies !== false ? <Buddies place={place} cohort={space.learner.cohort} calm={prefs.calm} say={say} onHelp={() => setCheck("help")} onBreak={() => setCheck("break")} event={happened} /> : null;
+  // What was on while the learner worked, for the evidence record. Help from a person isn't asked about yet, so it is left out.
+  const during = { support: { readAloud: prefs.speak }, accommodations: accommodationsOf(prefs) as Record<string, unknown> };
   const view = ((): ReactNode => {
     if (unsafe) return <UnsafeDialog older={older} country={null} onClose={() => setUnsafe(false)} />;
     if (!space) return note ? <section className="card"><p role="alert">{note}</p><Button onClick={onDone}>Back</Button></section> : <Loading />;
@@ -114,7 +116,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
     if (space && screen === "avatar") return <AvatarBuilder initial={settings.avatar} older={older} calm={prefs.calm} say={say} onBack={() => setScreen("home")}
       onSave={look => { setSettings(st => ({ ...st, avatar: look })); void space.setAvatar(look); setScreen("home"); }} />;
     if (screen === "myway") return <MyWay looks={band.choices} prefs={{ ...prefs, look: band.selection }} change={p => { changePrefs(p); void space?.setPrefs({ ...prefs, ...p }); }} onDone={() => setScreen("home")} />;
-    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson reduceMotion={!motionAllowed(prefs)} cohort={space.learner.cohort} key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
+    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson reduceMotion={!motionAllowed(prefs)} cohort={space.learner.cohort} key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a, during).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
     if (space && screen === "explore") {
       const choices = { levels: settings.levels, mathsSubject: settings.mathsSubject, curriculum: settings.curriculum };
       return <Suspense fallback={<Loading />}>{domain
@@ -130,7 +132,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       const id = screen === "lab" ? "light" : (screen as GameId), gc = settings.gameChallenge ?? {};
       const setup: LabSetup = { id, cohort: space.learner.cohort, companionAge: prefs.buddies === false || prefs.calm ? undefined : space.learner.cohort, challenge: gc[id] ?? gc.all ?? null, learnerName: space.learner.nickname, W: (kid, grown) => (older ? grown : kid), reduceMotion: !motionAllowed(prefs), say };
       if (screen === "lab") return <Suspense fallback={<Loading />}><LabHome W={setup.W} onPick={g => begin(() => setScreen(g))} onBack={() => setScreen("home")} /></Suspense>;
-      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a).then(r => { if (a.some(item => !item.flags?.s)) react("done"); return r; })} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
+      return <Suspense fallback={<Loading />}><Exercise key={screen} setup={setup} onSave={a => space.record(a, during).then(r => { if (a.some(item => !item.flags?.s)) react("done"); return r; })} backTo={fromExplore && domain ? domainById(domain).shortLabel : undefined} onBack={() => { setScreen(fromExplore ? "explore" : "lab"); setFromExplore(false); }} /></Suspense>;
     }
     const startStep = () => {
       const k = plan?.steps[plan.at]?.key;

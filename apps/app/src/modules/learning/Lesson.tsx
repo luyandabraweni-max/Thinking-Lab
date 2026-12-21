@@ -4,13 +4,13 @@ import { SymbolIcon } from "@tl/ui";
 import type { AgeBand } from "@tl/ui";
 import { ADAPT, adaptLive, toRow, type AdaptSettings, type Row } from "@tl/adaptation";
 import { BreakScreen } from "../wellbeing";
-import { areaOf, levelName, type Question, type Unit, type WordHelp } from "@tl/content";
+import { areaOf, domainIdOf, levelName, type Question, type Unit, type WordHelp } from "@tl/content";
 import { loadClips, matchSpoken, spokenNumber } from "@tl/voice";
 import { useVoice } from "@tl/voice/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SafetyNote } from "../safety";
 import { DrawPad, matchedFeedback, newRec, toAttempts, type GameItem } from "../thinking-lab";
-import { check, passageParts, pickQuestions, shuffle, twoChoices, type Answer } from "./logic";
+import { check, givenAnswer, passageParts, pickQuestions, shuffle, twoChoices, type Answer } from "./logic";
 
 // A lesson, ported from js/learn/lesson.js: Learn, Example, Practice, Reflect. Nothing is timed. The adaptation rules
 // (docs/adaptation-rules.md) shape how questions start, and the learner can undo each change on the spot.
@@ -68,7 +68,7 @@ export function Lesson(props: LessonProps) {
   const [qs, setQs] = useState<Question[]>(() => pickQuestions(u.questions, short));
   const [step, setStep] = useState<Step>({ at: "intro" }), [recs, setRecs] = useState<GameItem[]>([]);
   const [skips] = useState(() => new Set<string>()); // changes the learner undid this lesson ("fewer")
-  const finish = (reflection: string) => { setStep({ at: "done", reflection }); void props.onSave(toAttempts(u.id, recs, reflection)); };
+  const finish = (reflection: string) => { setStep({ at: "done", reflection }); void props.onSave(toAttempts(u.id, recs, reflection, { curriculumRef: u.caps, domainId: domainIdOf(u.domain) ?? null })); };
   // Read each screen aloud as it appears (questions read themselves, below).
   const say = props.say;
   useEffect(() => { void loadClips(u.id); }, [u.id]); // this lesson's recorded voice, if it has one
@@ -171,7 +171,7 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
   const [ad] = useState(() => adaptLive(rows(), adapt ?? { auto: true }));
   const choosingType = q.type === "mcq" || q.type === "num";
   const allOpts = () => (q.type === "mcq" || q.type === "num") && q.options ? (q.type === "mcq" && q.fixed ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i))) : [];
-  const rec = useRef(newRec(`Question ${qi + 1}`, { mode: q.type === "num" ? "chose" : q.type === "order" ? "ordered" : q.type === "sort" ? "sorted" : "chose" }));
+  const rec = useRef(newRec(q.q, { itemId: `q${u.questions.indexOf(q) + 1}`, unscored: q.type === "mcq" && !!q.open, mode: q.type === "num" ? "chose" : q.type === "order" ? "ordered" : q.type === "sort" ? "sorted" : "chose" }));
   // Started with fewer choices by the adaptation rules (autoEasier), or made easier by the learner (easier).
   const [easy, setEasy] = useState(() => { const auto = choosingType && !(q.type === "mcq" && q.open) && !!ad.fewer[area] && !skips.has(fewerKey) && allOpts().length > 2; return { easier: auto, auto }; });
   const [opts, setOpts] = useState<number[]>(() => (easy.auto ? twoChoices(q as Parameters<typeof twoChoices>[0], allOpts()) : allOpts()));
@@ -244,10 +244,10 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
   const band = cohort ?? (older ? "teen" : "child");
   const checkIt = () => {
     const r = rec.current;
-    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb(feedback.pick); Object.assign(r, { open: true, checks: r.checks + 1 }); setOffer(null); setFb(feedback.shared(q.explain)); return setDone(true); }
+    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb(feedback.pick); Object.assign(r, { open: true, checks: r.checks + 1, given: givenAnswer(q, ans, typing) }); setOffer(null); setFb(feedback.shared(q.explain)); return setDone(true); }
     const res = check(q, ans, typing);
     if ("missing" in res) return setFb(res.missing);
-    const ok = res.ok; r.checks++; if (r.firstMatched === null) r.firstMatched = ok; r.latestMatched = ok;
+    const ok = res.ok, given = givenAnswer(q, ans, typing); r.checks++; if (r.checks > 1) r.firstGiven ??= r.given!; r.given = given; if (r.firstMatched === null) r.firstMatched = ok; r.latestMatched = ok;
     const quick = !ok && Date.now() - shownAt.current < ADAPT.quickMs; shownAt.current = Date.now();
     if (quick) r.quick = (r.quick ?? 0) + 1; // a wrong answer within seconds of seeing the question
     if (ok) {
