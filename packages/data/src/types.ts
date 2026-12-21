@@ -71,6 +71,17 @@ export interface Attempt {
   id: string; learnerId: string; activityId: string;
   status: "alone" | "support" | "notyet" | "open"; mode: string; hints: number;
   flags: { e?: 1; a?: 1; s?: 1; b?: 1; q?: number } | null; reflection: string; occurredAt: string;
+  // For the evidence record (evidence.ts). Missing on work saved before these were kept: that means "not recorded".
+  /** Which question or round: "q3" is the lesson's third question, "r1" a game's first round. */
+  itemId?: string | null; curriculumRef?: string | null; domainId?: string | null;
+  response?: Record<string, unknown> | null; score?: number | null; maxScore?: number | null;
+  /** Hints and "make it easier" are in hints and flags. Leave out anything that wasn't recorded. */
+  support?: { readAloud?: boolean; scribe?: boolean; extraTime?: boolean; adultPrompt?: boolean } | null;
+  accommodations?: Record<string, unknown> | null;
+  /** The learner's local day (YYYY-MM-DD). */
+  day?: string | null;
+  /** The adult whose session it was. The server sets its own value when the work syncs. */
+  recordedBy?: string | null;
 }
 
 /** A support-plan goal (Individual Support Plan), set by a teacher or specialist on the learner's team. */

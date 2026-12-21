@@ -1,8 +1,9 @@
 import type { GameChallenge } from "@tl/data";
+import { cohortFor } from "@tl/content";
 import { useState, type ComponentType } from "react";
 import { GUIDES } from "./guides";
 import { ChallengeChoice } from "./ChallengeChoice";
-import { GAMES, type GameId } from "./catalogue";
+import { curriculumLink, GAMES, type GameId } from "./catalogue";
 import { DescribeGame } from "./games/describe/DescribeGame";
 import { InventGame } from "./games/invent/InventGame";
 import { LightGame } from "./games/light/LightGame";
@@ -32,7 +33,7 @@ export function Exercise({ setup, onSave, onBack, backTo }: { setup: LabSetup; o
   const finish = (r: GameResult, reflection: string) => {
     setStep({ at: "done", items: r.items });
     setSaving(true);
-    void onSave(toAttempts(run.id, r.items, reflection))
+    void onSave(toAttempts(run.id, r.items, reflection, { domainId: info.domainId, curriculumRef: run.cohort ? curriculumLink(run.id, cohortFor(run.cohort)) : null }))
       .catch((e: Error) => setSaveError(e.message))
       .finally(() => setSaving(false));
   };

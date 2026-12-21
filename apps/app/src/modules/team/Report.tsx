@@ -1,8 +1,7 @@
-import { fromAttempt } from "@tl/adaptation";
 import { CATALOGUE, COHORTS, cohortFor } from "@tl/content";
 import { canEditPlan, type Account, type Learner } from "@tl/data";
 import { SymbolIcon, More } from "@tl/ui";
-import { buildReport, reportFileName, reportToDocx, reportToPdf, type ActivityInfo, type ReportModel, type ReportOptions } from "@tl/reports";
+import { buildReport, evidenceRows, reportFileName, reportToDocx, reportToPdf, type ActivityInfo, type ReportModel, type ReportOptions } from "@tl/reports";
 import { useState } from "react";
 import { useServices } from "../../platform";
 import { curriculumLink, GAMES, HOME_IDEA, type GameId } from "../thinking-lab";
@@ -26,7 +25,7 @@ export function Report({ me, learner }: { me: Account; learner: Learner }) {
   const { store } = useServices(), s = store.as(me), team = canEditPlan(me, learner);
   const [opts, setOpts] = useState<ReportOptions>({ kind: team ? "specialist" : "family", history: false });
   const [msg, setMsg] = useState("");
-  const [data] = useLoad(async () => ({ rows: (await s.attempts(learner.id)).map(fromAttempt), goals: await s.goals(learner.id), notes: await s.notes(learner.id) }), [store, me, learner.id]);
+  const [data] = useLoad(async () => ({ rows: evidenceRows(await s.evidence(learner.id)), goals: await s.goals(learner.id), notes: await s.notes(learner.id) }), [store, me, learner.id]);
   if (!data) return <p>Loading…</p>;
   const cohort = cohortFor(learner.cohort);
   const rep = buildReport({

@@ -32,7 +32,9 @@ export interface LabRun {
 }
 /** Starting a game: everything but the version, plus the adult's challenge setting (null: the learner chooses). */
 export type LabSetup = Omit<LabRun, "band" | "feedback"> & { challenge: GameChallenge | null };
-export type GameItem = ItemRecord & { title: string; checks: number; [extra: string]: unknown };
+/** itemId, given, firstGiven: which question it was, the learner's latest answer, and their first if they tried again.
+ * unscored: there is no right answer, so there is no score even when it is left unanswered. */
+export type GameItem = ItemRecord & { title: string; checks: number; itemId?: string; unscored?: boolean; given?: string | string[]; firstGiven?: string | string[]; [extra: string]: unknown };
 export const newRec = (title: string, extra: Partial<GameItem> = {}): GameItem =>
   ({ title, checks: 0, hints: 0, firstMatched: null, latestMatched: false, movedOn: false, mode: "choose", exampleOpened: false, ...extra });
 export interface GameResult { items: GameItem[]; extra: string; reflect: { q: string; options: string[] } }
@@ -166,9 +168,28 @@ export function matchedFeedback(items: GameItem[]): [string, string] {
   return ["You looked carefully before deciding.", "Careful observation."];
 }
 
-/** What gets saved: one attempt per round, in the format the adaptation rules read. */
-export const toAttempts = (id: GameId | string, items: GameItem[], reflection: string, at = new Date().toISOString()): Omit<Attempt, "id" | "learnerId">[] =>
-  items.map(it => { const [, , status, mode, hints, refl, flags] = toRow(it, id, reflection, at.slice(0, 10)); return { activityId: id, status, mode, hints, reflection: refl, flags: flags ?? null, occurredAt: at }; });
+/** What the activity carries into the evidence record. */
+export interface AboutActivity { curriculumRef?: string | null; domainId?: string | null }
+const ITEM_KEYS = new Set(["title", "checks", "hints", "firstMatched", "latestMatched", "movedOn", "mode", "exampleOpened", "easier", "autoEasier", "adapt", "quick", "open", "itemId", "given", "firstGiven", "unscored"]);
+/** What was asked, answered and tried. From a game's own notes only counts, yes/no and confidence are kept: never words a learner made up. */
+function responseOf(it: GameItem): Record<string, unknown> {
+  const work = Object.fromEntries(Object.entries(it).filter(([k, v]) => !ITEM_KEYS.has(k) && (typeof v === "number" || typeof v === "boolean" || k === "conf")));
+  return {
+    asked: it.title, tries: it.checks,
+    ...(it.given !== undefined ? { given: it.given } : {}), ...(it.firstGiven !== undefined ? { firstGiven: it.firstGiven } : {}),
+    ...(Object.keys(work).length ? { work } : {})
+  };
+}
+/** What gets saved: one attempt per round, in the format the adaptation rules read, with what the evidence record needs. */
+export const toAttempts = (id: GameId | string, items: GameItem[], reflection: string, about: AboutActivity = {}, at = new Date().toISOString()): Omit<Attempt, "id" | "learnerId">[] =>
+  items.map((it, i) => {
+    const [, , status, mode, hints, refl, flags] = toRow(it, id, reflection, at.slice(0, 10));
+    // The score follows the level, so the two can't disagree. Ideas have none, and neither does an item left unanswered.
+    const score = status === "open" || !it.checks ? null : status === "notyet" ? 0 : 1;
+    return { activityId: id, status, mode, hints, reflection: refl, flags: flags ?? null, occurredAt: at,
+      itemId: it.itemId ?? `r${i + 1}`, curriculumRef: about.curriculumRef ?? null, domainId: about.domainId ?? null,
+      response: responseOf(it), score, maxScore: it.open || it.unscored ? null : 1 };
+  });
 
 /** A canvas to draw on, for reflections and stories. Returns the picture (or null if left blank). */
 export function DrawPad({ title, note, onDone }: { title: string; note: string; onDone: (strokes: number, picture: string | null) => void }) {

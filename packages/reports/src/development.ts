@@ -1,5 +1,9 @@
 import type { Row } from "@tl/adaptation";
 
+/** Evidence records (packages/data) as the rows reports and charts count. Observations against goals are listed separately. */
+export const evidenceRows = (evidence: { kind: string; at: string; activityId: string | null; level: Row[2]; mode: string | null; support: { hints: number | null } }[]): Row[] =>
+  evidence.flatMap(e => (e.kind === "item" && e.activityId ? [[e.at.slice(0, 10), e.activityId, e.level, e.mode ?? "", e.support.hints ?? 0, ""] as Row] : []));
+
 // Development over time (ported from js/portal/charts.js and developmentHtml in js/portal/team.js).
 // Counts activities, not marks: "not yet" is part of learning. It describes activities, not ability.
 export const CHART_KINDS = [["alone", "Shown without support"], ["support", "Shown with support"], ["notyet", "Not yet shown"], ["open", "Idea shared"]] as const;

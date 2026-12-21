@@ -43,6 +43,8 @@ Every change is written to the device (IndexedDB) and to an **outbox** in one st
 - **Access rules exist twice.** The database enforces them with row-level security, so an app bug can't leak data. `packages/data/src/access.ts` mirrors them so the app hides what a person can't use, and behaves the same offline.
 - **The server decides who sent something.** A trigger stamps every message's sender, whatever the device claims.
 
+- **One evidence record.** Marking, reports and the clinician view read `Session.evidence()` (or `public.evidence` on the server), never the tables under it. A test checks that the two give the same record.
+
 ### Moving off Supabase later
 
 The app knows Supabase in three files:

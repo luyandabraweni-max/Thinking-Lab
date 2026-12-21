@@ -1,4 +1,5 @@
 import { AccessDenied, canChangeConsent, canEditHealth, canEditPlan, canKeepIntakeTeam, canKeepProfile, canSeeIntake, canSeeHealth, canSeeLearner, isTeamMember } from "./access";
+import { fromAttemptRow, fromObservation, type Evidence } from "./evidence";
 import type { Kv } from "./kv";
 import { GAME_CHALLENGE_KEYS, type Account, type Assent, type Attempt, type ConsentRecord, type AvatarLook, type ConcernRow, type Consent, type GameChallenge, type Goal, type LearnerSettings, type PlanStep, type FamilyIntake, type IntakeTeam, type IntakeValue, type ProfileRating, type RuleReview, type SchoolProfile, type SessionPlan, type SupportProfile, type Note, type Observation, type Dose, type HealthEntry, type Learner, type Medication, type Message, type TableName, type Tables } from "./types";
 
@@ -9,6 +10,8 @@ const now = () => new Date().toISOString();
 export const defaultSettings = (learnerId: string): LearnerSettings => ({ id: learnerId, adaptAuto: true, adaptOff: {}, levels: {}, decisions: {}, log: [] });
 const settingsOf = async (kv: Kv, learnerId: string) => (await kv.all("learner_settings")).find(x => x.id === learnerId) ?? defaultSettings(learnerId);
 const newId = () => crypto.randomUUID();
+/** The calendar day on this device, as attendance uses it. */
+const localDay = (iso: string) => { const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const emptyProfile = (id: string): SchoolProfile => ({ id, answers: {}, voice: {}, ratings: {}, plan: {}, reviews: {} });
 export type ProfilePart = "answers" | "voice" | "ratings" | "plan" | "reviews";
 
@@ -38,12 +41,12 @@ export class LocalStore {
   async learnerSpace(adult: Account, learnerId: string) {
     const L = (await this.kv.all("learners")).find(l => l.id === learnerId);
     if (!L || !canSeeLearner(adult, L)) throw new AccessDenied("this learner");
-    return new LearnerSpace(this, L);
+    return new LearnerSpace(this, L, adult.id);
   }
 }
 
 export class LearnerSpace {
-  constructor(private store: LocalStore, readonly learner: Learner) {}
+  constructor(private store: LocalStore, readonly learner: Learner, private adultId: string) {}
   /** Messages the team sent to the learner, and the learner's own replies. Team-only messages never show here. */
   async inbox() {
     return (await this.store.kv.all("messages")).filter(m => m.learnerId === this.learner.id && (m.audience === "learner" || m.fromRole === "learner"))
@@ -60,8 +63,8 @@ export class LearnerSpace {
     for (const m of await this.inbox()) if (!m.readBy.includes(this.learner.id)) await this.store.write("messages", { ...m, readBy: [...m.readBy, this.learner.id] });
   }
   /** Saves what the learner did in a game or lesson, one entry per question or round. */
-  async record(entries: Omit<Attempt, "id" | "learnerId">[]) {
-    for (const e of entries) await this.store.write("attempts", { ...e, id: newId(), learnerId: this.learner.id });
+  async record(entries: Omit<Attempt, "id" | "learnerId">[], during: Pick<Attempt, "support" | "accommodations"> = {}) {
+    for (const e of entries) await this.store.write("attempts", { ...e, ...during, id: newId(), learnerId: this.learner.id, day: localDay(e.occurredAt), recordedBy: this.adultId });
   }
   /** The learner said they feel unsafe: kept on this device for the adult here, and sent to the safeguarding lead. */
   async reportConcern(where: ConcernRow["where"]) {
@@ -230,6 +233,12 @@ export class Session {
   async attempts(learnerId: string) {
     await this.learner(learnerId);
     return (await this.kv.all("attempts")).filter(a => a.learnerId === learnerId).sort((a, b) => a.occurredAt.localeCompare(b.occurredAt));
+  }
+
+  /** The evidence record, oldest first. Marking, reports and the clinician view all read this, never the tables under it. */
+  async evidence(learnerId: string): Promise<Evidence[]> {
+    return [...(await this.attempts(learnerId)).map(fromAttemptRow), ...(await this.observations(learnerId)).map(fromObservation)]
+      .sort((a, b) => a.at.localeCompare(b.at));
   }
 
   // ---------- How the platform adapts for the learner ----------

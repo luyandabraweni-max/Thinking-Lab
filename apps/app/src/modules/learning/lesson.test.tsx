@@ -1,6 +1,6 @@
 import { DEFAULT_PREFS, motionAllowed } from "@tl/ui";
 import type { Row } from "@tl/adaptation";
-import { areaOf, CATALOGUE, loadUnit, type Question, type Unit } from "@tl/content";
+import { areaOf, CATALOGUE, domainIdOf, loadUnit, type Question, type Unit } from "@tl/content";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -48,6 +48,9 @@ describe("a lesson", () => {
     expect(await screen.findByRole("heading", { name: `${unit.title}: done` })).toBeInTheDocument();
     const saved = (onSave.mock.calls[0] as unknown as [{ status: string }[]])[0];
     expect(saved.map(a => a.status)).toEqual(unit.questions.map(() => "alone"));
+    // Each answer carries what the evidence record needs: which question, what was asked, and the lesson's links.
+    expect(saved).toEqual(unit.questions.map((q, i) => expect.objectContaining({ itemId: `q${i + 1}`, score: 1, maxScore: 1, curriculumRef: unit.caps, domainId: domainIdOf(unit.domain),
+      response: expect.objectContaining({ asked: q.q, tries: 1, given: expect.anything() }) })));
   });
   it("starts with two choices when the learner often asked for easier, and they can show them all", async () => {
     const unit = await MATHS5();
@@ -190,6 +193,8 @@ it("lets a learner undo a sort, retry an empty tray with help and save the corre
   await click(user, "Finish");
   await click(user, exact(unit.reflect.options[0]!));
   expect(onSave).toHaveBeenCalledWith([expect.objectContaining({ status: "support", mode: "sorted", flags: expect.objectContaining({ e: 1 }) })]);
+  // The first answer is kept beside the corrected one.
+  expect(onSave).toHaveBeenCalledWith([expect.objectContaining({ score: 1, response: expect.objectContaining({ firstGiven: expect.arrayContaining(["Crayon → Washing"]), given: expect.arrayContaining(["Crayon → Drawing or play"]) }) })]);
 });
 
 it("reads counting marks separately and allows keyboard ordering with undo", async () => {
