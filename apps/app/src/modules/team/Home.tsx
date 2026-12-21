@@ -23,7 +23,7 @@ export function LearnerFace({ name, look, size = 56 }: { name: string; look?: Av
 }
 
 /** An adult's dashboard: the learners they may see, with unread messages. Admins see no learner records. */
-export function TeamHome({ me, onOpen, onHandOver }: { me: Account; onOpen: (learnerId: string) => void; onHandOver: (learner: Learner) => void }) {
+export function TeamHome({ me, onOpen, onHandOver, onTablet }: { me: Account; onOpen: (learnerId: string) => void; onHandOver: (learner: Learner) => void; onTablet: () => void }) {
   const { store } = useServices();
   const [rows, reload] = useLoad(async () => {
     const s = store.as(me), ls = await s.learners();
@@ -70,17 +70,20 @@ export function TeamHome({ me, onOpen, onHandOver }: { me: Account; onOpen: (lea
             </div>
           </Card></li>))}
       </ul>}
-    {professional ? <section className="tl-stack"><h2>Tools</h2>
+    {professional || rows?.length ? <section className="tl-stack"><h2>Tools</h2>
       <div className="tl-cards">
+        {rows?.length ? <ToolTile icon="family" tone="" title="Shared tablet" text="Set up one tablet for several learners." onClick={onTablet} /> : null}
+        {professional ? <>
         <ToolTile icon="folder" tone="" title="Support tracker" text="See which learners need follow-up first." onClick={() => setTracking(true)} />
         <ToolTile icon="notes" tone="tl-tile-icon--sun" title="Review the adaptation rules" text="Tell us how the app should adapt." onClick={() => setReviewing(true)} />
+        </> : null}
       </div>
     </section> : null}
     {me.role === "guardian" && rows ? <Suspense fallback={null}><AddChild me={me} first={rows.length === 0} onAdded={reload} /></Suspense> : null}
   </>);
 }
 
-function ToolTile({ icon, tone, title, text, onClick }: { icon: "folder" | "notes"; tone: string; title: string; text: string; onClick: () => void }) {
+function ToolTile({ icon, tone, title, text, onClick }: { icon: "folder" | "notes" | "family"; tone: string; title: string; text: string; onClick: () => void }) {
   return (
     <Card as="div">
       <div className="tl-row" style={{ gap: 14, flexWrap: "nowrap" }}>

@@ -6,7 +6,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNod
 import { useServices, type DeviceLearner } from "../../platform";
 import type { Row } from "@tl/adaptation";
 import { domainById, type Area, type DomainId, type Unit, type WordHelp } from "@tl/content";
-import { defaultSettings, type ConcernPlace, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
+import { AccessDenied, defaultSettings, type ConcernPlace, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
 import { Buddies, type BuddyEvent, type Place } from "../buddies";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
 import { UNSAFE, UnsafeDialog } from "../safety";
@@ -86,7 +86,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       const made = await sp.takePlan(); // an adult's plan for this session is used once
       if (made) setPlan({ steps: made.steps, by: made.by, at: 0 });
       await sp.markRead();
-    })().catch((e: Error) => setNote(e.message));
+    })().catch((e: Error) => setNote(e instanceof AccessDenied ? "The grown-up who set up this device needs to sign in again." : e.message)); // another adult's sign-in cleared this learner's records from the device
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per learner; changePrefs only applies the saved choices
   }, [store, learner]);
   const band = bandPresentation(space?.learner.cohort ?? "early", prefs.look);

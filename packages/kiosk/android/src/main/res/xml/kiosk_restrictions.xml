@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction
+        android:key="shared_tablet"
+        android:title="@string/kiosk_shared_title"
+        android:description="@string/kiosk_shared_description"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
+</restrictions>
