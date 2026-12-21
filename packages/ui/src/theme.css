@@ -38,10 +38,6 @@ h1 { font-size:clamp(2rem,4vw,3.6rem); line-height:1.1; letter-spacing:-.025em; 
   .sign-in-page::after { content:""; background:var(--courtyard) right 23% / 372% auto no-repeat; border-radius:55% 0 0 0; }
 }
 .learner-view { display:grid; gap:1rem; min-width:0; }
-.learner-view :is(.tl-btn,.btn,.choice,.tile,.ex-tile,.buddy-chip) { min-height:var(--target); min-width:var(--target); }
-.learner-view[data-look="playful"] { --text:1.3rem; --radius:26px; }
-.learner-view[data-look="modern"],.learner-view[data-look="mature"] { --radius:12px; }
-.learner-view[data-look="mature"] { --font-display:var(--font-body); --shadow:none; }
 @media(max-width:540px) {
   .tl-page { padding:12px 10px 48px; grid-template-columns:minmax(0,1fr); }
   .tl-card { padding:1rem; }

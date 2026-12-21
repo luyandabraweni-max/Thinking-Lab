@@ -1,0 +1,92 @@
+/* Age-band tokens (PRD FR-2.1 and FR-2.2). The same components take the look of each band from these tokens, so nothing
+   is forked. applyBand (bands.ts) sets data-look and data-target on the page root while a learner's space is open, beside
+   the My way settings, so everything on the page gets them, including overlays and "I feel unsafe". Adults' screens have
+   neither and use the defaults.
+
+   Accessibility settings always win:
+   - colours and shadows step aside for high contrast, greyscale and the colour-vision palettes
+   - text sizes are in rem, so the learner's text size multiplies them
+   - movement stops for "No movement", calm mode and devices set to reduce motion
+   - calm mode never gets less room than usual
+   Each look's colours are set in light and dark, and bands.test.ts checks their contrast. */
+:root {
+  --h1:clamp(2rem,4vw,3.6rem); --h2:clamp(1.25rem,3.5vw,1.55rem); --h3:1.15rem; --label:.98rem;
+  --card-pad:22px; --card-gap:16px; --stack-gap:12px; --choice-gap:12px;
+  --target:44px;
+  --move:.18s; --lift-by:-2px; --press-to:.96;
+}
+:root[data-target="large"] { --target:64px; }
+
+/* Ages 3 to 6: warm, the largest text and the most room. */
+:root[data-look="playful"] {
+  --text:1.3rem; --h1:clamp(2.1rem,4.5vw,3.6rem); --h2:clamp(1.5rem,4vw,1.9rem); --h3:1.35rem; --label:1.2rem;
+  --radius:26px; --card-pad:26px; --card-gap:20px; --stack-gap:16px; --choice-gap:16px;
+  --move:.28s; --lift-by:-3px; --press-to:.94;
+}
+/* Ages 7 to 12: playful and map-like. */
+:root[data-look="adventure"] {
+  --text:1.2rem; --h1:clamp(2rem,4vw,3.4rem); --h2:clamp(1.35rem,3.5vw,1.7rem); --h3:1.2rem; --label:1.05rem;
+  --radius:20px; --card-pad:22px; --card-gap:16px; --stack-gap:12px; --choice-gap:12px;
+  --move:.2s; --lift-by:-2px; --press-to:.96;
+}
+/* Ages 13 to 18: clean and mature. */
+:root[data-look="modern"] {
+  --text:1.15rem; --h1:clamp(1.9rem,3.6vw,2.9rem); --h2:clamp(1.25rem,3vw,1.5rem); --h3:1.15rem; --label:1rem;
+  --radius:12px; --card-pad:20px; --card-gap:14px; --stack-gap:12px; --choice-gap:10px;
+  --move:.15s; --lift-by:-1px; --press-to:.98;
+}
+/* Ages 19 to 25: professional, the calmest and most compact. */
+:root[data-look="mature"] {
+  --text:1.1rem; --h1:clamp(1.8rem,3.2vw,2.5rem); --h2:clamp(1.2rem,2.6vw,1.4rem); --h3:1.1rem; --label:1rem;
+  --font-display:var(--font-body);
+  --radius:12px; --card-pad:18px; --card-gap:12px; --stack-gap:10px; --choice-gap:10px;
+  --move:.12s; --lift-by:0px; --press-to:1;
+}
+:root[data-look="mature"]:not([data-contrast]) { --shadow:none; }
+
+/* Colours. The 2to.iQ purple and the domain colours stay the same in every look: only the page and its surfaces change. */
+:root[data-look="playful"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#fff0da; --surface:#fffaf2; --line:#e3c9a4; --brand-soft:#fae3ea; }
+:root[data-look="adventure"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#f3f3e3; --surface:#fdfdf6; --line:#cfd1b2; --brand-soft:#f3e6ec; }
+:root[data-look="modern"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#f4f2f7; --surface:#ffffff; --line:#d6cfdc; --brand-soft:#f2e6ee; }
+:root[data-look="mature"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#f5f4f2; --surface:#ffffff; --line:#d3cfca; --brand-soft:#f0ebee; }
+@media(prefers-color-scheme:dark) {
+  :root[data-look="playful"]:not([data-theme="light"],[data-contrast],[data-grey],[data-palette]) { --bg:#241824; --surface:#332333; --line:#654e64; --brand-soft:#4d2d44; }
+  :root[data-look="adventure"]:not([data-theme="light"],[data-contrast],[data-grey],[data-palette]) { --bg:#17201d; --surface:#212d29; --line:#4a5c52; --brand-soft:#42303c; }
+  :root[data-look="modern"]:not([data-theme="light"],[data-contrast],[data-grey],[data-palette]) { --bg:#15151c; --surface:#22212b; --line:#4c4a58; --brand-soft:#402c3c; }
+  :root[data-look="mature"]:not([data-theme="light"],[data-contrast],[data-grey],[data-palette]) { --bg:#171717; --surface:#232323; --line:#4b4b4b; --brand-soft:#3a2e36; }
+}
+:root[data-look="playful"][data-theme="dark"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#241824; --surface:#332333; --line:#654e64; --brand-soft:#4d2d44; }
+:root[data-look="adventure"][data-theme="dark"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#17201d; --surface:#212d29; --line:#4a5c52; --brand-soft:#42303c; }
+:root[data-look="modern"][data-theme="dark"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#15151c; --surface:#22212b; --line:#4c4a58; --brand-soft:#402c3c; }
+:root[data-look="mature"][data-theme="dark"]:not([data-contrast],[data-grey],[data-palette]) { --bg:#171717; --surface:#232323; --line:#4b4b4b; --brand-soft:#3a2e36; }
+
+/* Settings that beat any look, whatever it asks for. */
+:root[data-look][data-calm] { --card-pad:22px; --card-gap:22px; --stack-gap:16px; --choice-gap:16px; }
+:root[data-look][data-motion="reduce"] { --move:0s; --lift-by:0px; --press-to:1; }
+@media(prefers-reduced-motion:reduce) { :root[data-look] { --move:0s; --lift-by:0px; --press-to:1; } }
+
+/* ---------- Where the shared components use them ---------- */
+/* :where keeps these as defaults: a screen that sets its own size (a long domain name that must fit) still does. */
+:where(:root[data-look]) h1 { font-size:var(--h1); }
+:where(:root[data-look]) h2 { font-size:var(--h2); }
+:where(:root[data-look]) h1.as-h2 { font-size:var(--h2); }
+:where(:root[data-look]) h3 { font-size:var(--h3); }
+:where(:root[data-look]) .choice .lbl { font-size:var(--label); }
+:where(:root[data-look]) :is(.card,.tl-card) { padding:var(--card-pad); gap:var(--card-gap); }
+:where(:root[data-look]) .tl-stack { gap:var(--stack-gap); }
+:where(:root[data-look]) .choices { gap:var(--choice-gap); }
+@media(max-width:540px) { :where(:root[data-look]) :is(.card,.tl-card) { padding:1rem; } }
+
+/* FR-2.2: at least the target size for everything a learner presses. For ages 3 to 6 this beats every other size, on the
+   whole page, so small buttons, overlays and "I feel unsafe" get it too. */
+.learner-view :is(.tl-btn,.btn,.choice,.tile,.ex-tile,.buddy-chip,.tl-more-btn) { min-height:var(--target); min-width:var(--target); }
+.learner-view summary { min-height:var(--target); align-content:center; }
+:root[data-target="large"] :is(.tl-btn,.btn,.choice,.tile,.ex-tile,.buddy-chip,.tl-more-btn,summary) { min-height:var(--target); min-width:var(--target); }
+:root[data-target="large"] :is(select,textarea,input:not([type="checkbox"],[type="radio"],[type="range"])) { min-height:var(--target); }
+:root[data-target="large"] :is(.talk-grid,.talk-sheet) .choice { min-height:96px; }
+/* On a phone, "I feel unsafe" and "Talk board" stay on one row even with the Biggest text, so they don't cover the page. */
+@media(max-width:540px) { :root[data-target] .talk-fab .btn { padding-inline:12px; gap:8px; } :root[data-target] .talk-fab { flex-wrap:nowrap; } }
+
+:root[data-look][data-anim] :is(.btn,.choice) { transition-duration:var(--move); }
+@media(hover:hover) { :root[data-look][data-anim] :is(.btn:not([disabled]),.choice):hover { transform:translateY(var(--lift-by)); } }
+:root[data-look][data-anim] :is(.btn:not([disabled]),.choice):active { transform:scale(var(--press-to)); }

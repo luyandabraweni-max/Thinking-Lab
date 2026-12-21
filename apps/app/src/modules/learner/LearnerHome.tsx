@@ -1,8 +1,8 @@
 import "./mail.css";
-import { accommodationsOf, SymbolIcon, bandPresentation, Button, Card, motionAllowed, type Prefs } from "@tl/ui";
+import { accommodationsOf, applyBand, SymbolIcon, bandPresentation, Button, Card, motionAllowed, type Prefs } from "@tl/ui";
 import { loadClips } from "@tl/voice";
 import { VoiceField } from "@tl/voice/react";
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useServices, type DeviceLearner } from "../../platform";
 import type { Row } from "@tl/adaptation";
 import { domainById, type Area, type DomainId, type Unit, type WordHelp } from "@tl/content";
@@ -90,6 +90,10 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per learner; changePrefs only applies the saved choices
   }, [store, learner]);
   const band = bandPresentation(space?.learner.cohort ?? "early", prefs.look);
+  // The band's tokens go on the page root, so overlays and "I feel unsafe" get them too. Taken off when the learner leaves.
+  const look = space ? band.look : undefined, minTargetPx = band.minTargetPx;
+  useLayoutEffect(() => { applyBand({ look, minTargetPx }); }, [look, minTargetPx]);
+  useLayoutEffect(() => () => applyBand(null), []);
   const older = space ? space.learner.cohort === "teen" || space.learner.cohort === "adult" : false;
   const [talk, setTalk] = useState(false), talkBtn = useRef<HTMLButtonElement>(null);
   const closeTalk = useCallback(() => { setTalk(false); talkBtn.current?.focus(); }, []);
@@ -209,7 +213,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       <button className="btn" onClick={() => raiseConcern(where)}><SymbolIcon name="shield" /><span>{UNSAFE}</span></button>
       {gate === "open" ? <button ref={talkBtn} className="btn" onClick={() => setTalk(true)}><SymbolIcon name="message" /><span>Talk board</span></button> : null}
     </div>}
-    <div className="learner-view" data-look={band.look} data-page={place} style={{ "--target": band.minTargetPx + "px" } as React.CSSProperties}>{view}</div>
+    <div className="learner-view" data-look={band.look} data-page={place}>{view}</div>
     {place !== "home" && companions}
     {talk ? <TalkBoard say={say} onClose={closeTalk} onUnsafe={() => { setTalk(false); raiseConcern("talk board"); }} /> : null}
   </>;

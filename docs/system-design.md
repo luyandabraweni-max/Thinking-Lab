@@ -234,6 +234,24 @@ Accessibility is the product, not a feature. The target is **WCAG 2.2 AA** throu
 | Colour-blind-safe palettes (red-green, blue-yellow) | New | Swap the colour set, keeping contrast |
 | Low stimulation | New | Greyscale + calm + no animation + no sounds, as one tap for sensory-sensitive learners |
 
+### Age-band looks
+
+Each age band has its own look (PRD F2), made only from tokens in `packages/ui/src/bands.css`. The components are the same for everyone.
+
+| | 3 to 6 (playful) | 7 to 12 (adventure) | 13 to 18 (modern) | 19 to 25 (mature) |
+| --- | --- | --- | --- | --- |
+| Body text | 1.3rem | 1.2rem | 1.15rem | 1.1rem |
+| Page colour, light | Warm cream | Soft green | Cool grey | Neutral grey |
+| Spacing | Most room | Usual | Slightly closer | Most compact |
+| Movement | Slowest, liveliest | Gentle | Slight | Almost none |
+| Smallest target | 64px | 44px | 44px | 44px |
+
+- **Applied on the page root** by `applyBand` while a learner's space is open, so overlays and "I feel unsafe" follow it too. Adults' screens don't change.
+- **Accessibility settings always win.** Band colours step aside for high contrast, greyscale and the colour-vision palettes. Text size multiplies the band's size. "No movement" and calm mode stop movement.
+- **The look can move one band; the content can't.** Ages 3 to 6 always keep 64px targets, and anyone who picks the playful look gets them too.
+- **To change a look,** edit its tokens. `bands.test.ts` checks the contrast of every look in light and dark.
+- **Known gap:** on a 375px phone the squares in Light the Village are 51px for ages 3 to 6. Six columns of 64px don't fit, so the board itself needs a smaller layout.
+
 ### Greyscale mode in detail
 
 - **Where it's set:** in My way (learner), adult settings and the Support Passport, so it follows the learner to every device.
