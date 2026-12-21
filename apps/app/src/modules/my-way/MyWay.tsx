@@ -37,16 +37,19 @@ export function useSay(prefs: Prefs) {
   const [caption, setCaption] = useState("");
   const generation = useRef(0);
   useEffect(() => () => { generation.current++; stopSpeaking(); }, []);
-  const say = useCallback((text: string) => {
+  const talk = useCallback((text: string, asked: boolean) => {
     const id = ++generation.current;
     const signed = prefs.sign && signFor(text);
     setCaption(prefs.captions || signed ? text : "");
-    if (prefs.speak) void speak(text, "en-ZA", prefs.rate === "slow" ? 0.8 : 0.95).then(() => {
+    if (prefs.speak || asked) void speak(text, "en-ZA", prefs.rate === "slow" ? 0.8 : 0.95).then(() => {
       if (id === generation.current && !signed) setCaption("");
     });
   }, [prefs.captions, prefs.sign, prefs.speak, prefs.rate]);
+  const say = useCallback((text: string) => talk(text, false), [talk]);
+  /** The learner asked to hear it, so it is read even when reading aloud is off. */
+  const hear = useCallback((text: string) => talk(text, true), [talk]);
   const video = prefs.sign ? signFor(caption) : undefined;
-  return { say, caption: prefs.captions || video ? caption : "", video, dismiss: () => setCaption("") };
+  return { say, hear, caption: prefs.captions || video ? caption : "", video, dismiss: () => setCaption("") };
 }
 
 export function CaptionBar({ text, video, dismiss }: { text: string; video?: string; dismiss?: () => void }) {
@@ -101,6 +104,7 @@ export function MyWay({ looks, prefs, change, onDone }: { looks: readonly Explor
       <section className="tl-stack">{section(0)}
       <Toggle k="speak" label="Read things aloud to me" {...t} />
       {signedLines.size > 0 && <Toggle k="sign" label={signs.choice} {...t} />}
+      {looks.length === 1 && <Toggle k="sounds" label="Little sounds when I answer" {...t} />}
       <Toggle k="captions" label="Show the words when it talks" {...t} />
       <Group label="Voice speed" k="rate" options={[["normal", "Usual speed"], ["slow", "Slower"]]} {...t} />
       <div className="tl-row"><button className="btn" onClick={() => void speak("This is how I sound.", "en-ZA", prefs.rate === "slow" ? 0.8 : 0.95)}>Try the voice</button></div>

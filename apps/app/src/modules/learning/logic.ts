@@ -51,6 +51,12 @@ export function check(q: Question, a: Answer, typing: boolean): { missing: strin
   return { ok: a.sortPlace.every((v, i) => v === q.answer[i]) };
 }
 
+/** How much of an ordering or sorting answer already fits: how many from the start, or how many in the right group. */
+export function partRight(q: Question, a: Answer): number {
+  if (q.type === "order") { const i = a.order.findIndex((v, k) => q.items[v] !== q.items[k]); return i < 0 ? a.order.length : i; }
+  return q.type === "sort" ? a.sortPlace.filter((v, i) => v === q.answer[i]).length : 0;
+}
+
 /** The answer in words, for the evidence record: the choice, what was typed, the order, or each item with its group. */
 export function givenAnswer(q: Question, a: Answer, typing: boolean): string | string[] {
   if (q.type === "order") return a.order.map(i => q.items[i]!);

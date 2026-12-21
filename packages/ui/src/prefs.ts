@@ -16,6 +16,7 @@ export interface Prefs {
   sign: boolean;          // show available SASL clips with captions
   captions: boolean;      // show the words when it talks
   rate: "slow" | "normal";
+  sounds: boolean;        // little sounds after an answer (ages 3 to 6 only)
   scan: boolean;          // single-switch scanning: the highlight moves by itself; a switch (Space or Enter) chooses
   scanSpeed: "slow" | "medium" | "fast";
   dwell: boolean;         // choose by resting the pointer (eye-gaze and head pointers)
@@ -26,7 +27,7 @@ export interface Prefs {
   look: ExploreLook;
 }
 export type ExploreLook = "auto" | "playful" | "adventure" | "modern" | "mature";
-export const DEFAULT_PREFS: Prefs = { theme: "system", contrast: false, grey: false, palette: "standard", font: "atkinson", size: "normal", spacing: false, calm: false, motion: false, plain: false, pictures: false, speak: false, sign: false, captions: false, rate: "normal", scan: false, scanSpeed: "medium", dwell: false, dwellSpeed: "medium", voiceIn: false, buddies: true, look: "auto" };
+export const DEFAULT_PREFS: Prefs = { theme: "system", contrast: false, grey: false, palette: "standard", font: "atkinson", size: "normal", spacing: false, calm: false, motion: false, plain: false, pictures: false, speak: false, sign: false, captions: false, sounds: true, rate: "normal", scan: false, scanSpeed: "medium", dwell: false, dwellSpeed: "medium", voiceIn: false, buddies: true, look: "auto" };
 // The choices that change how a learner reads, hears or answers. Theme, look and the companions are taste, not support.
 const ACCOMMODATIONS = ["contrast", "grey", "palette", "font", "size", "spacing", "calm", "motion", "plain", "pictures", "speak", "sign", "captions", "rate", "scan", "dwell", "voiceIn"] as const satisfies readonly (keyof Prefs)[];
 /** The accommodations that are on: only what differs from the usual settings, so {} means none. */

@@ -1,0 +1,8 @@
+.fb-mark { display:inline-block; vertical-align:middle; margin-inline-end:.35em; font-size:1.9rem; line-height:1; }
+.fb-mark.yes { color:var(--gold); }
+.fb-mark.again { color:var(--brand); }
+/* data-anim is only there when movement is allowed: not in calm mode, "No movement" or a device set to reduce motion. */
+:root[data-anim] .fb-mark.yes { animation:fb-star .7s cubic-bezier(.34,1.4,.64,1) both; }
+:root[data-anim] .fb-mark.again { animation:fb-glow .8s ease-in-out both; }
+@keyframes fb-star { from { transform:scale(.3) rotate(-40deg); } 60% { transform:scale(1.3) rotate(10deg); } to { transform:none; } }
+@keyframes fb-glow { 50% { transform:translateY(-4px); } }

@@ -1,4 +1,4 @@
-import { success, strategy, skill, early, STEPS, feedback } from "../../locales/en";
+import { success, strategy, skill, early, STEPS, feedback, replay } from "../../locales/en";
 import { SortBoard } from "./SortBoard";
 import { SymbolIcon } from "@tl/ui";
 import type { AgeBand } from "@tl/ui";
@@ -10,7 +10,8 @@ import { useVoice } from "@tl/voice/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SafetyNote } from "../safety";
 import { DrawPad, matchedFeedback, newRec, toAttempts, type GameItem } from "../thinking-lab";
-import { check, givenAnswer, passageParts, pickQuestions, shuffle, twoChoices, type Answer } from "./logic";
+import { Mark, useChime } from "../feedback";
+import { check, givenAnswer, partRight, passageParts, pickQuestions, shuffle, twoChoices, type Answer } from "./logic";
 
 // A lesson, ported from js/learn/lesson.js: Learn, Example, Practice, Reflect. Nothing is timed. The adaptation rules
 // (docs/adaptation-rules.md) shape how questions start, and the learner can undo each change on the spot.
@@ -21,6 +22,8 @@ export interface LessonProps {
   onSave: (attempts: ReturnType<typeof toAttempts>) => Promise<void>; onUnsafe: (where: string) => void; onBack: () => void;
   /** Reads aloud (and captions) when the learner wants it. */
   say?: (text: string) => void;
+  /** Reads aloud because the learner asked just now, whatever My way says. */
+  hear?: (text: string) => void;
   /** What the adults around the learner set: automatic changes on or off, and rules switched off. */
   adapt?: AdaptSettings;
   /** The learner can answer by speaking (set in My way, after a grown-up agreed). */
@@ -34,8 +37,8 @@ const noSay = () => {};
 const Html = ({ html }: { html: string }) => <div dangerouslySetInnerHTML={{ __html: html }} />; // reviewed lesson content from this repo only
 
 
-function StepStrip({ active }: { active: number }) {
-  return <><p className="lesson-progress">Step {active + 1} of {STEPS.length}</p><ol className="stepstrip" aria-label="Lesson steps">{STEPS.map((n, i) =>
+function StepStrip({ active, onHear }: { active: number; onHear?: (() => void) | undefined }) {
+  return <><div className="row lesson-where"><p className="lesson-progress">Step {active + 1} of {STEPS.length}</p>{onHear ? <button className="btn small quiet" onClick={onHear}><SymbolIcon name="audio" /><span>{replay.hear}</span></button> : null}</div><ol className="stepstrip" aria-label="Lesson steps">{STEPS.map((n, i) =>
     <li key={n} className={i < active ? "done" : i === active ? "now" : ""} aria-current={i === active ? "step" : undefined}><span className="sr">{i < active ? "Done: " : i === active ? "Now: " : "Next: "}</span>{n}</li>)}</ol></>;
 }
 function WordHelpBox({ words }: { words?: WordHelp }) {
@@ -57,6 +60,15 @@ function Passage({ html, start = 2 }: { html: string; start?: number }) {
 
 type Step = { at: "intro" } | { at: "learn"; i: number } | { at: "example"; shown: number } | { at: "question"; qi: number } | { at: "reflect" } | { at: "draw" } | { at: "done"; reflection: string };
 
+/** What is read aloud on a screen. again: asked for a second time, so an example is read from the start to where it is. */
+function wordsOf(u: Unit, step: Step, again = false): string {
+  if (step.at === "intro") return `${u.title}. ${u.intention} Press Begin when you are ready.`;
+  if (step.at === "learn") { const pg = u.lesson[step.i]!; return `${pg.h}. ${pg.say}`; }
+  if (step.at === "example") return step.shown === 1 || again ? `Worked example. ${u.example.q} ${u.example.steps.slice(0, step.shown).join(" ")}` : u.example.steps[step.shown - 1]!;
+  if (step.at === "reflect") return `${u.reflect.q} ${u.reflect.options.join(". ")}.`;
+  return step.at === "done" ? u.done : ""; // questions read themselves
+}
+
 // Give repeated counting marks one spoken name per object, without saying the total.
 const punctuation: Record<string, string> = { ".": "full stop", ",": "comma", "?": "question mark", "=": "equals sign", ")": "closing bracket", "SUM(": "SUM, opening bracket", "A1:A20": "A1 through A20" };
 const itemName = (text: string) => punctuation[text] ?? text.replaceAll("★", "star").replaceAll("●", "dot").replaceAll("■", "square");
@@ -73,13 +85,11 @@ export function Lesson(props: LessonProps) {
   const say = props.say;
   useEffect(() => { void loadClips(u.id); }, [u.id]); // this lesson's recorded voice, if it has one
   useEffect(() => {
-    if (!say) return;
-    if (step.at === "intro") say(`${u.title}. ${u.intention} Press Begin when you are ready.`);
-    else if (step.at === "learn") { const pg = u.lesson[step.i]!; say(`${pg.h}. ${pg.say}`); }
-    else if (step.at === "example") say(step.shown === 1 ? `Worked example. ${u.example.q} ${u.example.steps[0]}` : u.example.steps[step.shown - 1]!);
-    else if (step.at === "reflect") say(`${u.reflect.q} ${u.reflect.options.join(". ")}.`);
-    else if (step.at === "done" && !props.reduceMotion) say(u.done);
+    const words = wordsOf(u, step);
+    if (say && words && !(step.at === "done" && props.reduceMotion)) say(words);
   }, [step, say, u, props.reduceMotion]);
+  const { hear } = props, spoken = wordsOf(u, step, true), onHear = hear && spoken ? () => hear(spoken) : undefined;
+  const again = () => { setRecs([]); setStep({ at: "intro" }); };
 
   if (step.at === "intro") return (
     <section className="card">
@@ -105,7 +115,7 @@ export function Lesson(props: LessonProps) {
     return (
       <section className="card">
         <p className="eyebrow">{u.title} · Learn {i + 1} of {u.lesson.length}</p>
-        <StepStrip active={0} />
+        <StepStrip active={0} onHear={onHear} />
         <h2>{pg.h}</h2>
         {isPassage ? <Passage key={i} html={pg.html} /> : <Html html={pg.html} />}
         <WordHelpBox words={words} />
@@ -120,7 +130,7 @@ export function Lesson(props: LessonProps) {
     return (
       <section className="card">
         <p className="eyebrow">{u.title} · Worked example</p>
-        <StepStrip active={1} />
+        <StepStrip active={1} onHear={onHear} />
         <h2>{ex.q}</h2>
         <ol className="steps">{ex.steps.slice(0, step.shown).map(s => <li key={s}>{s}</li>)}</ol>
         <WordHelpBox words={words} />
@@ -137,7 +147,7 @@ export function Lesson(props: LessonProps) {
   if (step.at === "reflect") return (
     <section className="card">
       <p className="eyebrow">{u.title}</p>
-      <StepStrip active={3} />
+      <StepStrip active={3} onHear={onHear} />
       <h2>{u.reflect.q}</h2>
       <div className="choices">{u.reflect.options.map((o, i) => <button key={o} className="choice" autoFocus={i === 0} onClick={() => finish(o)}><span className="lbl">{o}</span></button>)}</div>
       <div className="row"><button className="btn" onClick={() => setStep({ at: "draw" })}><SymbolIcon name="notes" /><span>Draw how it went instead</span></button></div>
@@ -153,11 +163,11 @@ export function Lesson(props: LessonProps) {
       <div className="feedback" role="status">{fbText}</div>
       <p>{u.done}</p>
       <SafetyNote unitId={u.id} country={props.country} onUnsafe={() => props.onUnsafe("lesson")} />
-      <div className="row"><button className="btn primary" autoFocus onClick={onBack}>{from === "Learn" ? "Choose another lesson" : `Back to ${from}`}</button></div>
+      <div className="row"><button className="btn primary" autoFocus onClick={onBack}>{from === "Learn" ? "Choose another lesson" : `Back to ${from}`}</button><button className="btn" onClick={again}><SymbolIcon name="again" /><span>{replay.lesson}</span></button></div>
     </section>);
 }
 
-function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, say, adapt, voiceAnswers, q, qi, count, recs, skips, onDone }: LessonProps & { q: Question; qi: number; count: number; recs: GameItem[]; skips: Set<string>; onDone: (rec: GameItem) => void }) {
+function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, say, hear, adapt, voiceAnswers, q, qi, count, recs, skips, onDone }: LessonProps & { q: Question; qi: number; count: number; recs: GameItem[]; skips: Set<string>; onDone: (rec: GameItem) => void }) {
   const prompt = useRef<HTMLHeadingElement>(null);
   // Each question mounts separately. Reset the reading position after the previous answer controls.
   useLayoutEffect(() => {
@@ -214,13 +224,9 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
     finally { setListening(false); }
   };
   const takeHint = () => { const h = Math.min(q.hints.length, hint + 1); setHint(h); rec.current.hints = h; setFb(""); if (!reduceMotion) say?.(q.hints[h - 1]!); };
-  useEffect(() => {
-    if (q.type === "order" || q.type === "sort") {
-      const items = q.type === "order" ? shuffled.map(i => q.items[i]!) : q.items;
-      const action = q.type === "order" ? "Tap in order." : `Tap an item, then its group. Groups: ${q.bins.join(", ")}.`;
-      say?.(`${q.q} ${action} Items: ${items.map(itemName).join(". ")}.`);
-    } else say?.(q.q);
-  }, [say, q, shuffled, u.grade]);
+  const questionWords = q.type === "order" ? `${q.q} Tap in order. Items: ${shuffled.map(i => itemName(q.items[i]!)).join(". ")}.`
+    : q.type === "sort" ? `${q.q} Tap an item, then its group. Groups: ${q.bins.join(", ")}. Items: ${q.items.map(itemName).join(". ")}.` : q.q;
+  useEffect(() => { say?.(questionWords); }, [say, questionWords]);
   useEffect(() => { if (fb && !reduceMotion) say?.(fb); }, [fb, say, reduceMotion]);
   useEffect(() => { if (offer && !reduceMotion) say?.(offer); }, [offer, say, reduceMotion]);
   const makeEasier = () => {
@@ -241,10 +247,10 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
     setFb("");
   };
   const choose = (c: "break" | "easier" | "hint" | "keep") => { if (c === "break") rec.current.adapt = "break"; setOffer(null); if (c === "break") setOnBreak(true); if (c === "hint") takeHint(); if (c === "easier") makeEasier(); };
-  const band = cohort ?? (older ? "teen" : "child");
+  const band = cohort ?? (older ? "teen" : "child"), chime = useChime();
   const checkIt = () => {
     const r = rec.current;
-    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb(feedback.pick); Object.assign(r, { open: true, checks: r.checks + 1, given: givenAnswer(q, ans, typing) }); setOffer(null); setFb(feedback.shared(q.explain)); return setDone(true); }
+    if (q.type === "mcq" && q.open) { if (ans.picked === null) return setFb(feedback.pick); Object.assign(r, { open: true, checks: r.checks + 1, given: givenAnswer(q, ans, typing) }); setOffer(null); setFb(feedback.shared(q.explain)); chime("yes"); return setDone(true); }
     const res = check(q, ans, typing);
     if ("missing" in res) return setFb(res.missing);
     const ok = res.ok, given = givenAnswer(q, ans, typing); r.checks++; if (r.checks > 1) r.firstGiven ??= r.given!; r.given = given; if (r.firstMatched === null) r.firstMatched = ok; r.latestMatched = ok;
@@ -252,14 +258,17 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
     if (quick) r.quick = (r.quick ?? 0) + 1; // a wrong answer within seconds of seeing the question
     if (ok) {
       const praise = r.checks > 1 ? feedback.retry : skill[q.type];
-      setOffer(null); setFb(`${success[band]} ${praise} ${q.explain}`); setDone(true);
+      setOffer(null); setFb(`${success[band]} ${praise} ${q.explain}`); chime("yes"); setDone(true);
       return;
     }
     wrongs.current++;
     const quickCount = recs.reduce((n, item) => n + (item.quick ?? 0), r.quick ?? 0);
     const slow = quick && !slowTold.current && quickCount >= ADAPT.quickMin;
     if (slow) slowTold.current = true;
-    setFb((slow ? feedback.slow : "") + (band === "early" ? early[q.type] : strategy[q.type]));
+    // What already fits comes first, then where to look. The answer itself is never given away here.
+    const fits = partRight(q, ans), well = !fits ? "" : q.type === "order" ? feedback.inOrder(fits) : q.type === "sort" ? feedback.inGroup(fits, q.items.length) : "";
+    chime("again");
+    setFb((slow ? feedback.slow : "") + well + (band === "early" ? early[q.type] : strategy[q.type]));
     if (wrongs.current >= (ad.sooner ? 1 : 2) && !offered.current) {
       offered.current = true; setOffer(feedback.offer);
     }
@@ -292,7 +301,7 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
   return (
     <section className="card">
       <p className="eyebrow">{u.title} · Question {qi + 1} of {count}</p>
-      <StepStrip active={2} />
+      <StepStrip active={2} onHear={hear ? () => hear(questionWords) : undefined} />
       {left === 2 ? <p className="heads-up" role="status"><SymbolIcon name="arrow" /> 2 more questions, then this lesson is finished.</p> : left === 1 && count > 1 ? <p className="heads-up" role="status"><SymbolIcon name="flag" /> This is the last question.</p> : null}
       {u.passage ? <details className="passage"><summary>Show the text again</summary><Passage html={u.passage} start={99} /></details> : null}
       <h2 ref={prompt} tabIndex={-1}>{q.q}</h2>
@@ -300,13 +309,13 @@ function QuestionView({ unit: u, words, history, cohort, reduceMotion, older, sa
       {easy.auto && !done ? <p className="note"><SymbolIcon name="leaf" /> Two choices to start. <button className="btn small quiet" onClick={() => { skips.add(fewerKey); setOpts(allOpts()); setEasy({ easier: false, auto: false }); setAns(a => ({ ...a, picked: null })); }}>Show all the choices</button></p> : null}
       <div className="lesson-answer" inert={done}>{body}</div>
       <WordHelpBox words={words} />
+      {fb ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{band === "early" && <Mark done={done} />}{fb}</div> : null}
       {offer ? <div className="checkin" role="group" aria-labelledby="ciTitle"><p id="ciTitle"><b>{offer}</b></p><div className="row">
         <button className="btn small" onClick={() => choose("break")}><SymbolIcon name="leaf" /><span>Take a break</span></button>
         <button className="btn small" onClick={() => choose("easier")}><SymbolIcon name="leaf" /><span>Make it easier</span></button>
         <button className="btn small" disabled={hint >= q.hints.length} onClick={() => choose("hint")}><SymbolIcon name="hint" /><span>Show me a hint</span></button>
         <button className="btn small" onClick={() => choose("keep")}><SymbolIcon name="arrow" /><span>Keep going</span></button></div></div> : null}
       {hint ? <div className="hint"><b>Hint {hint} of {q.hints.length}.</b> {q.hints[hint - 1]}</div> : null}
-      {fb ? <div className={`feedback${done ? "" : " gentle"}`} role="status">{band === "early" && <span aria-hidden="true">{done ? "★ " : <SymbolIcon name="hint" />}</span>}{fb}</div> : null}
       <div className="row">
         {done ? <button className="btn primary" autoFocus onClick={finish}>{qi + 1 < count ? "Next question" : "Finish"}</button> : <>
           {canSpeak ? <button className="btn" disabled={listening} onClick={() => void sayAnswer()}><SymbolIcon name="mic" /><span>{listening ? "Listening…" : "Say my answer"}</span></button> : null}

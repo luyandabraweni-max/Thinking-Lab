@@ -1,13 +1,15 @@
 import { practice, paths, reflections, invitation } from "../../locales/en";
 import { useEffect, useState, type ReactNode } from "react";
-import { domainById, lessonSummary } from "@tl/content";
+import { DOMAINS, domainById, lessonSummary } from "@tl/content";
 import type { Attempt, Learner, LearnerSettings, LearnerSpace } from "@tl/data";
 import { Button, type ExploreLook } from "@tl/ui";
 import { lessonsFor } from "../learning";
 import { GAME_LIST, type GameId } from "../thinking-lab";
+import { pathStates, type PathState } from "./path";
+import { Portfolio, Trail, type Stop } from "./Trail";
 
 type Look = Exclude<ExploreLook, "auto">;
-type Visit = Pick<Attempt, "activityId" | "occurredAt">;
+type Visit = Pick<Attempt, "activityId" | "occurredAt" | "status">;
 
 interface Props {
   learner: Learner; settings: LearnerSettings; lesson: (id: string) => void; game: (id: GameId) => void;
@@ -29,7 +31,7 @@ export default function NextStep({ learner, settings, lesson, game, space, look,
   useEffect(() => {
     let current = true;
     void space.history().then(rows => {
-      if (current) setVisits(rows.map(({ activityId, occurredAt }) => ({ activityId, occurredAt })));
+      if (current) setVisits(rows.map(({ activityId, occurredAt, status }) => ({ activityId, occurredAt, status })));
     }, () => { if (current) setVisits(null); });
     return () => { current = false; };
   }, [space]);
@@ -38,7 +40,7 @@ export default function NextStep({ learner, settings, lesson, game, space, look,
   for (const { activityId, occurredAt } of visits ?? []) {
     if (occurredAt > (seen.get(activityId) ?? "")) seen.set(activityId, occurredAt);
   }
-  const units = leastRecent(lessonsFor(learner, settings).areas.flatMap(area => area.units), seen);
+  const areas = lessonsFor(learner, settings).areas, units = leastRecent(areas.flatMap(area => area.units), seen);
   const unit = units.length ? units[index % units.length] : undefined;
   const domain = unit && lessonSummary(unit).primaryDomain;
   const games = leastRecent(GAME_LIST, seen);
@@ -54,7 +56,21 @@ export default function NextStep({ learner, settings, lesson, game, space, look,
   ].sort((a, b) => seen.get(b.id)!.localeCompare(seen.get(a.id)!));
   const first = linked ?? games[0];
   const [title, action] = paths[look];
-  return (
+  // The path: from saved work, unless the learner says otherwise this session.
+  const states = pathStates(visits ?? []);
+  const stateOf = (id: string) => { const said = reflections.indexOf(ratings[id] ?? ""); return (said < 0 ? states.get(id) ?? 0 : said) as PathState; };
+  const garden = look === "playful" || look === "adventure";
+  const stops = (): Stop[] => {
+    const next = plan ? undefined : unit ? { id: unit.id, title: unit.title } : first ? { id: first.id, title: first.name } : undefined;
+    if (garden) return [
+      ...recent.filter(r => r.id !== next?.id).slice(0, look === "playful" ? 2 : 4).reverse().map(r => ({ id: r.id, title: r.title, state: stateOf(r.id) })),
+      ...(next ? [{ ...next, state: stateOf(next.id), next: true }] : [])
+    ];
+    // The map: the next lesson where it sits among its subject's lessons.
+    const line = areas.find(a => a.units.some(u => u.id === unit?.id))?.units ?? [], at = line.findIndex(u => u.id === unit?.id);
+    return line.slice(Math.max(0, Math.min(at - 2, line.length - 5))).slice(0, 5).map(u => ({ id: u.id, title: u.title, state: stateOf(u.id), next: u.id === next?.id }));
+  };
+  return (<>
     <section className="path-hero" aria-label={title}>
       <button className="path-art" aria-expanded={open} aria-controls="practice-path" onClick={() => setOpen(!open)}>
         <img src={`/courtyard/${look}.webp`} width="768" height="512" alt="" />
@@ -90,5 +106,8 @@ export default function NextStep({ learner, settings, lesson, game, space, look,
         </>)}
       </div>
     </section>
-  );
+    {!visits ? null : look === "mature"
+      ? <Portfolio label={title} skills={DOMAINS.map(d => ({ id: d.id, name: d.shortLabel, states: recent.filter(r => r.skill === d.id).map(r => stateOf(r.id)) }))} />
+      : <Trail label={title} garden={garden} stops={stops()} />}
+  </>);
 }

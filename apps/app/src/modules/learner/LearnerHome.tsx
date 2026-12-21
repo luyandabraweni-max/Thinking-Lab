@@ -8,6 +8,7 @@ import type { Row } from "@tl/adaptation";
 import { domainById, type Area, type DomainId, type Unit, type WordHelp } from "@tl/content";
 import { defaultSettings, type ConcernPlace, type ConcernRow, type LearnerSettings, type LearnerSpace, type Message, type PlanStep } from "@tl/data";
 import { Buddies, type BuddyEvent, type Place } from "../buddies";
+import { FeedbackSound } from "../feedback";
 import { CaptionBar, MyWay, usePrefs, useSay } from "../my-way";
 import { UNSAFE, UnsafeDialog } from "../safety";
 import type { GameId, LabSetup } from "../thinking-lab";
@@ -33,11 +34,11 @@ const STICKERS = [["Thank you!", "heart"], ["That made me happy", "sun"], ["I'm 
 
 export function LearnerHome(props: { learner: DeviceLearner; onDone: () => void }) {
   const { store } = useServices();
-  const [prefs, changePrefs] = usePrefs(store.kv, props.learner.learnerId), { say, caption, video, dismiss } = useSay(prefs);
+  const [prefs, changePrefs] = usePrefs(store.kv, props.learner.learnerId), { say, hear, caption, video, dismiss } = useSay(prefs);
   useEffect(() => { if (prefs.speak) void loadClips("common"); }, [prefs.speak]); // recorded voice for everyday lines
-  return <><LearnerScreens {...props} prefs={prefs} changePrefs={changePrefs} say={say} /><CaptionBar text={caption} video={video} dismiss={dismiss} /></>;
+  return <><LearnerScreens {...props} prefs={prefs} changePrefs={changePrefs} say={say} hear={hear} /><CaptionBar text={caption} video={video} dismiss={dismiss} /></>;
 }
-function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner: DeviceLearner; onDone: () => void; prefs: Prefs; changePrefs: (p: Partial<Prefs>) => void; say: (t: string) => void }) {
+function LearnerScreens({ learner, onDone, prefs, changePrefs, say, hear }: { learner: DeviceLearner; onDone: () => void; prefs: Prefs; changePrefs: (p: Partial<Prefs>) => void; say: (t: string) => void; hear: (t: string) => void }) {
   const { store } = useServices();
   const [sending, setSending] = useState(false);
   const [space, setSpace] = useState<LearnerSpace>(), [inbox, setInbox] = useState<Message[]>([]), [text, setText] = useState(""), [note, setNote] = useState<ReactNode>("");
@@ -120,7 +121,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
     if (space && screen === "avatar") return <AvatarBuilder initial={settings.avatar} older={older} calm={prefs.calm} say={say} onBack={() => setScreen("home")}
       onSave={look => { setSettings(st => ({ ...st, avatar: look })); void space.setAvatar(look); setScreen("home"); }} />;
     if (screen === "myway") return <MyWay looks={band.choices} prefs={{ ...prefs, look: band.selection }} change={p => { changePrefs(p); void space?.setPrefs({ ...prefs, ...p }); }} onDone={() => setScreen("home")} />;
-    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson reduceMotion={!motionAllowed(prefs)} cohort={space.learner.cohort} key={lesson.unit.id} {...lesson} say={say} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a, during).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
+    if (space && lesson) return <Suspense fallback={<Loading />}><Lesson reduceMotion={!motionAllowed(prefs)} cohort={space.learner.cohort} key={lesson.unit.id} {...lesson} say={say} hear={hear} adapt={{ auto: settings.adaptAuto, off: settings.adaptOff }} older={older} country={null} onSave={a => space.record(a, during).then(r => { react("done"); return r; })} onUnsafe={() => raiseConcern("lesson")} short={short} voiceAnswers={prefs.voiceIn} from={fromExplore ? "Explore" : undefined} onBack={() => { setLesson(null); setShort(false); setFromExplore(false); }} /></Suspense>;
     if (space && screen === "explore") {
       const choices = { levels: settings.levels, mathsSubject: settings.mathsSubject, curriculum: settings.curriculum };
       return <Suspense fallback={<Loading />}>{domain
@@ -213,7 +214,7 @@ function LearnerScreens({ learner, onDone, prefs, changePrefs, say }: { learner:
       <button className="btn" onClick={() => raiseConcern(where)}><SymbolIcon name="shield" /><span>{UNSAFE}</span></button>
       {gate === "open" ? <button ref={talkBtn} className="btn" onClick={() => setTalk(true)}><SymbolIcon name="message" /><span>Talk board</span></button> : null}
     </div>}
-    <div className="learner-view" data-look={band.look} data-page={place}>{view}</div>
+    <div className="learner-view" data-look={band.look} data-page={place}><FeedbackSound value={space?.learner.cohort === "early" && prefs.sounds && !prefs.calm && !prefs.motion}>{view}</FeedbackSound></div>
     {place !== "home" && companions}
     {talk ? <TalkBoard say={say} onClose={closeTalk} onUnsafe={() => { setTalk(false); raiseConcern("talk board"); }} /> : null}
   </>;

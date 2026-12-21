@@ -1,0 +1,23 @@
+.trail { list-style:none; margin:0; padding:0; display:grid; gap:var(--choice-gap,12px); min-width:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); }
+.trail li { display:grid; justify-items:center; align-content:start; gap:.3rem; min-width:0; padding:.7rem .5rem; text-align:center; border-radius:var(--radius); }
+.trail li[data-next] { outline:2px dashed var(--brand); outline-offset:-2px; }
+.tr-title { font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+.tr-state { color:var(--muted); font-size:1rem; }
+.map { border-top:3px solid var(--line); margin-top:1rem; }
+.map li { padding-top:0; }
+.map li[data-next] { outline:0; }
+.map li[data-next] .tr-title { text-decoration:underline dashed 2px var(--brand); text-underline-offset:.3em; }
+.map li[data-next] svg { outline:2px dashed var(--brand); outline-offset:2px; }
+.map svg { margin-top:-16px; background:var(--surface); border-radius:50%; }
+.portfolio li { grid-template-columns:auto 1fr; justify-items:start; text-align:start; border:1px solid var(--line); column-gap:.6rem; }
+.portfolio { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+.portfolio svg { grid-row:1/3; }
+.tr-soil { fill:var(--soil); } .tr-seed { fill:var(--ink); } .tr-stem { fill:none; stroke:var(--leaf); stroke-width:3; stroke-linecap:round; }
+.tr-leaf { fill:var(--leaf); } .tr-petal { fill:var(--sun); stroke:var(--gold); stroke-width:2; }
+.tr-ring { fill:var(--surface); stroke:var(--brand); stroke-width:2; } .tr-fill { fill:var(--brand); } .tr-star { fill:var(--brand-ink); }
+@media(max-width:540px) {
+  .trail:is(.garden,.map) { grid-template-columns:minmax(0,1fr); }
+  .trail:is(.garden,.map) li { grid-template-columns:3.2rem 1fr; justify-items:start; text-align:start; column-gap:.7rem; padding:.6rem .5rem; }
+  .trail:is(.garden,.map) svg { grid-row:1/3; align-self:center; margin:0; }
+  .map { border-top:0; margin-top:0; }
+}
