@@ -2,6 +2,7 @@ import { Capacitor } from "@capacitor/core";
 import "@tl/ui/tokens.css";
 import "@tl/ui/legacy.css";
 import "@tl/ui/theme.css";
+import "@tl/ui/bands.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

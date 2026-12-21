@@ -19,3 +19,12 @@ export function bandPresentation(age: AgeBand, saved?: ExploreLook) {
   const look = selection === "auto" ? profile.look : selection;
   return { choices, selection, look, minTargetPx: age === "early" || look === "playful" ? 64 : 44 };
 }
+
+/**
+ * Puts a band's tokens (bands.css) on the page root, beside the My way settings, so they reach everything on the page.
+ * null takes them off again for adults' screens. The look is left out until the learner is known.
+ */
+export function applyBand(band: { look?: Look | undefined; minTargetPx: number } | null, root: HTMLElement = document.documentElement) {
+  if (band?.look) root.setAttribute("data-look", band.look); else root.removeAttribute("data-look");
+  if (band) root.setAttribute("data-target", band.minTargetPx > 44 ? "large" : "usual"); else root.removeAttribute("data-target");
+}

@@ -91,3 +91,19 @@ describe("health record views (CR-7)", () => {
     expect(await store.kv.all("health_views")).toEqual([]);
   });
 });
+
+describe("the age band's look (PRD F2)", () => {
+  it("covers the whole page, with the largest targets for ages 3 to 6, and goes when the learner leaves", async () => {
+    const root = document.documentElement;
+    const id = await services.registerLearner(parent, { nickname: "Tiny Duck", cohort: "early", curriculum: "NCF", level: "", consent });
+    const tiny = open(id, "Tiny Duck");
+    await screen.findByRole("button", { name: "Yes" });
+    expect([root.dataset.look, root.dataset.target]).toEqual(["playful", "large"]);
+    tiny.unmount();
+    expect([root.dataset.look, root.dataset.target]).toEqual([undefined, undefined]);
+    const kid = open(DEMO.kid, "Brave Meerkat");
+    await screen.findByRole("heading", { name: "How are you feeling?" });
+    expect([root.dataset.look, root.dataset.target]).toEqual(["adventure", "usual"]);
+    kid.unmount();
+  });
+});
