@@ -1,5 +1,6 @@
 import { Capacitor } from "@capacitor/core";
 import { planSpeech } from "./clips";
+import { TextToSpeech } from "@capacitor-community/text-to-speech";
 import { SpeechRecognition as NativeSpeech } from "@capacitor-community/speech-recognition";
 
 // One way to listen, whatever the device. In a browser: the Web Speech API (Chrome, Edge and Safari send the sound to
@@ -123,6 +124,8 @@ function playClip(src: string, rate: number): Promise<boolean> {
   });
 }
 function deviceVoice(text: string, lang: string, rate: number): Promise<void> {
+  // Android's in-app browser has no speechSynthesis at all, so the apps use the phone's own voice.
+  if (Capacitor.isNativePlatform()) return nativeVoice(text, lang, rate);
   const synth = (globalThis as { speechSynthesis?: SpeechSynthesis }).speechSynthesis;
   if (!synth || typeof SpeechSynthesisUtterance === "undefined") return Promise.resolve();
   return new Promise(resolve => {
@@ -133,9 +136,51 @@ function deviceVoice(text: string, lang: string, rate: number): Promise<void> {
     synth.speak(u);
   });
 }
+
+let endNative: (() => void) | null = null;
+const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
+/** Android reads at most 4,000 characters at a time, so long texts are split between sentences. */
+export function chunks(text: string, max = 3000): string[] {
+  const out = [""];
+  for (const s of text.match(/[^.!?]+[.!?]*\s*|[.!?]+\s*/g) ?? []) for (let i = 0; i < s.length; i += max) {
+    const bit = s.slice(i, i + max);
+    if (out[out.length - 1]!.length + bit.length > max) out.push(bit); else out[out.length - 1] += bit;
+  }
+  return out.map(s => s.trim()).filter(Boolean);
+}
+async function nativeVoice(text: string, lang: string, rate: number): Promise<void> {
+  let stopped = false;
+  // Android never answers for a line that was stopped, so stopping ends the wait itself.
+  const ended = new Promise<void>(resolve => { endNative = () => { stopped = true; resolve(); }; });
+  const say = async (part: string) => {
+    // The phone's voice takes a moment to start after the app opens, and a phone may have no South African voice.
+    for (const [l, pause] of [[lang, 0], [lang, 500], [lang, 1500], ...(lang.startsWith("en") ? [["en-GB", 0], ["en-US", 0]] : [])] as [string, number][]) {
+      if (pause) await wait(pause);
+      if (stopped) return;
+      try { return await TextToSpeech.speak({ text: part, lang: l, rate, category: "playback" }); } catch { /* try the next */ }
+    }
+  };
+  for (const part of chunks(text)) { if (stopped) return; await Promise.race([say(part), ended]); }
+}
+
+/** Whether this device can read aloud in English: offline, only when online, or not at all. null: the browser doesn't say. */
+export async function voiceStatus(): Promise<{ ready: "yes" | "online" | "no"; southAfrican: boolean } | null> {
+  const synth = (globalThis as { speechSynthesis?: SpeechSynthesis }).speechSynthesis, native = Capacitor.isNativePlatform();
+  let voices: { lang: string; localService: boolean }[] = [];
+  for (const pause of native ? [0, 500, 1500] : [0]) {
+    if (pause) await wait(pause);
+    try { voices = native ? (await TextToSpeech.getSupportedVoices()).voices : synth?.getVoices() ?? []; } catch { /* still starting */ }
+    if (voices.length) break;
+  }
+  if (!voices.length && !native) return null;
+  const english = voices.filter(v => /^en\b/i.test(v.lang)), here = english.filter(v => v.localService);
+  return { ready: here.length ? "yes" : english.length ? "online" : "no", southAfrican: english.some(v => /^en[-_]ZA/i.test(v.lang)) };
+}
+
 /** Stops anything being read aloud. */
 export function stopSpeaking() {
   speaking++;
+  if (endNative) { endNative(); endNative = null; void TextToSpeech.stop().catch(() => {}); }
   if (audio) { try { audio.pause(); } catch { /* already stopped */ } audio = null; }
   (globalThis as { speechSynthesis?: SpeechSynthesis }).speechSynthesis?.cancel();
 }

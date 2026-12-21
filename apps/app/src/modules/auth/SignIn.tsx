@@ -1,7 +1,8 @@
 import { PictureGrid } from "../../components/PictureGrid";
-import { DEMO, type Account } from "@tl/data";
+import { DEMO, type Account, type AvatarLook } from "@tl/data";
 import { Button, Card, Field, More, Notice, SymbolIcon } from "@tl/ui";
 import { useEffect, useState, useRef } from "react";
+import { AvatarPicture } from "../avatar";
 import { PrivacyNotice } from "../privacy";
 import { checkPassword, checkPictures, DEMO_CODE, deviceLearners, PASSWORD_RULE, useServices, type DeviceLearner } from "../../platform";
 
@@ -15,13 +16,15 @@ const DOOR_TEXT: Record<Door, [string, string]> = {
   specialist: ["Specialists and teachers", "Plan support, record observations and stay in touch with families."]
 };
 
-export function SignIn({ onAdult, onLearner, registering, onStep }: { onAdult: (a: Account) => void; onLearner: (l: DeviceLearner) => void; registering?: boolean; onStep?: (at: Step["at"]) => void }) {
+export function SignIn({ onAdult, onLearner, registering, shared, onStep }: { onAdult: (a: Account) => void; onLearner: (l: DeviceLearner) => void; registering?: boolean; /** A shared tablet starts at the learners' names. */ shared?: boolean; onStep?: (at: Step["at"]) => void }) {
   const { mode, store } = useServices();
-  const [step, setStep] = useState<Step>(registering ? { at: "register", door: null } : { at: "doors" });
+  const [step, setStep] = useState<Step>(registering ? { at: "register", door: null } : { at: shared ? "learners" : "doors" });
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (step.at === "roles") title.current?.focus(); }, [step.at]);
-  const [learners, setLearners] = useState<DeviceLearner[]>([]);
-  useEffect(() => { void deviceLearners(store.kv).then(setLearners); }, [store, step]);
+  const [learners, setLearners] = useState<DeviceLearner[]>([]), [looks, setLooks] = useState<Record<string, AvatarLook>>({});
+  useEffect(() => { void deviceLearners(store.kv).then(l => setLearners([...l].sort((a, b) => a.nickname.localeCompare(b.nickname)))); }, [store, step]);
+  // Each learner's own character beside their name, so a learner who can't read yet finds themselves.
+  useEffect(() => { void store.kv.all("learner_settings").then(all => setLooks(Object.fromEntries(all.flatMap(s => (s.avatar ? [[s.id, s.avatar]] : []))))); }, [store]);
   useEffect(() => { onStep?.(step.at); }, [step.at, onStep]);
 
   if (step.at === "adult" || step.at === "code") return <AdultSignIn step={step} setStep={setStep} onAdult={onAdult} />;
@@ -29,12 +32,12 @@ export function SignIn({ onAdult, onLearner, registering, onStep }: { onAdult: (
   if (step.at === "learners") return (
     <Card>
       <h1>Who is learning?</h1>
-      {learners.length ? <div className="door-list">{learners.map(l => <Button key={l.learnerId} onClick={() => setStep({ at: "pictures", learner: l })}><SymbolIcon name="key"/>{l.nickname}<SymbolIcon name="arrow"/></Button>)}</div>
+      {learners.length ? <div className="door-list">{learners.map(l => <Button key={l.learnerId} onClick={() => setStep({ at: "pictures", learner: l })}>{looks[l.learnerId] ? <span aria-hidden="true"><AvatarPicture look={looks[l.learnerId]!} size={48} label="" /></span> : <SymbolIcon name="key"/>}{l.nickname}<SymbolIcon name="arrow"/></Button>)}</div>
         : <div className="tl-stack">
           <p>Ask a grown-up to sign in and choose <b>Hand over</b> next to your name.</p>
           <Button onClick={() => setStep({ at: "roles" })}>Grown-ups: sign in</Button>
         </div>}
-      <div className="tl-row"><Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button></div>
+      <div className="tl-row">{shared && learners.length ? <Button variant="quiet" onClick={() => setStep({ at: "roles" })}>Grown-ups</Button> : <Button variant="quiet" onClick={() => setStep({ at: "doors" })}>Back</Button>}</div>
     </Card>);
   if (step.at === "pictures") return <PicturePassword learner={step.learner} onOk={() => onLearner(step.learner)} onBack={() => setStep({ at: "learners" })} />;
 

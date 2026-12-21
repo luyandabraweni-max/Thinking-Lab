@@ -6,14 +6,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SetPassword, SignIn } from "./modules/auth";
 import { Buddies, type Place } from "./modules/buddies";
 import { LearnerHome } from "./modules/learner";
-import { HandOver, LearnerPage, TeamHome } from "./modules/team";
-import { ServicesProvider, WhoContext, type DeviceLearner, type Services } from "./platform";
+import { HandOver, LearnerPage, SharedTablet, TeamHome } from "./modules/team";
+import { isSharedTablet, openSharedTablet, ServicesProvider, WhoContext, type DeviceLearner, type Services } from "./platform";
 
 // Where Pholo is on the sign-in pages, from the sign-in step on screen.
 const SIGN_IN_PLACE: Record<string, Place> = { doors: "front", adult: "adult-sign-in", code: "adult-sign-in", register: "register", learners: "who", pictures: "password" };
 
 // The shell: which module is on screen. Modules talk to each other only through the props passed here.
-type View = { at: "front" } | { at: "home" } | { at: "learner"; id: string } | { at: "handover"; learner: Learner } | { at: "space"; learner: DeviceLearner };
+type View = { at: "front" } | { at: "home" } | { at: "learner"; id: string } | { at: "tablet" } | { at: "handover"; learner: Learner } | { at: "space"; learner: DeviceLearner };
 
 /** `voice` lets tests use a scripted microphone; the app finds the device's own. */
 export function App({ services, voice }: { services: Services; voice?: { engine: SpeechEngine | null; say: (t: string) => Promise<void> } }) {
@@ -25,6 +25,10 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
   // says so, rather than showing the sign-in form. A link opened in another tab signs this tab in too.
   const [starting, setStarting] = useState(true);
   const [signInStep, setSignInStep] = useState("doors");
+  // A shared tablet opens on the learners' names, and goes back to them when a learner is done. Asked again on the way
+  // to the front, because an adult may just have changed it.
+  const [shared, setShared] = useState<boolean | null>(null);
+  useEffect(() => { void openSharedTablet(services.store.kv).then(setShared, () => setShared(false)); }, [services]);
   useEffect(() => {
     let live = true;
     const check = () => services.auth.session()
@@ -39,7 +43,7 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
   const [size, setSize] = useState<TextSize>(() => { try { return (localStorage.getItem("text-size") as TextSize | null) ?? "normal"; } catch { return "normal"; } });
   useEffect(() => { if (view.at !== "space") applyTextSize(size); }, [size, view.at]);
   const chooseSize = (s: TextSize) => { setSize(s); try { localStorage.setItem("text-size", s); } catch { /* private mode: this visit only */ } };
-  const signOut = async (next: View = { at: "front" }) => { await services.auth.signOut(); signedInRef.current = false; setMe(null); setRegistering(false); setPw(null); setView(next); };
+  const signOut = async (next: View = { at: "front" }) => { await services.auth.signOut(); signedInRef.current = false; setMe(null); setRegistering(false); setPw(null); setShared(await isSharedTablet(services.store.kv).catch(() => false)); setView(next); };
   return (
     <ServicesProvider services={services}>
       <VoiceProvider {...(voice ?? {})}>
@@ -57,12 +61,13 @@ export function App({ services, voice }: { services: Services; voice?: { engine:
           <main id="main" className="tl-page" data-workspace={me && view.at !== "space" ? "team" : !me && ["roles", "adult", "register", "code"].includes(signInStep) ? "access" : undefined}>
             {problem ? <div className="tl-error" role="alert"><p>{problem}</p><Button small onClick={() => setProblem("")}>OK</Button></div> : null}
             {me && pw && view.at !== "space" ? <SetPassword change={pw === "change"} onDone={() => setPw(null)} /> : null}
-            {starting && !me ? <section className="card"><p role="status">Signing you in…</p></section>
+            {(starting || shared === null) && !me && view.at !== "space" ? <section className="card"><p role="status">Signing you in…</p></section>
               : view.at === "space" ? <LearnerHome learner={view.learner} onDone={() => setView({ at: "front" })} />
-              : !me ? <SignIn key={String(registering)} registering={registering} onStep={setSignInStep} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })} />
+              : !me ? <SignIn key={String(registering)} registering={registering} shared={!!shared} onStep={setSignInStep} onAdult={signedIn} onLearner={l => setView({ at: "space", learner: l })} />
               : view.at === "learner" ? <LearnerPage me={me} learnerId={view.id} onBack={() => setView({ at: "home" })} />
+              : view.at === "tablet" ? <SharedTablet me={me} onBack={() => setView({ at: "home" })} />
               : view.at === "handover" ? <HandOver me={me} learner={view.learner} onStart={l => void signOut({ at: "space", learner: l })} onBack={() => setView({ at: "home" })} />
-              : <TeamHome me={me} onOpen={id => setView({ at: "learner", id })} onHandOver={learner => setView({ at: "handover", learner })} />}
+              : <TeamHome me={me} onOpen={id => setView({ at: "learner", id })} onHandOver={learner => setView({ at: "handover", learner })} onTablet={() => setView({ at: "tablet" })} />}
           </main>
           {view.at !== "space" && !starting && (me || signInStep !== "doors") ? <Buddies place={!me ? SIGN_IN_PLACE[signInStep] ?? "front" : view.at === "learner" ? "learner-page" : view.at === "handover" ? "handover" : "parent-home"} /> : null}
         </WhoContext.Provider>

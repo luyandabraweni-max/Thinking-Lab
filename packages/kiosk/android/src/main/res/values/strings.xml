@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kiosk_shared_title">Shared tablet</string>
+    <string name="kiosk_shared_description">Several learners use this tablet. The app opens on their names and, where lock task is allowed, stays on screen.</string>
+</resources>
