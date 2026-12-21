@@ -1,8 +1,8 @@
-import { SymbolIcon } from "@tl/ui";
 import { toRow, type ItemRecord } from "@tl/adaptation";
 import type { Attempt, GameChallenge } from "@tl/data";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Cohort } from "../buddies";
+import { Mark, useChime } from "../feedback";
 import { GUIDES } from "./guides";
 import { GAMES, THINK, type GameId } from "./catalogue";
 
@@ -137,12 +137,14 @@ export function Think({ run, acted }: { run: LabRun; acted: boolean }) {
   </button>;
 }
 
-export const FeedbackMark = ({ run, done }: { run: LabRun; done?: boolean | undefined }) =>
-  run.cohort === "early" ? <span aria-hidden="true">{done ? "★ " : <SymbolIcon name="hint" />}</span> : null;
-
+/** The symbol and the little sound for ages 3 to 6. text: what is being said, so each new response is marked. */
+export function FeedbackMark({ run, done, text }: { run: LabRun; done?: boolean | undefined; text: string }) {
+  const chime = useChime(), early = run.cohort === "early";
+  useEffect(() => { if (early && text) chime(done ? "yes" : "again"); }, [early, text, done, chime]);
+  return early ? <Mark done={done} /> : null;
+}
 export const Feedback = ({ run, text, done }: { run: LabRun; text: string; done?: boolean }) =>
-  text ? <div className={`feedback${done ? "" : " gentle"}`} role="status"><FeedbackMark run={run} done={done} />{text}</div> : null;
-
+  text ? <div className={`feedback${done ? "" : " gentle"}`} role="status"><FeedbackMark run={run} done={done} text={text} />{text}</div> : null;
 
 /**
  * Game art, kept as the same SVG markup the live site draws so the games look identical. Only for markup built by

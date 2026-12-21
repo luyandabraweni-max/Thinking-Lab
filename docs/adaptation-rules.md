@@ -2,6 +2,8 @@
 
 **Status: provisional.** These rules were written before any specialist review, so the platform could start adapting while we wait. Every number below is a starting guess. Please challenge any of them. Each one is a single value in `js/core/adapt.js` (the `ADAPT` table), so changing it is quick.
 
+What a learner sees after each answer is in [feedback-rules.md](feedback-rules.md).
+
 ## Principles
 
 These follow the *Learner Differences and Adaptive Model* and the *Learner Profile Architecture*:

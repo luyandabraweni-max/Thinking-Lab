@@ -13,7 +13,7 @@ export function LiteralGame({ run, onFinish }: GameProps) {
     items.current.push(rec);
     if (ti + 1 < tasks.length) return setTi(ti + 1);
     onFinish({ items: items.current, extra: `Runs per job: ${items.current.map(i => i.runs).join(", ")}. Started again: ${items.current.reduce((n, i) => n + (i.restarts as number), 0)} time(s).`,
-      reflect: { q: W("When Bolt got it wrong, what did you do?", "When the program went wrong, what did you do?"), options: ["I found the wrong step and fixed it", "I started again", "I used a hint", "Bolt got it right first time"] } });
+      reflect: { q: W("When Bolt did something funny, what did you do?", "When the program did something unexpected, what did you do?"), options: ["I found the step to change", "I started again", "I used a hint", "Bolt got it right first time"] } });
   };
   return <Job key={ti} run={run} ti={ti} count={tasks.length} onNext={next} />;
 }
@@ -50,7 +50,7 @@ function Job({ run, ti, count, onNext }: { run: LabRun; ti: number; count: numbe
       <LabHead run={run} step={`${ti + 1} of ${count}`} />
       <h2>{task.title}</h2>
       <div className="lr-stage"><Bolt mood={mood} />
-        <div className="lr-bubble" role="status">{said && <FeedbackMark run={run} done={done} />}{said || W("Choose my steps. I’ll follow them in order.", "Give me instructions. I follow them exactly, word for word.")}</div></div>
+        <div className="lr-bubble" role="status">{said && <FeedbackMark run={run} text={fb} done={done} />}{said || W("Choose my steps. I’ll follow them in order.", "Give me instructions. I follow them exactly, word for word.")}</div></div>
       <h3 className="lr-h">Bolt's instructions</h3>
       {plan.length ? <ol className="lr-plan">{plan.map((id, i) => {
         const c = cardOf(id), e = ev && i <= cur ? ev[i] : null, cls = e ? (e.ok ? (e.extra ? " extra" : " did") : " oops") : i === cur + 1 && playing ? " next" : "";

@@ -26,3 +26,4 @@
 .learner-view[data-page="lesson"] .feedback { font-family:var(--font-body); line-height:1.55; }
 .learner-view[data-page="lesson"] .stepstrip { flex-wrap:wrap; }
 .learner-view:is([data-page="learn"],[data-page="domain"]) .tile { transform:none; transition:none; }
+.lesson-where { justify-content:space-between; }

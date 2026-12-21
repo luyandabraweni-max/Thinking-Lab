@@ -90,9 +90,11 @@ export const paths = {
   adventure: ["My discovery garden", "Follow my trail"],
   modern: ["My unit map", "Review my practice"],
   mature: ["My skills portfolio", "Review my work"],
-};
+} as const;
 
 export const reflections = ["Not yet", "With help", "On my own", "I can teach it"];
+
+export const trail = { next: "Next", nothing: "Nothing here yet" };
 
 export const invitation = {
     playful: "Let’s plant a seed. Pick a game to start.",
@@ -114,12 +116,17 @@ export const skill = { mcq: "You found the matching choice.", num: "You found th
 
 export const early = { mcq: "Look at each choice. Which one fits?", num: "Count again, one at a time.", order: "What comes first?", sort: "Look at one group. What goes there?" };
 
+export const replay = { hear: "Hear this again", lesson: "Do this lesson again" };
+
 export const STEPS = ["Learn", "Example", "Practice", "Reflect"];
 
 export const feedback = {
   retry: "You tried again and found it.",
   slow: "Take your time. ",
   offer: "This one is tricky. What would help?",
+  // What already fits, said before the hint, when part of the answer does.
+  inOrder: (n: number) => (n === 1 ? "The first one is in place. " : `The first ${n} are in place. `),
+  inGroup: (n: number, of: number) => `${n} of ${of} ${n === 1 ? "is" : "are"} in the right group. `,
   pick: "Choose an answer first.",
   shared: (why: string) => `You shared your choice. ${why}`
 };

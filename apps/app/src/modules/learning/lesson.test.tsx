@@ -7,7 +7,8 @@ import { describe, expect, it, vi } from "vitest";
 import type { SpeechEngine } from "@tl/voice";
 import { VoiceProvider } from "@tl/voice/react";
 import { Lesson } from "./Lesson";
-import { norm } from "./logic";
+import { early, feedback, skill, strategy, success } from "../../locales/en";
+import { norm, partRight } from "./logic";
 
 // Real lessons from the content packs, answered as a learner would.
 type User = ReturnType<typeof userEvent.setup>;
@@ -322,4 +323,45 @@ it("drops a piece into a group, supports undo and cancels a drag outside the boa
     await click(user, /Soap, in Washing/);
     expect(soap()).toHaveAttribute("aria-pressed", "false");
   } finally { document.elementFromPoint = original; }
+});
+
+describe("feedback and replay (FR-3.3, FR-3.4)", () => {
+  it("says what already fits before where to look, and never gives the answer away", () => {
+    const order = { type: "order", q: "", hints: [], explain: "", items: ["a", "b", "c"] } as Question, sort = { type: "sort", q: "", hints: [], explain: "", items: ["x", "y", "z"], bins: ["1", "2"], answer: [0, 1, 1] } as Question;
+    const a = { picked: null, typed: "", order: [] as number[], sortPlace: [] as (number | null)[] };
+    expect(partRight(order, { ...a, order: [0, 2, 1] })).toBe(1);
+    expect(partRight(order, { ...a, order: [2, 1, 0] })).toBe(0);
+    expect(partRight(sort, { ...a, sortPlace: [0, 1, 0] })).toBe(2);
+  });
+  it("tells a learner how many are in the right group", async () => {
+    const { unit: base } = await loadUnit("ey-wash");
+    const unit = { ...base, questions: [base.questions[0]!] }, q = unit.questions[0] as Extract<Question, { type: "sort" }>;
+    const { user } = await start(unit);
+    await toQuestions(user, unit);
+    for (const [i, item] of q.items.entries()) { await click(user, item); await click(user, q.bins[i === 0 ? 1 - q.answer[0]! : q.answer[i]!]!); }
+    await click(user, "Check my answer");
+    expect(document.querySelector(".feedback")).toHaveTextContent(`${q.items.length - 1} of ${q.items.length} are in the right group.`);
+  });
+  it("reads a step again when asked, and lets the learner do the lesson again", async () => {
+    const { unit: base } = await loadUnit("ey-wash");
+    const unit = { ...base, questions: [base.questions[0]!] }, hear = vi.fn(), onSave = vi.fn(async () => {}), user = userEvent.setup();
+    render(<Lesson unit={unit} older={false} history={[]} country={null} hear={hear} onSave={onSave} onUnsafe={vi.fn()} onBack={vi.fn()} />);
+    await click(user, "Begin");
+    await click(user, "Hear this again");
+    expect(hear).toHaveBeenLastCalledWith(expect.stringContaining(unit.lesson[0]!.say));
+    for (let i = 0; i < unit.lesson.length; i++) await click(user, i + 1 < unit.lesson.length ? "Next" : "See a worked example");
+    await click(user, "Skip to the questions").catch(() => click(user, "Now I'll try"));
+    await click(user, "Hear this again");
+    expect(hear).toHaveBeenLastCalledWith(expect.stringContaining(unit.questions[0]!.q));
+    await answer(user, unit.questions[0]!);
+    await click(user, "Finish");
+    await click(user, exact(unit.reflect.options[0]!));
+    await click(user, "Do this lesson again");
+    expect(screen.getByRole("button", { name: "Begin" })).toBeInTheDocument();
+    expect(onSave).toHaveBeenCalledOnce();
+  });
+  it("uses no failure words in any feedback line", () => {
+    const lines = JSON.stringify([success, strategy, skill, early, feedback, feedback.inOrder(1), feedback.inOrder(3), feedback.inGroup(1, 4), feedback.inGroup(2, 4)]);
+    expect(lines).not.toMatch(/wrong|incorrect|fail|mistake|\bbad\b|oops|✗|✕|❌/i);
+  });
 });

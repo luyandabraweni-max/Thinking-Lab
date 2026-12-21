@@ -14,7 +14,7 @@ export function InventGame({ run, onFinish }: GameProps) {
   if (naming) return <NameIt run={run} onDone={rec => {
     const its = [...items.current, rec];
     onFinish({ items: its, extra: `Invention: "${rec.choice}". Judged it: ${(rec.judged as string[]).join(", ") || "no qualities chosen"}. Tests: ${its.filter(i => i.tests != null).map(i => i.tests).join(", ")}. Revisions after a failed test: ${its.reduce((s, i) => s + ((i.revisions as number) || 0), 0)}. Different designs tried: ${designs.current.size}.`,
-      reflect: { q: W("What did you do when the water stopped?", "What did you do when a design failed?"), options: ["I changed one part", "I changed lots of parts", "I used a hint", "It never stopped"] } });
+      reflect: { q: W("What did you do when the water stopped?", "What did you do when a design didn't work yet?"), options: ["I changed one part", "I changed lots of parts", "I used a hint", "It never stopped"] } });
   }} />;
   return <Challenge key={ti} run={run} ti={ti} parts={parts} setParts={setParts} power={power} setPower={setPower} onTested={d => designs.current.add(d)} onNext={next} />;
 }
