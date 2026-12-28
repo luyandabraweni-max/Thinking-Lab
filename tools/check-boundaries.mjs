@@ -6,8 +6,9 @@
 //  4. Only packages/data may import @supabase/supabase-js outside the platform layer (keeps moving off Supabase cheap).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = resolve(dirname(new URL(import.meta.url).pathname.replace(/%20/g, " ")), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? (f === "node_modules" || f === "dist" ? [] : walk(p)) : /\.(ts|tsx)$/.test(f) ? [p] : []; });
 const files = ["apps", "packages"].flatMap(d => walk(join(root, d)));
 const pkgs = Object.fromEntries(readdirSync(join(root, "packages")).map(n => { const j = JSON.parse(readFileSync(join(root, "packages", n, "package.json"), "utf8")); return [j.name, Object.keys(j.exports)]; }));

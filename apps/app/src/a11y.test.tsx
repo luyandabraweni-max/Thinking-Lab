@@ -19,7 +19,7 @@ async function noProblems(where: string) {
 type User = ReturnType<typeof userEvent.setup>;
 const signIn = async (user: User, who: string) => user.click(await screen.findByRole("button", { name: who }));
 const openKid = async (user: User) => user.click(await screen.findByRole("button", { name: /^Open Brave Meerkat/ }));
-const tab = async (user: User, name: string) => { await user.click(screen.getByRole("tab", { name })); await screen.findByRole("tabpanel"); };
+const tab = async (user: User, name: string) => { await user.click(await screen.findByRole("tab", { name })); await screen.findByRole("tabpanel"); };
 
 describe("accessibility", () => {
   it("the front door and sign-in", async () => {
@@ -41,7 +41,7 @@ describe("accessibility", () => {
       await new Promise(r => setTimeout(r, 50)); // lazy tabs
       await noProblems(`parent: ${t}`);
     }
-  });
+  }, 30000); // nine tabs, each loaded and scanned
   it("the school profile and the support tracker", async () => {
     const user = userEvent.setup(); render(<App services={services} />);
     await signIn(user, "Demo specialist");
