@@ -42,7 +42,7 @@ The attempts figure assumes 2,000 learners, 3 sessions a week, 20 answers a sess
 - **Monthly partitions** for attempts, the only large table.
 - **Batched sync** of up to 200 changes per call, applied once each. Retries are safe.
 - **No direct database connections from devices.** Everything goes through the HTTP API, which pools connections on the server.
-- **A small download for low-end phones.** The main bundle is about 87 KB gzipped. CI fails a build that goes over 150 KB.
+- **A small download for low-end phones.** The scripts needed before sign-in are about 110 KB gzipped; everything else loads on demand. CI fails a build that goes over 150 KB (`npm run app:size`).
 
 ## Before going much past 2,500
 

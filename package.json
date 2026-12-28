@@ -17,7 +17,8 @@
     "platform:test": "vitest run --config vitest.platform.config.mts",
     "app:dev": "node tools/export-clips.mjs && npm run dev -w @tl/app",
     "app:build": "node tools/export-clips.mjs && npm run build -w @tl/app",
-    "app:clips": "node tools/export-clips.mjs"
+    "app:clips": "node tools/export-clips.mjs",
+    "app:size": "node tools/check-bundle-size.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
@@ -29,12 +30,15 @@
     "@testing-library/user-event": "14.6.8",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "eslint": "10.13.0",
+    "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "fake-indexeddb": "6.2.6",
     "jsdom": "30.1.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.1",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.0"
+  },
+  "overrides": {
+    "tar": "8.2.3"
   }
 }
