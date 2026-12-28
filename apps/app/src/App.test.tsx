@@ -48,7 +48,7 @@ describe("signing in", () => {
     await user.type(screen.getByLabelText(/Create a password/), " but now long enough");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     expect(await screen.findByRole("heading", { name: "Your children" })).toBeInTheDocument();
-    expect(screen.getByText("No children yet. Add your child below to get started.")).toBeInTheDocument();
+    expect(await screen.findByText("No children yet. Add your child below to get started.")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Set a password" })).toBeNull(); // made one already
     // Next time: email and password, no email needed
     await user.click(screen.getByRole("button", { name: "Sign out" }));
