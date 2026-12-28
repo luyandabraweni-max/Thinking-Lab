@@ -19,14 +19,14 @@ export class LocalStore {
   constructor(readonly kv: Kv) {}
 
   /** Save a row locally and queue it for the server. Each outbox entry has its own id, so sending it twice does no harm. */
-  async write<T extends TableName>(table: T, row: Tables[T]) {
+  async write<T extends TableName>(table: T, row: Tables[T], by?: string) {
     await this.kv.put(table, row);
-    await this.kv.enqueue({ id: newId(), table, row, at: now() });
+    await this.kv.enqueue({ id: newId(), table, row, at: now(), ...(by ? { by } : {}) });
   }
   /** Save a whole row locally, but send only the fields that changed: an older copy on this device never undoes newer changes. */
-  async writeChanges<T extends TableName>(table: T, row: Tables[T], changed: Partial<Tables[T]>) {
+  async writeChanges<T extends TableName>(table: T, row: Tables[T], changed: Partial<Tables[T]>, by?: string) {
     await this.kv.put(table, row);
-    await this.kv.enqueue({ id: newId(), table, row: { ...changed, id: row.id } as Tables[T], at: now() });
+    await this.kv.enqueue({ id: newId(), table, row: { ...changed, id: row.id } as Tables[T], at: now(), ...(by ? { by } : {}) });
   }
   /** Rows that came from the server: saved locally, never queued again. */
   async receive<T extends TableName>(table: T, rows: Tables[T][]) { for (const r of rows) await this.kv.put(table, r); }
@@ -56,19 +56,19 @@ export class LearnerSpace {
     const text = body.trim();
     if (!text) throw new Error("A message needs some words.");
     const m: Message = { id: newId(), learnerId: this.learner.id, fromId: this.learner.id, fromName: this.learner.nickname, fromRole: "learner", audience: "team", body: text, createdAt: now(), readBy: [this.learner.id] };
-    await this.store.write("messages", m);
+    await this.store.write("messages", m, this.adultId);
     return m;
   }
   async markRead() {
-    for (const m of await this.inbox()) if (!m.readBy.includes(this.learner.id)) await this.store.write("messages", { ...m, readBy: [...m.readBy, this.learner.id] });
+    for (const m of await this.inbox()) if (!m.readBy.includes(this.learner.id)) await this.store.write("messages", { ...m, readBy: [...m.readBy, this.learner.id] }, this.adultId);
   }
   /** Saves what the learner did in a game or lesson, one entry per question or round. */
   async record(entries: Omit<Attempt, "id" | "learnerId">[], during: Pick<Attempt, "support" | "accommodations"> = {}) {
-    for (const e of entries) await this.store.write("attempts", { ...e, ...during, id: newId(), learnerId: this.learner.id, day: localDay(e.occurredAt), recordedBy: this.adultId });
+    for (const e of entries) await this.store.write("attempts", { ...e, ...during, id: newId(), learnerId: this.learner.id, day: localDay(e.occurredAt), recordedBy: this.adultId }, this.adultId);
   }
   /** The learner said they feel unsafe: kept on this device for the adult here, and sent to the safeguarding lead. */
   async reportConcern(where: ConcernRow["where"]) {
-    await this.store.write("concerns", { id: newId(), learnerId: this.learner.id, at: now(), where });
+    await this.store.write("concerns", { id: newId(), learnerId: this.learner.id, at: now(), where }, this.adultId);
   }
   /** How the adults around the learner set the adaptation rules and levels. */
   settings() { return settingsOf(this.store.kv, this.learner.id); }
@@ -80,24 +80,24 @@ export class LearnerSpace {
     return mine.at(-1)?.answer ?? null;
   }
   async recordAssent(answer: Assent["answer"], format: Assent["format"], wording: string) {
-    await this.store.write("assent", { id: newId(), learnerId: this.learner.id, answer, format, wording, at: now() });
+    await this.store.write("assent", { id: newId(), learnerId: this.learner.id, answer, format, wording, at: now() }, this.adultId);
   }
   /** Save the character the learner made. Their family and team see it. */
   async setAvatar(look: AvatarLook) {
     const cur = await this.settings();
-    await this.store.writeChanges("learner_settings", { ...cur, avatar: look }, { avatar: look });
+    await this.store.writeChanges("learner_settings", { ...cur, avatar: look }, { avatar: look }, this.adultId);
   }
   /** The learner's My way choices, so they follow the learner to the family's and the team's devices. */
   async setPrefs(prefs: Record<string, unknown>) {
     const cur = await this.settings();
-    await this.store.writeChanges("learner_settings", { ...cur, prefs }, { prefs });
+    await this.store.writeChanges("learner_settings", { ...cur, prefs }, { prefs }, this.adultId);
   }
   /** The plan an adult made for this session, if there is one. Taking it clears it, so it is used once. */
   async takePlan(): Promise<SessionPlan | null> {
     const cur = await this.settings();
     if (!cur.plan?.steps.length) return null;
     const lastPlan = { ...cur.plan, used: now().slice(0, 10) };
-    await this.store.writeChanges("learner_settings", { ...cur, plan: null, lastPlan }, { plan: null, lastPlan });
+    await this.store.writeChanges("learner_settings", { ...cur, plan: null, lastPlan }, { plan: null, lastPlan }, this.adultId);
     return cur.plan;
   }
   /** Earlier work, oldest first: the history the adaptation rules read. */

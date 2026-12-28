@@ -4,7 +4,9 @@ import { TABLES, type TableName, type Tables } from "./types";
 // Where rows are kept on the device. IndexedDB in browsers and in the iOS and Android apps; memory in tests and demos.
 // SQLite on phones (docs/system-design.md, section 8) can be added later behind this same interface.
 
-export interface OutboxEntry { id: string; table: TableName; row: Tables[TableName]; at: string }
+export interface OutboxEntry { id: string; table: TableName; row: Tables[TableName]; at: string;
+  /** A learner's own work: the adult who set the learner up on this device, and so may send it. */
+  by?: string }
 
 export interface Kv {
   all<T extends TableName>(table: T): Promise<Tables[T][]>;

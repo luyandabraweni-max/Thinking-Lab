@@ -47,16 +47,21 @@ const BATCH = 200;
  */
 export async function sync(store: LocalStore, transport: Transport, userId?: string): Promise<SyncResult> {
   let sent = 0;
-  const rejected: SyncResult["rejected"] = [];
+  const rejected: SyncResult["rejected"] = [], held = new Set<string>();
   for (;;) {
-    const batch = (await store.kv.outbox()).slice(0, BATCH);
+    const batch = (await store.kv.outbox()).filter(e => !held.has(e.id)).slice(0, BATCH);
     if (!batch.length) break;
     const res = await transport.push(batch); // a network failure throws, and everything stays queued for next time
-    const done = res.applied.concat(res.rejected.map(r => r.id));
-    if (!done.length) break;
-    await store.kv.dequeue(done); // a refused change will never be accepted, so it isn't retried forever
+    // On a shared tablet the next adult to sign in may not be on this learner's team, so the server refuses the learner's
+    // work. It waits for the adult who set the learner up: otherwise answers, and "I feel unsafe", would be lost.
+    const waits = new Set(batch.filter(e => e.by && userId && e.by !== userId).map(e => e.id));
+    const refused = res.rejected.filter(r => !waits.has(r.id));
+    for (const r of res.rejected) if (waits.has(r.id)) held.add(r.id);
+    const done = res.applied.concat(refused.map(r => r.id));
+    await store.kv.dequeue(done); // a change refused for good isn't retried forever
     sent += res.applied.length;
-    rejected.push(...res.rejected);
+    rejected.push(...refused);
+    if (!res.applied.length && !res.rejected.length) break;
   }
   const sameUser = userId === undefined || (await store.kv.getMeta("cursorUser")) === userId;
   const { changes, cursor } = await transport.pull(sameUser ? await store.kv.getMeta("cursor") : null);
